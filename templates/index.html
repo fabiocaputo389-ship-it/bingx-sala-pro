@@ -780,7 +780,7 @@
   <div class="container">
     <div id="newCandleBanner" class="candle-alert-box">
       <div class="candle-alert-main">
-        <span id="newCandleAlertText">🕯️ Motore candele reali BingX attivo • Partenza ordini da $2.00</span>
+        <span id="newCandleAlertText">🕯️ Motore candele reali BingX calibrato • Partenza ordini da $2.00</span>
         <span id="globalTimerBadge" class="pill blue">Prossima candela: --:--</span>
       </div>
       <div class="signs-strip">
@@ -790,7 +790,7 @@
         <span id="autoExecBadge" class="pill green">🤖 Auto-Trade BingX: REALE DA $2.00</span>
       </div>
       <div id="smartScoreDiagBar" class="smart-score-box">
-        <span id="smartScoreSummaryText">🧠 Score Smart: calcolo dinamico soglia e filtro Anti-FOMO in corso...</span>
+        <span id="smartScoreSummaryText">🧠 Score Smart: calibrazione direzionale e filtro Anti-FOMO attivi...</span>
         <span id="fomoBlockStatsBadge" class="pill">FOMO Bloccati: 0</span>
       </div>
       <div id="newCandleHistory" class="candle-history"></div>
@@ -1489,13 +1489,14 @@
 
       const sInfo = getSignalSideInfo(sig);
       const lv = sig.levels || {};
+      const stTag = sig.certain_signal ? "CERTO" : "CALIBRATO";
       if (sInfo.side === "BUY") {
         bar.className = "video-status-bar long";
-        txt.textContent = `▲ LONG REALE · ${sym} · ingresso ${lv.entry ?? sig.price}`;
+        txt.textContent = `▲ LONG ${stTag} · ${sym} · ingresso ${lv.entry ?? sig.price}`;
         sidePill.textContent = "BUY";
       } else if (sInfo.side === "SELL") {
         bar.className = "video-status-bar short";
-        txt.textContent = `▼ SHORT REALE · ${sym} · ingresso ${lv.entry ?? sig.price}`;
+        txt.textContent = `▼ SHORT ${stTag} · ${sym} · ingresso ${lv.entry ?? sig.price}`;
         sidePill.textContent = "SELL";
       } else {
         bar.className = "video-status-bar";
@@ -1803,6 +1804,8 @@
 
       for (const s of sigs) {
         if (!s || !s.symbol) continue;
+        if (!s.certain_signal) continue;
+
         const symbolAuto = Boolean(STATE.autoSymbols[s.symbol]);
         const isTargetSelected = (s.symbol === activeSym);
         if (!isTargetSelected && !symbolAuto) continue;
@@ -1916,10 +1919,10 @@
       const mPct = Number(bal.monthly_pnl_pct || 0);
       const balance = Number(bal.balance_usdt || 0);
 
-      let minThreshold = 60;
-      let modeLabel = "EQUILIBRATO";
+      let minThreshold = 62;
+      let modeLabel = "CALIBRATO";
       let pillCls = "pill purple";
-      let fomoStrictness = 0.9;
+      let fomoStrictness = 0.95;
 
       if (dPct <= -35 || mPct <= -50) {
         minThreshold = 74;
@@ -1932,7 +1935,7 @@
         pillCls = "pill amber";
         fomoStrictness = 1.05;
       } else if (dPct >= 5 && mPct >= 10) {
-        minThreshold = 58;
+        minThreshold = 60;
         modeLabel = "AGGRESSIVO CONTROLLATO";
         pillCls = "pill green";
         fomoStrictness = 0.85;
@@ -1957,11 +1960,11 @@
       const fomo = sig.anti_fomo || {};
 
       let delta = 0;
-      if (flowCert >= 65) delta += 6;
-      else if (flowCert < 45) delta -= 6;
+      if (flowCert >= 65) delta += 5;
+      else if (flowCert < 45) delta -= 5;
 
-      if (powerPct >= 70) delta += 5;
-      else if (powerPct < 35) delta -= 5;
+      if (powerPct >= 70) delta += 4;
+      else if (powerPct < 35) delta -= 4;
 
       const hardBlock = Boolean(
         ew.exceeded
@@ -1976,11 +1979,11 @@
       if (!antiFomoEnabled) {
         fomoBlocked = false;
       } else if (smartEnabled && fomoBlocked && !hardBlock) {
-        const highQualitySetup = baseConf >= 78 && flowCert >= 62 && powerPct >= 60 && reg.fomoStrictness <= 1.1;
+        const highQualitySetup = Boolean(sig.certain_signal) && baseConf >= 80 && flowCert >= 65 && powerPct >= 60 && reg.fomoStrictness <= 1.05;
         if (highQualitySetup) {
           fomoBlocked = false;
           smartFomoOverride = true;
-          delta += 3;
+          delta += 2;
         } else {
           delta -= 10;
         }
@@ -2137,9 +2140,9 @@
     function getFreeSignalsSorted() {
       return Object.values(STATE.signals || {})
         .filter(s => {
-          if (!s) return false;
+          if (!s || !s.certain_signal) return false;
           const ev = evaluateSmartSignal(s);
-          return !ev.hardBlock && !ev.fomoBlocked;
+          return !ev.hardBlock && !ev.fomoBlocked && ev.passesThreshold;
         })
         .sort((a, b) => evaluateSmartSignal(b).smartScore - evaluateSmartSignal(a).smartScore);
     }
@@ -2151,8 +2154,8 @@
       const banner = document.getElementById("newCandleBanner");
 
       const allSigs = Object.values(STATE.signals || {});
-      const readySig = allSigs.find(s => s && s.manual_sign && s.manual_sign.show_get_ready)
-        || allSigs.find(s => s && s.candle_flow && s.candle_flow.is_power_charging);
+      const readySig = freeList.find(s => s && s.manual_sign && s.manual_sign.show_get_ready)
+        || freeList.find(s => s && s.candle_flow && s.candle_flow.is_power_charging);
       const enterSig = freeList.find(s => s && s.manual_sign && s.manual_sign.show_enter_now)
         || (clk.isPre && freeList.length > 0 ? freeList[0] : null);
       const fomoBlockedSig = allSigs.find(s => s && evaluateSmartSignal(s).fomoBlocked);
@@ -2256,6 +2259,13 @@
           cls: "timing-pill wait",
           text: `🟡 FUORI ORARIO • ${sInfo.icon} ${sInfo.actionLabel} • TP2 ${lv.tp2 ?? "--"}`,
           title: `${sess.session_name || "Fuori orario"} | ${tpSummary}`
+        };
+      }
+      if (!sig.certain_signal) {
+        return {
+          cls: "timing-pill wait",
+          text: `⚖️ IN VALUTAZIONE • ${sInfo.icon} ${sInfo.actionLabel} • Score ${ev.smartScore}`,
+          title: `In attesa di conferma strutturale | ${tpSummary}`
         };
       }
       if (ev.smartFomoOverride) {
@@ -2512,7 +2522,7 @@
         if (onlyCE) {
           const early = s.early_setup || {};
           const sig = String(s.signal || "");
-          return Boolean(s.certain_signal || early.trigger_sound || early.direction || sig.includes("LONG") || sig.includes("SHORT"));
+          return Boolean(s.certain_signal || early.trigger_sound || sig.startsWith("STRONG_"));
         }
         return true;
       });
