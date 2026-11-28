@@ -32,6 +32,7 @@ DEFAULT_STATE = {
     "only_certain_and_early": False,
     "interval": "1m",
     "scan_interval_sec": 8,
+    "custom_leverage": None,
     "last_run": "--:--:--",
     "balance_info": {
         "balance_usdt": 0.0,
@@ -353,6 +354,10 @@ def compute_atr(candles, period: int = 14):
 
 
 def compute_dynamic_leverage(capital_usdt: float, max_lev: int = 20) -> int:
+    with STATE_LOCK:
+        custom_lev = STATE.get("custom_leverage")
+    if custom_lev is not None and int(custom_lev) > 0:
+        return max(1, min(int(max_lev or 125), int(custom_lev)))
     if capital_usdt <= 2.0:
         target = 20
     elif capital_usdt <= 15.0:
@@ -713,7 +718,7 @@ def place_bingx_order(symbol: str, side: str, quantity: float, sl: float = 0.0, 
     bx_side = "SELL" if is_sell else "BUY"
     pos_side = "SHORT" if is_sell else "LONG"
 
-    lev_to_set = max(1, min(int(spec.get("maxLeverage", 20)), int(leverage or 20)))
+    lev_to_set = max(1, min(int(spec.get("maxLeverage", 125)), int(leverage or 20)))
     bingx_request(
         "POST",
         "/openApi/swap/v2/trade/leverage",
@@ -990,12 +995,13 @@ def api_execute_order():
         has_keys = bool(STATE["api_key"] and STATE["secret_key"])
         bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
         avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
+        custom_lev = STATE.get("custom_leverage")
 
     if not has_keys:
         return jsonify({"status": "error", "success": False, "msg": "Configura prima le chiavi API reali BingX"}), 400
 
     spec = get_contract_spec(symbol)
-    lev = int(data.get("leverage") or compute_dynamic_leverage(max(MIN_START_MARGIN_USDT, avail_usdt or bal_usdt), spec["maxLeverage"]))
+    lev = int(data.get("leverage") or custom_lev or compute_dynamic_leverage(max(MIN_START_MARGIN_USDT, avail_usdt or bal_usdt), spec["maxLeverage"]))
 
     req_qty = float(data.get("quantity") or 0.0)
     if req_qty > 0:
@@ -1116,13 +1122,19 @@ def api_auto_monitor_status():
                 STATE["interval"] = str(data["interval"] or "1m")
             if "scan_interval_sec" in data:
                 STATE["scan_interval_sec"] = max(5, min(120, int(data["scan_interval_sec"] or 8)))
+            if "custom_leverage" in data:
+                val = data.get("custom_leverage")
+                if val is None or val == "":
+                    STATE["custom_leverage"] = None
+                else:
+                    STATE["custom_leverage"] = max(1, min(125, int(float(val))))
 
     sync_bingx_account_and_positions()
     with STATE_LOCK:
         bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
         avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
         start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
-        lev_prof = compute_dynamic_leverage(start_margin, 20)
+        lev_prof = compute_dynamic_leverage(start_margin, 125)
         payload = {
             "status": "ok",
             "enabled": STATE["monitor_enabled"],
@@ -1132,6 +1144,7 @@ def api_auto_monitor_status():
             "start_margin_usdt": start_margin,
             "interval": STATE["interval"],
             "scan_interval_sec": STATE["scan_interval_sec"],
+            "custom_leverage": STATE["custom_leverage"],
             "last_run": STATE["last_run"],
             "profile": {"profile_name": f"REAL ${start_margin:.2f} • {lev_prof}x"},
             "balance_info": dict(STATE["balance_info"]),
