@@ -1043,6 +1043,7 @@
       autoSymbols: {},
       chartLots: 0,
       chartLev: 20,
+      userCustomLev: null,
       autoConfig: {
         lastExecutedKeys: {},
         lastMarketFollowTs: {}
@@ -1056,6 +1057,49 @@
       hookAlertLabel: "",
       hookAlertSymbol: ""
     };
+
+    function getSavedLeverageForSymbol(sym) {
+      try {
+        const bySym = JSON.parse(localStorage.getItem("bingx_lev_by_symbol") || "{}");
+        if (sym && bySym[sym]) return Number(bySym[sym]);
+        const globalLev = Number(localStorage.getItem("bingx_custom_leverage") || 0);
+        if (globalLev > 0) return globalLev;
+      } catch (_) {}
+      return null;
+    }
+
+    function persistLeverageSelection(lev, sym) {
+      const cleanLev = Math.max(1, Math.min(125, Math.round(Number(lev || 20))));
+      STATE.chartLev = cleanLev;
+      STATE.userCustomLev = cleanLev;
+      try {
+        localStorage.setItem("bingx_custom_leverage", String(cleanLev));
+        if (sym) {
+          const bySym = JSON.parse(localStorage.getItem("bingx_lev_by_symbol") || "{}");
+          bySym[sym] = cleanLev;
+          localStorage.setItem("bingx_lev_by_symbol", JSON.stringify(bySym));
+        }
+      } catch (_) {}
+
+      const levEl = document.getElementById("chartTicketLevVal");
+      if (levEl) levEl.textContent = `${cleanLev}x`;
+
+      if (sym) {
+        const mkt = STATE.markets.find(m => m.symbol === sym);
+        const px = Number((STATE.signals[sym] && STATE.signals[sym].price) || (mkt && mkt.lastPrice) || 0);
+        if (px > 0) {
+          STATE.chartLots = computeSuggestedQtyFromPrice(px, cleanLev, sym);
+          const lotsEl = document.getElementById("chartTicketLotsVal");
+          if (lotsEl) lotsEl.textContent = STATE.chartLots.toFixed(3);
+        }
+      }
+
+      fetch("/api/auto_monitor_status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ custom_leverage: cleanLev })
+      }).catch(() => {});
+    }
 
     function computeSuggestedQtyFromPrice(price, lev = STATE.chartLev, symbol = "") {
       const p = Number(price || 0);
@@ -1257,8 +1301,10 @@
     }
 
     function stepChartLev(delta) {
-      STATE.chartLev = Math.max(1, Math.min(125, Math.round(STATE.chartLev + delta)));
-      document.getElementById("chartTicketLevVal").textContent = `${STATE.chartLev}x`;
+      const sym = getActiveChartSymbol();
+      const base = Number(STATE.userCustomLev || STATE.chartLev || 20);
+      const next = Math.max(1, Math.min(125, Math.round(base + delta)));
+      persistLeverageSelection(next, sym);
     }
 
     function onChartTicketSymbolChange() {
@@ -1270,6 +1316,14 @@
       STATE.hookAlertUntil = 0;
       STATE.hookAlertLabel = "";
       STATE.hookAlertSymbol = "";
+
+      const savedLev = getSavedLeverageForSymbol(sym);
+      if (savedLev) {
+        STATE.chartLev = savedLev;
+        STATE.userCustomLev = savedLev;
+      }
+      const levEl = document.getElementById("chartTicketLevVal");
+      if (levEl) levEl.textContent = `${STATE.chartLev}x`;
 
       const mkt = STATE.markets.find(m => m.symbol === sym);
       const px = Number((STATE.signals[sym] && STATE.signals[sym].price) || (mkt && mkt.lastPrice) || 0);
@@ -1313,8 +1367,8 @@
       const px = Number(sig.price || (mkt && mkt.lastPrice) || 0);
       const useSl = document.getElementById("chartUseSlChk")?.checked ?? true;
       const useTp = document.getElementById("chartUseTpChk")?.checked ?? true;
-      const lev = Number((sig.recommended_params && sig.recommended_params.leverage) || STATE.chartLev || 20);
-      const qty = Number(STATE.chartLots || (sig.recommended_params && sig.recommended_params.qty) || computeSuggestedQtyFromPrice(px, lev, sym));
+      const lev = Number(STATE.userCustomLev || STATE.chartLev || (sig.recommended_params && sig.recommended_params.leverage) || 20);
+      const qty = Number(STATE.chartLots || computeSuggestedQtyFromPrice(px, lev, sym) || (sig.recommended_params && sig.recommended_params.qty) || 0);
       await executeFromAnalysis(
         sym,
         side,
@@ -1733,8 +1787,8 @@
         const lv = s.levels || {};
         const early = s.early_setup || {};
         const timing = s.candle_timing || {};
-        const lev = Number(rp.leverage || STATE.chartLev || 20);
-        const qty = Number(rp.qty || 0);
+        const lev = Number((s.symbol === activeSym && STATE.userCustomLev) ? STATE.userCustomLev : (rp.leverage || STATE.chartLev || 20));
+        const qty = Number((s.symbol === activeSym && STATE.userCustomLev) ? computeSuggestedQtyFromPrice(marketLivePrice, lev, s.symbol) : (rp.qty || 0));
         if (!qty || qty <= 0) continue;
 
         STATE.inFlightExecutions[execKey] = true;
@@ -1756,7 +1810,7 @@
 
           if (s.symbol === getActiveChartSymbol()) {
             STATE.hookAlertSymbol = s.symbol;
-            STATE.hookAlertLabel = `ORDINE REALE BINGX: ${sInfo.side} ${s.symbol} (da $${MIN_START_MARGIN_USDT.toFixed(2)})`;
+            STATE.hookAlertLabel = `ORDINE REALE BINGX: ${sInfo.side} ${s.symbol} (da $${MIN_START_MARGIN_USDT.toFixed(2)}, ${lev}x)`;
             STATE.hookAlertUntil = Date.now() + 3500;
             updateVideoFlowBanner();
           }
@@ -2307,7 +2361,16 @@
           }
         }
 
-        const activeMkt = STATE.markets.find(m => m.symbol === getActiveChartSymbol());
+        const activeSym = getActiveChartSymbol();
+        const savedLev = getSavedLeverageForSymbol(activeSym);
+        if (savedLev) {
+          STATE.chartLev = savedLev;
+          STATE.userCustomLev = savedLev;
+        }
+        const levEl = document.getElementById("chartTicketLevVal");
+        if (levEl) levEl.textContent = `${STATE.chartLev}x`;
+
+        const activeMkt = STATE.markets.find(m => m.symbol === activeSym);
         if (activeMkt && Number(activeMkt.lastPrice) > 0) {
           STATE.chartLots = computeSuggestedQtyFromPrice(activeMkt.lastPrice, STATE.chartLev, activeMkt.symbol);
           document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(3);
@@ -2653,6 +2716,7 @@
         only_certain_and_early: document.getElementById("onlyCertainEarlyChk").checked,
         interval: document.getElementById("timeframeSelect").value,
         scan_interval_sec: Number(document.getElementById("scanIntervalInput").value || 8),
+        custom_leverage: STATE.userCustomLev,
         apply_profile: true,
         ...payloadExtra
       };
@@ -2675,10 +2739,6 @@
 
       if (typeof d.start_margin_usdt === "number" && d.start_margin_usdt > 0) {
         STATE.startMarginUsdt = Number(d.start_margin_usdt);
-      }
-
-      if (d.profile && d.profile.profile_name) {
-        document.getElementById("profilePill").textContent = `Profilo: ${d.profile.profile_name}`;
       }
 
       if (typeof d.anti_fomo_enabled === "boolean") {
@@ -2734,16 +2794,33 @@
       Object.values(STATE.openPositions).forEach(p => { if (p && p.symbol) recordPricePoint(p.symbol, p.mark_price || p.entry_price); });
       syncMarkersFromTradeLogs();
 
-      const activeSig = STATE.signals[getActiveChartSymbol()];
-      if (activeSig && activeSig.recommended_params) {
-        if (activeSig.recommended_params.leverage) {
+      const activeSym = getActiveChartSymbol();
+      const savedSymLev = getSavedLeverageForSymbol(activeSym);
+      if (savedSymLev) {
+        STATE.chartLev = savedSymLev;
+        STATE.userCustomLev = savedSymLev;
+      } else if (typeof d.custom_leverage === "number" && d.custom_leverage > 0) {
+        STATE.chartLev = Number(d.custom_leverage);
+        STATE.userCustomLev = Number(d.custom_leverage);
+      } else if (!STATE.userCustomLev) {
+        const activeSig = STATE.signals[activeSym];
+        if (activeSig && activeSig.recommended_params && activeSig.recommended_params.leverage) {
           STATE.chartLev = Number(activeSig.recommended_params.leverage);
-          document.getElementById("chartTicketLevVal").textContent = `${STATE.chartLev}x`;
         }
-        if (activeSig.recommended_params.qty && Number(activeSig.recommended_params.qty) > 0) {
-          STATE.chartLots = Number(activeSig.recommended_params.qty);
-          document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(3);
-        }
+      }
+
+      document.getElementById("profilePill").textContent =
+        `Profilo: REAL $${Number(STATE.startMarginUsdt || MIN_START_MARGIN_USDT).toFixed(2)} • ${STATE.chartLev}x`;
+
+      const levBadge = document.getElementById("chartTicketLevVal");
+      if (levBadge) levBadge.textContent = `${STATE.chartLev}x`;
+
+      const activeMkt = STATE.markets.find(m => m.symbol === activeSym);
+      const px = Number((STATE.signals[activeSym] && STATE.signals[activeSym].price) || (activeMkt && activeMkt.lastPrice) || 0);
+      if (px > 0) {
+        STATE.chartLots = computeSuggestedQtyFromPrice(px, STATE.chartLev, activeSym);
+        const lotsBadge = document.getElementById("chartTicketLotsVal");
+        if (lotsBadge) lotsBadge.textContent = STATE.chartLots.toFixed(3);
       }
 
       if (d.latest_new_candle_alert) {
@@ -2819,6 +2896,15 @@
       STATE.hookAlertUntil = 0;
       STATE.hookAlertLabel = "";
       STATE.hookAlertSymbol = "";
+
+      const savedLev = getSavedLeverageForSymbol(symbol);
+      if (savedLev) {
+        STATE.chartLev = savedLev;
+        STATE.userCustomLev = savedLev;
+      }
+      const levEl = document.getElementById("chartTicketLevVal");
+      if (levEl) levEl.textContent = `${STATE.chartLev}x`;
+
       updateChartAutoButton();
       updateVideoFlowBanner();
       fetchCandlesForChart(symbol, true);
@@ -2827,7 +2913,7 @@
     }
 
     async function analyzeSingle() {
-      const symbol = (document.getElementById("analyzeSymbolInput").value || "BTC-USDT").trim();
+      const symbol = (document.getElementById("analyzeSymbolInput").value || "BTC-USDT").trim().toUpperCase();
       const interval = document.getElementById("timeframeSelect").value;
       const r = await fetch("/api/analyze", {
         method: "POST",
@@ -2841,6 +2927,12 @@
       }
       if (d.latest_new_candle_alert) {
         pushNewCandleWrittenAlert(d.latest_new_candle_alert);
+      }
+      const savedLev = getSavedLeverageForSymbol(d.data.symbol);
+      const effLev = savedLev || STATE.userCustomLev;
+      if (effLev && d.data.recommended_params) {
+        d.data.recommended_params.leverage = effLev;
+        d.data.recommended_params.qty = computeSuggestedQtyFromPrice(d.data.price, effLev, d.data.symbol);
       }
       STATE.signals[d.data.symbol] = d.data;
       recordPricePoint(d.data.symbol, d.data.price);
@@ -2926,8 +3018,10 @@
       const rp = a.recommended_params || {};
       const early = a.early_setup || {};
       const timing = a.candle_timing || {};
+      const lev = Number(getSavedLeverageForSymbol(a.symbol) || STATE.userCustomLev || rp.leverage || 20);
+      const qty = Number(computeSuggestedQtyFromPrice(a.price, lev, a.symbol) || rp.qty || 0);
       await executeFromAnalysis(
-        a.symbol, side, rp.qty, lv.sl, lv.tp2, rp.leverage,
+        a.symbol, side, qty, lv.sl, lv.tp2, lev,
         a.price, early.candle_id, timing.candle_index, lv.tp1, lv.tp3, "BINGX-MANUAL"
       );
     }
@@ -2990,6 +3084,14 @@
     setInterval(pollMonitor, 3500);
 
     (async function init() {
+      const initialSym = getActiveChartSymbol();
+      const savedInitLev = getSavedLeverageForSymbol(initialSym);
+      if (savedInitLev) {
+        STATE.chartLev = savedInitLev;
+        STATE.userCustomLev = savedInitLev;
+        const levEl = document.getElementById("chartTicketLevVal");
+        if (levEl) levEl.textContent = `${savedInitLev}x`;
+      }
       await refreshAll(true);
       await fetchCandlesForChart(getActiveChartSymbol(), true);
       await analyzeSingle();
