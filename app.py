@@ -202,7 +202,7 @@ def current_session_info():
 
 def fetch_bingx_markets(force: bool = False):
     now = time.time()
-    if not force and MARKETS_CACHE["data"] and (now - MARKETS_CACHE["ts"]) < 10:
+    if not force and MARKETS_CACHE["data"] and (now - MARKETS_CACHE["ts"]) < 2.0:
         return MARKETS_CACHE["data"]
 
     contracts_res = bingx_request("GET", "/openApi/swap/v2/quote/contracts", signed=False)
@@ -471,7 +471,6 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     prev_vol_ratio = round(prev_vol / avg_vol, 2) if avg_vol > 0 else 0.0
 
     last_c = working_candles[-1]
-    prev_c = working_candles[-2] if len(working_candles) >= 2 else last_c
     swing_3 = closes[-1] - closes[-4] if len(closes) >= 4 else (last_c["close"] - last_c["open"])
 
     cross_bull = prev_ema9 <= prev_ema21 and ema9 > ema21
@@ -975,6 +974,28 @@ def api_markets():
     force = request.args.get("force") in {"1", "true", "True"}
     markets = fetch_bingx_markets(force=force)
     return jsonify({"status": "ok", "markets": markets})
+
+
+@app.route("/api/tick", methods=["GET"])
+def api_tick():
+    symbol = str(request.args.get("symbol") or "BTC-USDT").strip().upper()
+    if not symbol.endswith("-USDT") and "-" not in symbol:
+        symbol = f"{symbol}-USDT"
+    res = bingx_request("GET", "/openApi/swap/v2/quote/ticker", params={"symbol": symbol}, signed=False)
+    price = 0.0
+    if isinstance(res, dict) and res.get("code") == 0:
+        raw = res.get("data")
+        item = raw[0] if isinstance(raw, list) and raw else (raw if isinstance(raw, dict) else {})
+        try:
+            price = float(item.get("lastPrice") or item.get("close") or 0.0)
+        except Exception:
+            price = 0.0
+    if price <= 0:
+        markets = fetch_bingx_markets(force=False)
+        mkt = next((m for m in markets if m["symbol"] == symbol), None)
+        if mkt:
+            price = float(mkt.get("lastPrice") or 0.0)
+    return jsonify({"status": "ok", "symbol": symbol, "lastPrice": price, "ts": int(time.time() * 1000)})
 
 
 @app.route("/api/klines", methods=["GET"])
