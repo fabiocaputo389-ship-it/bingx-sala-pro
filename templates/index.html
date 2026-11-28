@@ -371,7 +371,7 @@
 
     #execChartCanvas {
       width: 100%;
-      height: 250px;
+      height: 260px;
       display: block;
     }
 
@@ -708,7 +708,7 @@
     <div class="brand">
       <span>⚡ BingX HFT Signal Terminal</span>
       <span id="monitorPill" class="pill green">Monitor: ATTIVO</span>
-      <span id="profilePill" class="pill blue">Profilo: AUTO</span>
+      <span id="profilePill" class="pill blue">Profilo: REAL $2.00 • 20x</span>
       <span id="smartScorePill" class="pill purple">Score Auto: --</span>
     </div>
 
@@ -758,14 +758,14 @@
   <div class="container">
     <div id="newCandleBanner" class="candle-alert-box">
       <div class="candle-alert-main">
-        <span id="newCandleAlertText">🕯️ Cervello matematico in ascolto del flusso candele...</span>
+        <span id="newCandleAlertText">🕯️ Cervello matematico in ascolto del flusso candele • Partenza reale da $2.00 su BingX...</span>
         <span id="globalTimerBadge" class="pill blue">Prossima candela: --:--</span>
       </div>
       <div class="signs-strip">
         <span id="signGetReady" class="luminous-sign get-ready">🟡 TIENITI PRONTO: In attesa carica potenza</span>
         <span id="signEnterNow" class="luminous-sign enter-now">🟢 ENTRA ORA: Attesa finestra valida</span>
         <span id="signAntiFomo" class="luminous-sign anti-fomo">🛡️ ANTI-FOMO: Attivo</span>
-        <span id="autoExecBadge" class="pill green">🤖 Auto-Trade BingX: ATTIVO SU SEGNALE & MERCATO</span>
+        <span id="autoExecBadge" class="pill green">🤖 Auto-Trade BingX: REALE DA $2.00</span>
       </div>
       <div id="smartScoreDiagBar" class="smart-score-box">
         <span id="smartScoreSummaryText">🧠 Score Smart: calcolo dinamico soglia e filtro Anti-FOMO in corso...</span>
@@ -776,7 +776,7 @@
 
     <div class="card" id="executionChartCard">
       <div class="card-header">
-        <div class="card-title">📈 Grafico Live Esecuzioni Automatiche • BUY / SELL, Livelli TP/IN/SL & $ / ☹️ Reale</div>
+        <div class="card-title">📈 Grafico Candele BingX & Esecuzioni Reali • BUY / SELL, Livelli TP/IN/SL & $ / ☹️ Reale</div>
         <div class="controls-row">
           <span class="pill green">🟢 BUY = Compra</span>
           <span class="pill red">🔴 SELL = Vendi</span>
@@ -789,8 +789,8 @@
       <div class="video-chart-grid">
         <div class="exec-chart-wrap">
           <div id="videoFlowBanner" class="video-status-bar">
-            <span id="videoFlowBannerText">🔍 Scansione... aspetto il prossimo segnale</span>
-            <span id="videoFlowBannerSide" class="pill">AUTO</span>
+            <span id="videoFlowBannerText">🔍 Scansione reale BingX... partenza da $2.00</span>
+            <span id="videoFlowBannerSide" class="pill">REAL $2.00</span>
           </div>
           <canvas id="execChartCanvas"></canvas>
         </div>
@@ -801,11 +801,11 @@
           </select>
 
           <div class="video-step-row">
-            <span class="muted">Lotti</span>
+            <span class="muted">Margine / Qty</span>
             <div class="controls-row" style="gap:4px;">
-              <button style="padding:2px 7px;" onclick="stepChartLots(-0.01)">-</button>
-              <span id="chartTicketLotsVal">0.01</span>
-              <button style="padding:2px 7px;" onclick="stepChartLots(0.01)">+</button>
+              <button style="padding:2px 7px;" onclick="stepChartLots(-0.001)">-</button>
+              <span id="chartTicketLotsVal">0.001</span>
+              <button style="padding:2px 7px;" onclick="stepChartLots(0.001)">+</button>
             </div>
           </div>
 
@@ -833,7 +833,7 @@
       </div>
 
       <div id="execMarkersList" class="exec-markers-list">
-        <span class="muted" style="font-size:11px;">In attesa di esecuzioni reali su BingX.</span>
+        <span class="muted" style="font-size:11px;">In attesa di ordini reali confermati da BingX (a partire da $2.00).</span>
       </div>
     </div>
 
@@ -903,7 +903,7 @@
       <div class="card-header">
         <div class="card-title">📌 Operazioni Aperte su BingX • Avanzamento % verso TP & Potenza Candela</div>
         <div class="controls-row">
-          <span id="liveTotalPnlBadge" class="pill">Guadagno Live: +0.00 USDT</span>
+          <span id="liveTotalPnlBadge" class="pill">$ Guadagno Live: +0.00 USDT</span>
           <span id="openPosCount" class="pill">0 aperte</span>
         </div>
       </div>
@@ -965,7 +965,7 @@
         <div class="card-header">
           <div class="card-title">🔬 Analisi Matematica Singolo Asset</div>
           <div class="controls-row">
-            <input id="analyzeSymbolInput" type="text" value="BTC-USDT" placeholder="Es. BTC-USDT, CFX-USDT, HYPE-USDT" style="width:165px;" />
+            <input id="analyzeSymbolInput" type="text" value="BTC-USDT" placeholder="Es. BTC-USDT, SOL-USDT, XRP-USDT" style="width:165px;" />
             <button class="primary" onclick="analyzeSingle()">Analizza</button>
           </div>
         </div>
@@ -977,7 +977,7 @@
       <div class="card-header">
         <div class="card-title">🌐 Tutti i Contratti BingX Disponibili</div>
         <div class="controls-row">
-          <input id="marketSearchInput" type="text" placeholder="Filtra asset (es. BTC, SOL, CFX, HYPE)..." oninput="renderMarketsTable()" style="width:220px;" />
+          <input id="marketSearchInput" type="text" placeholder="Filtra asset (es. BTC, SOL, XRP, DOGE)..." oninput="renderMarketsTable()" style="width:220px;" />
           <span id="marketsCount" class="pill">0 mercati</span>
         </div>
       </div>
@@ -1025,6 +1025,7 @@
 
   <script>
     const INTERVAL_SEC = { "1m": 60, "5m": 300, "15m": 900, "1h": 3600, "4h": 14400 };
+    const MIN_START_MARGIN_USDT = 2.0;
 
     let STATE = {
       markets: [],
@@ -1038,8 +1039,9 @@
       lastAlertId: null,
       soundEnabled: true,
       balanceInfo: {},
+      startMarginUsdt: MIN_START_MARGIN_USDT,
       autoSymbols: {},
-      chartLots: 0.01,
+      chartLots: 0.001,
       chartLev: 20,
       autoConfig: {
         lastExecutedKeys: {},
@@ -1047,10 +1049,27 @@
       },
       inFlightExecutions: {},
       priceSeries: {},
+      candlesBySymbol: {},
+      lastCandleFetchTs: {},
       executionMarkers: [],
       hookAlertUntil: 0,
       hookAlertLabel: ""
     };
+
+    function computeSuggestedQtyFromPrice(price, lev = STATE.chartLev) {
+      const p = Number(price || 0);
+      if (!p || p <= 0) return STATE.chartLots || 0.001;
+      const bal = Number((STATE.balanceInfo && (STATE.balanceInfo.available_usdt || STATE.balanceInfo.balance_usdt)) || 0);
+      const margin = bal > 2.5
+        ? Math.min(bal * 0.35, Math.max(MIN_START_MARGIN_USDT, bal * 0.25))
+        : MIN_START_MARGIN_USDT;
+      const notional = margin * Math.max(1, Number(lev || 20));
+      const raw = notional / p;
+      if (raw >= 100) return Number(raw.toFixed(1));
+      if (raw >= 1) return Number(raw.toFixed(2));
+      if (raw >= 0.01) return Number(raw.toFixed(3));
+      return Math.max(0.001, Number(raw.toFixed(4)));
+    }
 
     function formatSignedUsdt(val) {
       const n = Number(val || 0);
@@ -1073,7 +1092,7 @@
       }
       const entryP = Number(mk.price || 0);
       const curP = Number(mk.closed ? (mk.exitPrice || currentPrice || entryP) : (currentPrice || entryP));
-      const qty = Math.max(0.01, Number(mk.qty || STATE.chartLots || 0.01));
+      const qty = Math.max(0.0001, Number(mk.qty || STATE.chartLots || 0.001));
       if (!entryP || !curP) return 0;
       const diff = mk.side === "SELL" ? (entryP - curP) : (curP - entryP);
       return Number((diff * qty).toFixed(2));
@@ -1083,6 +1102,7 @@
       if (!symbol) return;
       const p = Number(price);
       if (!p || Number.isNaN(p) || p <= 0) return;
+
       if (!STATE.priceSeries[symbol]) STATE.priceSeries[symbol] = [];
       const arr = STATE.priceSeries[symbol];
       const last = arr[arr.length - 1];
@@ -1090,9 +1110,45 @@
         arr.push({ price: p, ts: Date.now() });
         if (arr.length > 120) arr.shift();
       }
+
+      const cArr = STATE.candlesBySymbol[symbol];
+      if (Array.isArray(cArr) && cArr.length > 0) {
+        const cur = cArr[cArr.length - 1];
+        cur.close = p;
+        cur.high = Math.max(Number(cur.high || p), p);
+        cur.low = Math.min(Number(cur.low || p), p);
+      }
     }
 
-    function addExecutionMarker(symbol, side, price, mode = "AUTO", qty = 0) {
+    async function fetchCandlesForChart(symbol, force = false) {
+      if (!symbol) return;
+      const tf = document.getElementById("timeframeSelect")?.value || "1m";
+      const key = `${symbol}_${tf}`;
+      const now = Date.now();
+      if (!force && STATE.lastCandleFetchTs[key] && (now - STATE.lastCandleFetchTs[key]) < 4500) {
+        return;
+      }
+      STATE.lastCandleFetchTs[key] = now;
+      try {
+        const r = await fetch(`/api/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(tf)}&limit=65`);
+        const d = await r.json();
+        if (d && d.status === "ok" && Array.isArray(d.candles) && d.candles.length > 0) {
+          STATE.candlesBySymbol[symbol] = d.candles.map(c => ({
+            open: Number(c.open),
+            high: Number(c.high),
+            low: Number(c.low),
+            close: Number(c.close),
+            volume: Number(c.volume || 0)
+          }));
+          if (Number(d.lastPrice) > 0) {
+            recordPricePoint(symbol, Number(d.lastPrice));
+          }
+          renderExecutionChart();
+        }
+      } catch (_) {}
+    }
+
+    function addExecutionMarker(symbol, side, price, mode = "REAL", qty = 0) {
       const p = Number(price);
       if (!symbol || !p || Number.isNaN(p)) return;
       const nowTime = new Date().toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour12: false });
@@ -1103,7 +1159,7 @@
         side: normalizedSide,
         price: p,
         mode,
-        qty: Number(qty || STATE.chartLots || 0.01),
+        qty: Number(qty || STATE.chartLots || 0.001),
         closed: false,
         exitPrice: 0,
         finalPnl: null,
@@ -1126,7 +1182,7 @@
             mk.finalPnl = Number(Number(explicitPnl).toFixed(2));
           } else if (mk.price > 0 && mk.exitPrice > 0) {
             const diff = mk.side === "SELL" ? (mk.price - mk.exitPrice) : (mk.exitPrice - mk.price);
-            mk.finalPnl = Number((diff * Math.max(0.01, Number(mk.qty || STATE.chartLots || 0.01))).toFixed(2));
+            mk.finalPnl = Number((diff * Math.max(0.0001, Number(mk.qty || STATE.chartLots || 0.001))).toFixed(2));
           } else {
             mk.finalPnl = 0;
           }
@@ -1138,6 +1194,8 @@
       if (!Array.isArray(STATE.tradeLogs) || !STATE.tradeLogs.length) return;
       for (const l of STATE.tradeLogs.slice(0, 20)) {
         if (!l || !l.symbol || !l.side) continue;
+        const okResp = l.response && typeof l.response === "object" && l.response.code === 0;
+        if (!okResp && !(l.pnl !== undefined && l.pnl !== null)) continue;
         const markerId = `LOG_${l.time}_${l.symbol}_${l.side}_${l.qty}`;
         if (!STATE.executionMarkers.some(m => m.id === markerId)) {
           const mkt = STATE.markets.find(m => m.symbol === l.symbol);
@@ -1148,8 +1206,8 @@
               symbol: l.symbol,
               side: String(l.side).toUpperCase().includes("SELL") ? "SELL" : "BUY",
               price: sigPrice,
-              mode: "BINGX",
-              qty: Number(l.qty || 0.01),
+              mode: "BINGX-REAL",
+              qty: Number(l.qty || 0.001),
               closed: l.pnl !== undefined && l.pnl !== null,
               exitPrice: Number(l.exit_price || sigPrice),
               finalPnl: l.pnl !== undefined && l.pnl !== null ? Number(l.pnl) : null,
@@ -1172,20 +1230,27 @@
     }
 
     function stepChartLots(delta) {
-      STATE.chartLots = Math.max(0.01, Number((STATE.chartLots + delta).toFixed(4)));
-      document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(2);
+      STATE.chartLots = Math.max(0.001, Number((STATE.chartLots + delta).toFixed(4)));
+      document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(3);
     }
 
     function stepChartLev(delta) {
-      STATE.chartLev = Math.max(1, Math.min(200, Math.round(STATE.chartLev + delta)));
+      STATE.chartLev = Math.max(1, Math.min(125, Math.round(STATE.chartLev + delta)));
       document.getElementById("chartTicketLevVal").textContent = `${STATE.chartLev}x`;
     }
 
     function onChartTicketSymbolChange() {
       const sym = document.getElementById("chartTicketSymbolSelect").value;
       document.getElementById("analyzeSymbolInput").value = sym;
+      const mkt = STATE.markets.find(m => m.symbol === sym);
+      const px = Number((STATE.signals[sym] && STATE.signals[sym].price) || (mkt && mkt.lastPrice) || 0);
+      if (px > 0) {
+        STATE.chartLots = computeSuggestedQtyFromPrice(px, STATE.chartLev);
+        document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(3);
+      }
       updateChartAutoButton();
       updateVideoFlowBanner();
+      fetchCandlesForChart(sym, true);
       renderExecutionChart();
       analyzeSingle();
     }
@@ -1217,13 +1282,15 @@
       const px = Number(sig.price || (mkt && mkt.lastPrice) || 0);
       const useSl = document.getElementById("chartUseSlChk")?.checked ?? true;
       const useTp = document.getElementById("chartUseTpChk")?.checked ?? true;
+      const qty = Number((sig.recommended_params && sig.recommended_params.qty) || STATE.chartLots || computeSuggestedQtyFromPrice(px, STATE.chartLev));
+      const lev = Number((sig.recommended_params && sig.recommended_params.leverage) || STATE.chartLev || 20);
       await executeFromAnalysis(
         sym,
         side,
-        STATE.chartLots,
+        qty,
         useSl ? (lv.sl || 0) : 0,
         useTp ? (lv.tp2 || 0) : 0,
-        STATE.chartLev,
+        lev,
         px,
         0,
         0,
@@ -1262,14 +1329,14 @@
       if (pos && pos.side) {
         const isLong = String(pos.side).toUpperCase() === "LONG";
         bar.className = `video-status-bar ${isLong ? "long" : "short"}`;
-        txt.textContent = `${isLong ? "▲ LONG AUTO" : "▼ SHORT AUTO"} · ingresso ${pos.entry_price}`;
+        txt.textContent = `${isLong ? "▲ LONG REALE" : "▼ SHORT REALE"} · ingresso ${pos.entry_price}`;
         sidePill.textContent = `Mark ${pos.mark_price}`;
         return;
       }
 
       if (!sig) {
         bar.className = "video-status-bar";
-        txt.textContent = "🔍 Scansione... aspetto il prossimo segnale";
+        txt.textContent = `🔍 Scansione reale BingX... partenza da $${MIN_START_MARGIN_USDT.toFixed(2)}`;
         sidePill.textContent = sym;
         return;
       }
@@ -1278,15 +1345,15 @@
       const lv = sig.levels || {};
       if (sInfo.side === "BUY") {
         bar.className = "video-status-bar long";
-        txt.textContent = `▲ LONG AUTO · ingresso ${lv.entry ?? sig.price}`;
+        txt.textContent = `▲ LONG REALE · ingresso ${lv.entry ?? sig.price}`;
         sidePill.textContent = "BUY";
       } else if (sInfo.side === "SELL") {
         bar.className = "video-status-bar short";
-        txt.textContent = `▼ SHORT AUTO · ingresso ${lv.entry ?? sig.price}`;
+        txt.textContent = `▼ SHORT REALE · ingresso ${lv.entry ?? sig.price}`;
         sidePill.textContent = "SELL";
       } else {
         bar.className = "video-status-bar";
-        txt.textContent = "🔍 Scansione... aspetto il prossimo segnale";
+        txt.textContent = `🔍 Scansione reale BingX... partenza da $${MIN_START_MARGIN_USDT.toFixed(2)}`;
         sidePill.textContent = sym;
       }
     }
@@ -1302,6 +1369,8 @@
       updateVideoFlowBanner();
 
       const sym = getActiveChartSymbol();
+      fetchCandlesForChart(sym, false);
+
       const sig = (STATE.signals || {})[sym] || {};
       const pos = (STATE.openPositions || {})[sym] || {};
       const mkt = STATE.markets.find(m => m.symbol === sym) || {};
@@ -1328,8 +1397,10 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ symbol: sym, side: pos.side, quantity: pos.size, reason })
-          }).then(() => {
-            settleOpenMarkersForSymbol(sym, currentPrice, reason, pos.unrealized_pnl);
+          }).then(r => r.json()).then(d => {
+            if (d && (d.status === "ok" || d.success)) {
+              settleOpenMarkersForSymbol(sym, currentPrice, reason, pos.unrealized_pnl);
+            }
             delete STATE.inFlightExecutions[`AUTO_CLOSE_${sym}`];
             pollMonitor();
           }).catch(() => {
@@ -1338,14 +1409,15 @@
         }
       }
 
-      const series = STATE.priceSeries[sym] || [];
+      const candles = (STATE.candlesBySymbol[sym] || []).slice(-55);
       const markers = STATE.executionMarkers.filter(m => m.symbol === sym);
 
       const totalAssetGain = pos.unrealized_pnl !== undefined && pos.unrealized_pnl !== null
         ? Number(pos.unrealized_pnl)
         : markers.reduce((acc, mk) => acc + computeMarkerGainUsdt(mk, currentPrice), 0);
 
-      if (assetBadge) assetBadge.textContent = `Asset: ${sig.bingx_name || mkt.bingxName || sym}`;
+      const tf = document.getElementById("timeframeSelect")?.value || "1m";
+      if (assetBadge) assetBadge.textContent = `Asset: ${sig.bingx_name || mkt.bingxName || sym} (${tf})`;
       if (countBadge) countBadge.textContent = `${markers.length} BUY/SELL su ${sym}`;
       if (gainBadge) {
         gainBadge.textContent = `Guadagno Asset: ${formatSignedUsdt(totalAssetGain)}`;
@@ -1354,7 +1426,7 @@
 
       const rect = canvas.getBoundingClientRect();
       const width = Math.max(320, Math.floor(rect.width || canvas.parentElement.clientWidth || 760));
-      const height = 250;
+      const height = 260;
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -1363,24 +1435,24 @@
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, width, height);
 
-      const padLeft = 14;
-      const padRight = 80;
-      const padTop = 22;
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, "#090f1d");
+      bgGrad.addColorStop(1, "#060b14");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      const padLeft = 10;
+      const padRight = 82;
+      const padTop = 18;
       const padBottom = 22;
       const plotW = Math.max(40, width - padLeft - padRight);
       const plotH = Math.max(40, height - padTop - padBottom);
 
-      ctx.strokeStyle = "rgba(71, 98, 148, 0.22)";
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 4; i++) {
-        const y = padTop + (plotH / 4) * i;
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(padLeft + plotW, y);
-        ctx.stroke();
-      }
-
-      const prices = series.map(pt => pt.price);
+      const prices = [];
+      candles.forEach(c => {
+        if (c.high > 0) prices.push(c.high);
+        if (c.low > 0) prices.push(c.low);
+      });
       if (currentPrice > 0) prices.push(currentPrice);
       if (tpLine > 0) prices.push(tpLine);
       if (inLine > 0) prices.push(inLine);
@@ -1390,7 +1462,7 @@
       if (!prices.length) {
         ctx.fillStyle = "#93a6c7";
         ctx.font = "12px Inter, sans-serif";
-        ctx.fillText(`In attesa di dati live BingX per ${sym}...`, padLeft + 8, padTop + 26);
+        ctx.fillText(`Caricamento candele BingX per ${sym} (${tf})...`, padLeft + 8, padTop + 26);
         return;
       }
 
@@ -1400,8 +1472,54 @@
         minP = minP * 0.998;
         maxP = maxP * 1.002;
       }
+      const padP = (maxP - minP) * 0.06;
+      minP -= padP;
+      maxP += padP;
       const span = Math.max(1e-8, maxP - minP);
       const toY = p => padTop + (1 - (p - minP) / span) * plotH;
+
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padTop + (plotH / 4) * i;
+        const pVal = maxP - (span / 4) * i;
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + plotW, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#7c90b2";
+        ctx.font = "10px Inter, sans-serif";
+        ctx.fillText(Number(pVal).toFixed(pVal >= 100 ? 1 : 4), padLeft + plotW + 6, y + 3);
+      }
+
+      if (candles.length > 0) {
+        const slotW = plotW / candles.length;
+        const bodyW = Math.max(3, Math.min(13, slotW * 0.64));
+
+        candles.forEach((c, idx) => {
+          const xCenter = padLeft + slotW * (idx + 0.5);
+          const yHigh = toY(c.high);
+          const yLow = toY(c.low);
+          const yOpen = toY(c.open);
+          const yClose = toY(c.close);
+
+          const isBull = c.close >= c.open;
+          const candleColor = isBull ? "#22c55e" : "#ef4444";
+
+          ctx.strokeStyle = candleColor;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(xCenter, yHigh);
+          ctx.lineTo(xCenter, yLow);
+          ctx.stroke();
+
+          const topY = Math.min(yOpen, yClose);
+          const bodyH = Math.max(2, Math.abs(yClose - yOpen));
+          ctx.fillStyle = candleColor;
+          ctx.fillRect(xCenter - bodyW / 2, topY, bodyW, bodyH);
+        });
+      }
 
       const drawRefLine = (val, color, lbl) => {
         if (!val || val <= 0) return;
@@ -1409,45 +1527,44 @@
         ctx.save();
         ctx.setLineDash([4, 4]);
         ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(padLeft, y);
         ctx.lineTo(padLeft + plotW, y);
         ctx.stroke();
         ctx.fillStyle = color;
         ctx.font = "bold 10px Inter, sans-serif";
-        ctx.fillText(`${lbl} ${val}`, padLeft + plotW + 6, y + 3);
+        ctx.fillText(`${lbl} ${val}`, padLeft + 6, Math.max(padTop + 10, y - 4));
         ctx.restore();
       };
 
-      drawRefLine(tpLine, "rgba(74, 222, 128, 0.78)", "TP");
-      drawRefLine(inLine, "rgba(250, 204, 21, 0.78)", "IN");
-      drawRefLine(slLine, "rgba(248, 113, 113, 0.78)", "SL");
-
-      const pts = series.length >= 2
-        ? series
-        : [{ price: currentPrice, ts: Date.now() - 5000 }, { price: currentPrice, ts: Date.now() }];
-
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      pts.forEach((pt, idx) => {
-        const x = padLeft + (idx / Math.max(1, pts.length - 1)) * plotW;
-        const y = toY(pt.price);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
+      drawRefLine(tpLine, "rgba(74, 222, 128, 0.85)", "TP");
+      drawRefLine(inLine, "rgba(250, 204, 21, 0.85)", "IN");
+      drawRefLine(slLine, "rgba(248, 113, 113, 0.85)", "SL");
 
       if (currentPrice > 0) {
         const yCur = toY(currentPrice);
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(padLeft + plotW + 3, yCur - 9, 72, 18);
+        const lastBull = candles.length ? (candles[candles.length - 1].close >= candles[candles.length - 1].open) : true;
+        const liveCol = lastBull ? "#22c55e" : "#ef4444";
+
+        ctx.save();
+        ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = liveCol;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, yCur);
+        ctx.lineTo(padLeft + plotW, yCur);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = liveCol;
+        ctx.fillRect(padLeft + plotW + 3, yCur - 9, 76, 18);
         ctx.fillStyle = "#060a12";
         ctx.font = "bold 10.5px Inter, sans-serif";
         ctx.fillText(`${currentPrice}`, padLeft + plotW + 7, yCur + 3);
       }
 
-      const visibleMarkers = markers.slice(0, 10).reverse();
+      const visibleMarkers = markers.slice(0, 8).reverse();
       visibleMarkers.forEach((mk, idx) => {
         const x = padLeft + ((idx + 1) / (visibleMarkers.length + 1)) * plotW;
         const y = toY(mk.price);
@@ -1459,17 +1576,17 @@
 
         ctx.fillStyle = color;
         ctx.beginPath();
-        ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.3;
         ctx.stroke();
 
-        const label = `${isBuy ? "BUY" : "SELL"}`;
+        const label = isBuy ? "BUY" : "SELL";
         ctx.font = "bold 10px Inter, sans-serif";
         const tw = ctx.measureText(label).width + 10;
         const boxX = Math.max(padLeft, Math.min(padLeft + plotW - tw, x - tw / 2));
-        const boxY = isBuy ? Math.min(padTop + plotH - 16, y + 9) : Math.max(padTop + 2, y - 21);
+        const boxY = isBuy ? Math.min(padTop + plotH - 16, y + 8) : Math.max(padTop + 2, y - 20);
         ctx.fillStyle = color;
         ctx.fillRect(boxX, boxY, tw, 15);
         ctx.fillStyle = "#ffffff";
@@ -1493,7 +1610,7 @@
           <span class="exec-tag ${totalAssetGain >= 0 ? "buy" : "sell"}">
             ${formatOutcomeSymbol(totalAssetGain)} Guadagno Live ${sym}: <strong>${formatSignedUsdt(totalAssetGain)}</strong>
           </span>
-          <span class="muted" style="font-size:11px;">Sul grafico appare <strong>$</strong> sul profitto e <strong>☹️</strong> sulla perdita.</span>
+          <span class="muted" style="font-size:11px;">Candele reali BingX (${tf}) • Partenza reale da $${MIN_START_MARGIN_USDT.toFixed(2)} • <strong>$</strong> su profitto, <strong>☹️</strong> su perdita.</span>
         `;
       } else {
         listEl.innerHTML = markers.slice(0, 10).map(mk => {
@@ -1513,21 +1630,22 @@
       const perAssetCount = Object.values(STATE.autoSymbols || {}).filter(Boolean).length;
       const badge = document.getElementById("autoExecBadge");
       const cntBadge = document.getElementById("autoWatchedCountBadge");
+      const mStart = Number(STATE.startMarginUsdt || MIN_START_MARGIN_USDT).toFixed(2);
 
       if (cntBadge) {
-        cntBadge.textContent = globalAuto ? "🤖 AUTO GLOBALE" : `${perAssetCount} in Auto`;
+        cntBadge.textContent = globalAuto ? `🤖 AUTO $${mStart}` : `${perAssetCount} in Auto`;
         cntBadge.className = (globalAuto || perAssetCount > 0) ? "pill green" : "pill purple";
       }
 
       if (!badge) return;
       if (globalAuto) {
-        badge.textContent = "🤖 Auto-Trade BingX: ATTIVO SU SEGNALE & MERCATO";
+        badge.textContent = `🤖 Auto-Trade BingX: REALE DA $${mStart} (LEVA 20x ≤ $2)`;
         badge.className = "pill green";
       } else if (perAssetCount > 0) {
-        badge.textContent = `🤖 Auto-Trade BingX: ${perAssetCount} ASSET ATTIVI`;
+        badge.textContent = `🤖 Auto-Trade BingX: ${perAssetCount} ASSET ATTIVI ($${mStart})`;
         badge.className = "pill purple";
       } else {
-        badge.textContent = "🤖 Auto-Trade BingX: PRONTO (ON/OFF IN TABELLA)";
+        badge.textContent = `🤖 Auto-Trade BingX: PRONTO • PARTENZA $${mStart}`;
         badge.className = "pill blue";
       }
     }
@@ -1575,7 +1693,7 @@
         recordPricePoint(s.symbol, marketLivePrice);
 
         const lastTs = STATE.autoConfig.lastMarketFollowTs[`${s.symbol}_${sInfo.side}`] || 0;
-        if ((now - lastTs) < 5000) continue;
+        if ((now - lastTs) < 6000) continue;
 
         const candleIdx = (s.candle_timing && s.candle_timing.candle_index)
           ?? (s.early_setup && s.early_setup.candle_id)
@@ -1599,8 +1717,8 @@
         const lv = s.levels || {};
         const early = s.early_setup || {};
         const timing = s.candle_timing || {};
-        const qty = Number(rp.qty || STATE.chartLots || 0);
         const lev = Number(rp.leverage || STATE.chartLev || 20);
+        const qty = Number(rp.qty || computeSuggestedQtyFromPrice(marketLivePrice, lev));
         if (!qty || qty <= 0) continue;
 
         STATE.inFlightExecutions[execKey] = true;
@@ -1620,7 +1738,7 @@
             settleOpenMarkersForSymbol(s.symbol, marketLivePrice, "SEGNALE OPPOSTO", existingPos.unrealized_pnl);
           }
 
-          STATE.hookAlertLabel = `SEGNALE AGGANCIATO: ${sInfo.side} — apro in automatico`;
+          STATE.hookAlertLabel = `ORDINE REALE BINGX: ${sInfo.side} ${s.symbol} (da $${MIN_START_MARGIN_USDT.toFixed(2)})`;
           STATE.hookAlertUntil = Date.now() + 3500;
           updateVideoFlowBanner();
 
@@ -1649,7 +1767,7 @@
           const d = await r.json();
           if (d && (d.status === "ok" || d.success)) {
             STATE.autoConfig.lastExecutedKeys[execKey] = true;
-            addExecutionMarker(s.symbol, sInfo.side, marketLivePrice, "AUTO-MERCATO", qty);
+            addExecutionMarker(s.symbol, sInfo.side, marketLivePrice, "BINGX-AUTO", qty);
             playBeep(1040, 200);
           }
         } catch (err) {
@@ -1671,7 +1789,7 @@
       let pillCls = "pill purple";
       let fomoStrictness = 0.9;
 
-      if (dPct <= -35 || mPct <= -50 || (balance > 0 && balance < 5)) {
+      if (dPct <= -35 || mPct <= -50) {
         minThreshold = 74;
         modeLabel = "DIFENSIVO DRAWDOWN";
         pillCls = "pill red";
@@ -1688,7 +1806,7 @@
         fomoStrictness = 0.85;
       }
 
-      return { minThreshold, modeLabel, pillCls, fomoStrictness, dPct, mPct };
+      return { minThreshold, modeLabel, pillCls, fomoStrictness, dPct, mPct, balance };
     }
 
     function evaluateSmartSignal(sig) {
@@ -1775,7 +1893,7 @@
         pill.textContent = `Score Auto: ${reg.minThreshold}/100 (${reg.modeLabel})`;
         pill.className = reg.pillCls;
         summaryEl.textContent =
-          `🧠 Score Smart [${reg.modeLabel}]: soglia dinamica ${reg.minThreshold}/100 (Giornaliero ${reg.dPct >= 0 ? "+" : ""}${reg.dPct.toFixed(1)}%, Mensile ${reg.mPct >= 0 ? "+" : ""}${reg.mPct.toFixed(1)}%) • Segnali validi: ${validCount}/${allSigs.length}` +
+          `🧠 Score Smart [${reg.modeLabel}]: partenza reale da $${MIN_START_MARGIN_USDT.toFixed(2)} • soglia ${reg.minThreshold}/100 (Giornaliero ${reg.dPct >= 0 ? "+" : ""}${reg.dPct.toFixed(1)}%, Mensile ${reg.mPct >= 0 ? "+" : ""}${reg.mPct.toFixed(1)}%) • Segnali validi: ${validCount}/${allSigs.length}` +
           (overriddenCount > 0 ? ` • Sbloccati Smart: ${overriddenCount}` : "");
       }
 
@@ -2170,6 +2288,12 @@
           }
         }
 
+        const activeMkt = STATE.markets.find(m => m.symbol === getActiveChartSymbol());
+        if (activeMkt && Number(activeMkt.lastPrice) > 0) {
+          STATE.chartLots = computeSuggestedQtyFromPrice(activeMkt.lastPrice, STATE.chartLev);
+          document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(3);
+        }
+
         updateChartAutoButton();
         renderMarketsTable();
         renderExecutionChart();
@@ -2223,7 +2347,7 @@
             <td>${Number(m.volume24h || 0).toLocaleString("it-IT", { maximumFractionDigits: 0 })}</td>
             <td>${m.maxLeverage}x</td>
             <td>
-              <button class="auto-btn ${isAuto ? "active" : ""}" onclick="toggleSymbolAuto('${m.symbol}')" title="Attiva Auto-Trading a segnale su ${m.bingxName}">
+              <button class="auto-btn ${isAuto ? "active" : ""}" onclick="toggleSymbolAuto('${m.symbol}')" title="Attiva Auto-Trading reale da $2.00 su ${m.bingxName}">
                 ${isAuto ? "🤖 AUTO ON" : "🤖 AUTO"}
               </button>
               <button onclick="selectAndAnalyze('${m.symbol}')">Analizza</button>
@@ -2268,6 +2392,8 @@
         const tBadge = getEntryTimingBadge(s.symbol, s.timeframe || tf);
         const scorePillCls = ev.passesThreshold ? "pill green" : (ev.fomoBlocked || ev.hardBlock ? "pill red" : "pill amber");
         const isAuto = Boolean(STATE.autoSymbols[s.symbol]);
+        const qtyToUse = Number(rp.qty || computeSuggestedQtyFromPrice(s.price, rp.leverage || 20));
+        const levToUse = Number(rp.leverage || 20);
 
         return `
           <tr>
@@ -2298,15 +2424,15 @@
               <div>TP1: ${lv.tp1 ?? "--"} • TP2: <span class="pos">${lv.tp2 ?? "--"}</span> • TP3: <span class="pos">${lv.tp3 ?? "--"}</span></div>
             </td>
             <td style="font-size:11px;">
-              <div>${(s.tp_plan && s.tp_plan.label) || "--"}</div>
-              <div>Lev ${rp.leverage ?? "--"}x • Qty ${rp.qty ?? 0}</div>
+              <div>$${Number(rp.margin_usdt || MIN_START_MARGIN_USDT).toFixed(2)} • Lev ${levToUse}x</div>
+              <div>Qty ${qtyToUse}</div>
             </td>
             <td>
-              <button class="auto-btn ${isAuto ? "active" : ""}" onclick="toggleSymbolAuto('${s.symbol}')" title="Auto-Trading a segnale su ${s.bingx_name || s.symbol}">
+              <button class="auto-btn ${isAuto ? "active" : ""}" onclick="toggleSymbolAuto('${s.symbol}')" title="Auto-Trading reale da $2.00 su ${s.bingx_name || s.symbol}">
                 ${isAuto ? "🤖 AUTO ON" : "🤖 AUTO"}
               </button>
               <button onclick="selectAndAnalyze('${s.symbol}')">Dettagli</button>
-              <button class="${sInfo.side === "BUY" ? "green" : "red"}" onclick="executeFromAnalysis('${s.symbol}', '${sInfo.side}', ${rp.qty || 0}, ${lv.sl || 0}, ${lv.tp2 || 0}, ${rp.leverage || 10}, ${s.price}, ${early.candle_id || 0}, ${(s.candle_timing && s.candle_timing.candle_index) || 0}, ${lv.tp1 || 0}, ${lv.tp3 || 0}, 'MANUAL')">
+              <button class="${sInfo.side === "BUY" ? "green" : "red"}" onclick="executeFromAnalysis('${s.symbol}', '${sInfo.side}', ${qtyToUse}, ${lv.sl || 0}, ${lv.tp2 || 0}, ${levToUse}, ${s.price}, ${early.candle_id || 0}, ${(s.candle_timing && s.candle_timing.candle_index) || 0}, ${lv.tp1 || 0}, ${lv.tp3 || 0}, 'MANUAL')">
                 ${sInfo.side === "BUY" ? "Buy" : "Sell"}
               </button>
             </td>
@@ -2471,9 +2597,10 @@
       } else {
         logsBox.innerHTML = STATE.tradeLogs.map(l => {
           const pnlTag = l.pnl !== undefined && l.pnl !== null ? ` • ${formatSignedUsdt(l.pnl)}` : "";
+          const mTag = l.margin_usdt ? ` • margine $${Number(l.margin_usdt).toFixed(2)}` : "";
           return `
             <div class="log-item">
-              [${l.time}] <strong>${l.symbol}</strong> ${l.side} qty=${l.qty} sl=${l.sl} tp=${l.tp}${pnlTag}${l.reason ? ` (${l.reason})` : ""} → ${JSON.stringify(l.response)}
+              [${l.time}] <strong>${l.symbol}</strong> ${l.side} qty=${l.qty}${mTag} sl=${l.sl} tp=${l.tp}${pnlTag}${l.reason ? ` (${l.reason})` : ""} → ${JSON.stringify(l.response)}
             </div>
           `;
         }).join("");
@@ -2526,6 +2653,10 @@
       const pill = document.getElementById("monitorPill");
       pill.textContent = d.enabled ? "Monitor: ATTIVO" : "Monitor: PAUSA";
       pill.className = d.enabled ? "pill green" : "pill amber";
+
+      if (typeof d.start_margin_usdt === "number" && d.start_margin_usdt > 0) {
+        STATE.startMarginUsdt = Number(d.start_margin_usdt);
+      }
 
       if (d.profile && d.profile.profile_name) {
         document.getElementById("profilePill").textContent = `Profilo: ${d.profile.profile_name}`;
@@ -2583,6 +2714,18 @@
       Object.values(STATE.signals).forEach(s => { if (s && s.symbol) recordPricePoint(s.symbol, s.price); });
       Object.values(STATE.openPositions).forEach(p => { if (p && p.symbol) recordPricePoint(p.symbol, p.mark_price || p.entry_price); });
       syncMarkersFromTradeLogs();
+
+      const activeSig = STATE.signals[getActiveChartSymbol()];
+      if (activeSig && activeSig.recommended_params) {
+        if (activeSig.recommended_params.leverage) {
+          STATE.chartLev = Number(activeSig.recommended_params.leverage);
+          document.getElementById("chartTicketLevVal").textContent = `${STATE.chartLev}x`;
+        }
+        if (activeSig.recommended_params.qty && Number(activeSig.recommended_params.qty) > 0) {
+          STATE.chartLots = Number(activeSig.recommended_params.qty);
+          document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(3);
+        }
+      }
 
       if (d.latest_new_candle_alert) {
         pushNewCandleWrittenAlert(d.latest_new_candle_alert);
@@ -2656,6 +2799,7 @@
       }
       updateChartAutoButton();
       updateVideoFlowBanner();
+      fetchCandlesForChart(symbol, true);
       renderExecutionChart();
       analyzeSingle();
     }
@@ -2733,8 +2877,8 @@
             <div style="margin-top:4px;">${ew.status_badge || "--"} • ${sn.badge || "--"}</div>
           </div>
           <div class="subbox">
-            <div><strong>Size, Matematica & Indicatori</strong></div>
-            <div>Lev: <strong>${rp.leverage}x</strong> • Size: <strong>${rp.qty}</strong> • Exp: ${rp.expectancy_r}R</div>
+            <div><strong>Margine Reale, Leva & Indicatori</strong></div>
+            <div>Margine: <strong>$${Number(rp.margin_usdt || MIN_START_MARGIN_USDT).toFixed(2)}</strong> • Lev: <strong>${rp.leverage}x</strong> • Qty: <strong>${rp.qty}</strong></div>
             <div>RSI: ${ind.rsi} • ADX: ${ind.adx} • Z: ${ind.z_score}</div>
             <div>EMA200: ${ind.ema200} • ATR: ${ind.atr}</div>
           </div>
@@ -2767,10 +2911,6 @@
     }
 
     async function executeFromAnalysis(symbol, side, quantity, sl, tp, leverage, entry, candleId, candleIndex, tp1, tp3, mode = "MANUAL") {
-      if (!quantity || Number(quantity) <= 0) {
-        alert("Quantità ordine non valida o saldo insufficiente.");
-        return;
-      }
       const r = await fetch("/api/execute_order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2816,6 +2956,7 @@
       document.getElementById(id).addEventListener("change", () => {
         renderMarketsTable();
         renderSignalsTable();
+        fetchCandlesForChart(getActiveChartSymbol(), true);
         renderExecutionChart();
         syncMonitorSettings();
       });
@@ -2828,6 +2969,7 @@
 
     (async function init() {
       await refreshAll(true);
+      await fetchCandlesForChart(getActiveChartSymbol(), true);
       await analyzeSingle();
     })();
   </script>
