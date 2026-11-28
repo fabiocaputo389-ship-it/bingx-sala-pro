@@ -977,12 +977,13 @@
                 <th>Score Smart</th>
                 <th>Prezzo / Limite</th>
                 <th>SL / TP1 / TP2 / TP3</th>
+                <th>Importo da Mettere</th>
                 <th>Piano / Lev</th>
                 <th>Auto / Azione</th>
               </tr>
             </thead>
             <tbody id="signalsBody">
-              <tr><td colspan="7" class="muted">In attesa di segnali...</td></tr>
+              <tr><td colspan="8" class="muted">In attesa di segnali...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1017,13 +1018,14 @@
               <th>Sessione</th>
               <th>Prezzo</th>
               <th>Var. 24h</th>
+              <th>Importo USDT</th>
               <th>Vol. 24h (USDT)</th>
               <th>Max Lev</th>
               <th>Auto / Azioni</th>
             </tr>
           </thead>
           <tbody id="marketsBody">
-            <tr><td colspan="8" class="muted">Caricamento mercati BingX...</td></tr>
+            <tr><td colspan="9" class="muted">Caricamento mercati BingX...</td></tr>
           </tbody>
         </table>
       </div>
@@ -1138,6 +1140,9 @@
         }
       }
 
+      renderSignalsTable();
+      renderMarketsTable();
+
       fetch("/api/auto_monitor_status", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1172,6 +1177,8 @@
       }
       const lotsEl = document.getElementById("chartTicketLotsVal");
       if (lotsEl) lotsEl.textContent = cleanLots.toFixed(3);
+      renderSignalsTable();
+      renderMarketsTable();
     }
 
     function computeSuggestedQtyFromPrice(price, lev = STATE.chartLev, symbol = "") {
@@ -1196,6 +1203,40 @@
         qty = Math.max(0.001, Number(raw.toFixed(4)) || minQ);
       }
       return qty;
+    }
+
+    function computeAssetAmountInfo(symbol, price, lev = null, customQty = null) {
+      const mkt = STATE.markets.find(m => m.symbol === symbol);
+      const sig = (STATE.signals || {})[symbol] || {};
+      const px = Number(price || sig.price || (mkt && mkt.lastPrice) || 0);
+      const effLev = Number(
+        lev
+        || getSavedLeverageForSymbol(symbol)
+        || STATE.userCustomLev
+        || (sig.recommended_params && sig.recommended_params.leverage)
+        || 20
+      );
+      const savedLots = customQty !== null ? Number(customQty) : getSavedLotsForSymbol(symbol);
+      const qty = savedLots && savedLots > 0
+        ? savedLots
+        : Number((sig.recommended_params && sig.recommended_params.qty) || computeSuggestedQtyFromPrice(px, effLev, symbol) || 0.001);
+
+      const notionalUsdt = px > 0 ? (qty * px) : 0;
+      const marginUsdt = Number(
+        (sig.recommended_params && sig.recommended_params.margin_usdt)
+        || (notionalUsdt > 0 && effLev > 0 ? (notionalUsdt / effLev) : 0)
+        || STATE.startMarginUsdt
+        || MIN_START_MARGIN_USDT
+      );
+      const finalMargin = Math.max(MIN_START_MARGIN_USDT, Number(marginUsdt.toFixed(2)));
+      const finalNotional = Number((notionalUsdt > 0 ? notionalUsdt : finalMargin * effLev).toFixed(2));
+
+      return {
+        marginUsdt: finalMargin,
+        notionalUsdt: finalNotional,
+        qty,
+        lev: effLev
+      };
     }
 
     function formatProfitBadge(val) {
@@ -1234,7 +1275,7 @@
       if (!STATE.priceSeries[symbol]) STATE.priceSeries[symbol] = [];
       const arr = STATE.priceSeries[symbol];
       const last = arr[arr.length - 1];
-      if (!last || Math.abs(last.price - p) > 0 || (Date.now() - last.ts) >= 1200) {
+      if (!last || Math.abs(last.price - p) > 0 || (Date.now() - last.ts) >= 1000) {
         arr.push({ price: p, ts: Date.now() });
         if (arr.length > 120) arr.shift();
       }
@@ -1254,7 +1295,7 @@
       const tf = getActiveTimeframe();
       const key = `${symbol}_${tf}`;
       const now = Date.now();
-      if (!force && STATE.lastCandleFetchTs[key] && (now - STATE.lastCandleFetchTs[key]) < 4500) {
+      if (!force && STATE.lastCandleFetchTs[key] && (now - STATE.lastCandleFetchTs[key]) < 2000) {
         return;
       }
       STATE.lastCandleFetchTs[key] = now;
@@ -1272,6 +1313,23 @@
           if (Number(d.lastPrice) > 0) {
             recordPricePoint(symbol, Number(d.lastPrice));
           }
+          renderExecutionChart();
+        }
+      } catch (_) {}
+    }
+
+    async function pollLiveChartTick() {
+      const sym = getActiveChartSymbol();
+      if (!sym) return;
+      try {
+        const r = await fetch(`/api/tick?symbol=${encodeURIComponent(sym)}`);
+        const d = await r.json();
+        const px = Number(d && d.lastPrice || 0);
+        if (px > 0) {
+          const mkt = STATE.markets.find(m => m.symbol === sym);
+          if (mkt) mkt.lastPrice = px;
+          if (STATE.signals && STATE.signals[sym]) STATE.signals[sym].price = px;
+          recordPricePoint(sym, px);
           renderExecutionChart();
         }
       } catch (_) {}
@@ -1424,6 +1482,7 @@
       updateChartAutoButton();
       updateVideoFlowBanner();
       fetchCandlesForChart(sym, true);
+      pollLiveChartTick();
       renderExecutionChart();
       analyzeSingle();
     }
@@ -2174,7 +2233,8 @@
       const sInfo = getSignalSideInfo(s);
       const ev = evaluateSmartSignal(s);
       const tf = s.timeframe || getActiveTimeframe();
-      return `${s.bingx_name || s.symbol} [${tf}] [${sInfo.icon} ${sInfo.actionLabel} • Score ${ev.smartScore}] | Entry: ${lv.entry ?? s.price} | TP1: ${lv.tp1 ?? "--"} | TP2: ${lv.tp2 ?? "--"} | TP3: ${lv.tp3 ?? "--"} | SL: ${lv.sl ?? "--"} | Lev: ${rp.leverage ?? "--"}x | Qty: ${rp.qty ?? 0}${plan}`;
+      const amt = computeAssetAmountInfo(s.symbol, s.price, rp.leverage, getSavedLotsForSymbol(s.symbol));
+      return `${s.bingx_name || s.symbol} [${tf}] [${sInfo.icon} ${sInfo.actionLabel} • Score ${ev.smartScore}] | Margine: $${amt.marginUsdt.toFixed(2)} (~$${amt.notionalUsdt.toFixed(2)}) | Entry: ${lv.entry ?? s.price} | TP1: ${lv.tp1 ?? "--"} | TP2: ${lv.tp2 ?? "--"} | TP3: ${lv.tp3 ?? "--"} | SL: ${lv.sl ?? "--"} | Lev: ${rp.leverage ?? "--"}x | Qty: ${amt.qty}${plan}`;
     }
 
     function getFreeSignalsSorted() {
@@ -2527,7 +2587,7 @@
       document.getElementById("marketsCount").textContent = `${filtered.length} mercati`;
       const tbody = document.getElementById("marketsBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="muted">Nessun contratto trovato con i filtri attuali.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="muted">Nessun contratto trovato con i filtri attuali.</td></tr>`;
         return;
       }
 
@@ -2537,6 +2597,7 @@
         const sessBadge = (m.session && m.session.badge) || "--";
         const tBadge = getEntryTimingBadge(m.symbol, tf);
         const isAuto = Boolean(STATE.autoSymbols[m.symbol]);
+        const amtInfo = computeAssetAmountInfo(m.symbol, m.lastPrice);
         return `
           <tr>
             <td>
@@ -2553,6 +2614,10 @@
             <td><span class="pill">${sessBadge}</span></td>
             <td><strong>${m.lastPrice}</strong></td>
             <td class="${chgCls}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</td>
+            <td style="font-size:11px;">
+              <div><strong>💵 $${amtInfo.marginUsdt.toFixed(2)}</strong></div>
+              <div class="muted">Qty ${amtInfo.qty} (~$${amtInfo.notionalUsdt.toFixed(2)})</div>
+            </td>
             <td>${Number(m.volume24h || 0).toLocaleString("it-IT", { maximumFractionDigits: 0 })}</td>
             <td>${m.maxLeverage}x</td>
             <td>
@@ -2584,7 +2649,7 @@
       document.getElementById("radarCount").textContent = `${list.length} segnali`;
       const tbody = document.getElementById("signalsBody");
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="muted">Nessun segnale attivo per i filtri correnti.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="muted">Nessun segnale attivo per i filtri correnti.</td></tr>`;
         return;
       }
 
@@ -2604,6 +2669,7 @@
         const isAuto = Boolean(STATE.autoSymbols[s.symbol]);
         const qtyToUse = Number(getSavedLotsForSymbol(s.symbol) || rp.qty || 0.001);
         const levToUse = Number(getSavedLeverageForSymbol(s.symbol) || STATE.userCustomLev || rp.leverage || 20);
+        const amtInfo = computeAssetAmountInfo(s.symbol, s.price, levToUse, getSavedLotsForSymbol(s.symbol));
 
         return `
           <tr>
@@ -2634,7 +2700,11 @@
               <div>TP1: ${lv.tp1 ?? "--"} • TP2: <span class="pos">${lv.tp2 ?? "--"}</span> • TP3: <span class="pos">${lv.tp3 ?? "--"}</span></div>
             </td>
             <td style="font-size:11px;">
-              <div>$${Number(rp.margin_usdt || MIN_START_MARGIN_USDT).toFixed(2)} • Lev ${levToUse}x</div>
+              <div><strong>💵 $${amtInfo.marginUsdt.toFixed(2)}</strong> <span class="muted">margine</span></div>
+              <div class="muted">Valore: ~$${amtInfo.notionalUsdt.toFixed(2)} • Qty ${amtInfo.qty}</div>
+            </td>
+            <td style="font-size:11px;">
+              <div>$${amtInfo.marginUsdt.toFixed(2)} • Lev ${levToUse}x</div>
               <div>Qty ${qtyToUse}</div>
             </td>
             <td>
@@ -3068,6 +3138,7 @@
       updateChartAutoButton();
       updateVideoFlowBanner();
       fetchCandlesForChart(symbol, true);
+      pollLiveChartTick();
       renderExecutionChart();
       analyzeSingle();
     }
@@ -3120,6 +3191,7 @@
       const sInfo = getSignalSideInfo(a);
       const ev = evaluateSmartSignal(a);
       const tBadge = getEntryTimingBadge(a.symbol, tf);
+      const amtInfo = computeAssetAmountInfo(a.symbol, a.price, rp.leverage, getSavedLotsForSymbol(a.symbol));
 
       document.getElementById("singleAnalysisBox").innerHTML = `
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px;">
@@ -3157,8 +3229,9 @@
             <div style="margin-top:4px;">${ew.status_badge || "--"} • ${sn.badge || "--"}</div>
           </div>
           <div class="subbox">
-            <div><strong>Margine Reale, Leva & Indicatori</strong></div>
-            <div>Margine: <strong>$${Number(rp.margin_usdt || MIN_START_MARGIN_USDT).toFixed(2)}</strong> • Lev: <strong>${rp.leverage}x</strong> • Qty: <strong>${rp.qty}</strong></div>
+            <div><strong>Importo Reale, Leva & Indicatori</strong></div>
+            <div>Margine: <strong>$${amtInfo.marginUsdt.toFixed(2)}</strong> • Valore: <strong>~$${amtInfo.notionalUsdt.toFixed(2)}</strong></div>
+            <div>Lev: <strong>${rp.leverage}x</strong> • Qty: <strong>${amtInfo.qty}</strong></div>
             <div>RSI: ${ind.rsi} • ADX: ${ind.adx} • Z: ${ind.z_score}</div>
             <div>EMA200: ${ind.ema200} • ATR: ${ind.atr}</div>
           </div>
@@ -3249,6 +3322,7 @@
     window.addEventListener("resize", renderExecutionChart);
 
     setInterval(tickTimersAndCandleTransition, 1000);
+    setInterval(pollLiveChartTick, 1500);
     setInterval(pollMonitor, 3500);
 
     (async function init() {
@@ -3268,6 +3342,7 @@
       }
       await refreshAll(true);
       await fetchCandlesForChart(getActiveChartSymbol(), true);
+      await pollLiveChartTick();
       await analyzeSingle();
     })();
   </script>
