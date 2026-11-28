@@ -5,7 +5,7 @@ import math
 import os
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
@@ -18,6 +18,7 @@ BINGX_BASE_URL = "https://open-api.bingx.com"
 KEYS_FILE = "bingx_keys.json"
 MIN_START_MARGIN_USDT = 2.0
 TZ_ROME = ZoneInfo("Europe/Rome")
+ALLOWED_TIMEFRAMES = {"1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "12h", "1d"}
 
 STATE_LOCK = threading.RLock()
 
@@ -33,8 +34,10 @@ DEFAULT_STATE = {
     "active_category": "ALL",
     "only_certain_and_early": False,
     "interval": "1m",
+    "timeframe": "1m",
     "scan_interval_sec": 8,
     "custom_leverage": None,
+    "monthly_reset_ts_ms": int(time.time() * 1000),
     "last_run": "--:--:--",
     "balance_info": {
         "balance_usdt": 0.0,
@@ -62,6 +65,35 @@ MARKETS_CACHE = {"ts": 0.0, "data": [], "specs": {}}
 
 def now_rome_str() -> str:
     return datetime.now(TZ_ROME).strftime("%H:%M:%S")
+
+
+def get_month_start_rome_ms() -> int:
+    now_rome = datetime.now(TZ_ROME)
+    start_dt = datetime(now_rome.year, now_rome.month, 1, 0, 0, 0, tzinfo=TZ_ROME)
+    return int(start_dt.timestamp() * 1000)
+
+
+def get_day_start_rome_ms() -> int:
+    now_rome = datetime.now(TZ_ROME)
+    start_dt = datetime(now_rome.year, now_rome.month, now_rome.day, 0, 0, 0, tzinfo=TZ_ROME)
+    return int(start_dt.timestamp() * 1000)
+
+
+def compute_period_pct(pnl_usdt: float, current_balance: float) -> float:
+    if abs(pnl_usdt) < 1e-9:
+        return 0.0
+    starting_capital = max(current_balance - pnl_usdt, current_balance, MIN_START_MARGIN_USDT)
+    if starting_capital <= 0:
+        return 0.0
+    return round((pnl_usdt / starting_capital) * 100.0, 2)
+
+
+def resolve_active_timeframe(req_tf: str | None = None) -> str:
+    if req_tf and str(req_tf).strip() in ALLOWED_TIMEFRAMES:
+        return str(req_tf).strip()
+    with STATE_LOCK:
+        st_tf = str(STATE.get("timeframe") or STATE.get("interval") or "1m").strip()
+    return st_tf if st_tf in ALLOWED_TIMEFRAMES else "1m"
 
 
 def load_persisted_keys():
@@ -280,10 +312,11 @@ def round_step_down(value: float, decimals: int) -> float:
 
 
 def fetch_klines(symbol: str, interval: str = "1m", limit: int = 80):
+    tf = resolve_active_timeframe(interval)
     res = bingx_request(
         "GET",
         "/openApi/swap/v2/quote/klines",
-        params={"symbol": symbol.upper(), "interval": interval, "limit": limit},
+        params={"symbol": symbol.upper(), "interval": tf, "limit": limit},
         signed=False,
     )
     if not isinstance(res, dict) or res.get("code") != 0:
@@ -399,9 +432,10 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     if not sym.endswith("-USDT") and "-" not in sym:
         sym = f"{sym}-USDT"
 
+    tf = resolve_active_timeframe(interval)
     markets = fetch_bingx_markets(force=False)
     mkt_obj = next((m for m in markets if m["symbol"] == sym), None)
-    candles = fetch_klines(sym, interval=interval, limit=60)
+    candles = fetch_klines(sym, interval=tf, limit=80)
 
     price = float(mkt_obj["lastPrice"]) if mkt_obj else (candles[-1]["close"] if candles else 0.0)
     if price <= 0 or not candles:
@@ -413,17 +447,19 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     price_prec = int(spec["pricePrecision"])
     sess = (mkt_obj["session"] if mkt_obj else None) or current_session_info()
 
-    # Sincronizza l'ultima candela con il prezzo ticker live
     working_candles = [dict(c) for c in candles]
     working_candles[-1]["close"] = price
     working_candles[-1]["high"] = max(float(working_candles[-1]["high"]), price)
     working_candles[-1]["low"] = min(float(working_candles[-1]["low"]), price)
 
     closes = [c["close"] for c in working_candles]
+    prev_closes = closes[:-1] if len(closes) > 1 else closes
     vols = [c["volume"] for c in working_candles]
 
     ema9 = compute_ema(closes, 9)
     ema21 = compute_ema(closes, 21)
+    prev_ema9 = compute_ema(prev_closes, 9)
+    prev_ema21 = compute_ema(prev_closes, 21)
     ema200 = compute_ema(closes, min(len(closes), 50))
     rsi = compute_rsi(closes, 14)
     atr = compute_atr(working_candles, 14)
@@ -438,81 +474,65 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     prev_c = working_candles[-2] if len(working_candles) >= 2 else last_c
     swing_3 = closes[-1] - closes[-4] if len(closes) >= 4 else (last_c["close"] - last_c["open"])
 
-    # Calibrazione direzionale pura su struttura, trend EMA e candele reali (senza forzare da var 24h)
-    bull_pts = 0.0
-    bear_pts = 0.0
+    cross_bull = prev_ema9 <= prev_ema21 and ema9 > ema21
+    cross_bear = prev_ema9 >= prev_ema21 and ema9 < ema21
 
-    # 1. Struttura EMA veloce vs lenta (peso 3.0)
-    if ema9 > ema21 * 1.0002:
-        bull_pts += 3.0
-    elif ema9 < ema21 * 0.9998:
-        bear_pts += 3.0
+    bull_score = 0.0
+    bear_score = 0.0
 
-    # 2. Posizione prezzo rispetto a EMA21 e EMA200 (peso 2.5)
-    if price > ema21:
-        bull_pts += 1.5
-    elif price < ema21:
-        bear_pts += 1.5
+    if ema9 > ema21:
+        bull_score += 3.0
+    elif ema9 < ema21:
+        bear_score += 3.0
 
-    if price > ema200:
-        bull_pts += 1.0
-    elif price < ema200:
-        bear_pts += 1.0
+    if cross_bull:
+        bull_score += 2.0
+    if cross_bear:
+        bear_score += 2.0
 
-    # 3. Candela corrente e candela precedente (peso 3.5)
-    if last_c["close"] > last_c["open"]:
-        bull_pts += 2.0
-    elif last_c["close"] < last_c["open"]:
-        bear_pts += 2.0
+    if rsi >= 50:
+        bull_score += 1.5
+    else:
+        bear_score += 1.5
 
-    if prev_c["close"] > prev_c["open"]:
-        bull_pts += 1.0
-    elif prev_c["close"] < prev_c["open"]:
-        bear_pts += 1.0
+    if last_c["close"] >= last_c["open"]:
+        bull_score += 1.5
+    else:
+        bear_score += 1.5
 
-    if swing_3 > 0:
-        bull_pts += 0.5
-    elif swing_3 < 0:
-        bear_pts += 0.5
+    if swing_3 >= 0:
+        bull_score += 1.0
+    else:
+        bear_score += 1.0
 
-    # 4. RSI reale di breve periodo (peso 1.0)
-    if rsi >= 54:
-        bull_pts += 1.0
-    elif rsi <= 46:
-        bear_pts += 1.0
-
-    net_diff = bull_pts - bear_pts
-    is_short = net_diff < 0
+    is_short = bear_score > bull_score
     direction = "SHORT" if is_short else "LONG"
 
-    # Coerenza stretta: il segnale è "CERTO" solo se allineato con EMA9/EMA21 e ultima candela
-    ema_aligned_short = (ema9 <= ema21) and (price <= ema21 * 1.001) and (last_c["close"] <= last_c["open"] or swing_3 < 0)
-    ema_aligned_long = (ema9 >= ema21) and (price >= ema21 * 0.999) and (last_c["close"] >= last_c["open"] or swing_3 > 0)
-    is_coherent = (is_short and ema_aligned_short and abs(net_diff) >= 2.5) or (
-        (not is_short) and ema_aligned_long and abs(net_diff) >= 2.5
-    )
+    rsi_ok = (rsi >= 48) if not is_short else (rsi <= 52)
+    ema_ok = (ema9 >= ema21) if not is_short else (ema9 <= ema21)
+    candle_ok = (last_c["close"] >= last_c["open"] or swing_3 >= 0) if not is_short else (last_c["close"] <= last_c["open"] or swing_3 <= 0)
+    is_certain = bool(ema_ok and rsi_ok and candle_ok)
 
-    signal_code = f"STRONG_{direction}" if is_coherent else f"WATCH_{direction}"
-    certain_signal = f"CERTAIN_{direction}" if is_coherent else ""
+    signal_code = f"STRONG_{direction}" if is_certain else f"FOLLOW_{direction}"
+    certain_signal = f"CERTAIN_{direction}" if is_certain else ""
 
-    strength_ratio = min(1.0, abs(net_diff) / 8.0)
-    confidence = int(round(min(96, max(48, 52 + strength_ratio * 34 + (6 if is_coherent else -6) + (4 if curr_vol_ratio >= 1.0 else 0)))))
+    confidence = int(round(min(95, max(55, 60 + abs(bull_score - bear_score) * 4.5 + (8 if is_certain else 0)))))
     power_charge_pct = min(100, max(0, int(round(min(100.0, curr_vol_ratio * 50.0)))))
-    flow_certainty_pct = min(100, max(0, int(round(confidence * 0.72 + power_charge_pct * 0.28))))
+    flow_certainty_pct = min(100, max(0, int(round(confidence * 0.75 + power_charge_pct * 0.25))))
 
     step = atr if atr > 0 else max(price * 0.0015, abs(last_c["high"] - last_c["low"]))
     decimals = max(2, min(8, price_prec))
 
     if not is_short:
-        sl_p = round(price - step * 1.15, decimals)
-        tp1_p = round(price + step * 0.90, decimals)
-        tp2_p = round(price + step * 1.65, decimals)
-        tp3_p = round(price + step * 2.50, decimals)
+        sl_p = round(price - step * 1.5, decimals)
+        tp1_p = round(price + step * 1.25, decimals)
+        tp2_p = round(price + step * 2.5, decimals)
+        tp3_p = round(price + step * 3.5, decimals)
     else:
-        sl_p = round(price + step * 1.15, decimals)
-        tp1_p = round(price - step * 0.90, decimals)
-        tp2_p = round(price - step * 1.65, decimals)
-        tp3_p = round(price - step * 2.50, decimals)
+        sl_p = round(price + step * 1.5, decimals)
+        tp1_p = round(price - step * 1.25, decimals)
+        tp2_p = round(price - step * 2.5, decimals)
+        tp3_p = round(price - step * 3.5, decimals)
 
     with STATE_LOCK:
         bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
@@ -523,22 +543,19 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     qty = compute_order_qty(bal_usdt, avail_usdt, price, lev, spec=spec)
 
     chg_24h = float(mkt_obj.get("priceChangePercent", 0.0)) if mkt_obj else 0.0
-    fomo_blocked = (not is_short and chg_24h > 18.0) or (is_short and chg_24h < -18.0)
+    fomo_blocked = (not is_short and chg_24h > 22.0) or (is_short and chg_24h < -22.0)
 
     adx_est = round(min(100.0, max(0.0, (abs(ema9 - ema21) / price) * 10000.0)), 1) if price > 0 else 0.0
     z_est = round((price - ema21) / step, 2) if step > 0 else 0.0
 
-    badge_txt = (
-        f"⚡ {direction} CONFERMATO"
-        if is_coherent
-        else f"⚖️ {direction} IN VALUTAZIONE"
-    )
+    action_word = "SELL" if is_short else "BUY"
+    badge_txt = f"SEGNALE AGGANCIATO: {action_word} ({direction})" if is_certain else f"ANDAMENTO {direction} ({action_word})"
 
     return {
         "symbol": sym,
         "bingx_name": bx_name,
         "category": cat,
-        "timeframe": interval,
+        "timeframe": tf,
         "price": round(price, decimals),
         "signal": signal_code,
         "certain_signal": certain_signal,
@@ -550,10 +567,10 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
             "tp1": tp1_p,
             "tp2": tp2_p,
             "tp3": tp3_p,
-            "rr": "1:1.5",
+            "rr": "1:1.67",
         },
         "tp_plan": {
-            "label": "TP1 Parziale • TP2 Target • TP3 Runner",
+            "label": "SL 1.5xATR • TP 2.5xATR",
         },
         "recommended_params": {
             "leverage": lev,
@@ -564,9 +581,9 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
         },
         "early_setup": {
             "direction": direction,
-            "setup_type": "Calibrated EMA + Candle Structure",
+            "setup_type": f"EMA 9/21 + RSI 14 ({tf} • 1.5x/2.5x ATR)",
             "limit_price": round(price, decimals),
-            "trigger_sound": bool(is_coherent and confidence >= 72),
+            "trigger_sound": bool(is_certain),
             "candle_id": int(time.time()) // 60,
         },
         "candle_timing": {
@@ -578,12 +595,12 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
             "power_charge_pct": power_charge_pct,
             "prev_vol_ratio": prev_vol_ratio,
             "curr_vol_ratio": curr_vol_ratio,
-            "is_power_charging": power_charge_pct >= 70,
-            "banner_label": f"⚡ Carica {power_charge_pct}% • Vol {curr_vol_ratio}x • {direction}",
+            "is_power_charging": power_charge_pct >= 65,
+            "banner_label": f"[{tf}] EMA9 {'<' if ema9 < ema21 else '>'} EMA21 • RSI {rsi:.1f}",
         },
         "entry_window": {
             "exceeded": False,
-            "status_badge": "🟢 Finestra Valida" if is_coherent else "🟡 Attesa Allineamento",
+            "status_badge": "🟢 Segnale Attivo",
         },
         "sn_rejection": {
             "rejected": False,
@@ -592,14 +609,14 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
         "anti_fomo": {
             "blocked": fomo_blocked,
             "badge": "🛡️ FOMO Bloccato" if fomo_blocked else "🛡️ FOMO Libero",
-            "reason": "Escursione 24h elevata" if fomo_blocked else "Nessun eccesso FOMO",
+            "reason": "Escursione 24h estrema" if fomo_blocked else "Filtro attivo",
         },
         "manual_sign": {
-            "status": "ACTIVE" if is_coherent else "PENDING_ALIGNMENT",
+            "status": "ACTIVE",
             "badge": badge_txt,
-            "reason": f"{direction} su {bx_name} ({interval}) • EMA9 {'<' if ema9 < ema21 else '>'} EMA21 • RSI {rsi:.1f}",
-            "show_get_ready": bool(power_charge_pct >= 70),
-            "show_enter_now": bool(is_coherent and confidence >= 74 and not fomo_blocked),
+            "reason": f"{direction} su {bx_name} [{tf}] • EMA9/21 + RSI14 • SL 1.5xATR / TP 2.5xATR",
+            "show_get_ready": bool(power_charge_pct >= 65),
+            "show_enter_now": bool(is_certain and not fomo_blocked),
         },
         "indicators": {
             "rsi": round(rsi, 1),
@@ -692,9 +709,12 @@ def sync_bingx_account_and_positions():
     if open_pos_map:
         unrealized_pnl = calc_unpnl
 
-    now_dt = datetime.now(timezone.utc)
-    day_start_ms = int(datetime(now_dt.year, now_dt.month, now_dt.day, tzinfo=timezone.utc).timestamp() * 1000)
-    month_start_ms = int(datetime(now_dt.year, now_dt.month, 1, tzinfo=timezone.utc).timestamp() * 1000)
+    day_start_ms = get_day_start_rome_ms()
+    month_start_ms = get_month_start_rome_ms()
+
+    with STATE_LOCK:
+        reset_ms = int(STATE.get("monthly_reset_ts_ms") or 0)
+    effective_month_start_ms = max(month_start_ms, reset_ms)
 
     daily_usdt = 0.0
     monthly_usdt = 0.0
@@ -705,7 +725,7 @@ def sync_bingx_account_and_positions():
                 inc_type = str(row.get("incomeType") or "").upper()
                 if inc_type in {"REALIZED_PNL", "COMMISSION", "FUNDING_FEE"}:
                     ts_ms = int(row.get("time") or 0)
-                    if ts_ms >= month_start_ms:
+                    if ts_ms >= effective_month_start_ms:
                         monthly_usdt += inc_val
                     if ts_ms >= day_start_ms:
                         daily_usdt += inc_val
@@ -713,9 +733,8 @@ def sync_bingx_account_and_positions():
                 continue
 
     equity = balance_usdt + unrealized_pnl
-    denom = balance_usdt if balance_usdt > 0 else 0.0
-    daily_pct = (daily_usdt / denom) * 100.0 if denom > 0 else 0.0
-    monthly_pct = (monthly_usdt / denom) * 100.0 if denom > 0 else 0.0
+    daily_pct = compute_period_pct(daily_usdt, balance_usdt)
+    monthly_pct = compute_period_pct(monthly_usdt, balance_usdt)
 
     with STATE_LOCK:
         if api_ok or (isinstance(pos_res, dict) and pos_res.get("code") == 0):
@@ -727,9 +746,9 @@ def sync_bingx_account_and_positions():
                 "unrealized_pnl_usdt": round(unrealized_pnl, 4),
                 "equity_usdt": round(equity, 4),
                 "daily_pnl_usdt": round(daily_usdt, 4),
-                "daily_pnl_pct": round(daily_pct, 2),
+                "daily_pnl_pct": daily_pct,
                 "monthly_pnl_usdt": round(monthly_usdt, 4),
-                "monthly_pnl_pct": round(monthly_pct, 2),
+                "monthly_pnl_pct": monthly_pct,
                 "last_sync": now_rome_str(),
                 "api_connected": True,
                 "api_error": "",
@@ -827,9 +846,10 @@ def monitor_worker():
         try:
             with STATE_LOCK:
                 enabled = bool(STATE["monitor_enabled"])
-                interval = STATE["interval"]
+                tf = resolve_active_timeframe()
                 cat = STATE["active_category"]
                 auto_trade = bool(STATE["auto_trade_enabled"])
+                close_opp = bool(STATE.get("auto_close_on_candle_signal", True))
                 has_keys = bool(STATE["api_key"] and STATE["secret_key"])
 
             if enabled:
@@ -839,7 +859,7 @@ def monitor_worker():
 
                 new_sigs = {}
                 for sym in pool:
-                    an = analyze_symbol(sym, interval=interval)
+                    an = analyze_symbol(sym, interval=tf)
                     if an:
                         new_sigs[sym] = an
 
@@ -856,18 +876,36 @@ def monitor_worker():
 
                     start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
                     if len(open_pos) < 3:
-                        certain_candidates = [
-                            s for s in new_sigs.values()
-                            if s.get("certain_signal") and s.get("confidence", 0) >= 68
-                        ]
-                        candidates = sorted(certain_candidates, key=lambda x: x["confidence"], reverse=True)
+                        candidates = sorted(new_sigs.values(), key=lambda x: x["confidence"], reverse=True)
                         for cand in candidates:
                             c_sym = cand["symbol"]
-                            if c_sym in open_pos:
-                                continue
                             if cand.get("anti_fomo", {}).get("blocked"):
                                 continue
-                            side_to_exec = "SELL" if "SHORT" in str(cand.get("certain_signal", "")).upper() else "BUY"
+                            raw_dir = str(cand.get("certain_signal") or cand.get("signal") or "").upper()
+                            side_to_exec = "SELL" if "SHORT" in raw_dir else "BUY"
+                            target_pos_side = "SHORT" if side_to_exec == "SELL" else "LONG"
+                            existing = open_pos.get(c_sym)
+
+                            if existing:
+                                if existing["side"] == target_pos_side:
+                                    continue
+                                if close_opp:
+                                    close_bingx_position(c_sym, existing["side"], existing["size"])
+                                    with STATE_LOCK:
+                                        STATE["trade_logs"].insert(0, {
+                                            "time": now_rome_str(),
+                                            "symbol": c_sym,
+                                            "timeframe": tf,
+                                            "side": f"CLOSE_{existing['side']}",
+                                            "qty": existing["size"],
+                                            "sl": 0,
+                                            "tp": 0,
+                                            "pnl": existing.get("unrealized_pnl"),
+                                            "reason": f"SEGNALE OPPOSTO [{tf}]",
+                                            "response": {"code": 0, "msg": "CLOSED"},
+                                        })
+                                        STATE["trade_logs"] = STATE["trade_logs"][:80]
+
                             qty = float(cand["recommended_params"]["qty"] or 0.0)
                             lev = int(cand["recommended_params"]["leverage"] or 20)
                             lv = cand["levels"]
@@ -877,6 +915,7 @@ def monitor_worker():
                                     STATE["trade_logs"].insert(0, {
                                         "time": now_rome_str(),
                                         "symbol": c_sym,
+                                        "timeframe": tf,
                                         "side": side_to_exec,
                                         "qty": qty,
                                         "margin_usdt": start_margin,
@@ -884,7 +923,7 @@ def monitor_worker():
                                         "sl": lv["sl"],
                                         "tp": lv["tp2"],
                                         "entry": lv["entry"],
-                                        "reason": f"AUTO-REAL-${start_margin:.2f}",
+                                        "reason": f"AUTO-REAL [{tf}] ${start_margin:.2f}",
                                         "response": api_resp,
                                     })
                                     STATE["trade_logs"] = STATE["trade_logs"][:80]
@@ -943,10 +982,10 @@ def api_klines():
     symbol = str(request.args.get("symbol") or "BTC-USDT").strip().upper()
     if not symbol.endswith("-USDT") and "-" not in symbol:
         symbol = f"{symbol}-USDT"
-    interval = str(request.args.get("interval") or "1m").strip()
+    tf = resolve_active_timeframe(request.args.get("interval") or request.args.get("timeframe"))
     limit = max(20, min(150, int(request.args.get("limit") or 70)))
 
-    candles = fetch_klines(symbol, interval=interval, limit=limit)
+    candles = fetch_klines(symbol, interval=tf, limit=limit)
     markets = fetch_bingx_markets(force=False)
     mkt_obj = next((m for m in markets if m["symbol"] == symbol), None)
     live_price = float(mkt_obj["lastPrice"]) if mkt_obj else (candles[-1]["close"] if candles else 0.0)
@@ -961,27 +1000,38 @@ def api_klines():
     return jsonify({
         "status": "ok",
         "symbol": symbol,
-        "interval": interval,
+        "interval": tf,
+        "timeframe": tf,
         "lastPrice": live_price,
         "candles": candles,
     })
 
 
-@app.route("/api/analyze", methods=["POST"])
+@app.route("/api/analyze", methods=["GET", "POST"])
 def api_analyze():
-    data = request.get_json(silent=True) or {}
-    symbol = str(data.get("symbol") or "BTC-USDT").strip()
-    interval = str(data.get("interval") or "1m").strip()
-    res = analyze_symbol(symbol, interval=interval)
+    if request.method == "GET":
+        symbol = str(request.args.get("symbol") or "BTC-USDT").strip()
+        tf = resolve_active_timeframe(request.args.get("interval") or request.args.get("timeframe"))
+    else:
+        data = request.get_json(silent=True) or {}
+        symbol = str(data.get("symbol") or "BTC-USDT").strip()
+        tf = resolve_active_timeframe(data.get("interval") or data.get("timeframe"))
+
+    with STATE_LOCK:
+        STATE["interval"] = tf
+        STATE["timeframe"] = tf
+
+    res = analyze_symbol(symbol, interval=tf)
     if not res:
         return jsonify({"status": "error", "msg": f"Impossibile analizzare {symbol} su BingX"}), 404
 
     with STATE_LOCK:
         STATE["signals"][res["symbol"]] = res
         alert_item = {
-            "id": f"{res['symbol']}_{int(time.time())}",
+            "id": f"{res['symbol']}_{tf}_{int(time.time())}",
             "time": now_rome_str(),
             "symbol": res["symbol"],
+            "timeframe": tf,
             "title": res["manual_sign"]["badge"],
             "order_type": res["certain_signal"] or res["signal"],
             "price": res["price"],
@@ -1000,8 +1050,12 @@ def api_analyze():
 def api_scan_top():
     data = request.get_json(silent=True) or {}
     symbols = data.get("symbols") or []
-    interval = str(data.get("interval") or "1m").strip()
+    tf = resolve_active_timeframe(data.get("interval") or data.get("timeframe"))
     only_ce = bool(data.get("only_certain_and_early", False))
+
+    with STATE_LOCK:
+        STATE["interval"] = tf
+        STATE["timeframe"] = tf
 
     if not symbols:
         markets = fetch_bingx_markets(force=False)
@@ -1009,7 +1063,7 @@ def api_scan_top():
 
     found = []
     for sym in symbols[:30]:
-        an = analyze_symbol(sym, interval=interval)
+        an = analyze_symbol(sym, interval=tf)
         if not an:
             continue
         if only_ce and not (an.get("certain_signal") or an.get("early_setup", {}).get("trigger_sound")):
@@ -1024,6 +1078,7 @@ def api_scan_top():
 
     return jsonify({
         "status": "ok",
+        "timeframe": tf,
         "signals": found,
         "audio_alerts": alerts,
     })
@@ -1034,6 +1089,7 @@ def api_execute_order():
     data = request.get_json(silent=True) or {}
     symbol = str(data.get("symbol") or "").strip().upper()
     side = str(data.get("side") or "BUY").strip().upper()
+    tf = resolve_active_timeframe(data.get("interval") or data.get("timeframe"))
     entry = float(data.get("entry") or 0.0)
     sl = float(data.get("sl") or 0.0)
     tp = float(data.get("tp") or 0.0)
@@ -1079,6 +1135,7 @@ def api_execute_order():
         STATE["trade_logs"].insert(0, {
             "time": now_rome_str(),
             "symbol": symbol,
+            "timeframe": tf,
             "side": side,
             "qty": qty,
             "margin_usdt": start_margin,
@@ -1095,7 +1152,8 @@ def api_execute_order():
         return jsonify({
             "status": "ok",
             "success": True,
-            "msg": f"Ordine REALE {side} {symbol} eseguito su BingX (margine da ${start_margin:.2f}, leva {lev}x, qty {qty})",
+            "timeframe": tf,
+            "msg": f"Ordine REALE {side} {symbol} [{tf}] eseguito su BingX (margine da ${start_margin:.2f}, leva {lev}x, qty {qty})",
             "data": api_resp,
         })
     return jsonify({
@@ -1111,6 +1169,7 @@ def api_close_position():
     data = request.get_json(silent=True) or {}
     symbol = str(data.get("symbol") or "").strip().upper()
     side = str(data.get("side") or "LONG").strip().upper()
+    tf = resolve_active_timeframe(data.get("interval") or data.get("timeframe"))
     qty = float(data.get("quantity") or 0.0)
     reason = str(data.get("reason") or "CHIUSURA").strip()
 
@@ -1126,6 +1185,7 @@ def api_close_position():
         STATE["trade_logs"].insert(0, {
             "time": now_rome_str(),
             "symbol": symbol,
+            "timeframe": tf,
             "side": f"CLOSE_{side}",
             "qty": qty,
             "sl": 0,
@@ -1168,8 +1228,10 @@ def api_auto_monitor_status():
                 STATE["active_category"] = str(data["active_category"] or "ALL")
             if "only_certain_and_early" in data:
                 STATE["only_certain_and_early"] = bool(data["only_certain_and_early"])
-            if "interval" in data:
-                STATE["interval"] = str(data["interval"] or "1m")
+            if "interval" in data or "timeframe" in data:
+                tf_new = resolve_active_timeframe(data.get("timeframe") or data.get("interval"))
+                STATE["interval"] = tf_new
+                STATE["timeframe"] = tf_new
             if "scan_interval_sec" in data:
                 STATE["scan_interval_sec"] = max(5, min(120, int(data["scan_interval_sec"] or 8)))
             if "custom_leverage" in data:
@@ -1178,6 +1240,10 @@ def api_auto_monitor_status():
                     STATE["custom_leverage"] = None
                 else:
                     STATE["custom_leverage"] = max(1, min(125, int(float(val))))
+            if data.get("reset_monthly"):
+                STATE["monthly_reset_ts_ms"] = int(time.time() * 1000)
+                STATE["balance_info"]["monthly_pnl_usdt"] = 0.0
+                STATE["balance_info"]["monthly_pnl_pct"] = 0.0
 
     sync_bingx_account_and_positions()
     with STATE_LOCK:
@@ -1185,6 +1251,7 @@ def api_auto_monitor_status():
         avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
         start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
         lev_prof = compute_dynamic_leverage(start_margin, 125)
+        cur_tf = resolve_active_timeframe()
         payload = {
             "status": "ok",
             "enabled": STATE["monitor_enabled"],
@@ -1192,11 +1259,13 @@ def api_auto_monitor_status():
             "anti_fomo_enabled": STATE["anti_fomo_enabled"],
             "min_start_margin_usdt": MIN_START_MARGIN_USDT,
             "start_margin_usdt": start_margin,
-            "interval": STATE["interval"],
+            "interval": cur_tf,
+            "timeframe": cur_tf,
             "scan_interval_sec": STATE["scan_interval_sec"],
             "custom_leverage": STATE["custom_leverage"],
+            "monthly_reset_ts_ms": STATE["monthly_reset_ts_ms"],
             "last_run": STATE["last_run"],
-            "profile": {"profile_name": f"REAL ${start_margin:.2f} • {lev_prof}x"},
+            "profile": {"profile_name": f"REAL ${start_margin:.2f} • {lev_prof}x ({cur_tf})"},
             "balance_info": dict(STATE["balance_info"]),
             "signals": dict(STATE["signals"]),
             "open_positions": dict(STATE["open_positions"]),
