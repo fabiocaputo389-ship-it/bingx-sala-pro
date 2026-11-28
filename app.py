@@ -170,7 +170,7 @@ def current_session_info():
 
 def fetch_bingx_markets(force: bool = False):
     now = time.time()
-    if not force and MARKETS_CACHE["data"] and (now - MARKETS_CACHE["ts"]) < 15:
+    if not force and MARKETS_CACHE["data"] and (now - MARKETS_CACHE["ts"]) < 10:
         return MARKETS_CACHE["data"]
 
     contracts_res = bingx_request("GET", "/openApi/swap/v2/quote/contracts", signed=False)
@@ -323,7 +323,7 @@ def compute_ema(values, period: int):
 
 def compute_rsi(closes, period: int = 14):
     if len(closes) <= period:
-        return 0.0
+        return 50.0
     gains = []
     losses = []
     for i in range(1, len(closes)):
@@ -333,7 +333,7 @@ def compute_rsi(closes, period: int = 14):
     avg_gain = sum(gains[-period:]) / period
     avg_loss = sum(losses[-period:]) / period
     if avg_loss == 0.0:
-        return 100.0 if avg_gain > 0.0 else 0.0
+        return 85.0 if avg_gain > 0.0 else 50.0
     rs = avg_gain / avg_loss
     return 100.0 - (100.0 / (1.0 + rs))
 
@@ -413,14 +413,20 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     price_prec = int(spec["pricePrecision"])
     sess = (mkt_obj["session"] if mkt_obj else None) or current_session_info()
 
-    closes = [c["close"] for c in candles]
-    vols = [c["volume"] for c in candles]
+    # Sincronizza l'ultima candela con il prezzo ticker live
+    working_candles = [dict(c) for c in candles]
+    working_candles[-1]["close"] = price
+    working_candles[-1]["high"] = max(float(working_candles[-1]["high"]), price)
+    working_candles[-1]["low"] = min(float(working_candles[-1]["low"]), price)
+
+    closes = [c["close"] for c in working_candles]
+    vols = [c["volume"] for c in working_candles]
 
     ema9 = compute_ema(closes, 9)
     ema21 = compute_ema(closes, 21)
     ema200 = compute_ema(closes, min(len(closes), 50))
     rsi = compute_rsi(closes, 14)
-    atr = compute_atr(candles, 14)
+    atr = compute_atr(working_candles, 14)
 
     avg_vol = (sum(vols[-20:]) / max(1, len(vols[-20:]))) if vols else 0.0
     curr_vol = vols[-1] if vols else 0.0
@@ -428,39 +434,73 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     curr_vol_ratio = round(curr_vol / avg_vol, 2) if avg_vol > 0 else 0.0
     prev_vol_ratio = round(prev_vol / avg_vol, 2) if avg_vol > 0 else 0.0
 
-    last_c = candles[-1]
-    bullish_candle = last_c["close"] >= last_c["open"]
+    last_c = working_candles[-1]
+    prev_c = working_candles[-2] if len(working_candles) >= 2 else last_c
+    swing_3 = closes[-1] - closes[-4] if len(closes) >= 4 else (last_c["close"] - last_c["open"])
 
-    bull_score = 0
-    bear_score = 0
-    if ema9 >= ema21:
-        bull_score += 2
-    else:
-        bear_score += 2
-    if bullish_candle:
-        bull_score += 2
-    else:
-        bear_score += 2
-    if rsi > 0:
-        if rsi < 42:
-            bull_score += 1
-        elif rsi > 58:
-            bear_score += 1
-    if mkt_obj and float(mkt_obj.get("priceChangePercent", 0.0)) >= 0:
-        bull_score += 1
-    else:
-        bear_score += 1
+    # Calibrazione direzionale pura su struttura, trend EMA e candele reali (senza forzare da var 24h)
+    bull_pts = 0.0
+    bear_pts = 0.0
 
-    is_short = bear_score > bull_score
+    # 1. Struttura EMA veloce vs lenta (peso 3.0)
+    if ema9 > ema21 * 1.0002:
+        bull_pts += 3.0
+    elif ema9 < ema21 * 0.9998:
+        bear_pts += 3.0
+
+    # 2. Posizione prezzo rispetto a EMA21 e EMA200 (peso 2.5)
+    if price > ema21:
+        bull_pts += 1.5
+    elif price < ema21:
+        bear_pts += 1.5
+
+    if price > ema200:
+        bull_pts += 1.0
+    elif price < ema200:
+        bear_pts += 1.0
+
+    # 3. Candela corrente e candela precedente (peso 3.5)
+    if last_c["close"] > last_c["open"]:
+        bull_pts += 2.0
+    elif last_c["close"] < last_c["open"]:
+        bear_pts += 2.0
+
+    if prev_c["close"] > prev_c["open"]:
+        bull_pts += 1.0
+    elif prev_c["close"] < prev_c["open"]:
+        bear_pts += 1.0
+
+    if swing_3 > 0:
+        bull_pts += 0.5
+    elif swing_3 < 0:
+        bear_pts += 0.5
+
+    # 4. RSI reale di breve periodo (peso 1.0)
+    if rsi >= 54:
+        bull_pts += 1.0
+    elif rsi <= 46:
+        bear_pts += 1.0
+
+    net_diff = bull_pts - bear_pts
+    is_short = net_diff < 0
     direction = "SHORT" if is_short else "LONG"
-    signal_code = "STRONG_SHORT" if is_short else "STRONG_LONG"
-    certain_signal = f"CERTAIN_{direction}"
 
-    confidence = min(95, max(50, 55 + abs(bull_score - bear_score) * 7 + (5 if curr_vol_ratio >= 1.0 else 0)))
+    # Coerenza stretta: il segnale è "CERTO" solo se allineato con EMA9/EMA21 e ultima candela
+    ema_aligned_short = (ema9 <= ema21) and (price <= ema21 * 1.001) and (last_c["close"] <= last_c["open"] or swing_3 < 0)
+    ema_aligned_long = (ema9 >= ema21) and (price >= ema21 * 0.999) and (last_c["close"] >= last_c["open"] or swing_3 > 0)
+    is_coherent = (is_short and ema_aligned_short and abs(net_diff) >= 2.5) or (
+        (not is_short) and ema_aligned_long and abs(net_diff) >= 2.5
+    )
+
+    signal_code = f"STRONG_{direction}" if is_coherent else f"WATCH_{direction}"
+    certain_signal = f"CERTAIN_{direction}" if is_coherent else ""
+
+    strength_ratio = min(1.0, abs(net_diff) / 8.0)
+    confidence = int(round(min(96, max(48, 52 + strength_ratio * 34 + (6 if is_coherent else -6) + (4 if curr_vol_ratio >= 1.0 else 0)))))
     power_charge_pct = min(100, max(0, int(round(min(100.0, curr_vol_ratio * 50.0)))))
-    flow_certainty_pct = min(100, max(0, int(round(confidence * 0.7 + power_charge_pct * 0.3))))
+    flow_certainty_pct = min(100, max(0, int(round(confidence * 0.72 + power_charge_pct * 0.28))))
 
-    step = atr if atr > 0 else abs(last_c["high"] - last_c["low"])
+    step = atr if atr > 0 else max(price * 0.0015, abs(last_c["high"] - last_c["low"]))
     decimals = max(2, min(8, price_prec))
 
     if not is_short:
@@ -487,6 +527,12 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
 
     adx_est = round(min(100.0, max(0.0, (abs(ema9 - ema21) / price) * 10000.0)), 1) if price > 0 else 0.0
     z_est = round((price - ema21) / step, 2) if step > 0 else 0.0
+
+    badge_txt = (
+        f"⚡ {direction} CONFERMATO"
+        if is_coherent
+        else f"⚖️ {direction} IN VALUTAZIONE"
+    )
 
     return {
         "symbol": sym,
@@ -518,9 +564,9 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
         },
         "early_setup": {
             "direction": direction,
-            "setup_type": "Real Kline EMA + Volume",
+            "setup_type": "Calibrated EMA + Candle Structure",
             "limit_price": round(price, decimals),
-            "trigger_sound": confidence >= 72,
+            "trigger_sound": bool(is_coherent and confidence >= 72),
             "candle_id": int(time.time()) // 60,
         },
         "candle_timing": {
@@ -533,11 +579,11 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
             "prev_vol_ratio": prev_vol_ratio,
             "curr_vol_ratio": curr_vol_ratio,
             "is_power_charging": power_charge_pct >= 70,
-            "banner_label": f"⚡ Carica {power_charge_pct}% • Vol {curr_vol_ratio}x",
+            "banner_label": f"⚡ Carica {power_charge_pct}% • Vol {curr_vol_ratio}x • {direction}",
         },
         "entry_window": {
             "exceeded": False,
-            "status_badge": "🟢 Finestra Valida",
+            "status_badge": "🟢 Finestra Valida" if is_coherent else "🟡 Attesa Allineamento",
         },
         "sn_rejection": {
             "rejected": False,
@@ -549,11 +595,11 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
             "reason": "Escursione 24h elevata" if fomo_blocked else "Nessun eccesso FOMO",
         },
         "manual_sign": {
-            "status": "ACTIVE",
-            "badge": f"⚡ {direction} CONFERMATO",
-            "reason": f"Dati reali candele {interval} su {bx_name} • Margine ${margin_capital:.2f} • Qty {qty}",
-            "show_get_ready": power_charge_pct >= 70,
-            "show_enter_now": confidence >= 75 and not fomo_blocked,
+            "status": "ACTIVE" if is_coherent else "PENDING_ALIGNMENT",
+            "badge": badge_txt,
+            "reason": f"{direction} su {bx_name} ({interval}) • EMA9 {'<' if ema9 < ema21 else '>'} EMA21 • RSI {rsi:.1f}",
+            "show_get_ready": bool(power_charge_pct >= 70),
+            "show_enter_now": bool(is_coherent and confidence >= 74 and not fomo_blocked),
         },
         "indicators": {
             "rsi": round(rsi, 1),
@@ -810,7 +856,11 @@ def monitor_worker():
 
                     start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
                     if len(open_pos) < 3:
-                        candidates = sorted(new_sigs.values(), key=lambda x: x["confidence"], reverse=True)
+                        certain_candidates = [
+                            s for s in new_sigs.values()
+                            if s.get("certain_signal") and s.get("confidence", 0) >= 68
+                        ]
+                        candidates = sorted(certain_candidates, key=lambda x: x["confidence"], reverse=True)
                         for cand in candidates:
                             c_sym = cand["symbol"]
                             if c_sym in open_pos:
@@ -933,7 +983,7 @@ def api_analyze():
             "time": now_rome_str(),
             "symbol": res["symbol"],
             "title": res["manual_sign"]["badge"],
-            "order_type": res["certain_signal"],
+            "order_type": res["certain_signal"] or res["signal"],
             "price": res["price"],
             "sl": res["levels"]["sl"],
             "tp1": res["levels"]["tp1"],
@@ -962,7 +1012,7 @@ def api_scan_top():
         an = analyze_symbol(sym, interval=interval)
         if not an:
             continue
-        if only_ce and not (an.get("certain_signal") or an.get("early_setup", {}).get("direction")):
+        if only_ce and not (an.get("certain_signal") or an.get("early_setup", {}).get("trigger_sound")):
             continue
         found.append(an)
 
