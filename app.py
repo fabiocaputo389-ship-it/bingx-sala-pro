@@ -37,6 +37,7 @@ DEFAULT_STATE = {
     "timeframe": "1m",
     "scan_interval_sec": 8,
     "custom_leverage": None,
+    "daily_reset_ts_ms": int(time.time() * 1000),
     "monthly_reset_ts_ms": int(time.time() * 1000),
     "last_run": "--:--:--",
     "balance_info": {
@@ -712,8 +713,10 @@ def sync_bingx_account_and_positions():
     month_start_ms = get_month_start_rome_ms()
 
     with STATE_LOCK:
-        reset_ms = int(STATE.get("monthly_reset_ts_ms") or 0)
-    effective_month_start_ms = max(month_start_ms, reset_ms)
+        reset_month_ms = int(STATE.get("monthly_reset_ts_ms") or 0)
+        reset_day_ms = int(STATE.get("daily_reset_ts_ms") or 0)
+    effective_month_start_ms = max(month_start_ms, reset_month_ms)
+    effective_day_start_ms = max(day_start_ms, reset_day_ms)
 
     daily_usdt = 0.0
     monthly_usdt = 0.0
@@ -726,7 +729,7 @@ def sync_bingx_account_and_positions():
                     ts_ms = int(row.get("time") or 0)
                     if ts_ms >= effective_month_start_ms:
                         monthly_usdt += inc_val
-                    if ts_ms >= day_start_ms:
+                    if ts_ms >= effective_day_start_ms:
                         daily_usdt += inc_val
             except Exception:
                 continue
@@ -1261,6 +1264,10 @@ def api_auto_monitor_status():
                     STATE["custom_leverage"] = None
                 else:
                     STATE["custom_leverage"] = max(1, min(125, int(float(val))))
+            if data.get("reset_daily"):
+                STATE["daily_reset_ts_ms"] = int(time.time() * 1000)
+                STATE["balance_info"]["daily_pnl_usdt"] = 0.0
+                STATE["balance_info"]["daily_pnl_pct"] = 0.0
             if data.get("reset_monthly"):
                 STATE["monthly_reset_ts_ms"] = int(time.time() * 1000)
                 STATE["balance_info"]["monthly_pnl_usdt"] = 0.0
@@ -1284,6 +1291,7 @@ def api_auto_monitor_status():
             "timeframe": cur_tf,
             "scan_interval_sec": STATE["scan_interval_sec"],
             "custom_leverage": STATE["custom_leverage"],
+            "daily_reset_ts_ms": STATE["daily_reset_ts_ms"],
             "monthly_reset_ts_ms": STATE["monthly_reset_ts_ms"],
             "last_run": STATE["last_run"],
             "profile": {"profile_name": f"REAL ${start_margin:.2f} • {lev_prof}x ({cur_tf})"},
