@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import json
+import math
 import os
 import threading
 import time
@@ -14,7 +15,7 @@ app = Flask(__name__)
 
 BINGX_BASE_URL = "https://open-api.bingx.com"
 KEYS_FILE = "bingx_keys.json"
-STATE_FILE = "bingx_state.json"
+MIN_START_MARGIN_USDT = 2.0
 
 STATE_LOCK = threading.RLock()
 
@@ -51,11 +52,10 @@ DEFAULT_STATE = {
 }
 
 STATE = json.loads(json.dumps(DEFAULT_STATE))
-MARKETS_CACHE = {"ts": 0.0, "data": []}
+MARKETS_CACHE = {"ts": 0.0, "data": [], "specs": {}}
 
 
 def now_rome_str() -> str:
-    # CET/CEST approximate offset or local system clock
     return datetime.now().strftime("%H:%M:%S")
 
 
@@ -175,15 +175,34 @@ def fetch_bingx_markets(force: bool = False):
     contracts_res = bingx_request("GET", "/openApi/swap/v2/quote/contracts", signed=False)
     ticker_res = bingx_request("GET", "/openApi/swap/v2/quote/ticker", signed=False)
 
-    max_lev_map = {}
+    specs_map = {}
     if isinstance(contracts_res, dict) and contracts_res.get("code") == 0:
         for item in contracts_res.get("data") or []:
             sym = str(item.get("symbol") or "").upper()
             lev = item.get("maxLongLeverage") or item.get("maxLeverage") or 50
             try:
-                max_lev_map[sym] = int(float(lev))
+                max_lev = int(float(lev))
             except Exception:
-                max_lev_map[sym] = 50
+                max_lev = 50
+            try:
+                qty_prec = int(float(item.get("quantityPrecision") if item.get("quantityPrecision") is not None else 3))
+            except Exception:
+                qty_prec = 3
+            try:
+                price_prec = int(float(item.get("pricePrecision") if item.get("pricePrecision") is not None else 4))
+            except Exception:
+                price_prec = 4
+            try:
+                min_qty = float(item.get("minQty") or item.get("tradeMinQuantity") or 0.0)
+            except Exception:
+                min_qty = 0.0
+
+            specs_map[sym] = {
+                "maxLeverage": max(1, max_lev),
+                "quantityPrecision": max(0, min(8, qty_prec)),
+                "pricePrecision": max(0, min(8, price_prec)),
+                "minQty": max(0.0, min_qty),
+            }
 
     ticker_list = []
     if isinstance(ticker_res, dict) and ticker_res.get("code") == 0:
@@ -216,6 +235,7 @@ def fetch_bingx_markets(force: bool = False):
         except Exception:
             vol_24h = 0.0
 
+        spec = specs_map.get(sym, {"maxLeverage": 50, "quantityPrecision": 3, "pricePrecision": 4, "minQty": 0.0})
         cat, bx_name = classify_market(sym)
         markets.append({
             "symbol": sym,
@@ -225,14 +245,37 @@ def fetch_bingx_markets(force: bool = False):
             "lastPrice": last_price,
             "priceChangePercent": chg_pct,
             "volume24h": vol_24h,
-            "maxLeverage": max_lev_map.get(sym, 50),
+            "maxLeverage": spec["maxLeverage"],
+            "quantityPrecision": spec["quantityPrecision"],
+            "pricePrecision": spec["pricePrecision"],
+            "minQty": spec["minQty"],
         })
 
     markets.sort(key=lambda x: x["volume24h"], reverse=True)
     if markets:
         MARKETS_CACHE["ts"] = now
         MARKETS_CACHE["data"] = markets
+        MARKETS_CACHE["specs"] = specs_map
     return markets
+
+
+def get_contract_spec(symbol: str) -> dict:
+    sym = symbol.upper().strip()
+    if not sym.endswith("-USDT") and "-" not in sym:
+        sym = f"{sym}-USDT"
+    if not MARKETS_CACHE["specs"]:
+        fetch_bingx_markets(force=False)
+    return MARKETS_CACHE["specs"].get(
+        sym,
+        {"maxLeverage": 50, "quantityPrecision": 3, "pricePrecision": 4, "minQty": 0.0},
+    )
+
+
+def round_step_down(value: float, decimals: int) -> float:
+    if value <= 0:
+        return 0.0
+    factor = 10 ** max(0, int(decimals))
+    return math.floor(value * factor) / factor
 
 
 def fetch_klines(symbol: str, interval: str = "1m", limit: int = 80):
@@ -263,9 +306,6 @@ def fetch_klines(symbol: str, interval: str = "1m", limit: int = 80):
             candles.append({"open": o, "high": h, "low": l, "close": c, "volume": v})
         except Exception:
             continue
-    candles.sort(key=lambda x: 0)  # preserve chronological order from API
-    if len(candles) >= 2 and candles[0]["open"] == candles[-1]["open"] and candles[0]["close"] == candles[-1]["close"]:
-        pass
     return candles
 
 
@@ -309,30 +349,44 @@ def compute_atr(candles, period: int = 14):
     return sum(trs[-period:]) / min(period, len(trs))
 
 
-def compute_dynamic_leverage(balance_usdt: float, max_lev: int = 50) -> int:
-    if balance_usdt <= 2.0:
+def compute_dynamic_leverage(capital_usdt: float, max_lev: int = 50) -> int:
+    if capital_usdt <= 2.0:
         target = 20
-    elif balance_usdt <= 15.0:
+    elif capital_usdt <= 15.0:
         target = 15
-    elif balance_usdt <= 50.0:
+    elif capital_usdt <= 50.0:
         target = 10
     else:
         target = 5
     return max(1, min(int(max_lev or 50), target))
 
 
-def compute_order_qty(balance_usdt: float, price: float, leverage: int) -> float:
+def compute_real_margin_usdt(balance_usdt: float, available_usdt: float) -> float:
+    real_funds = available_usdt if available_usdt > 0 else balance_usdt
+    # Parte sempre da almeno $2.00 anche se il saldo rilevato è <= $2.00
+    if real_funds <= 2.5:
+        return MIN_START_MARGIN_USDT
+    return round(min(real_funds * 0.35, max(MIN_START_MARGIN_USDT, real_funds * 0.25)), 4)
+
+
+def compute_order_qty(balance_usdt: float, available_usdt: float, price: float, leverage: int, spec: dict = None) -> float:
     if price <= 0:
-        return 0.01
-    effective_bal = max(1.0, float(balance_usdt or 0.0))
-    margin_to_use = min(effective_bal * 0.20, max(0.5, effective_bal * 0.5))
-    notional = margin_to_use * max(1, leverage)
+        return 0.0
+    margin_usdt = compute_real_margin_usdt(balance_usdt, available_usdt)
+    notional = margin_usdt * max(1, int(leverage))
     raw_qty = notional / price
-    if raw_qty >= 10:
-        return round(raw_qty, 1)
-    if raw_qty >= 1:
-        return round(raw_qty, 2)
-    return max(0.01, round(raw_qty, 4))
+
+    sp = spec or {}
+    qty_prec = int(sp.get("quantityPrecision", 3))
+    min_qty = float(sp.get("minQty") or 0.0)
+
+    qty = round_step_down(raw_qty, qty_prec)
+    if min_qty > 0 and qty < min_qty:
+        qty = round_step_down(min_qty, qty_prec)
+    if qty <= 0:
+        step = 1.0 / (10 ** max(0, qty_prec))
+        qty = step if step > 0 else 0.001
+    return qty
 
 
 def analyze_symbol(symbol: str, interval: str = "1m"):
@@ -348,8 +402,10 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     if price <= 0:
         return None
 
+    spec = get_contract_spec(sym)
     cat, bx_name = classify_market(sym)
-    max_lev = int(mkt_obj["maxLeverage"]) if mkt_obj else 50
+    max_lev = int(spec["maxLeverage"])
+    price_prec = int(spec["pricePrecision"])
     sess = (mkt_obj["session"] if mkt_obj else None) or current_session_info()
 
     closes = [c["close"] for c in candles] if candles else [price]
@@ -370,7 +426,6 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     last_c = candles[-1] if candles else {"open": price, "high": price * 1.001, "low": price * 0.999, "close": price}
     bullish_candle = last_c["close"] >= last_c["open"]
 
-    # Determine direction
     bull_score = 0
     bear_score = 0
     if ema9 >= ema21:
@@ -400,7 +455,7 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     flow_certainty_pct = min(96, max(52, int(confidence + (curr_vol_ratio - 1.0) * 8)))
 
     step = max(atr, price * 0.0018)
-    decimals = 6 if price < 0.05 else (5 if price < 1 else (4 if price < 10 else (2 if price < 500 else 1)))
+    decimals = max(2, min(8, price_prec))
 
     if not is_short:
         sl_p = round(price - step * 1.15, decimals)
@@ -415,11 +470,13 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
 
     with STATE_LOCK:
         bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
+        avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
 
-    lev = compute_dynamic_leverage(bal_usdt, max_lev)
-    qty = compute_order_qty(bal_usdt, price, lev)
+    margin_capital = compute_real_margin_usdt(bal_usdt, avail_usdt)
+    lev_basis = margin_capital if margin_capital > 0 else MIN_START_MARGIN_USDT
+    lev = compute_dynamic_leverage(lev_basis, max_lev)
+    qty = compute_order_qty(bal_usdt, avail_usdt, price, lev, spec=spec)
 
-    # Anti-FOMO check when price moved sharply in same direction
     chg_24h = float(mkt_obj.get("priceChangePercent", 0.0)) if mkt_obj else 0.0
     fomo_blocked = (not is_short and chg_24h > 18.0) or (is_short and chg_24h < -18.0)
 
@@ -450,6 +507,7 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
         "recommended_params": {
             "leverage": lev,
             "qty": qty,
+            "margin_usdt": margin_capital,
             "expectancy_r": "+0.45",
         },
         "early_setup": {
@@ -487,7 +545,7 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
         "manual_sign": {
             "status": "ACTIVE",
             "badge": f"⚡ {direction} CONFERMATO",
-            "reason": f"Allineamento EMA9/21 e flusso candela {interval} su {bx_name}",
+            "reason": f"Allineamento EMA9/21 e flusso candela {interval} su {bx_name} (Margine ${margin_capital:.2f})",
             "show_get_ready": power_charge_pct >= 68,
             "show_enter_now": confidence >= 75 and not fomo_blocked,
         },
@@ -553,7 +611,7 @@ def sync_bingx_account_and_positions():
                 entry_p = float(p.get("avgPrice") or p.get("entryPrice") or 0.0)
                 mark_p = float(p.get("markPrice") or entry_p)
                 un_pnl = float(p.get("unrealizedProfit") or 0.0)
-                lev = int(float(p.get("leverage") or 10))
+                lev = int(float(p.get("leverage") or 20))
                 calc_unpnl += un_pnl
 
                 open_pos_map[sym] = {
@@ -595,7 +653,7 @@ def sync_bingx_account_and_positions():
                 continue
 
     equity = balance_usdt + unrealized_pnl
-    base_denom = max(1.0, balance_usdt if balance_usdt > 0 else equity)
+    base_denom = max(MIN_START_MARGIN_USDT, balance_usdt if balance_usdt > 0 else equity)
     daily_pct = (daily_usdt / base_denom) * 100.0
     monthly_pct = (monthly_usdt / base_denom) * 100.0
 
@@ -614,35 +672,47 @@ def sync_bingx_account_and_positions():
         }
 
 
-def place_bingx_order(symbol: str, side: str, quantity: float, sl: float = 0.0, tp: float = 0.0, leverage: int = 10):
+def place_bingx_order(symbol: str, side: str, quantity: float, sl: float = 0.0, tp: float = 0.0, leverage: int = 20):
     sym = symbol.upper().strip()
     if not sym.endswith("-USDT") and "-" not in sym:
         sym = f"{sym}-USDT"
+
+    spec = get_contract_spec(sym)
+    qty_prec = int(spec.get("quantityPrecision", 3))
+    price_prec = int(spec.get("pricePrecision", 4))
+    min_qty = float(spec.get("minQty") or 0.0)
+
+    clean_qty = round_step_down(float(quantity or 0.0), qty_prec)
+    if min_qty > 0 and clean_qty < min_qty:
+        clean_qty = round_step_down(min_qty, qty_prec)
+
+    if clean_qty <= 0:
+        return False, {"code": -3, "msg": f"Quantità reale non valida per {sym} con margine da ${MIN_START_MARGIN_USDT:.2f}"}
 
     side_u = str(side or "BUY").upper()
     is_sell = side_u in {"SELL", "SHORT"}
     bx_side = "SELL" if is_sell else "BUY"
     pos_side = "SHORT" if is_sell else "LONG"
 
-    if leverage and int(leverage) > 0:
-        bingx_request(
-            "POST",
-            "/openApi/swap/v2/trade/leverage",
-            params={"symbol": sym, "side": pos_side, "leverage": int(leverage)},
-            signed=True,
-        )
+    lev_to_set = max(1, min(int(spec.get("maxLeverage", 50)), int(leverage or 20)))
+    bingx_request(
+        "POST",
+        "/openApi/swap/v2/trade/leverage",
+        params={"symbol": sym, "side": pos_side, "leverage": lev_to_set},
+        signed=True,
+    )
 
     order_params = {
         "symbol": sym,
         "side": bx_side,
         "positionSide": pos_side,
         "type": "MARKET",
-        "quantity": float(quantity),
+        "quantity": clean_qty,
     }
     if sl and float(sl) > 0:
-        order_params["stopLoss"] = json.dumps({"type": "MARK_PRICE", "stopPrice": float(sl)})
+        order_params["stopLoss"] = json.dumps({"type": "MARK_PRICE", "stopPrice": round(float(sl), price_prec)})
     if tp and float(tp) > 0:
-        order_params["takeProfit"] = json.dumps({"type": "MARK_PRICE", "stopPrice": float(tp)})
+        order_params["takeProfit"] = json.dumps({"type": "MARK_PRICE", "stopPrice": round(float(tp), price_prec)})
 
     res = bingx_request("POST", "/openApi/swap/v2/trade/order", params=order_params, signed=True)
     ok = isinstance(res, dict) and res.get("code") == 0
@@ -653,6 +723,12 @@ def close_bingx_position(symbol: str, side: str, quantity: float):
     sym = symbol.upper().strip()
     if not sym.endswith("-USDT") and "-" not in sym:
         sym = f"{sym}-USDT"
+
+    spec = get_contract_spec(sym)
+    qty_prec = int(spec.get("quantityPrecision", 3))
+    clean_qty = round_step_down(float(quantity or 0.0), qty_prec)
+    if clean_qty <= 0:
+        return False, {"code": -3, "msg": "Quantità di chiusura non valida"}
 
     s_u = str(side or "").upper()
     if s_u in {"LONG", "BUY"}:
@@ -670,7 +746,7 @@ def close_bingx_position(symbol: str, side: str, quantity: float):
             "side": close_side,
             "positionSide": pos_side,
             "type": "MARKET",
-            "quantity": float(quantity),
+            "quantity": clean_qty,
         },
         signed=True,
     )
@@ -685,7 +761,6 @@ def monitor_worker():
                 enabled = bool(STATE["monitor_enabled"])
                 interval = STATE["interval"]
                 cat = STATE["active_category"]
-                scan_sec = max(5, min(120, int(STATE["scan_interval_sec"] or 8)))
                 auto_trade = bool(STATE["auto_trade_enabled"])
                 has_keys = bool(STATE["api_key"] and STATE["secret_key"])
 
@@ -709,8 +784,10 @@ def monitor_worker():
                     with STATE_LOCK:
                         open_pos = dict(STATE["open_positions"])
                         bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
+                        avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
 
-                    if len(open_pos) < 3 and bal_usdt >= 1.0:
+                    start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
+                    if len(open_pos) < 3:
                         candidates = sorted(new_sigs.values(), key=lambda x: x["confidence"], reverse=True)
                         for cand in candidates:
                             c_sym = cand["symbol"]
@@ -719,8 +796,8 @@ def monitor_worker():
                             if cand.get("anti_fomo", {}).get("blocked"):
                                 continue
                             side_to_exec = "SELL" if "SHORT" in str(cand.get("certain_signal", "")).upper() else "BUY"
-                            qty = float(cand["recommended_params"]["qty"])
-                            lev = int(cand["recommended_params"]["leverage"])
+                            qty = float(cand["recommended_params"]["qty"] or 0.0)
+                            lev = int(cand["recommended_params"]["leverage"] or 20)
                             lv = cand["levels"]
                             if qty > 0:
                                 ok, api_resp = place_bingx_order(c_sym, side_to_exec, qty, lv["sl"], lv["tp2"], lev)
@@ -730,10 +807,12 @@ def monitor_worker():
                                         "symbol": c_sym,
                                         "side": side_to_exec,
                                         "qty": qty,
+                                        "margin_usdt": start_margin,
+                                        "leverage": lev,
                                         "sl": lv["sl"],
                                         "tp": lv["tp2"],
                                         "entry": lv["entry"],
-                                        "reason": "AUTO-MONITOR",
+                                        "reason": f"AUTO-REAL-${start_margin:.2f}",
                                         "response": api_resp,
                                     })
                                     STATE["trade_logs"] = STATE["trade_logs"][:80]
@@ -781,6 +860,35 @@ def api_markets():
     force = request.args.get("force") in {"1", "true", "True"}
     markets = fetch_bingx_markets(force=force)
     return jsonify({"status": "ok", "markets": markets})
+
+
+@app.route("/api/klines", methods=["GET"])
+def api_klines():
+    symbol = str(request.args.get("symbol") or "BTC-USDT").strip().upper()
+    if not symbol.endswith("-USDT") and "-" not in symbol:
+        symbol = f"{symbol}-USDT"
+    interval = str(request.args.get("interval") or "1m").strip()
+    limit = max(20, min(150, int(request.args.get("limit") or 70)))
+
+    candles = fetch_klines(symbol, interval=interval, limit=limit)
+    markets = fetch_bingx_markets(force=False)
+    mkt_obj = next((m for m in markets if m["symbol"] == symbol), None)
+    live_price = float(mkt_obj["lastPrice"]) if mkt_obj else (candles[-1]["close"] if candles else 0.0)
+
+    if candles and live_price > 0:
+        last_c = dict(candles[-1])
+        last_c["close"] = live_price
+        last_c["high"] = max(float(last_c["high"]), live_price)
+        last_c["low"] = min(float(last_c["low"]), live_price)
+        candles[-1] = last_c
+
+    return jsonify({
+        "status": "ok",
+        "symbol": symbol,
+        "interval": interval,
+        "lastPrice": live_price,
+        "candles": candles,
+    })
 
 
 @app.route("/api/analyze", methods=["POST"])
@@ -850,22 +958,52 @@ def api_execute_order():
     data = request.get_json(silent=True) or {}
     symbol = str(data.get("symbol") or "").strip().upper()
     side = str(data.get("side") or "BUY").strip().upper()
-    qty = float(data.get("quantity") or 0.0)
+    entry = float(data.get("entry") or 0.0)
     sl = float(data.get("sl") or 0.0)
     tp = float(data.get("tp") or 0.0)
-    leverage = int(data.get("leverage") or 10)
-    entry = float(data.get("entry") or 0.0)
+
+    sync_bingx_account_and_positions()
+    with STATE_LOCK:
+        has_keys = bool(STATE["api_key"] and STATE["secret_key"])
+        bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
+        avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
+
+    if not has_keys:
+        return jsonify({"status": "error", "success": False, "msg": "Configura prima le chiavi API reali BingX"}), 400
+
+    spec = get_contract_spec(symbol)
+    lev = int(data.get("leverage") or compute_dynamic_leverage(max(MIN_START_MARGIN_USDT, avail_usdt or bal_usdt), spec["maxLeverage"]))
+
+    req_qty = float(data.get("quantity") or 0.0)
+    if req_qty > 0:
+        qty = round_step_down(req_qty, spec["quantityPrecision"])
+        if spec["minQty"] > 0 and qty < spec["minQty"]:
+            qty = round_step_down(spec["minQty"], spec["quantityPrecision"])
+    else:
+        px = entry
+        if px <= 0:
+            mkt = next((m for m in fetch_bingx_markets(force=False) if m["symbol"] == symbol), None)
+            px = float(mkt["lastPrice"]) if mkt else 0.0
+        qty = compute_order_qty(bal_usdt, avail_usdt, px, lev, spec=spec)
 
     if not symbol or qty <= 0:
-        return jsonify({"status": "error", "msg": "Parametri ordine non validi"}), 400
+        return jsonify({
+            "status": "error",
+            "success": False,
+            "msg": f"Quantità non valida per {symbol} (partenza da ${MIN_START_MARGIN_USDT:.2f} USDT)"
+        }), 400
 
-    ok, api_resp = place_bingx_order(symbol, side, qty, sl=sl, tp=tp, leverage=leverage)
+    start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
+    ok, api_resp = place_bingx_order(symbol, side, qty, sl=sl, tp=tp, leverage=lev)
+
     with STATE_LOCK:
         STATE["trade_logs"].insert(0, {
             "time": now_rome_str(),
             "symbol": symbol,
             "side": side,
             "qty": qty,
+            "margin_usdt": start_margin,
+            "leverage": lev,
             "sl": sl,
             "tp": tp,
             "entry": entry,
@@ -875,11 +1013,16 @@ def api_execute_order():
 
     sync_bingx_account_and_positions()
     if ok:
-        return jsonify({"status": "ok", "success": True, "msg": f"Ordine {side} {symbol} eseguito su BingX", "data": api_resp})
+        return jsonify({
+            "status": "ok",
+            "success": True,
+            "msg": f"Ordine REALE {side} {symbol} eseguito su BingX (margine da ${start_margin:.2f}, leva {lev}x, qty {qty})",
+            "data": api_resp,
+        })
     return jsonify({
         "status": "error",
         "success": False,
-        "msg": api_resp.get("msg") if isinstance(api_resp, dict) else "Errore ordine BingX",
+        "msg": api_resp.get("msg") if isinstance(api_resp, dict) else "Errore ordine reale BingX",
         "data": api_resp,
     }), 400
 
@@ -916,11 +1059,11 @@ def api_close_position():
 
     sync_bingx_account_and_positions()
     if ok:
-        return jsonify({"status": "ok", "success": True, "msg": f"Posizione {symbol} chiusa ({reason})", "data": api_resp})
+        return jsonify({"status": "ok", "success": True, "msg": f"Posizione reale {symbol} chiusa ({reason})", "data": api_resp})
     return jsonify({
         "status": "error",
         "success": False,
-        "msg": api_resp.get("msg") if isinstance(api_resp, dict) else "Errore chiusura posizione",
+        "msg": api_resp.get("msg") if isinstance(api_resp, dict) else "Errore chiusura posizione reale",
         "data": api_resp,
     }), 400
 
@@ -954,16 +1097,20 @@ def api_auto_monitor_status():
     sync_bingx_account_and_positions()
     with STATE_LOCK:
         bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
-        lev_prof = compute_dynamic_leverage(bal_usdt, 50)
+        avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
+        start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
+        lev_prof = compute_dynamic_leverage(start_margin if start_margin > 0 else bal_usdt, 50)
         payload = {
             "status": "ok",
             "enabled": STATE["monitor_enabled"],
             "auto_trade_enabled": STATE["auto_trade_enabled"],
             "anti_fomo_enabled": STATE["anti_fomo_enabled"],
+            "min_start_margin_usdt": MIN_START_MARGIN_USDT,
+            "start_margin_usdt": start_margin,
             "interval": STATE["interval"],
             "scan_interval_sec": STATE["scan_interval_sec"],
             "last_run": STATE["last_run"],
-            "profile": {"profile_name": f"AUTO {lev_prof}x"},
+            "profile": {"profile_name": f"REAL ${max(MIN_START_MARGIN_USDT, start_margin):.2f} • {lev_prof}x"},
             "balance_info": dict(STATE["balance_info"]),
             "signals": dict(STATE["signals"]),
             "open_positions": dict(STATE["open_positions"]),
