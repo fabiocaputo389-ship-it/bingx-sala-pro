@@ -731,7 +731,7 @@
       <span>⚡ BingX HFT Signal Terminal</span>
       <span id="monitorPill" class="pill green">Monitor: ATTIVO</span>
       <span id="profilePill" class="pill blue">Profilo: REAL $2.00 • 20x</span>
-      <span id="smartScorePill" class="pill purple">Score Auto: --</span>
+      <span id="smartScorePill" class="pill purple">Score: 65/100</span>
     </div>
 
     <div class="controls-row">
@@ -792,8 +792,24 @@
         <span id="autoExecBadge" class="pill green">🤖 Auto-Trade BingX: REALE DA $2.00</span>
       </div>
       <div id="smartScoreDiagBar" class="smart-score-box">
-        <span id="smartScoreSummaryText">🧠 Score Smart: calibrazione direzionale e filtro Anti-FOMO attivi...</span>
-        <span id="fomoBlockStatsBadge" class="pill">FOMO Bloccati: 0</span>
+        <span id="smartScoreSummaryText">🧠 Score Medio: 65/100 • calibrazione direzionale e filtro Anti-FOMO attivi...</span>
+        <div class="controls-row" style="gap:8px;">
+          <label class="muted" style="display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;">
+            Soglia:
+            <input
+              id="customMinThresholdInput"
+              type="number"
+              min="1"
+              max="100"
+              step="1"
+              value="60"
+              title="Modifica la soglia minima di Score (1-100)"
+              style="width:54px; padding:2px 5px; font-size:11px; font-weight:700;"
+              onchange="setCustomMinThreshold(this.value)"
+            />
+          </label>
+          <span id="fomoBlockStatsBadge" class="pill">FOMO Bloccati: 0</span>
+        </div>
       </div>
       <div id="newCandleHistory" class="candle-history"></div>
     </div>
@@ -823,6 +839,22 @@
           <select id="chartTicketSymbolSelect" onchange="onChartTicketSymbolChange()">
             <option value="BTC-USDT">BTC-USDT</option>
           </select>
+
+          <div class="video-step-row">
+            <span class="muted">Importo $</span>
+            <div class="controls-row" style="gap:4px;">
+              <input
+                id="chartTicketMarginInput"
+                type="number"
+                step="0.5"
+                min="0.5"
+                value="2.00"
+                title="Importo in USDT desiderato per l'automatico e gli ordini su questo asset"
+                style="width:78px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right;"
+                onchange="onChartTicketMarginInput(this.value)"
+              />
+            </div>
+          </div>
 
           <div class="video-step-row">
             <span class="muted">Qty Reale</span>
@@ -974,10 +1006,10 @@
               <tr>
                 <th>Asset, Avviso & Candela</th>
                 <th>Direzione / Stato</th>
-                <th>Score Smart</th>
+                <th>Score</th>
                 <th>Prezzo / Limite</th>
                 <th>SL / TP1 / TP2 / TP3</th>
-                <th>Importo da Mettere</th>
+                <th>Importo USDT</th>
                 <th>Piano / Lev</th>
                 <th>Auto / Azione</th>
               </tr>
@@ -1084,6 +1116,10 @@
       chartLev: 20,
       userCustomLev: null,
       userCustomLotsBySymbol: {},
+      userCustomMarginBySymbol: {},
+      userCustomScoreBySymbol: {},
+      userCustomMinThreshold: null,
+      selectedAnalysisSymbol: "BTC-USDT",
       autoConfig: {
         lastExecutedKeys: {},
         lastMarketFollowTs: {}
@@ -1130,16 +1166,21 @@
       const levEl = document.getElementById("chartTicketLevVal");
       if (levEl) levEl.textContent = `${cleanLev}x`;
 
-      if (sym && !STATE.userCustomLotsBySymbol[sym]) {
-        const mkt = STATE.markets.find(m => m.symbol === sym);
-        const px = Number((STATE.signals[sym] && STATE.signals[sym].price) || (mkt && mkt.lastPrice) || 0);
-        if (px > 0) {
+      const customMargin = sym ? getSavedCustomMarginForSymbol(sym) : null;
+      const mkt = STATE.markets.find(m => m.symbol === sym);
+      const px = Number((STATE.signals[sym] && STATE.signals[sym].price) || (mkt && mkt.lastPrice) || 0);
+      if (sym && px > 0) {
+        if (customMargin && customMargin > 0) {
+          STATE.chartLots = computeQtyFromCustomMargin(customMargin, px, cleanLev, sym);
+          persistLotsSelection(STATE.chartLots, sym);
+        } else if (!STATE.userCustomLotsBySymbol[sym]) {
           STATE.chartLots = computeSuggestedQtyFromPrice(px, cleanLev, sym);
           const lotsEl = document.getElementById("chartTicketLotsVal");
           if (lotsEl) lotsEl.textContent = STATE.chartLots.toFixed(3);
         }
       }
 
+      syncChartMarginInput();
       renderSignalsTable();
       renderMarketsTable();
 
@@ -1177,8 +1218,92 @@
       }
       const lotsEl = document.getElementById("chartTicketLotsVal");
       if (lotsEl) lotsEl.textContent = cleanLots.toFixed(3);
+      syncChartMarginInput();
       renderSignalsTable();
       renderMarketsTable();
+    }
+
+    function getSavedCustomMarginForSymbol(symbol) {
+      if (!symbol) return null;
+      if (STATE.userCustomMarginBySymbol[symbol] !== undefined && Number(STATE.userCustomMarginBySymbol[symbol]) > 0) {
+        return Number(STATE.userCustomMarginBySymbol[symbol]);
+      }
+      try {
+        const bySym = JSON.parse(localStorage.getItem("bingx_margin_by_symbol") || "{}");
+        if (bySym[symbol] !== undefined && Number(bySym[symbol]) > 0) {
+          STATE.userCustomMarginBySymbol[symbol] = Number(bySym[symbol]);
+          return Number(bySym[symbol]);
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function computeQtyFromCustomMargin(marginUsdt, price, lev = 20, symbol = "") {
+      const mkt = STATE.markets.find(m => m.symbol === symbol);
+      const minQ = mkt && Number(mkt.minQty) > 0 ? Number(mkt.minQty) : 0.001;
+      const p = Number(price || 0);
+      const m = Math.max(0.5, Number(marginUsdt || 0));
+      const l = Math.max(1, Number(lev || 20));
+      if (!p || p <= 0) return Math.max(0.001, minQ);
+
+      const raw = (m * l) / p;
+      const prec = mkt && mkt.quantityPrecision !== undefined ? Number(mkt.quantityPrecision) : 3;
+      const factor = Math.pow(10, Math.max(0, prec));
+      let qty = Math.floor(raw * factor) / factor;
+      if (minQ > 0 && qty < minQ) {
+        qty = Math.floor(minQ * factor) / factor;
+      }
+      if (!qty || qty <= 0) {
+        qty = Math.max(0.001, Number(raw.toFixed(4)) || minQ);
+      }
+      return qty;
+    }
+
+    function onTableCustomMarginChange(symbol, rawValue, price = 0, lev = 20) {
+      if (!symbol) return;
+      const val = Number(rawValue);
+      if (Number.isNaN(val) || val <= 0) return;
+
+      const cleanMargin = Number(val.toFixed(2));
+      STATE.userCustomMarginBySymbol[symbol] = cleanMargin;
+      try {
+        const bySym = JSON.parse(localStorage.getItem("bingx_margin_by_symbol") || "{}");
+        bySym[symbol] = cleanMargin;
+        localStorage.setItem("bingx_margin_by_symbol", JSON.stringify(bySym));
+      } catch (_) {}
+
+      const mkt = STATE.markets.find(m => m.symbol === symbol);
+      const sig = (STATE.signals || {})[symbol] || {};
+      const px = Number(price || sig.price || (mkt && mkt.lastPrice) || 0);
+      const effLev = Number(lev || getSavedLeverageForSymbol(symbol) || STATE.userCustomLev || (sig.recommended_params && sig.recommended_params.leverage) || 20);
+      const newQty = computeQtyFromCustomMargin(cleanMargin, px, effLev, symbol);
+      persistLotsSelection(newQty, symbol);
+      syncChartMarginInput();
+    }
+
+    function syncChartMarginInput() {
+      const inp = document.getElementById("chartTicketMarginInput");
+      if (!inp || document.activeElement === inp) return;
+      const sym = getActiveChartSymbol();
+      const mkt = STATE.markets.find(m => m.symbol === sym);
+      const sig = (STATE.signals || {})[sym] || {};
+      const px = Number(sig.price || (mkt && mkt.lastPrice) || 0);
+      const amt = computeAssetAmountInfo(sym, px, STATE.chartLev, getSavedLotsForSymbol(sym));
+      inp.value = Number(amt.marginUsdt || MIN_START_MARGIN_USDT).toFixed(2);
+    }
+
+    function onChartTicketMarginInput(rawValue) {
+      const sym = getActiveChartSymbol();
+      const val = Number(rawValue);
+      if (!sym || Number.isNaN(val) || val <= 0) return;
+
+      const mkt = STATE.markets.find(m => m.symbol === sym);
+      const sig = (STATE.signals || {})[sym] || {};
+      const px = Number(sig.price || (mkt && mkt.lastPrice) || 0);
+      const lev = Number(STATE.userCustomLev || STATE.chartLev || (sig.recommended_params && sig.recommended_params.leverage) || 20);
+
+      onTableCustomMarginChange(sym, val, px, lev);
+      syncChartMarginInput();
     }
 
     function computeSuggestedQtyFromPrice(price, lev = STATE.chartLev, symbol = "") {
@@ -1216,20 +1341,31 @@
         || (sig.recommended_params && sig.recommended_params.leverage)
         || 20
       );
-      const savedLots = customQty !== null ? Number(customQty) : getSavedLotsForSymbol(symbol);
-      const qty = savedLots && savedLots > 0
-        ? savedLots
-        : Number((sig.recommended_params && sig.recommended_params.qty) || computeSuggestedQtyFromPrice(px, effLev, symbol) || 0.001);
 
-      const notionalUsdt = px > 0 ? (qty * px) : 0;
-      const marginUsdt = Number(
-        (sig.recommended_params && sig.recommended_params.margin_usdt)
-        || (notionalUsdt > 0 && effLev > 0 ? (notionalUsdt / effLev) : 0)
-        || STATE.startMarginUsdt
-        || MIN_START_MARGIN_USDT
-      );
-      const finalMargin = Math.max(MIN_START_MARGIN_USDT, Number(marginUsdt.toFixed(2)));
-      const finalNotional = Number((notionalUsdt > 0 ? notionalUsdt : finalMargin * effLev).toFixed(2));
+      const customMargin = getSavedCustomMarginForSymbol(symbol);
+      let qty;
+      let finalMargin;
+
+      if (customMargin && customMargin > 0) {
+        finalMargin = Number(customMargin.toFixed(2));
+        qty = computeQtyFromCustomMargin(finalMargin, px, effLev, symbol);
+      } else {
+        const savedLots = customQty !== null ? Number(customQty) : getSavedLotsForSymbol(symbol);
+        qty = savedLots && savedLots > 0
+          ? savedLots
+          : Number((sig.recommended_params && sig.recommended_params.qty) || computeSuggestedQtyFromPrice(px, effLev, symbol) || 0.001);
+
+        const notionalCalc = px > 0 ? (qty * px) : 0;
+        const marginCalc = Number(
+          (sig.recommended_params && sig.recommended_params.margin_usdt)
+          || (notionalCalc > 0 && effLev > 0 ? (notionalCalc / effLev) : 0)
+          || STATE.startMarginUsdt
+          || MIN_START_MARGIN_USDT
+        );
+        finalMargin = Math.max(MIN_START_MARGIN_USDT, Number(marginCalc.toFixed(2)));
+      }
+
+      const finalNotional = Number((px > 0 ? (qty * px) : (finalMargin * effLev)).toFixed(2));
 
       return {
         marginUsdt: finalMargin,
@@ -1237,6 +1373,77 @@
         qty,
         lev: effLev
       };
+    }
+
+    function getSavedCustomScoreForSymbol(symbol) {
+      if (!symbol) return null;
+      const mem = STATE.userCustomScoreBySymbol[symbol];
+      if (mem !== undefined && mem !== null && !Number.isNaN(Number(mem))) {
+        return Math.max(1, Math.min(100, Math.round(Number(mem))));
+      }
+      try {
+        const stored = JSON.parse(localStorage.getItem("bingx_custom_score_by_symbol") || "{}");
+        if (stored[symbol] !== undefined && stored[symbol] !== null && !Number.isNaN(Number(stored[symbol]))) {
+          const val = Math.max(1, Math.min(100, Math.round(Number(stored[symbol]))));
+          STATE.userCustomScoreBySymbol[symbol] = val;
+          return val;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function setCustomScoreForSymbol(symbol, rawScore) {
+      if (!symbol) return;
+      const num = Number(rawScore);
+      if (rawScore === "" || rawScore === null || rawScore === undefined || Number.isNaN(num)) {
+        clearCustomScoreForSymbol(symbol);
+        return;
+      }
+      const clamped = Math.max(1, Math.min(100, Math.round(num)));
+      STATE.userCustomScoreBySymbol[symbol] = clamped;
+      try {
+        const stored = JSON.parse(localStorage.getItem("bingx_custom_score_by_symbol") || "{}");
+        stored[symbol] = clamped;
+        localStorage.setItem("bingx_custom_score_by_symbol", JSON.stringify(stored));
+      } catch (_) {}
+
+      updateSmartScoreUI();
+      renderSignalsTable();
+      if (STATE.selectedAnalysisSymbol === symbol && STATE.signals[symbol]) {
+        renderSingleAnalysis(STATE.signals[symbol]);
+      }
+    }
+
+    function clearCustomScoreForSymbol(symbol) {
+      if (!symbol) return;
+      delete STATE.userCustomScoreBySymbol[symbol];
+      try {
+        const stored = JSON.parse(localStorage.getItem("bingx_custom_score_by_symbol") || "{}");
+        delete stored[symbol];
+        localStorage.setItem("bingx_custom_score_by_symbol", JSON.stringify(stored));
+      } catch (_) {}
+
+      updateSmartScoreUI();
+      renderSignalsTable();
+      if (STATE.selectedAnalysisSymbol === symbol && STATE.signals[symbol]) {
+        renderSingleAnalysis(STATE.signals[symbol]);
+      }
+    }
+
+    function setCustomMinThreshold(rawVal) {
+      const num = Number(rawVal);
+      if (Number.isNaN(num)) return;
+      const clamped = Math.max(1, Math.min(100, Math.round(num)));
+      STATE.userCustomMinThreshold = clamped;
+      try {
+        localStorage.setItem("bingx_custom_min_threshold", String(clamped));
+      } catch (_) {}
+
+      const inp = document.getElementById("customMinThresholdInput");
+      if (inp && document.activeElement !== inp) inp.value = String(clamped);
+
+      updateSmartScoreUI();
+      renderSignalsTable();
     }
 
     function formatProfitBadge(val) {
@@ -1455,6 +1662,7 @@
       const sym = (sel && sel.value) ? sel.value.trim().toUpperCase() : "BTC-USDT";
       const inp = document.getElementById("analyzeSymbolInput");
       if (inp) inp.value = sym;
+      STATE.selectedAnalysisSymbol = sym;
 
       STATE.hookAlertUntil = 0;
       STATE.hookAlertLabel = "";
@@ -1479,6 +1687,7 @@
       const lotsEl = document.getElementById("chartTicketLotsVal");
       if (lotsEl) lotsEl.textContent = STATE.chartLots.toFixed(3);
 
+      syncChartMarginInput();
       updateChartAutoButton();
       updateVideoFlowBanner();
       fetchCandlesForChart(sym, true);
@@ -1516,7 +1725,8 @@
       const useSl = document.getElementById("chartUseSlChk")?.checked ?? true;
       const useTp = document.getElementById("chartUseTpChk")?.checked ?? true;
       const lev = Number(STATE.userCustomLev || STATE.chartLev || (sig.recommended_params && sig.recommended_params.leverage) || 20);
-      const qty = Number(getSavedLotsForSymbol(sym) || STATE.chartLots || computeSuggestedQtyFromPrice(px, lev, sym) || 0.001);
+      const amtInfo = computeAssetAmountInfo(sym, px, lev, getSavedLotsForSymbol(sym));
+      const qty = Number(amtInfo.qty || STATE.chartLots || 0.001);
       await executeFromAnalysis(
         sym,
         side,
@@ -1942,8 +2152,8 @@
         const early = s.early_setup || {};
         const timing = s.candle_timing || {};
         const lev = Number((s.symbol === activeSym && STATE.userCustomLev) ? STATE.userCustomLev : (rp.leverage || STATE.chartLev || 20));
-        const customSymLots = getSavedLotsForSymbol(s.symbol);
-        const qty = Number(customSymLots || ((s.symbol === activeSym && STATE.userCustomLev) ? computeSuggestedQtyFromPrice(marketLivePrice, lev, s.symbol) : (rp.qty || 0.001)));
+        const amtInfo = computeAssetAmountInfo(s.symbol, marketLivePrice, lev, getSavedLotsForSymbol(s.symbol));
+        const qty = Number(amtInfo.qty || rp.qty || 0.001);
         if (!qty || qty <= 0) continue;
 
         STATE.inFlightExecutions[execKey] = true;
@@ -1967,7 +2177,7 @@
 
           if (s.symbol === getActiveChartSymbol()) {
             STATE.hookAlertSymbol = s.symbol;
-            STATE.hookAlertLabel = `ORDINE REALE BINGX [${sigTf}]: ${sInfo.side} ${s.symbol} (da $${MIN_START_MARGIN_USDT.toFixed(2)}, ${lev}x)`;
+            STATE.hookAlertLabel = `ORDINE REALE BINGX [${sigTf}]: ${sInfo.side} ${s.symbol} ($${amtInfo.marginUsdt.toFixed(2)}, ${lev}x)`;
             STATE.hookAlertUntil = Date.now() + 3500;
             updateVideoFlowBanner();
           }
@@ -2045,23 +2255,39 @@
       const smartEnabled = document.getElementById("smartScoreChk")?.checked ?? true;
       const antiFomoEnabled = document.getElementById("antiFomoChk")?.checked ?? true;
       const reg = getSmartRegime();
+      const sym = (sig && (sig.symbol || sig.bingx_name)) || "";
+      const customScore = getSavedCustomScoreForSymbol(sym);
 
-      const baseConf = Number(sig.confidence || 0);
-      const flow = sig.candle_flow || {};
+      let effThreshold = reg.minThreshold;
+      if (STATE.userCustomMinThreshold !== null && STATE.userCustomMinThreshold !== undefined) {
+        effThreshold = Math.max(1, Math.min(100, Math.round(Number(STATE.userCustomMinThreshold))));
+      } else {
+        try {
+          const savedThr = localStorage.getItem("bingx_custom_min_threshold");
+          if (savedThr !== null && !Number.isNaN(Number(savedThr))) {
+            effThreshold = Math.max(1, Math.min(100, Math.round(Number(savedThr))));
+            STATE.userCustomMinThreshold = effThreshold;
+          }
+        } catch (_) {}
+      }
+
+      const rawConf = Number(sig && sig.confidence);
+      const baseConf = (!Number.isNaN(rawConf) && rawConf > 0) ? rawConf : 65;
+      const flow = (sig && sig.candle_flow) || {};
       const flowCert = Number(flow.flow_certainty_pct || 0);
       const powerPct = Number(flow.power_charge_pct || 0);
-      const ew = sig.entry_window || {};
-      const sn = sig.sn_rejection || {};
-      const ms = sig.manual_sign || {};
-      const sess = sig.session || {};
-      const fomo = sig.anti_fomo || {};
+      const ew = (sig && sig.entry_window) || {};
+      const sn = (sig && sig.sn_rejection) || {};
+      const ms = (sig && sig.manual_sign) || {};
+      const sess = (sig && sig.session) || {};
+      const fomo = (sig && sig.anti_fomo) || {};
 
       let delta = 0;
       if (flowCert >= 65) delta += 5;
-      else if (flowCert < 45) delta -= 5;
+      else if (flowCert > 0 && flowCert < 45) delta -= 5;
 
       if (powerPct >= 70) delta += 4;
-      else if (powerPct < 35) delta -= 4;
+      else if (powerPct > 0 && powerPct < 35) delta -= 4;
 
       const hardBlock = Boolean(
         ew.exceeded
@@ -2076,7 +2302,7 @@
       if (!antiFomoEnabled) {
         fomoBlocked = false;
       } else if (smartEnabled && fomoBlocked && !hardBlock) {
-        const highQualitySetup = Boolean(sig.certain_signal) && baseConf >= 80 && flowCert >= 65 && powerPct >= 60 && reg.fomoStrictness <= 1.05;
+        const highQualitySetup = Boolean(sig && sig.certain_signal) && baseConf >= 80 && flowCert >= 65 && powerPct >= 60 && reg.fomoStrictness <= 1.05;
         if (highQualitySetup) {
           fomoBlocked = false;
           smartFomoOverride = true;
@@ -2088,13 +2314,17 @@
         delta -= 10;
       }
 
-      const smartScore = Math.max(0, Math.min(100, Math.round(baseConf + delta)));
-      const passesThreshold = !hardBlock && !fomoBlocked && smartScore >= reg.minThreshold;
+      const autoScore = Math.max(1, Math.min(100, Math.round(baseConf + delta)));
+      const isManualScore = customScore !== null;
+      const smartScore = isManualScore ? customScore : autoScore;
+      const passesThreshold = !hardBlock && !fomoBlocked && smartScore >= effThreshold;
 
       return {
         smartEnabled,
         smartScore,
-        minThreshold: reg.minThreshold,
+        autoScore,
+        isManualScore,
+        minThreshold: effThreshold,
         modeLabel: reg.modeLabel,
         hardBlock,
         fomoBlocked,
@@ -2109,23 +2339,36 @@
       const pill = document.getElementById("smartScorePill");
       const summaryEl = document.getElementById("smartScoreSummaryText");
       const fomoStatsEl = document.getElementById("fomoBlockStatsBadge");
+      const thrInput = document.getElementById("customMinThresholdInput");
+      if (!pill || !summaryEl || !fomoStatsEl) return;
 
-      const allSigs = Object.values(STATE.signals || {});
-      const rawFomoCount = allSigs.filter(s => s && s.anti_fomo && s.anti_fomo.blocked).length;
+      const allSigs = Object.values(STATE.signals || {}).filter(Boolean);
       const evals = allSigs.map(evaluateSmartSignal);
+      const effThr = evals.length ? evals[0].minThreshold : (STATE.userCustomMinThreshold ?? reg.minThreshold);
+
+      if (thrInput && document.activeElement !== thrInput) {
+        thrInput.value = String(effThr);
+      }
+
+      const scores = evals.map(e => e.smartScore);
+      const avgScore = scores.length
+        ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
+        : effThr;
+
+      const rawFomoCount = allSigs.filter(s => s.anti_fomo && s.anti_fomo.blocked).length;
       const activeFomoCount = evals.filter(e => e.fomoBlocked).length;
       const overriddenCount = evals.filter(e => e.smartFomoOverride).length;
       const validCount = evals.filter(e => e.passesThreshold).length;
 
       if (!smartEnabled) {
-        pill.textContent = "Score Auto: OFF";
+        pill.textContent = `Score: ${avgScore}/100 (OFF)`;
         pill.className = "pill";
-        summaryEl.textContent = "🧠 Score Auto Smart disattivato: viene usata solo la confidenza reale.";
+        summaryEl.textContent = `🧠 Score Medio: ${avgScore}/100 • Score Auto Smart disattivato (soglia ${effThr}/100).`;
       } else {
-        pill.textContent = `Score Auto: ${reg.minThreshold}/100 (${reg.modeLabel})`;
+        pill.textContent = `Score: ${avgScore}/100 • Soglia ${effThr}`;
         pill.className = reg.pillCls;
         summaryEl.textContent =
-          `🧠 Score Smart [${reg.modeLabel}]: partenza reale da $${MIN_START_MARGIN_USDT.toFixed(2)} • soglia ${reg.minThreshold}/100 (Giornaliero ${reg.dPct >= 0 ? "+" : ""}${reg.dPct.toFixed(1)}%, Mensile ${reg.mPct >= 0 ? "+" : ""}${reg.mPct.toFixed(1)}%) • Segnali validi: ${validCount}/${allSigs.length}` +
+          `🧠 Score Medio: ${avgScore}/100 [${reg.modeLabel}] • Soglia ${effThr}/100 • Segnali validi: ${validCount}/${allSigs.length}` +
           (overriddenCount > 0 ? ` • Sbloccati Smart: ${overriddenCount}` : "");
       }
 
@@ -2563,6 +2806,7 @@
         }
         document.getElementById("chartTicketLotsVal").textContent = STATE.chartLots.toFixed(3);
 
+        syncChartMarginInput();
         updateChartAutoButton();
         renderMarketsTable();
         renderExecutionChart();
@@ -2571,6 +2815,9 @@
     }
 
     function renderMarketsTable() {
+      if (document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement.closest("#marketsBody")) {
+        return;
+      }
       const cat = document.getElementById("categorySelect").value;
       const q = (document.getElementById("marketSearchInput").value || "").trim().toUpperCase();
       const tf = getActiveTimeframe();
@@ -2615,8 +2862,19 @@
             <td><strong>${m.lastPrice}</strong></td>
             <td class="${chgCls}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</td>
             <td style="font-size:11px;">
-              <div><strong>💵 $${amtInfo.marginUsdt.toFixed(2)}</strong></div>
-              <div class="muted">Qty ${amtInfo.qty} (~$${amtInfo.notionalUsdt.toFixed(2)})</div>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span class="pos">💵 $</span>
+                <input
+                  type="number"
+                  step="0.5"
+                  min="0.5"
+                  value="${amtInfo.marginUsdt.toFixed(2)}"
+                  title="Inserisci l'importo in USDT desiderato per ${m.bingxName}"
+                  style="width:74px; padding:3px 6px; font-size:11px; font-weight:700;"
+                  onchange="onTableCustomMarginChange('${m.symbol}', this.value, ${m.lastPrice}, ${amtInfo.lev})"
+                />
+              </div>
+              <div class="muted" style="margin-top:2px;">Qty ${amtInfo.qty} (~$${amtInfo.notionalUsdt.toFixed(2)})</div>
             </td>
             <td>${Number(m.volume24h || 0).toLocaleString("it-IT", { maximumFractionDigits: 0 })}</td>
             <td>${m.maxLeverage}x</td>
@@ -2634,6 +2892,9 @@
     }
 
     function renderSignalsTable() {
+      if (document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement.closest("#signalsBody")) {
+        return;
+      }
       const tf = getActiveTimeframe();
       const onlyCE = document.getElementById("onlyCertainEarlyChk").checked;
       const list = Object.values(STATE.signals || {}).filter(s => {
@@ -2667,9 +2928,9 @@
         const tBadge = getEntryTimingBadge(s.symbol, sigTf);
         const scorePillCls = ev.passesThreshold ? "pill green" : (ev.fomoBlocked || ev.hardBlock ? "pill red" : "pill amber");
         const isAuto = Boolean(STATE.autoSymbols[s.symbol]);
-        const qtyToUse = Number(getSavedLotsForSymbol(s.symbol) || rp.qty || 0.001);
         const levToUse = Number(getSavedLeverageForSymbol(s.symbol) || STATE.userCustomLev || rp.leverage || 20);
         const amtInfo = computeAssetAmountInfo(s.symbol, s.price, levToUse, getSavedLotsForSymbol(s.symbol));
+        const qtyToUse = Number(amtInfo.qty || rp.qty || 0.001);
 
         return `
           <tr>
@@ -2688,8 +2949,23 @@
               <div class="muted" style="font-size:11px;">${early.setup_type || ""}</div>
             </td>
             <td>
-              <div><span class="${scorePillCls}">${ev.smartScore}/100</span></div>
-              <div class="muted" style="font-size:10px;">Base ${s.confidence}% • Soglia ${ev.minThreshold}</div>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span class="${scorePillCls}"><strong>${ev.smartScore}/100</strong></span>
+                <input
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="${ev.smartScore}"
+                  title="Modifica score manuale (1-100) per ${s.bingx_name || s.symbol}"
+                  style="width:52px; padding:2px 4px; font-size:11px; font-weight:700;"
+                  onchange="setCustomScoreForSymbol('${s.symbol}', this.value)"
+                />
+                ${ev.isManualScore ? `<button style="padding:1px 5px; font-size:10px;" title="Ripristina score automatico (${ev.autoScore})" onclick="clearCustomScoreForSymbol('${s.symbol}')">↺</button>` : ""}
+              </div>
+              <div class="muted" style="font-size:10px; margin-top:2px;">
+                ${ev.isManualScore ? `Manuale • Auto ${ev.autoScore}` : `Base ${Number(s.confidence || ev.smartScore)}%`} • Soglia ${ev.minThreshold}
+              </div>
             </td>
             <td>
               <div>${s.price}</div>
@@ -2700,8 +2976,19 @@
               <div>TP1: ${lv.tp1 ?? "--"} • TP2: <span class="pos">${lv.tp2 ?? "--"}</span> • TP3: <span class="pos">${lv.tp3 ?? "--"}</span></div>
             </td>
             <td style="font-size:11px;">
-              <div><strong>💵 $${amtInfo.marginUsdt.toFixed(2)}</strong> <span class="muted">margine</span></div>
-              <div class="muted">Valore: ~$${amtInfo.notionalUsdt.toFixed(2)} • Qty ${amtInfo.qty}</div>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span class="pos">💵 $</span>
+                <input
+                  type="number"
+                  step="0.5"
+                  min="0.5"
+                  value="${amtInfo.marginUsdt.toFixed(2)}"
+                  title="Inserisci l'importo in USDT desiderato per ${s.bingx_name || s.symbol}"
+                  style="width:74px; padding:3px 6px; font-size:11px; font-weight:700;"
+                  onchange="onTableCustomMarginChange('${s.symbol}', this.value, ${s.price}, ${levToUse})"
+                />
+              </div>
+              <div class="muted" style="margin-top:2px;">Valore: ~$${amtInfo.notionalUsdt.toFixed(2)} • Qty ${qtyToUse}</div>
             </td>
             <td style="font-size:11px;">
               <div>$${amtInfo.marginUsdt.toFixed(2)} • Lev ${levToUse}x</div>
@@ -3046,6 +3333,8 @@
       const lotsBadge = document.getElementById("chartTicketLotsVal");
       if (lotsBadge) lotsBadge.textContent = STATE.chartLots.toFixed(3);
 
+      syncChartMarginInput();
+
       if (d.latest_new_candle_alert) {
         pushNewCandleWrittenAlert(d.latest_new_candle_alert);
       }
@@ -3112,6 +3401,7 @@
 
     function selectAndAnalyze(symbol) {
       document.getElementById("analyzeSymbolInput").value = symbol;
+      STATE.selectedAnalysisSymbol = symbol;
       const sel = document.getElementById("chartTicketSymbolSelect");
       if (sel && Array.from(sel.options).some(o => o.value === symbol)) {
         sel.value = symbol;
@@ -3135,6 +3425,7 @@
         if (lotsEl) lotsEl.textContent = STATE.chartLots.toFixed(3);
       }
 
+      syncChartMarginInput();
       updateChartAutoButton();
       updateVideoFlowBanner();
       fetchCandlesForChart(symbol, true);
@@ -3145,6 +3436,7 @@
 
     async function analyzeSingle() {
       const symbol = (document.getElementById("analyzeSymbolInput").value || "BTC-USDT").trim().toUpperCase();
+      STATE.selectedAnalysisSymbol = symbol;
       const interval = getActiveTimeframe();
       const r = await fetch("/api/analyze", {
         method: "POST",
@@ -3173,6 +3465,7 @@
       STATE.signals[d.data.symbol] = d.data;
       recordPricePoint(d.data.symbol, d.data.price);
       renderSingleAnalysis(d.data);
+      updateSmartScoreUI();
       updateVideoFlowBanner();
       renderExecutionChart();
       await followMarketTickExecution();
@@ -3201,9 +3494,20 @@
             <span class="${tBadge.cls}" style="margin-left:6px;" title="${tBadge.title}">${tBadge.text}</span>
             <span class="candle-badge live-candle-badge" data-tf="${tf}" style="display:inline-flex; margin-left:6px;">🕯️ ${tf}</span>
           </div>
-          <div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span class="pill ${sInfo.isShort ? "red" : "green"}">${ms.badge || a.signal}</span>
-            <span class="pill purple">Score Smart: ${ev.smartScore}/100 (Base ${a.confidence}%)</span>
+            <span class="pill purple">Score: <strong>${ev.smartScore}/100</strong> (${ev.isManualScore ? `Manuale • Auto ${ev.autoScore}` : `Base ${Number(a.confidence || ev.smartScore)}%`})</span>
+            <input
+              type="number"
+              min="1"
+              max="100"
+              step="1"
+              value="${ev.smartScore}"
+              title="Modifica score per ${a.symbol}"
+              style="width:54px; padding:2px 5px; font-size:11px; font-weight:700;"
+              onchange="setCustomScoreForSymbol('${a.symbol}', this.value)"
+            />
+            ${ev.isManualScore ? `<button style="padding:2px 6px; font-size:10px;" title="Ripristina score automatico (${ev.autoScore})" onclick="clearCustomScoreForSymbol('${a.symbol}')">↺</button>` : ""}
           </div>
         </div>
         <div class="muted" style="margin-bottom:8px;">${ms.reason || ""}</div>
@@ -3259,7 +3563,8 @@
       const early = a.early_setup || {};
       const timing = a.candle_timing || {};
       const lev = Number(getSavedLeverageForSymbol(a.symbol) || STATE.userCustomLev || rp.leverage || 20);
-      const qty = Number(getSavedLotsForSymbol(a.symbol) || computeSuggestedQtyFromPrice(a.price, lev, a.symbol) || rp.qty || 0.001);
+      const amtInfo = computeAssetAmountInfo(a.symbol, a.price, lev, getSavedLotsForSymbol(a.symbol));
+      const qty = Number(amtInfo.qty || rp.qty || 0.001);
       await executeFromAnalysis(
         a.symbol, side, qty, lv.sl, lv.tp2, lev,
         a.price, early.candle_id, timing.candle_index, lv.tp1, lv.tp3, "BINGX-MANUAL", sigTf
@@ -3326,7 +3631,17 @@
     setInterval(pollMonitor, 3500);
 
     (async function init() {
+      try {
+        const savedThr = localStorage.getItem("bingx_custom_min_threshold");
+        if (savedThr !== null && !Number.isNaN(Number(savedThr))) {
+          STATE.userCustomMinThreshold = Math.max(1, Math.min(100, Math.round(Number(savedThr))));
+          const thrEl = document.getElementById("customMinThresholdInput");
+          if (thrEl) thrEl.value = String(STATE.userCustomMinThreshold);
+        }
+      } catch (_) {}
+
       const initialSym = getActiveChartSymbol();
+      STATE.selectedAnalysisSymbol = initialSym;
       const savedInitLev = getSavedLeverageForSymbol(initialSym);
       if (savedInitLev) {
         STATE.chartLev = savedInitLev;
@@ -3340,6 +3655,8 @@
         const lotsEl = document.getElementById("chartTicketLotsVal");
         if (lotsEl) lotsEl.textContent = `${savedInitLots.toFixed(3)}`;
       }
+      syncChartMarginInput();
+      updateSmartScoreUI();
       await refreshAll(true);
       await fetchCandlesForChart(getActiveChartSymbol(), true);
       await pollLiveChartTick();
