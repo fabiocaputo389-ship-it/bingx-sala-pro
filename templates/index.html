@@ -898,6 +898,7 @@
         <div class="card-header">
           <div class="card-title">💼 Conto BingX Live & % Rendimento</div>
           <div class="controls-row">
+            <button style="padding:3px 8px; font-size:11px;" onclick="resetDailyStats()" title="Azzera il conteggio giornaliero e riparte da 0.00%">↺ Azzera Giorno</button>
             <button style="padding:3px 8px; font-size:11px;" onclick="resetMonthlyStats()" title="Azzera il conteggio mensile e riparte da 0.00%">↺ Azzera Mese</button>
             <span id="balSyncBadge" class="pill">Sync: --:--:--</span>
           </div>
@@ -1119,6 +1120,8 @@
       userCustomMarginBySymbol: {},
       userCustomScoreBySymbol: {},
       userCustomMinThreshold: null,
+      dailyResetTsMs: null,
+      monthlyResetTsMs: null,
       selectedAnalysisSymbol: "BTC-USDT",
       autoConfig: {
         lastExecutedKeys: {},
@@ -2713,6 +2716,27 @@
         }
       }
       STATE.lastAnnouncedCandleKey = candleKey;
+    }
+
+    async function resetDailyStats() {
+      const nowMs = Date.now();
+      STATE.dailyResetTsMs = nowMs;
+      if (STATE.balanceInfo) {
+        STATE.balanceInfo.daily_pnl_usdt = 0;
+        STATE.balanceInfo.daily_pnl_pct = 0;
+      }
+      const dPctEl = document.getElementById("kpiDailyPct");
+      const dUsdtEl = document.getElementById("kpiDailyUsdt");
+      if (dPctEl) {
+        dPctEl.textContent = "+0.00%";
+        dPctEl.className = "val pos";
+      }
+      if (dUsdtEl) {
+        dUsdtEl.textContent = "+0.00 USDT";
+      }
+      updateSmartScoreUI();
+
+      await syncMonitorSettings({ reset_daily: true });
     }
 
     async function resetMonthlyStats() {
