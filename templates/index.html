@@ -45,7 +45,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 11px 18px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
@@ -735,10 +735,12 @@
     </div>
 
     <div class="controls-row">
-      <select id="timeframeSelect" title="Timeframe">
+      <select id="timeframeSelect" title="Timeframe" onchange="onTimeframeChange(this.value)">
         <option value="1m" selected>1m</option>
+        <option value="3m">3m</option>
         <option value="5m">5m</option>
         <option value="15m">15m</option>
+        <option value="30m">30m</option>
         <option value="1h">1h</option>
         <option value="4h">4h</option>
       </select>
@@ -803,7 +805,7 @@
           <span class="pill green">🟢 BUY = Compra</span>
           <span class="pill red">🔴 SELL = Vendi</span>
           <span id="chartGainBadge" class="pill green">Guadagno Asset: 💵 +$0.00</span>
-          <span id="chartAssetBadge" class="pill blue">Asset: BTC-USDT</span>
+          <span id="chartAssetBadge" class="pill blue">Asset: BTC-USDT (1m)</span>
           <span id="chartMarkersCount" class="pill purple">0 esecuzioni</span>
         </div>
       </div>
@@ -863,7 +865,10 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">💼 Conto BingX Live & % Rendimento</div>
-          <span id="balSyncBadge" class="pill">Sync: --:--:--</span>
+          <div class="controls-row">
+            <button style="padding:3px 8px; font-size:11px;" onclick="resetMonthlyStats()" title="Azzera il conteggio mensile e riparte da 0.00%">↺ Azzera Mese</button>
+            <span id="balSyncBadge" class="pill">Sync: --:--:--</span>
+          </div>
         </div>
         <div class="kpi-grid">
           <div class="kpi">
@@ -1046,10 +1051,20 @@
   </div>
 
   <script>
-    const INTERVAL_SEC = { "1m": 60, "5m": 300, "15m": 900, "1h": 3600, "4h": 14400 };
+    const INTERVAL_SEC = {
+      "1m": 60,
+      "3m": 180,
+      "5m": 300,
+      "15m": 900,
+      "30m": 1800,
+      "1h": 3600,
+      "2h": 7200,
+      "4h": 14400
+    };
     const MIN_START_MARGIN_USDT = 2.0;
 
     let STATE = {
+      timeframe: "1m",
       markets: [],
       signals: {},
       openPositions: {},
@@ -1080,6 +1095,12 @@
       hookAlertLabel: "",
       hookAlertSymbol: ""
     };
+
+    function getActiveTimeframe() {
+      const selTf = (document.getElementById("timeframeSelect")?.value || STATE.timeframe || "1m").trim();
+      STATE.timeframe = selTf;
+      return selTf;
+    }
 
     function getSavedLeverageForSymbol(sym) {
       try {
@@ -1218,7 +1239,8 @@
         if (arr.length > 120) arr.shift();
       }
 
-      const cArr = STATE.candlesBySymbol[symbol];
+      const tf = getActiveTimeframe();
+      const cArr = STATE.candlesBySymbol[`${symbol}_${tf}`];
       if (Array.isArray(cArr) && cArr.length > 0) {
         const cur = cArr[cArr.length - 1];
         cur.close = p;
@@ -1229,7 +1251,7 @@
 
     async function fetchCandlesForChart(symbol, force = false) {
       if (!symbol) return;
-      const tf = document.getElementById("timeframeSelect")?.value || "1m";
+      const tf = getActiveTimeframe();
       const key = `${symbol}_${tf}`;
       const now = Date.now();
       if (!force && STATE.lastCandleFetchTs[key] && (now - STATE.lastCandleFetchTs[key]) < 4500) {
@@ -1240,7 +1262,7 @@
         const r = await fetch(`/api/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(tf)}&limit=65`);
         const d = await r.json();
         if (d && d.status === "ok" && Array.isArray(d.candles) && d.candles.length > 0) {
-          STATE.candlesBySymbol[symbol] = d.candles.map(c => ({
+          STATE.candlesBySymbol[key] = d.candles.map(c => ({
             open: Number(c.open),
             high: Number(c.high),
             low: Number(c.low),
@@ -1255,14 +1277,16 @@
       } catch (_) {}
     }
 
-    function addExecutionMarker(symbol, side, price, mode = "BINGX-REAL", qty = 0) {
+    function addExecutionMarker(symbol, side, price, mode = "BINGX-REAL", qty = 0, tf = null) {
       const p = Number(price);
       if (!symbol || !p || Number.isNaN(p)) return;
+      const activeTf = tf || getActiveTimeframe();
       const nowTime = new Date().toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour12: false });
       const normalizedSide = String(side || "").toUpperCase().includes("SELL") ? "SELL" : "BUY";
       STATE.executionMarkers.unshift({
-        id: `${symbol}_${normalizedSide}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id: `${symbol}_${activeTf}_${normalizedSide}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         symbol,
+        timeframe: activeTf,
         side: normalizedSide,
         price: p,
         mode,
@@ -1274,7 +1298,7 @@
         time: nowTime,
         ts: Date.now()
       });
-      STATE.executionMarkers = STATE.executionMarkers.slice(0, 40);
+      STATE.executionMarkers = STATE.executionMarkers.slice(0, 60);
       renderExecutionChart();
     }
 
@@ -1299,11 +1323,13 @@
 
     function syncMarkersFromTradeLogs() {
       if (!Array.isArray(STATE.tradeLogs) || !STATE.tradeLogs.length) return;
-      for (const l of STATE.tradeLogs.slice(0, 25)) {
+      const fallbackTf = getActiveTimeframe();
+      for (const l of STATE.tradeLogs.slice(0, 30)) {
         if (!l || !l.symbol || !l.side) continue;
         const okResp = l.response && typeof l.response === "object" && l.response.code === 0;
         if (!okResp && !(l.pnl !== undefined && l.pnl !== null)) continue;
-        const markerId = `LOG_${l.time}_${l.symbol}_${l.side}_${l.qty}`;
+        const logTf = l.timeframe || fallbackTf;
+        const markerId = `LOG_${l.time}_${l.symbol}_${logTf}_${l.side}_${l.qty}`;
         if (!STATE.executionMarkers.some(m => m.id === markerId)) {
           const mkt = STATE.markets.find(m => m.symbol === l.symbol);
           const pos = STATE.openPositions[l.symbol];
@@ -1326,6 +1352,7 @@
             STATE.executionMarkers.unshift({
               id: markerId,
               symbol: l.symbol,
+              timeframe: logTf,
               side: markerSide,
               price: sigPrice,
               mode: "BINGX-REAL",
@@ -1340,7 +1367,7 @@
           }
         }
       }
-      STATE.executionMarkers = STATE.executionMarkers.slice(0, 40);
+      STATE.executionMarkers = STATE.executionMarkers.slice(0, 60);
     }
 
     function getActiveChartSymbol() {
@@ -1422,6 +1449,7 @@
 
     async function quickOrderFromChart(side) {
       const sym = getActiveChartSymbol();
+      const tf = getActiveTimeframe();
       const sig = (STATE.signals || {})[sym] || {};
       const lv = sig.levels || {};
       const mkt = STATE.markets.find(m => m.symbol === sym);
@@ -1442,7 +1470,8 @@
         0,
         useTp ? (lv.tp1 || 0) : 0,
         useTp ? (lv.tp3 || 0) : 0,
-        "BINGX-MANUAL"
+        "BINGX-MANUAL",
+        tf
       );
     }
 
@@ -1458,6 +1487,7 @@
 
     function updateVideoFlowBanner() {
       const sym = getActiveChartSymbol();
+      const tf = getActiveTimeframe();
       const sig = (STATE.signals || {})[sym];
       const pos = (STATE.openPositions || {})[sym];
       const bar = document.getElementById("videoFlowBanner");
@@ -1468,40 +1498,40 @@
       if (Date.now() < STATE.hookAlertUntil && STATE.hookAlertLabel && STATE.hookAlertSymbol === sym) {
         bar.className = "video-status-bar hook";
         txt.textContent = STATE.hookAlertLabel;
-        sidePill.textContent = sym;
+        sidePill.textContent = `${sym} [${tf}]`;
         return;
       }
 
       if (pos && pos.side) {
         const isLong = String(pos.side).toUpperCase() === "LONG";
         bar.className = `video-status-bar ${isLong ? "long" : "short"}`;
-        txt.textContent = `${isLong ? "▲ LONG REALE" : "▼ SHORT REALE"} · ${sym} · ingresso ${pos.entry_price}`;
+        txt.textContent = `${isLong ? "▲ LONG REALE" : "▼ SHORT REALE"} · ${sym} [${tf}] · ingresso ${pos.entry_price}`;
         sidePill.textContent = `Mark ${pos.mark_price}`;
         return;
       }
 
       if (!sig) {
         bar.className = "video-status-bar";
-        txt.textContent = `🔍 ${sym} • Scansione reale BingX (partenza da $${MIN_START_MARGIN_USDT.toFixed(2)})`;
-        sidePill.textContent = sym;
+        txt.textContent = `🔍 ${sym} [${tf}] • Scansione reale BingX (partenza da $${MIN_START_MARGIN_USDT.toFixed(2)})`;
+        sidePill.textContent = `${sym} [${tf}]`;
         return;
       }
 
       const sInfo = getSignalSideInfo(sig);
       const lv = sig.levels || {};
-      const stTag = sig.certain_signal ? "CERTO" : "CALIBRATO";
+      const stTag = sig.certain_signal ? "CERTO" : "ANDAMENTO";
       if (sInfo.side === "BUY") {
         bar.className = "video-status-bar long";
-        txt.textContent = `▲ LONG ${stTag} · ${sym} · ingresso ${lv.entry ?? sig.price}`;
+        txt.textContent = `▲ LONG ${stTag} · ${sym} [${tf}] · ingresso ${lv.entry ?? sig.price}`;
         sidePill.textContent = "BUY";
       } else if (sInfo.side === "SELL") {
         bar.className = "video-status-bar short";
-        txt.textContent = `▼ SHORT ${stTag} · ${sym} · ingresso ${lv.entry ?? sig.price}`;
+        txt.textContent = `▼ SHORT ${stTag} · ${sym} [${tf}] · ingresso ${lv.entry ?? sig.price}`;
         sidePill.textContent = "SELL";
       } else {
         bar.className = "video-status-bar";
-        txt.textContent = `🔍 ${sym} • Scansione reale BingX (partenza da $${MIN_START_MARGIN_USDT.toFixed(2)})`;
-        sidePill.textContent = sym;
+        txt.textContent = `🔍 ${sym} [${tf}] • Scansione reale BingX (partenza da $${MIN_START_MARGIN_USDT.toFixed(2)})`;
+        sidePill.textContent = `${sym} [${tf}]`;
       }
     }
 
@@ -1514,6 +1544,8 @@
       if (!canvas || !listEl) return;
 
       const sym = getActiveChartSymbol();
+      const tf = getActiveTimeframe();
+
       if (STATE.hookAlertSymbol && STATE.hookAlertSymbol !== sym) {
         STATE.hookAlertUntil = 0;
         STATE.hookAlertLabel = "";
@@ -1537,18 +1569,17 @@
       const inLine = Number(pos.entry_price || lv.entry || 0);
       const slLine = useSl ? Number(pos.sl_price || lv.sl || 0) : 0;
 
-      const candles = (STATE.candlesBySymbol[sym] || []).slice(-55);
-      const markers = STATE.executionMarkers.filter(m => m.symbol === sym);
+      const candles = (STATE.candlesBySymbol[`${sym}_${tf}`] || []).slice(-55);
+      const markers = STATE.executionMarkers.filter(m => m.symbol === sym && (!m.timeframe || m.timeframe === tf));
 
       const totalAssetGain = pos.unrealized_pnl !== undefined && pos.unrealized_pnl !== null
         ? Number(pos.unrealized_pnl)
         : markers.reduce((acc, mk) => acc + computeMarkerGainUsdt(mk, currentPrice), 0);
 
-      const tf = document.getElementById("timeframeSelect")?.value || "1m";
       if (assetBadge) assetBadge.textContent = `Asset: ${sym} (${tf})`;
-      if (countBadge) countBadge.textContent = `${markers.length} BUY/SELL ${sym}`;
+      if (countBadge) countBadge.textContent = `${markers.length} BUY/SELL ${sym} [${tf}]`;
       if (gainBadge) {
-        gainBadge.textContent = `Guadagno ${sym}: ${formatProfitBadge(totalAssetGain)}`;
+        gainBadge.textContent = `Guadagno ${sym} [${tf}]: ${formatProfitBadge(totalAssetGain)}`;
         gainBadge.className = `pill ${totalAssetGain >= 0 ? "green" : "red"}`;
       }
 
@@ -1733,7 +1764,7 @@
       if (!markers.length) {
         listEl.innerHTML = `
           <span class="exec-tag ${totalAssetGain >= 0 ? "buy" : "sell"}">
-            ${formatProfitBadge(totalAssetGain)} • Solo ${sym}
+            ${formatProfitBadge(totalAssetGain)} • ${sym} [${tf}]
           </span>
           <span class="muted" style="font-size:11px;">Candele reali BingX (${tf}) • <strong>💵</strong> profitto LONG & SHORT • <strong>☹️</strong> perdita.</span>
         `;
@@ -1742,9 +1773,10 @@
           const mkGain = computeMarkerGainUsdt(mk, currentPrice);
           const isProfit = mkGain >= 0;
           const dirTag = mk.side === "BUY" ? "🟢 BUY (LONG)" : "🔴 SELL (SHORT)";
+          const mkTf = mk.timeframe || tf;
           return `
             <span class="exec-tag ${isProfit ? "buy" : "sell"}">
-              ${dirTag} <strong>${mk.symbol}</strong> @ ${mk.price} • <strong>${formatProfitBadge(mkGain)}</strong>${mk.closeReason ? ` • ${mk.closeReason}` : ""} • ${mk.time}
+              ${dirTag} <strong>${mk.symbol}</strong> [${mkTf}] @ ${mk.price} • <strong>${formatProfitBadge(mkGain)}</strong>${mk.closeReason ? ` • ${mk.closeReason}` : ""} • ${mk.time}
             </span>
           `;
         }).join("");
@@ -1757,21 +1789,22 @@
       const badge = document.getElementById("autoExecBadge");
       const cntBadge = document.getElementById("autoWatchedCountBadge");
       const mStart = Number(STATE.startMarginUsdt || MIN_START_MARGIN_USDT).toFixed(2);
+      const tf = getActiveTimeframe();
 
       if (cntBadge) {
-        cntBadge.textContent = globalAuto ? `🤖 AUTO $${mStart}` : `${perAssetCount} in Auto`;
+        cntBadge.textContent = globalAuto ? `🤖 AUTO $${mStart} [${tf}]` : `${perAssetCount} in Auto`;
         cntBadge.className = (globalAuto || perAssetCount > 0) ? "pill green" : "pill purple";
       }
 
       if (!badge) return;
       if (globalAuto) {
-        badge.textContent = `🤖 Auto-Trade BingX: REALE DA $${mStart}`;
+        badge.textContent = `🤖 Auto-Trade BingX: REALE DA $${mStart} [${tf}]`;
         badge.className = "pill green";
       } else if (perAssetCount > 0) {
-        badge.textContent = `🤖 Auto-Trade BingX: ${perAssetCount} ASSET ATTIVI ($${mStart})`;
+        badge.textContent = `🤖 Auto-Trade BingX: ${perAssetCount} ASSET ATTIVI ($${mStart} • ${tf})`;
         badge.className = "pill purple";
       } else {
-        badge.textContent = `🤖 Auto-Trade BingX: MANUALE • PARTENZA $${mStart}`;
+        badge.textContent = `🤖 Auto-Trade BingX: MANUALE • PARTENZA $${mStart} [${tf}]`;
         badge.className = "pill blue";
       }
     }
@@ -1795,6 +1828,7 @@
 
     async function followMarketTickExecution() {
       const activeSym = getActiveChartSymbol();
+      const activeTf = getActiveTimeframe();
       const globalAuto = Boolean(document.getElementById("autoTradeChk")?.checked);
       const sigs = Object.values(STATE.signals || {});
       if (!sigs.length) return;
@@ -1804,7 +1838,6 @@
 
       for (const s of sigs) {
         if (!s || !s.symbol) continue;
-        if (!s.certain_signal) continue;
 
         const symbolAuto = Boolean(STATE.autoSymbols[s.symbol]);
         const isTargetSelected = (s.symbol === activeSym);
@@ -1823,13 +1856,14 @@
 
         recordPricePoint(s.symbol, marketLivePrice);
 
-        const lastTs = STATE.autoConfig.lastMarketFollowTs[`${s.symbol}_${sInfo.side}`] || 0;
+        const sigTf = s.timeframe || activeTf;
+        const lastTs = STATE.autoConfig.lastMarketFollowTs[`${s.symbol}_${sigTf}_${sInfo.side}`] || 0;
         if ((now - lastTs) < 6000) continue;
 
         const candleIdx = (s.candle_timing && s.candle_timing.candle_index)
           ?? (s.early_setup && s.early_setup.candle_id)
-          ?? computeLiveCandleClock(s.timeframe || document.getElementById("timeframeSelect").value || "1m").candleIndex;
-        const execKey = `${s.symbol}_${sInfo.side}_${candleIdx}`;
+          ?? computeLiveCandleClock(sigTf).candleIndex;
+        const execKey = `${s.symbol}_${sigTf}_${sInfo.side}_${candleIdx}`;
 
         if (STATE.autoConfig.lastExecutedKeys[execKey] || STATE.inFlightExecutions[execKey]) {
           continue;
@@ -1854,7 +1888,7 @@
         if (!qty || qty <= 0) continue;
 
         STATE.inFlightExecutions[execKey] = true;
-        STATE.autoConfig.lastMarketFollowTs[`${s.symbol}_${sInfo.side}`] = now;
+        STATE.autoConfig.lastMarketFollowTs[`${s.symbol}_${sigTf}_${sInfo.side}`] = now;
         try {
           if (existingPos && existingSide && existingSide !== targetSide && closeOppEnabled) {
             await fetch("/api/close_position", {
@@ -1864,15 +1898,17 @@
                 symbol: s.symbol,
                 side: existingPos.side,
                 quantity: existingPos.size,
-                reason: "SEGNALE OPPOSTO"
+                interval: sigTf,
+                timeframe: sigTf,
+                reason: `SEGNALE OPPOSTO [${sigTf}]`
               })
             });
-            settleOpenMarkersForSymbol(s.symbol, marketLivePrice, "SEGNALE OPPOSTO", existingPos.unrealized_pnl);
+            settleOpenMarkersForSymbol(s.symbol, marketLivePrice, `SEGNALE OPPOSTO [${sigTf}]`, existingPos.unrealized_pnl);
           }
 
           if (s.symbol === getActiveChartSymbol()) {
             STATE.hookAlertSymbol = s.symbol;
-            STATE.hookAlertLabel = `ORDINE REALE BINGX: ${sInfo.side} ${s.symbol} (da $${MIN_START_MARGIN_USDT.toFixed(2)}, ${lev}x)`;
+            STATE.hookAlertLabel = `ORDINE REALE BINGX [${sigTf}]: ${sInfo.side} ${s.symbol} (da $${MIN_START_MARGIN_USDT.toFixed(2)}, ${lev}x)`;
             STATE.hookAlertUntil = Date.now() + 3500;
             updateVideoFlowBanner();
           }
@@ -1891,6 +1927,8 @@
               tp: useTp ? (lv.tp2 || 0) : 0,
               leverage: lev,
               entry: marketLivePrice,
+              interval: sigTf,
+              timeframe: sigTf,
               candle_id: early.candle_id || candleIdx,
               candle_index: timing.candle_index || candleIdx,
               tp1: useTp ? (lv.tp1 || 0) : 0,
@@ -1902,7 +1940,7 @@
           const d = await r.json();
           if (d && (d.status === "ok" || d.success)) {
             STATE.autoConfig.lastExecutedKeys[execKey] = true;
-            addExecutionMarker(s.symbol, sInfo.side, marketLivePrice, "BINGX-AUTO", qty);
+            addExecutionMarker(s.symbol, sInfo.side, marketLivePrice, "BINGX-AUTO", qty, sigTf);
             playBeep(1040, 200);
           }
         } catch (err) {
@@ -1919,7 +1957,7 @@
       const mPct = Number(bal.monthly_pnl_pct || 0);
       const balance = Number(bal.balance_usdt || 0);
 
-      let minThreshold = 62;
+      let minThreshold = 60;
       let modeLabel = "CALIBRATO";
       let pillCls = "pill purple";
       let fomoStrictness = 0.95;
@@ -2077,7 +2115,8 @@
     }
 
     function computeLiveCandleClock(interval) {
-      const secPerCandle = INTERVAL_SEC[interval] || 900;
+      const tf = interval || getActiveTimeframe();
+      const secPerCandle = INTERVAL_SEC[tf] || 60;
       const nowSec = Math.floor(Date.now() / 1000);
       const candleIndex = Math.floor(nowSec / secPerCandle);
       const startSec = candleIndex * secPerCandle;
@@ -2091,7 +2130,7 @@
         ? `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
         : `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 
-      const preWindow = Math.min(45, Math.max(15, Math.floor(secPerCandle * 0.25)));
+      const preWindow = Math.min(45, Math.max(10, Math.floor(secPerCandle * 0.25)));
       const isPre = rem <= preWindow;
 
       const openClock = new Date(startSec * 1000).toLocaleTimeString("it-IT", {
@@ -2109,8 +2148,8 @@
         openClock,
         nextClock,
         label: isPre
-          ? `⏱ PRE-CANDELA -${rem}s (apre ${nextClock})`
-          : `🕯️ ${interval} in ${countdownStr} (apre ${nextClock})`
+          ? `⏱ PRE-CANDELA ${tf} -${rem}s (apre ${nextClock})`
+          : `🕯️ ${tf} in ${countdownStr} (apre ${nextClock})`
       };
     }
 
@@ -2134,13 +2173,14 @@
       const plan = (s.tp_plan && s.tp_plan.label) ? ` (${s.tp_plan.label})` : "";
       const sInfo = getSignalSideInfo(s);
       const ev = evaluateSmartSignal(s);
-      return `${s.bingx_name || s.symbol} [${sInfo.icon} ${sInfo.actionLabel} • Score ${ev.smartScore}] | Entry: ${lv.entry ?? s.price} | TP1: ${lv.tp1 ?? "--"} | TP2: ${lv.tp2 ?? "--"} | TP3: ${lv.tp3 ?? "--"} | SL: ${lv.sl ?? "--"} | Lev: ${rp.leverage ?? "--"}x | Qty: ${rp.qty ?? 0}${plan}`;
+      const tf = s.timeframe || getActiveTimeframe();
+      return `${s.bingx_name || s.symbol} [${tf}] [${sInfo.icon} ${sInfo.actionLabel} • Score ${ev.smartScore}] | Entry: ${lv.entry ?? s.price} | TP1: ${lv.tp1 ?? "--"} | TP2: ${lv.tp2 ?? "--"} | TP3: ${lv.tp3 ?? "--"} | SL: ${lv.sl ?? "--"} | Lev: ${rp.leverage ?? "--"}x | Qty: ${rp.qty ?? 0}${plan}`;
     }
 
     function getFreeSignalsSorted() {
       return Object.values(STATE.signals || {})
         .filter(s => {
-          if (!s || !s.certain_signal) return false;
+          if (!s) return false;
           const ev = evaluateSmartSignal(s);
           return !ev.hardBlock && !ev.fomoBlocked && ev.passesThreshold;
         })
@@ -2196,7 +2236,7 @@
     }
 
     function getEntryTimingBadge(symbol, interval) {
-      const tf = interval || document.getElementById("timeframeSelect").value || "15m";
+      const tf = interval || getActiveTimeframe();
       const clk = computeLiveCandleClock(tf);
       const sig = (STATE.signals || {})[symbol];
 
@@ -2224,7 +2264,7 @@
       const rp = sig.recommended_params || {};
       const sInfo = getSignalSideInfo(sig);
       const ev = evaluateSmartSignal(sig);
-      const tpSummary = `${sInfo.actionLabel} • Score ${ev.smartScore}/${ev.minThreshold} • Entry ${lv.entry ?? sig.price} • TP1 ${lv.tp1 ?? "--"} • TP2 ${lv.tp2 ?? "--"} • TP3 ${lv.tp3 ?? "--"} • SL ${lv.sl ?? "--"} • Lev ${rp.leverage ?? "--"}x`;
+      const tpSummary = `[${tf}] ${sInfo.actionLabel} • Score ${ev.smartScore}/${ev.minThreshold} • Entry ${lv.entry ?? sig.price} • TP1 ${lv.tp1 ?? "--"} • TP2 ${lv.tp2 ?? "--"} • TP3 ${lv.tp3 ?? "--"} • SL ${lv.sl ?? "--"} • Lev ${rp.leverage ?? "--"}x`;
 
       if (ev.fomoBlocked) {
         return {
@@ -2259,13 +2299,6 @@
           cls: "timing-pill wait",
           text: `🟡 FUORI ORARIO • ${sInfo.icon} ${sInfo.actionLabel} • TP2 ${lv.tp2 ?? "--"}`,
           title: `${sess.session_name || "Fuori orario"} | ${tpSummary}`
-        };
-      }
-      if (!sig.certain_signal) {
-        return {
-          cls: "timing-pill wait",
-          text: `⚖️ IN VALUTAZIONE • ${sInfo.icon} ${sInfo.actionLabel} • Score ${ev.smartScore}`,
-          title: `In attesa di conferma strutturale | ${tpSummary}`
         };
       }
       if (ev.smartFomoOverride) {
@@ -2323,7 +2356,7 @@
     }
 
     function tickTimersAndCandleTransition() {
-      const interval = document.getElementById("timeframeSelect").value || "1m";
+      const interval = getActiveTimeframe();
       const clk = computeLiveCandleClock(interval);
 
       const globalBadge = document.getElementById("globalTimerBadge");
@@ -2353,7 +2386,7 @@
         const banner = document.getElementById("newCandleBanner");
         banner.classList.remove("blocked");
         document.getElementById("newCandleAlertText").textContent =
-          `🟡 TIENITI PRONTO -${clk.rem}s (apertura ${clk.nextClock}) — VERSO & TP: ${topParts.join(" • ")}`;
+          `🟡 TIENITI PRONTO [${interval}] -${clk.rem}s (apertura ${clk.nextClock}) — VERSO & TP: ${topParts.join(" • ")}`;
 
         const warnKey = `${candleKey}_PRE`;
         if (STATE.preWarnedCandleKey !== warnKey) {
@@ -2377,6 +2410,27 @@
         }
       }
       STATE.lastAnnouncedCandleKey = candleKey;
+    }
+
+    async function resetMonthlyStats() {
+      const nowMs = Date.now();
+      STATE.monthlyResetTsMs = nowMs;
+      if (STATE.balanceInfo) {
+        STATE.balanceInfo.monthly_pnl_usdt = 0;
+        STATE.balanceInfo.monthly_pnl_pct = 0;
+      }
+      const mPctEl = document.getElementById("kpiMonthlyPct");
+      const mUsdtEl = document.getElementById("kpiMonthlyUsdt");
+      if (mPctEl) {
+        mPctEl.textContent = "+0.00%";
+        mPctEl.className = "val pos";
+      }
+      if (mUsdtEl) {
+        mUsdtEl.textContent = "+0.00 USDT";
+      }
+      updateSmartScoreUI();
+
+      await syncMonitorSettings({ reset_monthly: true });
     }
 
     async function loadKeysStatus() {
@@ -2459,7 +2513,7 @@
     function renderMarketsTable() {
       const cat = document.getElementById("categorySelect").value;
       const q = (document.getElementById("marketSearchInput").value || "").trim().toUpperCase();
-      const tf = document.getElementById("timeframeSelect").value || "1m";
+      const tf = getActiveTimeframe();
 
       const filtered = STATE.markets.filter(m => {
         if (cat !== "ALL" && cat !== "CERTAIN" && m.category !== cat) return false;
@@ -2515,7 +2569,7 @@
     }
 
     function renderSignalsTable() {
-      const tf = document.getElementById("timeframeSelect").value || "1m";
+      const tf = getActiveTimeframe();
       const onlyCE = document.getElementById("onlyCertainEarlyChk").checked;
       const list = Object.values(STATE.signals || {}).filter(s => {
         if (!s) return false;
@@ -2535,6 +2589,7 @@
       }
 
       tbody.innerHTML = list.map(s => {
+        const sigTf = s.timeframe || tf;
         const lv = s.levels || {};
         const rp = s.recommended_params || {};
         const early = s.early_setup || {};
@@ -2544,7 +2599,7 @@
         const badgeText = ev.smartFomoOverride
           ? "⚡ SBLOCCATO SMART"
           : (ms.badge || s.certain_signal || s.signal);
-        const tBadge = getEntryTimingBadge(s.symbol, s.timeframe || tf);
+        const tBadge = getEntryTimingBadge(s.symbol, sigTf);
         const scorePillCls = ev.passesThreshold ? "pill green" : (ev.fomoBlocked || ev.hardBlock ? "pill red" : "pill amber");
         const isAuto = Boolean(STATE.autoSymbols[s.symbol]);
         const qtyToUse = Number(getSavedLotsForSymbol(s.symbol) || rp.qty || 0.001);
@@ -2558,7 +2613,7 @@
                   <strong>${s.bingx_name || s.symbol}</strong>
                   <span class="${tBadge.cls}" title="${tBadge.title}">${tBadge.text}</span>
                 </div>
-                <span class="candle-badge live-candle-badge" data-tf="${s.timeframe || tf}">🕯️ ${s.timeframe || tf}</span>
+                <span class="candle-badge live-candle-badge" data-tf="${sigTf}">🕯️ ${sigTf}</span>
               </div>
             </td>
             <td>
@@ -2587,7 +2642,7 @@
                 ${isAuto ? "🤖 AUTO ON" : "🤖 AUTO"}
               </button>
               <button onclick="selectAndAnalyze('${s.symbol}')">Dettagli</button>
-              <button class="${sInfo.side === "BUY" ? "green" : "red"}" onclick="executeFromAnalysis('${s.symbol}', '${sInfo.side}', ${qtyToUse}, ${lv.sl || 0}, ${lv.tp2 || 0}, ${levToUse}, ${s.price}, ${early.candle_id || 0}, ${(s.candle_timing && s.candle_timing.candle_index) || 0}, ${lv.tp1 || 0}, ${lv.tp3 || 0}, 'BINGX-MANUAL')">
+              <button class="${sInfo.side === "BUY" ? "green" : "red"}" onclick="executeFromAnalysis('${s.symbol}', '${sInfo.side}', ${qtyToUse}, ${lv.sl || 0}, ${lv.tp2 || 0}, ${levToUse}, ${s.price}, ${early.candle_id || 0}, ${(s.candle_timing && s.candle_timing.candle_index) || 0}, ${lv.tp1 || 0}, ${lv.tp3 || 0}, 'BINGX-MANUAL', '${sigTf}')">
                 ${sInfo.side === "BUY" ? "Buy" : "Sell"}
               </button>
             </td>
@@ -2608,7 +2663,7 @@
         const val = Math.max(0, Math.min(100, Number(flow.power_charge_pct)));
         return { pct: val, label: flow.banner_label || (val >= 70 ? "⚡ Spinta Alta" : "🕯️ Carica") };
       }
-      const tf = document.getElementById("timeframeSelect")?.value || "1m";
+      const tf = getActiveTimeframe();
       const clk = computeLiveCandleClock(tf);
       const secPerCandle = INTERVAL_SEC[tf] || 60;
       const elapsedPct = Math.round(((secPerCandle - clk.rem) / secPerCandle) * 100);
@@ -2753,9 +2808,10 @@
         logsBox.innerHTML = STATE.tradeLogs.map(l => {
           const pnlTag = l.pnl !== undefined && l.pnl !== null ? ` • ${formatProfitBadge(l.pnl)}` : "";
           const mTag = l.margin_usdt ? ` • margine $${Number(l.margin_usdt).toFixed(2)}` : "";
+          const tfTag = l.timeframe ? ` [${l.timeframe}]` : "";
           return `
             <div class="log-item">
-              [${l.time}] <strong>${l.symbol}</strong> ${l.side} qty=${l.qty}${mTag} sl=${l.sl} tp=${l.tp}${pnlTag}${l.reason ? ` (${l.reason})` : ""} → ${JSON.stringify(l.response)}
+              [${l.time}] <strong>${l.symbol}</strong>${tfTag} ${l.side} qty=${l.qty}${mTag} sl=${l.sl} tp=${l.tp}${pnlTag}${l.reason ? ` (${l.reason})` : ""} → ${JSON.stringify(l.response)}
             </div>
           `;
         }).join("");
@@ -2769,15 +2825,19 @@
           STATE.lastAlertId = STATE.audioAlerts[0].id;
           playBeep(740, 160);
         }
-        alertsBox.innerHTML = STATE.audioAlerts.map(a => `
-          <div class="log-item">
-            [${a.time}] <strong>${a.symbol}</strong> — ${a.title} (${a.order_type}) @ ${a.price} | SL ${a.sl} | TP1 ${a.tp1 ?? "--"} / TP2 ${a.tp2} / TP3 ${a.tp3 ?? "--"}
-          </div>
-        `).join("");
+        alertsBox.innerHTML = STATE.audioAlerts.map(a => {
+          const tfTag = a.timeframe ? ` [${a.timeframe}]` : "";
+          return `
+            <div class="log-item">
+              [${a.time}] <strong>${a.symbol}</strong>${tfTag} — ${a.title} (${a.order_type}) @ ${a.price} | SL ${a.sl} | TP1 ${a.tp1 ?? "--"} / TP2 ${a.tp2} / TP3 ${a.tp3 ?? "--"}
+            </div>
+          `;
+        }).join("");
       }
     }
 
     async function syncMonitorSettings(payloadExtra = {}) {
+      const tf = getActiveTimeframe();
       const payload = {
         enabled: document.getElementById("monitorEnabledChk").checked,
         auto_trade_enabled: document.getElementById("autoTradeChk").checked,
@@ -2787,7 +2847,8 @@
         auto_close_on_candle_signal: document.getElementById("closeCandleSigChk").checked,
         active_category: document.getElementById("categorySelect").value,
         only_certain_and_early: document.getElementById("onlyCertainEarlyChk").checked,
-        interval: document.getElementById("timeframeSelect").value,
+        interval: tf,
+        timeframe: tf,
         scan_interval_sec: Number(document.getElementById("scanIntervalInput").value || 8),
         custom_leverage: STATE.userCustomLev,
         apply_profile: true,
@@ -2803,8 +2864,24 @@
       applyMonitorPayload(d);
     }
 
+    async function onTimeframeChange(newTf) {
+      const tf = (newTf || "1m").trim();
+      STATE.timeframe = tf;
+      const sel = document.getElementById("timeframeSelect");
+      if (sel && sel.value !== tf) sel.value = tf;
+      await syncMonitorSettings({ interval: tf, timeframe: tf });
+      await fetchCandlesForChart(getActiveChartSymbol(), true);
+      await analyzeSingle();
+    }
+
     function applyMonitorPayload(d) {
       if (!d || d.status !== "ok") return;
+
+      const serverTf = d.timeframe || d.interval;
+      if (serverTf && !document.getElementById("timeframeSelect").matches(":focus")) {
+        STATE.timeframe = serverTf;
+        document.getElementById("timeframeSelect").value = serverTf;
+      }
 
       const pill = document.getElementById("monitorPill");
       pill.textContent = d.enabled ? "Monitor: ATTIVO" : "Monitor: PAUSA";
@@ -2883,7 +2960,7 @@
       }
 
       document.getElementById("profilePill").textContent =
-        `Profilo: REAL $${Number(STATE.startMarginUsdt || MIN_START_MARGIN_USDT).toFixed(2)} • ${STATE.chartLev}x`;
+        `Profilo: REAL $${Number(STATE.startMarginUsdt || MIN_START_MARGIN_USDT).toFixed(2)} • ${STATE.chartLev}x (${getActiveTimeframe()})`;
 
       const levBadge = document.getElementById("chartTicketLevVal");
       if (levBadge) levBadge.textContent = `${STATE.chartLev}x`;
@@ -2926,7 +3003,7 @@
     }
 
     async function runManualScan() {
-      const tf = document.getElementById("timeframeSelect").value;
+      const tf = getActiveTimeframe();
       const cat = document.getElementById("categorySelect").value;
       const onlyCE = document.getElementById("onlyCertainEarlyChk").checked;
       const pool = STATE.markets
@@ -2937,7 +3014,7 @@
       const r = await fetch("/api/scan_top", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbols: pool, interval: tf, only_certain_and_early: onlyCE })
+        body: JSON.stringify({ symbols: pool, interval: tf, timeframe: tf, only_certain_and_early: onlyCE })
       });
       const d = await r.json();
       if (d.status === "ok") {
@@ -2997,11 +3074,11 @@
 
     async function analyzeSingle() {
       const symbol = (document.getElementById("analyzeSymbolInput").value || "BTC-USDT").trim().toUpperCase();
-      const interval = document.getElementById("timeframeSelect").value;
+      const interval = getActiveTimeframe();
       const r = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, interval, apply_auto_profile: true })
+        body: JSON.stringify({ symbol, interval, timeframe: interval, apply_auto_profile: true })
       });
       const d = await r.json();
       if (d.status !== "ok" || !d.data) {
@@ -3031,6 +3108,7 @@
     }
 
     function renderSingleAnalysis(a) {
+      const tf = a.timeframe || getActiveTimeframe();
       const lv = a.levels || {};
       const rp = a.recommended_params || {};
       const ew = a.entry_window || {};
@@ -3041,15 +3119,15 @@
       const ind = a.indicators || {};
       const sInfo = getSignalSideInfo(a);
       const ev = evaluateSmartSignal(a);
-      const tBadge = getEntryTimingBadge(a.symbol, a.timeframe);
+      const tBadge = getEntryTimingBadge(a.symbol, tf);
 
       document.getElementById("singleAnalysisBox").innerHTML = `
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px;">
           <div>
-            <strong>${a.bingx_name}</strong> (${a.symbol}) • <span class="pill blue">${a.timeframe}</span>
+            <strong>${a.bingx_name}</strong> (${a.symbol}) • <span class="pill blue">${tf}</span>
             <span class="pill ${sInfo.isShort ? "red" : "green"}" style="margin-left:6px;">${sInfo.icon} ${sInfo.actionLabel}</span>
             <span class="${tBadge.cls}" style="margin-left:6px;" title="${tBadge.title}">${tBadge.text}</span>
-            <span class="candle-badge live-candle-badge" data-tf="${a.timeframe}" style="display:inline-flex; margin-left:6px;">🕯️ ${a.timeframe}</span>
+            <span class="candle-badge live-candle-badge" data-tf="${tf}" style="display:inline-flex; margin-left:6px;">🕯️ ${tf}</span>
           </div>
           <div>
             <span class="pill ${sInfo.isShort ? "red" : "green"}">${ms.badge || a.signal}</span>
@@ -3059,7 +3137,7 @@
         <div class="muted" style="margin-bottom:8px;">${ms.reason || ""}</div>
         <div class="analysis-detail">
           <div class="subbox">
-            <div><strong>Flusso Candela & Potenza</strong></div>
+            <div><strong>Flusso Candela & Potenza [${tf}]</strong></div>
             <div>Verso: <strong>${flow.flow_direction || sInfo.dirLabel}</strong> (${flow.flow_certainty_pct ?? "--"}%)</div>
             <div>Carica Potenza: <strong>${flow.power_charge_pct ?? "--"}%</strong></div>
             <div>Vol Prec / Att: ${flow.prev_vol_ratio ?? "--"}x / ${flow.curr_vol_ratio ?? "--"}x</div>
@@ -3090,11 +3168,11 @@
     }
 
     async function quickOrder(symbol, side) {
-      const interval = document.getElementById("timeframeSelect").value;
+      const interval = getActiveTimeframe();
       const r = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, interval, apply_auto_profile: true })
+        body: JSON.stringify({ symbol, interval, timeframe: interval, apply_auto_profile: true })
       });
       const d = await r.json();
       if (d.status !== "ok" || !d.data) {
@@ -3102,6 +3180,7 @@
         return;
       }
       const a = d.data;
+      const sigTf = a.timeframe || interval;
       const lv = a.levels || {};
       const rp = a.recommended_params || {};
       const early = a.early_setup || {};
@@ -3110,22 +3189,24 @@
       const qty = Number(getSavedLotsForSymbol(a.symbol) || computeSuggestedQtyFromPrice(a.price, lev, a.symbol) || rp.qty || 0.001);
       await executeFromAnalysis(
         a.symbol, side, qty, lv.sl, lv.tp2, lev,
-        a.price, early.candle_id, timing.candle_index, lv.tp1, lv.tp3, "BINGX-MANUAL"
+        a.price, early.candle_id, timing.candle_index, lv.tp1, lv.tp3, "BINGX-MANUAL", sigTf
       );
     }
 
-    async function executeFromAnalysis(symbol, side, quantity, sl, tp, leverage, entry, candleId, candleIndex, tp1, tp3, mode = "BINGX-MANUAL") {
+    async function executeFromAnalysis(symbol, side, quantity, sl, tp, leverage, entry, candleId, candleIndex, tp1, tp3, mode = "BINGX-MANUAL", tf = null) {
+      const activeTf = tf || getActiveTimeframe();
       const r = await fetch("/api/execute_order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           symbol, side, quantity, sl, tp, leverage,
-          entry, candle_id: candleId, candle_index: candleIndex, tp1, tp3
+          entry, interval: activeTf, timeframe: activeTf,
+          candle_id: candleId, candle_index: candleIndex, tp1, tp3
         })
       });
       const d = await r.json();
       if (d && (d.status === "ok" || d.success)) {
-        addExecutionMarker(symbol, side, entry, mode, quantity);
+        addExecutionMarker(symbol, side, entry, mode, quantity, activeTf);
       }
       if (mode === "BINGX-MANUAL") {
         alert(d.msg || JSON.stringify(d));
@@ -3135,16 +3216,17 @@
 
     async function closePosition(symbol, side, quantity, markPrice = 0, reason = "CHIUSURA", pnlVal = null) {
       const closeSide = String(side || "").toUpperCase() === "LONG" ? "SELL" : "BUY";
+      const activeTf = getActiveTimeframe();
       const r = await fetch("/api/close_position", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, side, quantity, reason })
+        body: JSON.stringify({ symbol, side, quantity, interval: activeTf, timeframe: activeTf, reason })
       });
       const d = await r.json();
       if (d && (d.status === "ok" || d.success)) {
         const px = Number(markPrice || (STATE.openPositions[symbol] && STATE.openPositions[symbol].mark_price) || (STATE.signals[symbol] && STATE.signals[symbol].price) || 0);
         settleOpenMarkersForSymbol(symbol, px, reason, pnlVal);
-        addExecutionMarker(symbol, closeSide, px, "BINGX-CLOSE", quantity);
+        addExecutionMarker(symbol, closeSide, px, "BINGX-CLOSE", quantity, activeTf);
       }
       alert(d.msg || JSON.stringify(d));
       await pollMonitor();
@@ -3156,12 +3238,10 @@
       await syncMonitorSettings();
     }
 
-    ["timeframeSelect", "categorySelect", "onlyCertainEarlyChk"].forEach(id => {
+    ["categorySelect", "onlyCertainEarlyChk"].forEach(id => {
       document.getElementById(id).addEventListener("change", () => {
         renderMarketsTable();
         renderSignalsTable();
-        fetchCandlesForChart(getActiveChartSymbol(), true);
-        renderExecutionChart();
         syncMonitorSettings();
       });
     });
