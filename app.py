@@ -7,6 +7,7 @@ import threading
 import time
 from datetime import datetime, timezone
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
 
 import requests
 from flask import Flask, jsonify, render_template, request
@@ -16,6 +17,7 @@ app = Flask(__name__)
 BINGX_BASE_URL = "https://open-api.bingx.com"
 KEYS_FILE = "bingx_keys.json"
 MIN_START_MARGIN_USDT = 2.0
+TZ_ROME = ZoneInfo("Europe/Rome")
 
 STATE_LOCK = threading.RLock()
 
@@ -59,7 +61,7 @@ MARKETS_CACHE = {"ts": 0.0, "data": [], "specs": {}}
 
 
 def now_rome_str() -> str:
-    return datetime.now().strftime("%H:%M:%S")
+    return datetime.now(TZ_ROME).strftime("%H:%M:%S")
 
 
 def load_persisted_keys():
@@ -160,14 +162,10 @@ def classify_market(symbol: str):
 
 
 def current_session_info():
-    utc_hour = datetime.now(timezone.utc).hour
-    if 13 <= utc_hour < 21:
-        return {"session_name": "NY + London Overlap", "badge": "⚡ NY/LDN", "session_ok": True}
-    if 7 <= utc_hour < 16:
-        return {"session_name": "London Session", "badge": "🇬🇧 LDN", "session_ok": True}
-    if 0 <= utc_hour < 9:
-        return {"session_name": "Asia Session", "badge": "🌏 ASIA", "session_ok": True}
-    return {"session_name": "Off-Peak", "badge": "🌙 OFF", "session_ok": True}
+    rome_hour = datetime.now(TZ_ROME).hour
+    if 9 <= rome_hour < 22:
+        return {"session_name": "Active Market Session", "badge": "⚡ LIVE", "session_ok": True}
+    return {"session_name": "Extended Session", "badge": "🕒 24/7", "session_ok": True}
 
 
 def fetch_bingx_markets(force: bool = False):
@@ -378,7 +376,7 @@ def compute_real_margin_usdt(balance_usdt: float, available_usdt: float) -> floa
 
 def compute_order_qty(balance_usdt: float, available_usdt: float, price: float, leverage: int, spec: dict = None) -> float:
     if price <= 0:
-        return 0.0
+        return 0.001
     margin_usdt = compute_real_margin_usdt(balance_usdt, available_usdt)
     notional = margin_usdt * max(1, int(leverage))
     raw_qty = notional / price
@@ -391,8 +389,8 @@ def compute_order_qty(balance_usdt: float, available_usdt: float, price: float, 
     if min_qty > 0 and qty < min_qty:
         qty = round_step_down(min_qty, qty_prec)
     if qty <= 0:
-        step = 1.0 / (10 ** max(0, qty_prec))
-        qty = step if step > 0 else 0.0
+        step = 1.0 / (10 ** max(1, min(4, qty_prec)))
+        qty = max(0.001, step)
     return qty
 
 
@@ -1008,6 +1006,8 @@ def api_execute_order():
         qty = round_step_down(req_qty, spec["quantityPrecision"])
         if spec["minQty"] > 0 and qty < spec["minQty"]:
             qty = round_step_down(spec["minQty"], spec["quantityPrecision"])
+        if qty <= 0:
+            qty = max(0.001, round(req_qty, 4))
     else:
         px = entry
         if px <= 0:
