@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0e1521" />
+  <meta name="theme-color" content="#070a10" />
   <link rel="manifest" href="/manifest.json" />
-  <title>BingX Futures USDT-M • Pro Terminal & Trade Manager</title>
+  <title>Vaultex • BingX Futures USDT-M & Trade Manager</title>
   <style>
     :root {
-      --bg: #070b12;
-      --panel: #0d1420;
-      --panel-2: #121b2b;
-      --border: #1d2b40;
-      --text: #e6edf7;
+      --bg: #070a10;
+      --panel: #0d121c;
+      --panel-2: #131b29;
+      --border: #1e293b;
+      --text: #e2e8f0;
       --muted: #8a9bb5;
+      --blue: #2563eb;
+      --blue-b: #3b82f6;
       --green: #16a34a;
       --green-b: #22c55e;
       --red: #dc2626;
       --red-b: #ef4444;
-      --blue: #2563eb;
       --amber: #d97706;
     }
     * { box-sizing: border-box; touch-action: manipulation; }
@@ -27,195 +28,348 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-size: 13px;
+      font-size: 12px;
     }
     .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
+      gap: 10px;
+      padding: 8px 14px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
     }
-    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .nav-tab {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+    .brand-dot { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #1d4ed8); display: inline-block; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .top-link {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 7px;
+      padding: 5px 10px;
+      border-radius: 6px;
       font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
     }
-    .nav-tab.active { background: var(--blue); border-color: #3b82f6; color: #fff; }
+    .top-link:hover { color: var(--text); background: var(--panel-2); }
+    .top-link.active { background: var(--panel-2); border-color: #2c3d57; color: #60a5fa; }
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 14px;
+      background: #090d15;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-col { display: flex; flex-direction: column; gap: 1px; }
+    .metric-lbl { font-size: 10px; color: var(--muted); }
+    .metric-val { font-size: 12px; font-weight: 700; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pill {
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
     }
     .pill-ok { background: rgba(22, 163, 74, 0.16); border-color: #22c55e; color: #86efac; }
-    .pill-warn { background: rgba(217, 119, 6, 0.16); border-color: #f59e0b; color: #fcd34d; }
     .pill-err { background: rgba(220, 38, 38, 0.18); border-color: #ef4444; color: #fca5a5; }
-    .container { max-width: 1580px; margin: 0 auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .page { display: none; flex-direction: column; gap: 10px; }
+    .pill-warn { background: rgba(217, 119, 6, 0.18); border-color: #f59e0b; color: #fcd34d; }
+    .container { max-width: 1700px; margin: 0 auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .page { display: none; flex-direction: column; gap: 8px; }
     .page.active { display: flex; }
-
-    .terminal-grid {
+    .main-grid {
       display: grid;
-      grid-template-columns: 245px 1fr 320px;
-      gap: 10px;
+      grid-template-columns: 225px 1fr 270px;
+      gap: 8px;
       align-items: start;
     }
-    @media (max-width: 1140px) { .terminal-grid { grid-template-columns: 1fr; } }
-
+    @media (max-width: 1200px) { .main-grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 8px;
+      padding: 9px;
     }
     .card-hd {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-weight: 700;
+      font-size: 12px;
     }
     input, select, button {
       background: var(--panel-2);
       color: var(--text);
-      border: 1px solid #293b57;
-      border-radius: 7px;
-      padding: 6px 9px;
-      font-size: 12px;
+      border: 1px solid #28374f;
+      border-radius: 5px;
+      padding: 4px 7px;
+      font-size: 11px;
     }
     button { cursor: pointer; font-weight: 700; }
-    .btn-buy { background: var(--green); border-color: var(--green-b); color: #fff; }
+    .btn-buy { background: var(--blue); border-color: var(--blue-b); color: #fff; }
+    .btn-green { background: var(--green); border-color: var(--green-b); color: #fff; }
     .btn-sell { background: var(--red); border-color: var(--red-b); color: #fff; }
-    .btn-blue { background: var(--blue); border-color: #3b82f6; color: #fff; }
     .btn-warn { background: var(--amber); border-color: #f59e0b; color: #fff; }
-
-    .watch-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 8px;
-      border-radius: 7px;
-      cursor: pointer;
-      border: 1px solid transparent;
+    .tm-overlay-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .watch-item:hover, .watch-item.active { background: var(--panel-2); border-color: #344c70; }
-    .pos-txt { color: #4ade80; font-weight: 700; }
-    .neg-txt { color: #f87171; font-weight: 700; }
-    .muted { color: var(--muted); font-size: 11px; }
-
-    canvas {
-      width: 100%;
-      height: 310px;
-      display: block;
-      background: #080d16;
-      border: 1px solid #1a2638;
-      border-radius: 8px;
-    }
-
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { border-bottom: 1px solid #192436; padding: 6px 5px; text-align: left; }
-    th { color: var(--muted); font-size: 11px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
-    .stat {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+    .tm-box {
+      background: #101622;
+      border: 1px solid #334155;
       border-radius: 8px;
       padding: 8px;
     }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
-    .stat-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .tm-top-btns {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .tm-sub-types { display: flex; flex-direction: column; gap: 3px; }
+    .tm-radio { display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 1px 0; }
+    .tm-set-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px solid #1a2436;
+      font-size: 11px;
+    }
+    .tm-set-row input[type="text"],
+    .tm-set-row input[type="number"],
+    .tm-set-row select {
+      width: 110px;
+      text-align: right;
+      background: #070b12;
+    }
+    .watch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .watch-row:hover, .watch-row.active { background: var(--panel-2); border-color: #334869; }
+    .chart-shell {
+      position: relative;
+      background: #080c14;
+      border: 1px solid #192436;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    canvas { width: 100%; height: 320px; display: block; }
+    .pos-txt { color: #4ade80; font-weight: 700; }
+    .neg-txt { color: #f87171; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 11px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th, td { border-bottom: 1px solid #172233; padding: 5px; text-align: left; }
+    th { color: var(--muted); font-size: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px; padding: 8px; }
+    .stat-lbl { font-size: 10px; color: var(--muted); }
+    .stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
     .log-box {
-      max-height: 280px;
+      max-height: 250px;
       overflow-y: auto;
-      background: #080d16;
-      border: 1px solid #1a2638;
-      border-radius: 8px;
+      background: #080c14;
+      border: 1px solid #192436;
+      border-radius: 6px;
       padding: 8px;
       font-family: ui-monospace, Menlo, monospace;
       font-size: 11px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
-    .switch-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 0;
-      border-bottom: 1px solid #172233;
-      font-size: 12px;
-    }
-    .radio-line { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 0; }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="row">
-      <strong style="font-size: 15px;">BingX Pro Futures USDT-M</strong>
-      <span id="top-mode-pill" class="pill pill-warn">MODO: VST</span>
-      <span id="top-sym-pill" class="pill pill-ok">BTC-USDT: --</span>
-      <span id="top-auto-pill" class="pill pill-warn">Auto-Trade: OFF</span>
-      <span id="top-risk-pill" class="pill pill-ok">Risk Manager: ON</span>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Vaultex</span>
+      </div>
+      <div class="top-links">
+        <button class="top-link active" data-tab="trade" onclick="switchTab('trade')">Trade</button>
+        <button class="top-link" data-tab="signals" onclick="switchTab('signals')">AI Signals</button>
+        <button class="top-link" data-tab="positions" onclick="switchTab('positions')">Positions</button>
+        <button class="top-link" data-tab="stats" onclick="switchTab('stats')">Stats & History</button>
+        <button class="top-link" data-tab="settings" onclick="switchTab('settings')">Settings & Risk</button>
+      </div>
     </div>
+
     <div class="row">
-      <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
-      <button class="nav-tab" data-tab="posizioni" onclick="switchTab('posizioni')">Posizioni</button>
-      <button class="nav-tab" data-tab="book" onclick="switchTab('book')">Order Book & Analytics</button>
-      <button class="nav-tab" data-tab="storico" onclick="switchTab('storico')">Storico & Performance</button>
-      <button class="nav-tab" data-tab="impostazioni" onclick="switchTab('impostazioni')">Impostazioni</button>
-      <button class="btn-sell" onclick="closeAllEmergency()">Emergenza Chiudi Tutto</button>
+      <span id="top-mode-pill" class="pill pill-warn">VST DEMO</span>
+      <span id="top-auto-pill" class="pill pill-warn">Auto: OFF</span>
+      <button class="btn-sell" onclick="closeAllEmergency()">Close All</button>
+    </div>
+  </div>
+
+  <div class="subbar">
+    <div class="row">
+      <strong id="sub-symbol" style="font-size: 14px;">BTC-USDT</strong>
+      <span class="pill pill-ok">USDT-M Perp</span>
+      <span id="sub-price" class="pos-txt" style="font-size: 14px;">--</span>
+    </div>
+
+    <div class="row" style="gap: 16px;">
+      <div class="metric-col"><span class="metric-lbl">Mark Price</span><span id="sub-mark" class="metric-val">--</span></div>
+      <div class="metric-col"><span class="metric-lbl">24h High</span><span id="sub-high" class="metric-val">--</span></div>
+      <div class="metric-col"><span class="metric-lbl">24h Low</span><span id="sub-low" class="metric-val">--</span></div>
+      <div class="metric-col"><span class="metric-lbl">24h Change</span><span id="sub-chg" class="metric-val pos-txt">--</span></div>
+      <div class="metric-col"><span class="metric-lbl">Signal</span><span id="sub-ai" class="metric-val">WAIT</span></div>
+    </div>
+
+    <div class="row">
+      <button id="btn-vst" class="btn-warn" onclick="setMode('VST')">VST</button>
+      <button id="btn-live" onclick="setMode('LIVE')">LIVE</button>
     </div>
   </div>
 
   <div class="container">
-    <!-- TAB 1: DASHBOARD -->
-    <div id="page-dashboard" class="page active">
-      <div class="terminal-grid">
-        <!-- Sinistra: Watchlist + Motore AI Segnali -->
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div class="card">
-            <div class="card-hd">
-              <span>Watchlist Coppie</span>
-              <span id="tot-pairs-pill" class="pill">0</span>
-            </div>
-            <input type="text" id="watch-search" placeholder="Cerca pair (BTC, ETH, SOL...)" oninput="renderWatchlist()" style="width: 100%; margin-bottom: 8px;" />
-            <div id="watchlist-box" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;"></div>
+    <div id="page-trade" class="page active">
+      <div class="main-grid">
+        <div class="card">
+          <div class="card-hd">
+            <span>Watchlist</span>
+            <span id="watch-count" class="pill">0</span>
           </div>
-
-          <div class="card">
-            <div class="card-hd">
-              <span>Motore AI Segnali</span>
-              <span id="sig-active-pill" class="pill">0</span>
-            </div>
-            <div id="scanner-signals-box" style="max-height: 270px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;"></div>
-          </div>
+          <input type="text" id="watch-search" placeholder="Search..." oninput="renderWatchlist()" style="width: 100%; margin-bottom: 6px;" />
+          <div id="watch-list" style="max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px;"></div>
         </div>
 
-        <!-- Centro: Grafico EMA9/EMA21/RSI/ATR + Posizioni & Ordini -->
-        <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
           <div class="card">
-            <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
-              <div class="row">
-                <strong id="chart-title" style="font-size: 16px;">BTC-USDT</strong>
-                <span id="chart-price" class="pos-txt" style="font-size: 15px;">--</span>
-                <span id="chart-24h" class="pill">--</span>
-                <span id="chart-ind-pill" class="pill">EMA9: -- | EMA21: -- | RSI: -- | ATR: --</span>
+            <div class="tm-overlay-row">
+              <div class="tm-box">
+                <div class="card-hd" style="margin-bottom: 6px;">
+                  <span>Trade Manager</span>
+                  <span id="tm-lock-badge" class="pill pill-ok">Unlocked</span>
+                </div>
+
+                <div class="tm-top-btns">
+                  <button class="btn-sell" style="padding: 6px;" onclick="execTM('SELL')">
+                    <div>SELL</div>
+                    <div id="tm-sell-px" style="font-size: 10px;">--</div>
+                  </button>
+                  <div class="tm-sub-types">
+                    <button id="tm-type-limit" style="padding: 2px 6px; font-size: 10px;" onclick="setTMOrderType('LIMIT')">LIMIT</button>
+                    <button id="tm-type-stop" style="padding: 2px 6px; font-size: 10px;" onclick="setTMOrderType('STOP')">STOP</button>
+                  </div>
+                  <button class="btn-green" style="padding: 6px;" onclick="execTM('BUY')">
+                    <div>BUY</div>
+                    <div id="tm-buy-px" style="font-size: 10px;">--</div>
+                  </button>
+                </div>
+
+                <div class="row" style="justify-content: space-between; font-size: 11px; margin-bottom: 6px; padding: 3px 4px; background: #090d15; border-radius: 4px;">
+                  <span id="tm-left-px">--</span>
+                  <span><span class="neg-txt">SL</span> <span class="muted">Price</span> <span class="pos-txt">TP</span></span>
+                  <span id="tm-right-px">--</span>
+                </div>
+
+                <div class="row" style="justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+                  <div>
+                    <div style="font-weight: 700; margin-bottom: 2px;">Lot Calc.</div>
+                    <label class="tm-radio"><input type="radio" name="tm_lot" value="None" onchange="pushTMSettings()" /> None</label>
+                    <label class="tm-radio"><input type="radio" name="tm_lot" value="Cash Amount" checked onchange="pushTMSettings()" /> Cash Amount</label>
+                    <label class="tm-radio"><input type="radio" name="tm_lot" value="Risk Balance" onchange="pushTMSettings()" /> Risk Balance</label>
+                    <label class="tm-radio"><input type="radio" name="tm_lot" value="Risk Equity" onchange="pushTMSettings()" /> Risk Equity</label>
+                  </div>
+                  <div style="text-align: right;">
+                    <div id="tm-lot-val" class="pos-txt" style="font-size: 12px;">--</div>
+                    <div id="tm-rr-pill" class="pill" style="margin: 4px 0;">R:R 1:1.5</div>
+                    <div>
+                      <input type="number" step="1" id="tm-cash-amt" value="100.00" onchange="pushTMSettings()" style="width: 72px; text-align: right;" />
+                      <span class="muted">USD</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="font-weight: 700; font-size: 11px; margin-bottom: 4px;">Break Even & Partial Close</div>
+                <div class="row" style="margin-bottom: 6px;">
+                  <button class="btn-warn" style="flex: 1; padding: 4px;" onclick="moveSLToBE()">Move SL To BE</button>
+                  <span id="tm-be-box" class="pill pill-err">-12.00</span>
+                  <button class="btn-green" style="flex: 1; padding: 4px;" onclick="adjustSLTP()">Adjust SL/TP</button>
+                </div>
+
+                <div class="row" style="justify-content: space-between; font-size: 11px; margin-bottom: 3px;">
+                  <span>Close Trades</span>
+                  <span>Close Orders</span>
+                </div>
+                <div class="row">
+                  <button style="flex: 1; padding: 3px;" onclick="closeFiltered('ALL')">All</button>
+                  <button style="flex: 1; padding: 3px;" onclick="closeFiltered('PROFIT')">Profit</button>
+                  <button style="flex: 1; padding: 3px;" onclick="closeFiltered('LOSS')">Loss</button>
+                  <button style="flex: 1; padding: 3px;" onclick="closeFiltered('STOP')">Stop</button>
+                  <button class="btn-sell" style="padding: 3px 6px;" onclick="closeOpenOrders()">Orders</button>
+                </div>
               </div>
+
+              <div class="tm-box">
+                <div class="card-hd" style="margin-bottom: 4px;">
+                  <span>Trade Manager Settings</span>
+                  <button style="padding: 2px 6px; font-size: 10px;" onclick="pushTMSettings()">Applica</button>
+                </div>
+                <div class="tm-set-row">
+                  <span class="muted">Current Account</span>
+                  <input type="text" id="tm-acc" value="Account 1510" onchange="pushTMSettings()" />
+                </div>
+                <div class="muted" style="font-size: 10px; margin-top: 4px; font-weight: 700;">INPUT PARAMETERS</div>
+                <div class="tm-set-row">
+                  <span>Risk Amount</span>
+                  <input type="number" step="1" id="tm-risk-amt" value="100" onchange="pushTMSettings()" />
+                </div>
+                <div class="tm-set-row">
+                  <span>Reward Multiplier</span>
+                  <input type="number" step="0.1" id="tm-rew-m" value="1.50" onchange="pushTMSettings()" />
+                </div>
+                <div class="tm-set-row">
+                  <span>X Offset</span>
+                  <input type="number" step="0.1" id="tm-x-off" value="1.000" onchange="pushTMSettings()" />
+                </div>
+                <div class="tm-set-row">
+                  <span>Y Offset</span>
+                  <input type="number" step="1" id="tm-y-off" value="50" onchange="pushTMSettings()" />
+                </div>
+                <div class="tm-set-row">
+                  <span>Market Order Mode</span>
+                  <input type="checkbox" id="tm-mkt-mode" checked onchange="pushTMSettings()" />
+                </div>
+                <div class="tm-set-row">
+                  <span>UI Scale</span>
+                  <input type="number" step="0.1" id="tm-ui-scale" value="1.00" onchange="pushTMSettings()" />
+                </div>
+                <div class="tm-set-row" style="border-bottom: none;">
+                  <span>BE Display Mode</span>
+                  <select id="tm-be-mode" onchange="pushTMSettings()">
+                    <option value="Profit/Loss" selected>Profit/Loss</option>
+                    <option value="R-Multiple">R-Multiple</option>
+                    <option value="Percent">Percent</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
+              <span id="ind-pill" class="pill">EMA9: -- | EMA21: -- | RSI: -- | ATR: --</span>
               <div class="row">
                 <select id="sel-tf" onchange="updateStatus({timeframe: this.value})">
                   <option value="1m">1m</option>
@@ -224,346 +378,162 @@
                   <option value="15m" selected>15m</option>
                   <option value="30m">30m</option>
                   <option value="1h">1h</option>
-                  <option value="2h">2h</option>
                   <option value="4h">4h</option>
-                  <option value="6h">6h</option>
-                  <option value="12h">12h</option>
                   <option value="1d">1d</option>
                 </select>
-                <button class="btn-blue" onclick="analyzeCurrent()">Analizza AI</button>
-                <button onclick="refreshAll()">Aggiorna</button>
+                <button class="btn-buy" onclick="analyzeCurrent()">Analyze AI</button>
               </div>
             </div>
-            <canvas id="chart-canvas" width="920" height="310"></canvas>
-            <div id="signal-banner" class="muted" style="margin-top: 8px;">In attesa di analisi...</div>
+
+            <div class="chart-shell">
+              <canvas id="chart-canvas" width="900" height="320"></canvas>
+            </div>
+            <div id="sig-line" class="muted" style="margin-top: 6px;">Segnale: in attesa...</div>
           </div>
 
           <div class="card">
             <div class="card-hd">
-              <span>Posizioni Aperte & Ordini Attivi</span>
-              <div class="row">
-                <span id="dash-bal-pill" class="pill">Saldo: 0.00</span>
-                <span id="dash-pnl-pill" class="pill">PnL: +0.00</span>
-                <span id="dash-ords-pill" class="pill">Ordini: 0</span>
-              </div>
+              <span>Live Positions & AI Signals</span>
+              <span id="pos-cnt-pill" class="pill">0 posizioni</span>
             </div>
             <table>
               <thead>
                 <tr>
                   <th>Coppia</th>
-                  <th>Lato</th>
-                  <th>Size</th>
+                  <th>Lato / Segnale</th>
+                  <th>Size / Qty</th>
                   <th>Entry / Mark</th>
                   <th>SL / TP</th>
-                  <th>PnL</th>
+                  <th>PnL / AI</th>
                   <th>Azione</th>
                 </tr>
               </thead>
-              <tbody id="dash-pos-tbody">
-                <tr><td colspan="7" class="muted">Nessuna posizione aperta</td></tr>
-              </tbody>
+              <tbody id="dash-tbody"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Destra: Trade Manager (Limit/Stop/Market, Lot Calc, BE, Close Trades/Orders) + Smart Risk -->
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div class="card">
-            <div class="card-hd">
-              <span>Trade Manager</span>
-              <span id="ord-lev-pill" class="pill">Leva --x</span>
+        <div class="card">
+          <div class="card-hd"><span>SL / TP & Risk</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div>
+              <div class="muted">Stop Loss</div>
+              <input type="number" step="any" id="inp-sl" style="width: 100%;" />
             </div>
-
-            <div class="row" style="margin-bottom: 8px;">
-              <button id="btn-mode-vst" style="flex: 1;" onclick="setTradingMode('VST')">VST Demo</button>
-              <button id="btn-mode-live" style="flex: 1;" onclick="setTradingMode('LIVE')">Reale LIVE</button>
+            <div>
+              <div class="muted">Take Profit</div>
+              <input type="number" step="any" id="inp-tp" style="width: 100%;" />
             </div>
-
-            <div class="row" style="margin-bottom: 8px;">
-              <button id="btn-otype-market" class="btn-blue" style="flex: 1; padding: 4px;" onclick="setOrderType('MARKET')">MARKET</button>
-              <button id="btn-otype-limit" style="flex: 1; padding: 4px;" onclick="setOrderType('LIMIT')">LIMIT</button>
-              <button id="btn-otype-stop" style="flex: 1; padding: 4px;" onclick="setOrderType('STOP')">STOP</button>
-            </div>
-
-            <div class="row" style="margin-bottom: 6px;">
-              <button class="btn-sell" style="flex: 1; padding: 8px;" onclick="sendOneClick('SELL')">SELL / SHORT</button>
-              <button class="btn-buy" style="flex: 1; padding: 8px;" onclick="sendOneClick('BUY')">BUY / LONG</button>
-            </div>
-
-            <div id="extra-px-box" style="display: none; margin-bottom: 6px;">
-              <div class="muted" id="extra-px-lbl">Prezzo Limit / Stop</div>
-              <input type="number" step="any" id="ord-extra-px" style="width: 100%; margin-top: 2px;" />
-            </div>
-
-            <div style="background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px; margin-bottom: 6px;">
-              <div class="row" style="justify-content: space-between; margin-bottom: 4px;">
-                <strong style="font-size: 12px;">Lot Calc</strong>
-                <span id="tm-rr-pill" class="pill">R:R 1:2.0</span>
-              </div>
-              <label class="radio-line"><input type="radio" name="lotmode" value="None" onchange="saveTradeManager()" /> None (Minimo)</label>
-              <label class="radio-line"><input type="radio" name="lotmode" value="Cash Amount" onchange="saveTradeManager()" /> Cash Amount (USD)</label>
-              <label class="radio-line"><input type="radio" name="lotmode" value="Risk Balance" checked onchange="saveTradeManager()" /> Risk Balance (%)</label>
-              <label class="radio-line"><input type="radio" name="lotmode" value="Risk Equity" onchange="saveTradeManager()" /> Risk Equity (%)</label>
-              <div class="grid-2" style="gap: 6px; margin-top: 6px;">
-                <div>
-                  <div class="muted">Cash USD</div>
-                  <input type="number" step="1" id="tm-cash-usd" value="100.00" onchange="saveTradeManager()" style="width: 100%;" />
-                </div>
-                <div>
-                  <div class="muted">Reward Mult</div>
-                  <input type="number" step="0.1" id="tm-rew-mult" value="2.0" onchange="saveTradeManager()" style="width: 100%;" />
-                </div>
-              </div>
-              <div class="muted" id="ord-summary-line" style="margin-top: 6px;">Qty: -- • Margine: --</div>
-            </div>
-
-            <div class="grid-2" style="gap: 6px; margin-bottom: 6px;">
-              <div>
-                <div class="muted">Stop Loss</div>
-                <input type="number" step="any" id="ord-sl" style="width: 100%;" />
-              </div>
-              <div>
-                <div class="muted">Take Profit</div>
-                <input type="number" step="any" id="ord-tp" style="width: 100%;" />
-              </div>
-            </div>
-
-            <div class="row" style="margin-bottom: 6px;">
-              <button class="btn-warn" style="flex: 1; padding: 5px;" onclick="moveSLToBE()">Move SL To BE</button>
-              <button class="btn-buy" style="flex: 1; padding: 5px;" onclick="adjustSLTP()">Adjust SL/TP</button>
-            </div>
-
-            <div class="muted" style="margin-bottom: 4px;">Close Trades</div>
-            <div class="row" style="margin-bottom: 6px;">
-              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('ALL')">All</button>
-              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('PROFIT')">Profit</button>
-              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('LOSS')">Loss</button>
-              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('STOP')">Stop</button>
-            </div>
-            <button class="btn-sell" style="width: 100%; padding: 5px;" onclick="closeOpenOrders()">Close Orders (Cancella Pendenti)</button>
-          </div>
-
-          <div class="card">
-            <div class="card-hd">
-              <span>Smart Orders & Risk</span>
-              <button onclick="switchTab('impostazioni')">Configura</button>
-            </div>
-            <div class="switch-row">
-              <span>Auto Trading (AI)</span>
-              <input type="checkbox" id="sw-autotrade" onchange="updateStatus({auto_trade_enabled: this.checked})" />
-            </div>
-            <div class="switch-row">
-              <span>SL su Volatilità (ATR)</span>
-              <input type="checkbox" id="sw-volsl" checked onchange="updateRisk({volatility_sl_enabled: this.checked})" />
-            </div>
-            <div class="switch-row">
-              <span>Chiusura Parziale Auto</span>
-              <input type="checkbox" id="sw-partial" checked onchange="updateRisk({partial_close_enabled: this.checked})" />
-            </div>
-            <div class="switch-row">
-              <span>Break Even Automatico</span>
-              <input type="checkbox" id="sw-be" checked onchange="updateRisk({break_even_enabled: this.checked})" />
-            </div>
-            <div class="switch-row" style="border-bottom: none;">
-              <span>Trailing Stop Intelligente</span>
-              <input type="checkbox" id="sw-trail" checked onchange="updateRisk({trailing_stop_enabled: this.checked})" />
-            </div>
+            <label class="tm-radio"><input type="checkbox" id="sw-auto" onchange="toggleAutoTradingAI(this.checked)" /> Auto Trading AI</label>
+            <label class="tm-radio"><input type="checkbox" id="sw-be" checked onchange="updateRisk({break_even_enabled: this.checked})" /> Break Even Auto</label>
+            <label class="tm-radio"><input type="checkbox" id="sw-part" checked onchange="updateRisk({partial_close_enabled: this.checked})" /> Partial Close Auto</label>
+            <label class="tm-radio"><input type="checkbox" id="sw-trail" checked onchange="updateRisk({trailing_stop_enabled: this.checked})" /> Trailing Stop</label>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: POSIZIONI & CONTO BINGX -->
-    <div id="page-posizioni" class="page">
+    <div id="page-signals" class="page">
       <div class="card">
         <div class="card-hd">
-          <span>Conto BingX Futures USDT-M</span>
-          <span id="pos-sync-txt" class="muted">Sync: --:--:--</span>
-        </div>
-        <div class="grid-4">
-          <div class="stat"><div class="stat-lbl">Balance</div><div class="stat-val" id="p-bal">0.00</div></div>
-          <div class="stat"><div class="stat-lbl">Disponibile</div><div class="stat-val" id="p-avail">0.00</div></div>
-          <div class="stat"><div class="stat-lbl">PnL Non Realizzato</div><div class="stat-val" id="p-unpnl">+0.00</div></div>
-          <div class="stat"><div class="stat-lbl">Equity Totale</div><div class="stat-val" id="p-eq">0.00</div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-hd">
-          <span>Posizioni Aperte</span>
-          <button class="btn-sell" onclick="closeAllEmergency()">Chiusura d'Emergenza Totale</button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Coppia</th>
-              <th>Lato</th>
-              <th>Leva</th>
-              <th>Quantità</th>
-              <th>Prezzo Entry</th>
-              <th>Mark Price</th>
-              <th>PnL Live</th>
-              <th>Chiudi</th>
-            </tr>
-          </thead>
-          <tbody id="full-pos-tbody">
-            <tr><td colspan="8" class="muted">Nessuna posizione aperta</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TAB 3: ORDER BOOK & ANALYTICS -->
-    <div id="page-book" class="page">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-hd">
-            <span>Order Book Bids / Asks</span>
-            <span id="ob-sym-pill" class="pill">BTC-USDT</span>
-          </div>
-          <div class="grid-2" style="gap: 8px;">
-            <div>
-              <div class="pos-txt" style="margin-bottom: 4px;">BIDS (Acquisti)</div>
-              <table>
-                <thead><tr><th>Prezzo</th><th>Size</th></tr></thead>
-                <tbody id="ob-bids-tbody"></tbody>
-              </table>
-            </div>
-            <div>
-              <div class="neg-txt" style="margin-bottom: 4px;">ASKS (Vendite)</div>
-              <table>
-                <thead><tr><th>Prezzo</th><th>Size</th></tr></thead>
-                <tbody id="ob-asks-tbody"></tbody>
-              </table>
-            </div>
+          <span>Filtro & Distribuzione Segnali AI (LONG / SHORT)</span>
+          <div class="row">
+            <select id="sig-dir-filter" onchange="applySignalsFilter()">
+              <option value="ALL_ACTIVE" selected>LONG + SHORT</option>
+              <option value="LONG">Solo LONG</option>
+              <option value="SHORT">Solo SHORT</option>
+              <option value="ALL">Tutti (incl. WAIT)</option>
+            </select>
+            <label class="row muted" style="gap: 4px;">
+              <span>Min Score:</span>
+              <input type="number" id="sig-min-score" value="75" min="0" max="100" step="1" style="width: 56px; text-align: right;" oninput="applySignalsFilter()" onchange="syncMinScoreToBackend()" />
+            </label>
+            <span id="sig-filter-count" class="pill pill-ok">0 segnali</span>
+            <button class="btn-buy" onclick="scanSignals()">Aggiorna</button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-hd">
-            <span>Ordini Aperti / Pendenti</span>
-            <button class="btn-sell" onclick="closeOpenOrders()">Cancella Tutti</button>
-          </div>
+        <div class="grid-4" style="margin-bottom: 8px;">
+          <div class="stat"><div class="stat-lbl">Segnali Filtrati</div><div class="stat-val" id="sig-st-total">0</div></div>
+          <div class="stat"><div class="stat-lbl">LONG Attivi</div><div class="stat-val pos-txt" id="sig-st-long">0</div></div>
+          <div class="stat"><div class="stat-lbl">SHORT Attivi</div><div class="stat-val neg-txt" id="sig-st-short">0</div></div>
+          <div class="stat"><div class="stat-lbl">Score Medio</div><div class="stat-val" id="sig-st-avg">0/100</div></div>
+        </div>
+
+        <div class="chart-shell" style="margin-bottom: 8px;">
+          <canvas id="signals-score-canvas" width="900" height="170" style="height: 170px;"></canvas>
+        </div>
+
+        <div style="overflow-x: auto;">
           <table>
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Coppia</th>
-                <th>Tipo</th>
-                <th>Lato</th>
-                <th>Prezzo</th>
-                <th>Qty</th>
+                <th>Coppia</th><th>Segnale</th><th>Score AI</th><th>Prezzo</th>
+                <th>EMA 9/21</th><th>RSI / ATR</th><th>SL</th><th>TP2</th><th>R:R</th><th>Esegui</th>
               </tr>
             </thead>
-            <tbody id="open-orders-tbody">
-              <tr><td colspan="6" class="muted">Nessun ordine pendente</td></tr>
-            </tbody>
+            <tbody id="sigs-tbody"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- TAB 4: STORICO E PERFORMANCE -->
-    <div id="page-storico" class="page">
+    <div id="page-positions" class="page">
       <div class="card">
-        <div class="card-hd">
-          <span>Statistiche & Performance</span>
-          <div class="row">
-            <button onclick="updateStatus({reset_daily: true})">Azzera Giorno</button>
-            <button onclick="updateStatus({reset_monthly: true})">Azzera Mese</button>
-          </div>
-        </div>
+        <div class="card-hd"><span>Conto BingX</span><span id="w-sync" class="muted">--:--:--</span></div>
         <div class="grid-4">
-          <div class="stat"><div class="stat-lbl">PnL Giornaliero</div><div class="stat-val" id="s-day-u">+0.00</div></div>
-          <div class="stat"><div class="stat-lbl">Rendimento Giorno %</div><div class="stat-val" id="s-day-p">+0.00%</div></div>
-          <div class="stat"><div class="stat-lbl">PnL Mensile</div><div class="stat-val" id="s-mon-u">+0.00</div></div>
-          <div class="stat"><div class="stat-lbl">Rendimento Mese %</div><div class="stat-val" id="s-mon-p">+0.00%</div></div>
+          <div class="stat"><div class="stat-lbl">Balance</div><div class="stat-val" id="w-bal">0.00</div></div>
+          <div class="stat"><div class="stat-lbl">Available</div><div class="stat-val" id="w-avail">0.00</div></div>
+          <div class="stat"><div class="stat-lbl">Unrealized PnL</div><div class="stat-val" id="w-unpnl">+0.00</div></div>
+          <div class="stat"><div class="stat-lbl">Equity</div><div class="stat-val" id="w-eq">0.00</div></div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-hd"><span>Registro Operazioni & Segnali AI</span></div>
-        <div id="history-logs" class="log-box">Nessuna operazione registrata.</div>
+        <div class="card-hd"><span>Posizioni Aperte</span><button class="btn-sell" onclick="closeAllEmergency()">Chiudi Tutte</button></div>
+        <table>
+          <thead><tr><th>Coppia</th><th>Lato</th><th>Leva</th><th>Size</th><th>Entry</th><th>Mark</th><th>PnL</th><th>Chiudi</th></tr></thead>
+          <tbody id="pos-tbody"></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- TAB 5: IMPOSTAZIONI -->
-    <div id="page-impostazioni" class="page">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-hd">
-            <span>Configurazione Exchange BingX (Reale & VST)</span>
-            <span id="conn-pill" class="pill pill-warn">Non connesso</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 7px;">
-            <strong class="muted">Ambiente VST (Simulazione)</strong>
-            <input type="text" id="inp-vst-key" placeholder="VST API Key" />
-            <input type="password" id="inp-vst-sec" placeholder="VST Secret Key" />
-            <strong class="muted" style="margin-top: 4px;">Ambiente LIVE (Conto Reale - No Prelievi)</strong>
-            <input type="text" id="inp-live-key" placeholder="LIVE API Key" />
-            <input type="password" id="inp-live-sec" placeholder="LIVE Secret Key" />
-            <button class="btn-buy" onclick="saveKeys()">Salva Chiavi & Connetti</button>
-            <div id="keys-mask-lbl" class="muted">VST: -- | LIVE: --</div>
-            <div id="api-err-lbl" class="neg-txt" style="font-size: 11px;"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-hd">
-            <span>Stato del Server & Scanner</span>
-            <span class="pill pill-ok">ATTIVO</span>
-          </div>
-          <div id="server-info-box" style="display: flex; flex-direction: column; gap: 6px;"></div>
-          <div class="row" style="margin-top: 10px;">
-            <div>
-              <div class="muted">Coppie Scanner</div>
-              <input type="number" min="5" max="40" id="cfg-scan-lim" value="20" style="width: 90px;" />
-            </div>
-            <div>
-              <div class="muted">Leva Fissa (vuoto=Auto)</div>
-              <input type="number" min="1" max="125" id="cfg-lev" placeholder="Auto" style="width: 90px;" />
-            </div>
-            <button class="btn-blue" style="margin-top: 14px;" onclick="saveServerOpts()">Applica</button>
-          </div>
+    <div id="page-stats" class="page">
+      <div class="card">
+        <div class="card-hd"><span>Statistiche</span></div>
+        <div class="grid-4">
+          <div class="stat"><div class="stat-lbl">PnL Giorno</div><div class="stat-val" id="st-day-u">+0.00</div></div>
+          <div class="stat"><div class="stat-lbl">Rend. Giorno %</div><div class="stat-val" id="st-day-p">+0.00%</div></div>
+          <div class="stat"><div class="stat-lbl">PnL Mese</div><div class="stat-val" id="st-mon-u">+0.00</div></div>
+          <div class="stat"><div class="stat-lbl">Rend. Mese %</div><div class="stat-val" id="st-mon-p">+0.00%</div></div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-hd">
-          <span>Risk Manager Sempre Attivo</span>
-          <button class="btn-blue" onclick="saveFullRisk()">Salva Regole Risk</button>
-        </div>
-        <div class="grid-3">
-          <div>
-            <div class="muted">Rischio per Trade (%)</div>
-            <input type="number" step="0.1" id="r-risk-pct" value="2.0" style="width: 100%;" />
-          </div>
-          <div>
-            <div class="muted">Posizioni Contemporanee Max</div>
-            <input type="number" min="1" max="20" id="r-max-pos" value="3" style="width: 100%;" />
-          </div>
-          <div>
-            <div class="muted">Protezione Duplicati (sec)</div>
-            <input type="number" min="5" max="3600" id="r-dedup" value="90" style="width: 100%;" />
-          </div>
-          <div>
-            <div class="muted">Controllo Slippage Max (%)</div>
-            <input type="number" step="0.05" id="r-slip" value="0.35" style="width: 100%;" />
-          </div>
-          <div>
-            <div class="muted">Chiusura Parziale (%)</div>
-            <input type="number" step="5" min="10" max="80" id="r-part" value="50" style="width: 100%;" />
-          </div>
-          <div>
-            <div class="muted">Trigger Break Even (%) / Trailing (%)</div>
-            <div class="row">
-              <input type="number" step="0.1" id="r-be" value="0.8" style="flex: 1;" />
-              <input type="number" step="0.1" id="r-trail" value="0.6" style="flex: 1;" />
-            </div>
+        <div class="card-hd"><span>Registro Operazioni</span></div>
+        <div id="logs-box" class="log-box"></div>
+      </div>
+    </div>
+
+    <div id="page-settings" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd"><span>API BingX (VST & LIVE)</span><span id="conn-pill" class="pill pill-warn">Non connesso</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <input type="text" id="k-vst-key" placeholder="VST API Key" />
+            <input type="password" id="k-vst-sec" placeholder="VST Secret Key" />
+            <input type="text" id="k-live-key" placeholder="LIVE API Key" />
+            <input type="password" id="k-live-sec" placeholder="LIVE Secret Key" />
+            <button class="btn-green" onclick="saveKeys()">Salva Chiavi</button>
+            <div id="k-mask" class="muted"></div>
+            <div id="k-err" class="neg-txt"></div>
           </div>
         </div>
-        <div class="row" style="margin-top: 10px;">
-          <label><input type="checkbox" id="r-emerg" /> Emergency Lock (Blocca nuovi ordini)</label>
+        <div class="card">
+          <div class="card-hd"><span>Risk Manager</span><button class="btn-buy" onclick="saveRisk()">Salva</button></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <input type="number" step="0.1" id="rk-pct" value="2.0" placeholder="Rischio %" />
+            <input type="number" min="1" max="20" id="rk-max" value="3" placeholder="Max Posizioni" />
+            <label class="tm-radio"><input type="checkbox" id="rk-em" /> Emergency Lock</label>
+          </div>
         </div>
       </div>
     </div>
@@ -574,201 +544,299 @@
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    let currentSymbol = "BTC-USDT";
-    let marketsCache = [];
-    let latestAnalysis = null;
-    let currentOrderType = "MARKET";
+    let latestSignalsList = [];
+
+    function drawSignalsScoreChart(items) {
+      const canvas = document.getElementById("signals-score-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const minScore = Math.max(0, Math.min(100, Number(document.getElementById("sig-min-score")?.value || 75)));
+      const slice = (items || []).slice(0, 14);
+      if (!slice.length) {
+        ctx.fillStyle = "#8a9bb5";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.fillText("Nessun segnale LONG/SHORT sopra la soglia selezionata.", 16, 88);
+        return;
+      }
+
+      const padTop = 22;
+      const padBottom = 26;
+      const plotH = canvas.height - padTop - padBottom;
+      const slotW = canvas.width / slice.length;
+      const barW = Math.max(18, Math.min(48, slotW * 0.56));
+
+      // Linea soglia punteggio minimo
+      const yThresh = padTop + ((100 - minScore) / 100) * plotH;
+      ctx.save();
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.7)";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(8, yThresh);
+      ctx.lineTo(canvas.width - 8, yThresh);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = "#fcd34d";
+      ctx.font = "10px system-ui, sans-serif";
+      ctx.fillText(`Soglia ${minScore}`, 12, Math.max(12, yThresh - 4));
+
+      slice.forEach((s, idx) => {
+        const sc = Math.max(0, Math.min(100, Number(s.ai_score || 0)));
+        const act = s.action || "WAIT";
+        const barH = (sc / 100) * plotH;
+        const x = idx * slotW + (slotW - barW) / 2;
+        const y = padTop + (plotH - barH);
+
+        ctx.fillStyle = act === "LONG" ? "#22c55e" : (act === "SHORT" ? "#ef4444" : "#64748b");
+        ctx.fillRect(x, y, barW, barH);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "bold 10px system-ui, sans-serif";
+        ctx.fillText(`${sc}`, x + barW / 2 - 8, Math.max(12, y - 4));
+
+        ctx.fillStyle = "#8a9bb5";
+        ctx.font = "9px system-ui, sans-serif";
+        const symLabel = String(s.symbol || "").replace("-USDT", "");
+        ctx.fillText(symLabel, x + barW / 2 - 12, canvas.height - 8);
+      });
+    }
+
+    function applySignalsFilter() {
+      const dir = document.getElementById("sig-dir-filter")?.value || "ALL_ACTIVE";
+      const minScore = Math.max(0, Math.min(100, Number(document.getElementById("sig-min-score")?.value || 75)));
+
+      const filtered = (latestSignalsList || []).filter(s => {
+        const act = s.action || "WAIT";
+        const sc = Number(s.ai_score || 0);
+        if (sc < minScore) return false;
+        if (dir === "ALL_ACTIVE") return act === "LONG" || act === "SHORT";
+        if (dir === "LONG") return act === "LONG";
+        if (dir === "SHORT") return act === "SHORT";
+        return true;
+      });
+
+      const longCnt = filtered.filter(s => s.action === "LONG").length;
+      const shortCnt = filtered.filter(s => s.action === "SHORT").length;
+      const avgScore = filtered.length
+        ? Math.round(filtered.reduce((acc, item) => acc + Number(item.ai_score || 0), 0) / filtered.length)
+        : 0;
+
+      const cntPill = document.getElementById("sig-filter-count");
+      if (cntPill) cntPill.textContent = `${filtered.length} segnali (≥ ${minScore})`;
+      const stTotal = document.getElementById("sig-st-total");
+      const stLong = document.getElementById("sig-st-long");
+      const stShort = document.getElementById("sig-st-short");
+      const stAvg = document.getElementById("sig-st-avg");
+      if (stTotal) stTotal.textContent = `${filtered.length}`;
+      if (stLong) stLong.textContent = `${longCnt}`;
+      if (stShort) stShort.textContent = `${shortCnt}`;
+      if (stAvg) stAvg.textContent = `${avgScore}/100`;
+
+      drawSignalsScoreChart(filtered);
+
+      const tbody = document.getElementById("sigs-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = filtered.length
+        ? filtered.map(s => {
+            const act = s.action || "WAIT";
+            const cls = act === "LONG" ? "pill-ok" : (act === "SHORT" ? "pill-err" : "pill-warn");
+            const side = act === "SHORT" ? "SELL" : "BUY";
+            const safe = JSON.stringify({
+              symbol: s.symbol, side, interval: s.timeframe,
+              entry: s.levels?.entry || s.price, sl: s.levels?.sl || 0, tp: s.levels?.tp2 || 0,
+              leverage: s.recommended?.leverage
+            }).replace(/'/g, "&#39;");
+            return `<tr>
+              <td style="cursor:pointer;" onclick="selectSym('${s.symbol}'); switchTab('trade')"><strong>${s.symbol}</strong></td>
+              <td><span class="pill ${cls}">${act}</span></td><td><strong>${s.ai_score}/100</strong></td><td>${s.price}</td>
+              <td>${s.indicators?.ema9} / ${s.indicators?.ema21}</td><td>RSI ${s.indicators?.rsi} • ATR ${s.indicators?.atr}</td>
+              <td class="neg-txt">${s.levels?.sl}</td><td class="pos-txt">${s.levels?.tp2}</td><td>${s.levels?.rr}</td>
+              <td>${act !== "WAIT" ? `<button class="${side === "BUY" ? "btn-green" : "btn-sell"}" style="padding:2px 6px;" onclick='execTM("${side}", ${safe})'>Exec</button>` : "-"}</td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="10" class="muted">Nessun segnale corrisponde al filtro (${dir}, punteggio ≥ ${minScore}).</td></tr>`;
+    }
+
+    let curSym = "BTC-USDT";
+    let curOType = "MARKET";
+    let markets = [];
+    let latestSig = null;
 
     function switchTab(tab) {
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".top-link").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === `page-${tab}`));
-      if (tab === "book") fetchOrderBook();
     }
 
-    function setOrderType(otype) {
-      currentOrderType = otype;
-      ["MARKET", "LIMIT", "STOP"].forEach(k => {
-        const el = document.getElementById(`btn-otype-${k.toLowerCase()}`);
-        if (el) el.className = (k === otype) ? "btn-blue" : "";
-        if (el) { el.style.flex = "1"; el.style.padding = "4px"; }
-      });
-      const box = document.getElementById("extra-px-box");
-      const lbl = document.getElementById("extra-px-lbl");
-      if (otype === "MARKET") {
-        box.style.display = "none";
-      } else {
-        box.style.display = "block";
-        lbl.textContent = otype === "LIMIT" ? "Prezzo Limite (LIMIT)" : "Prezzo Trigger (STOP)";
-      }
-      updateStatus({ trade_manager: { order_type: otype } });
+    function setTMOrderType(t) {
+      curOType = (curOType === t) ? "MARKET" : t;
+      document.getElementById("tm-type-limit").className = curOType === "LIMIT" ? "btn-buy" : "";
+      document.getElementById("tm-type-stop").className = curOType === "STOP" ? "btn-warn" : "";
+      pushTMSettings();
     }
 
-    async function saveTradeManager() {
-      const checkedRadio = document.querySelector('input[name="lotmode"]:checked');
-      const lotMode = checkedRadio ? checkedRadio.value : "Risk Balance";
-      const cashUsd = Number(document.getElementById("tm-cash-usd").value || 100.0);
-      const rewMult = Number(document.getElementById("tm-rew-mult").value || 2.0);
-      document.getElementById("tm-rr-pill").textContent = `R:R 1:${rewMult.toFixed(1)}`;
+    async function pushTMSettings() {
+      const lotRadio = document.querySelector('input[name="tm_lot"]:checked');
       await updateStatus({
         trade_manager: {
-          order_type: currentOrderType,
-          lot_calc_mode: lotMode,
-          cash_amount_usd: cashUsd,
-          reward_multiplier: rewMult,
+          current_account: document.getElementById("tm-acc").value,
+          order_type: curOType,
+          lot_calc_mode: lotRadio ? lotRadio.value : "Cash Amount",
+          cash_amount_usd: Number(document.getElementById("tm-cash-amt").value || 100),
+          risk_amount_usd: Number(document.getElementById("tm-risk-amt").value || 100),
+          reward_multiplier: Number(document.getElementById("tm-rew-m").value || 1.5),
+          x_offset: Number(document.getElementById("tm-x-off").value || 1.0),
+          y_offset: Number(document.getElementById("tm-y-off").value || 50),
+          market_order_mode: document.getElementById("tm-mkt-mode").checked,
+          ui_scale: Number(document.getElementById("tm-ui-scale").value || 1.0),
+          be_display_mode: document.getElementById("tm-be-mode").value,
         }
       });
       await analyzeCurrent();
     }
 
     async function loadMarkets() {
-      const res = await fetch("/api/markets");
-      const data = await res.json();
-      if (data.status === "ok" && Array.isArray(data.markets)) {
-        marketsCache = data.markets;
-        document.getElementById("tot-pairs-pill").textContent = `${marketsCache.length} pair`;
+      const r = await fetch("/api/markets");
+      const d = await r.json();
+      if (d.status === "ok" && Array.isArray(d.markets)) {
+        markets = d.markets;
+        document.getElementById("watch-count").textContent = `${markets.length}`;
         renderWatchlist();
+        updateHeader();
       }
     }
 
     function renderWatchlist() {
       const q = (document.getElementById("watch-search").value || "").trim().toUpperCase();
-      const list = marketsCache.filter(m => !q || m.symbol.includes(q)).slice(0, 40);
-      const box = document.getElementById("watchlist-box");
-      if (!list.length) {
-        box.innerHTML = `<div class="muted">Nessuna coppia trovata</div>`;
-        return;
-      }
-      box.innerHTML = list.map(m => {
+      const list = markets.filter(m => !q || m.symbol.includes(q)).slice(0, 35);
+      document.getElementById("watch-list").innerHTML = list.map(m => {
         const chg = Number(m.priceChangePercent || 0);
-        return `
-          <div class="watch-item ${m.symbol === currentSymbol ? "active" : ""}" onclick="selectSymbol('${m.symbol}')">
-            <div><strong>${m.symbol}</strong></div>
-            <div style="text-align: right;">
-              <div>${m.lastPrice}</div>
-              <div class="${chg >= 0 ? "pos-txt" : "neg-txt"}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</div>
-            </div>
+        return `<div class="watch-row ${m.symbol === curSym ? "active" : ""}" onclick="selectSym('${m.symbol}')">
+          <strong>${m.symbol}</strong>
+          <div style="text-align:right;">
+            <div>${m.lastPrice}</div>
+            <div class="${chg >= 0 ? "pos-txt" : "neg-txt"}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</div>
           </div>
-        `;
+        </div>`;
       }).join("");
     }
 
-    async function selectSymbol(sym) {
-      currentSymbol = sym;
-      document.getElementById("chart-title").textContent = sym;
-      document.getElementById("ob-sym-pill").textContent = sym;
-      renderWatchlist();
-      await Promise.all([fetchChartAndTick(), analyzeCurrent(), fetchOrderBook()]);
-    }
-
-    async function setTradingMode(mode) {
-      await updateStatus({ trading_mode: mode });
-    }
-
-    async function updateStatus(patch) {
-      const res = await fetch("/api/status", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(patch),
-      });
-      const data = await res.json();
-      renderState(data);
-    }
-
-    async function updateRisk(riskPatch) {
-      await updateStatus({ risk_settings: riskPatch });
-    }
-
-    async function saveFullRisk() {
-      await updateStatus({
-        risk_settings: {
-          risk_per_trade_pct: Number(document.getElementById("r-risk-pct").value || 2.0),
-          max_concurrent_positions: Number(document.getElementById("r-max-pos").value || 3),
-          duplicate_cooldown_sec: Number(document.getElementById("r-dedup").value || 90),
-          max_slippage_pct: Number(document.getElementById("r-slip").value || 0.35),
-          partial_close_pct: Number(document.getElementById("r-part").value || 50.0),
-          break_even_trigger_pct: Number(document.getElementById("r-be").value || 0.8),
-          trailing_distance_pct: Number(document.getElementById("r-trail").value || 0.6),
-          emergency_lock: document.getElementById("r-emerg").checked,
-        }
-      });
-      alert("Regole Risk Manager salvate.");
-    }
-
-    async function saveServerOpts() {
-      const levVal = document.getElementById("cfg-lev").value;
-      await updateStatus({
-        scanner_limit: Number(document.getElementById("cfg-scan-lim").value || 20),
-        custom_leverage: levVal === "" ? null : Number(levVal),
-      });
-      alert("Parametri server aggiornati.");
-    }
-
-    async function saveKeys() {
-      const res = await fetch("/api/keys", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          vst_api_key: document.getElementById("inp-vst-key").value.trim(),
-          vst_secret_key: document.getElementById("inp-vst-sec").value.trim(),
-          live_api_key: document.getElementById("inp-live-key").value.trim(),
-          live_secret_key: document.getElementById("inp-live-sec").value.trim(),
-        }),
-      });
-      const data = await res.json();
-      alert(data.msg || "Chiavi salvate");
-      document.getElementById("inp-vst-key").value = "";
-      document.getElementById("inp-vst-sec").value = "";
-      document.getElementById("inp-live-key").value = "";
-      document.getElementById("inp-live-sec").value = "";
-      await Promise.all([loadKeysInfo(), refreshAll()]);
-    }
-
-    async function loadKeysInfo() {
-      const res = await fetch("/api/keys");
-      const d = await res.json();
-      if (d.status === "ok") {
-        document.getElementById("keys-mask-lbl").textContent =
-          `VST: ${d.masked_vst_api} | LIVE: ${d.masked_live_api}`;
+    function updateHeader() {
+      const m = markets.find(x => x.symbol === curSym);
+      document.getElementById("sub-symbol").textContent = curSym;
+      if (m) {
+        const px = Number(m.lastPrice || 0);
+        const chg = Number(m.priceChangePercent || 0);
+        document.getElementById("sub-price").textContent = px;
+        document.getElementById("sub-mark").textContent = px;
+        document.getElementById("sub-high").textContent = m.high24h;
+        document.getElementById("sub-low").textContent = m.low24h;
+        const chgEl = document.getElementById("sub-chg");
+        chgEl.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
+        chgEl.className = `metric-val ${chg >= 0 ? "pos-txt" : "neg-txt"}`;
+        document.getElementById("tm-sell-px").textContent = (px * 0.9999).toFixed(4);
+        document.getElementById("tm-buy-px").textContent = (px * 1.0001).toFixed(4);
+        document.getElementById("tm-left-px").textContent = px.toFixed(4);
+        document.getElementById("tm-right-px").textContent = px.toFixed(4);
       }
     }
 
-    async function fetchOrderBook() {
-      const res = await fetch(`/api/orderbook?symbol=${encodeURIComponent(currentSymbol)}&limit=10`);
-      const d = await res.json();
-      if (d.status === "ok" && d.data) {
-        const bids = d.data.bids || [];
-        const asks = d.data.asks || [];
-        document.getElementById("ob-bids-tbody").innerHTML = bids.length
-          ? bids.map(b => `<tr><td class="pos-txt">${b.price}</td><td>${b.qty}</td></tr>`).join("")
-          : `<tr><td colspan="2" class="muted">--</td></tr>`;
-        document.getElementById("ob-asks-tbody").innerHTML = asks.length
-          ? asks.map(a => `<tr><td class="neg-txt">${a.price}</td><td>${a.qty}</td></tr>`).join("")
-          : `<tr><td colspan="2" class="muted">--</td></tr>`;
+    async function selectSym(sym) {
+      curSym = sym;
+      updateHeader();
+      renderWatchlist();
+      await Promise.all([fetchChart(), analyzeCurrent()]);
+    }
+
+    async function setMode(mode) { await updateStatus({ trading_mode: mode }); }
+    let minScoreSyncTimer = null;
+    function syncMinScoreToBackend() {
+      const minScore = Math.max(0, Math.min(100, Number(document.getElementById("sig-min-score")?.value || 75)));
+      if (minScoreSyncTimer) clearTimeout(minScoreSyncTimer);
+      minScoreSyncTimer = setTimeout(() => {
+        updateStatus({
+          ai_min_score: minScore,
+          signal_filter_directions: ["LONG", "SHORT"]
+        });
+      }, 250);
+    }
+
+    async function toggleAutoTradingAI(enabled) {
+      const minScore = Math.max(0, Math.min(100, Number(document.getElementById("sig-min-score")?.value || 75)));
+      await updateStatus({
+        auto_trade_enabled: Boolean(enabled),
+        ai_min_score: minScore,
+        signal_filter_directions: ["LONG", "SHORT"]
+      });
+    }
+
+    async function updateStatus(patch) {
+      const r = await fetch("/api/status", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch),
+      });
+      renderState(await r.json());
+    }
+    async function updateRisk(patch) { await updateStatus({ risk_settings: patch }); }
+    async function saveRisk() {
+      await updateStatus({
+        risk_settings: {
+          risk_per_trade_pct: Number(document.getElementById("rk-pct").value || 2.0),
+          max_concurrent_positions: Number(document.getElementById("rk-max").value || 3),
+          emergency_lock: document.getElementById("rk-em").checked,
+        }
+      });
+      alert("Salvato");
+    }
+
+    async function saveKeys() {
+      const r = await fetch("/api/keys", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          vst_api_key: document.getElementById("k-vst-key").value.trim(),
+          vst_secret_key: document.getElementById("k-vst-sec").value.trim(),
+          live_api_key: document.getElementById("k-live-key").value.trim(),
+          live_secret_key: document.getElementById("k-live-sec").value.trim(),
+        }),
+      });
+      const d = await r.json();
+      alert(d.msg || "Salvato");
+      await Promise.all([loadKeys(), refreshAll()]);
+    }
+
+    async function loadKeys() {
+      const r = await fetch("/api/keys");
+      const d = await r.json();
+      if (d.status === "ok") {
+        document.getElementById("k-mask").textContent = `VST: ${d.masked_vst_api} | LIVE: ${d.masked_live_api}`;
       }
     }
 
     async function analyzeCurrent() {
       const tf = document.getElementById("sel-tf").value;
-      const res = await fetch(`/api/analyze?symbol=${encodeURIComponent(currentSymbol)}&interval=${encodeURIComponent(tf)}`);
-      const d = await res.json();
+      const r = await fetch(`/api/analyze?symbol=${encodeURIComponent(curSym)}&interval=${encodeURIComponent(tf)}`);
+      const d = await r.json();
       if (d.status === "ok" && d.data) {
-        latestAnalysis = d.data;
+        latestSig = d.data;
         const ind = d.data.indicators || {};
         const lv = d.data.levels || {};
         const rec = d.data.recommended || {};
-        document.getElementById("chart-ind-pill").textContent =
-          `EMA9: ${ind.ema9} | EMA21: ${ind.ema21} | RSI: ${ind.rsi} | ATR: ${ind.atr}`;
-        document.getElementById("ord-lev-pill").textContent = `Leva ${rec.leverage}x`;
-        document.getElementById("ord-summary-line").textContent =
-          `Entry ${lv.entry} • Margine $${rec.margin_usdt} • Qty ${rec.qty} (${lv.rr})`;
-        document.getElementById("ord-sl").value = lv.sl || "";
-        document.getElementById("ord-tp").value = lv.tp2 || "";
-        if (!document.getElementById("ord-extra-px").value) {
-          document.getElementById("ord-extra-px").value = lv.entry || "";
-        }
-        document.getElementById("signal-banner").textContent =
-          `[${d.data.action}] Score AI: ${d.data.ai_score}/100 | ${d.data.reason} | TP1 ${lv.tp1} • TP2 ${lv.tp2} • TP3 ${lv.tp3} • SL ${lv.sl} (${lv.rr})`;
+        document.getElementById("ind-pill").textContent = `EMA9: ${ind.ema9} | EMA21: ${ind.ema21} | RSI: ${ind.rsi} | ATR: ${ind.atr}`;
+        document.getElementById("sub-ai").textContent = `${d.data.action} (${d.data.ai_score})`;
+        document.getElementById("sig-line").textContent = `${d.data.reason} | SL ${lv.sl} | TP1 ${lv.tp1} | TP2 ${lv.tp2} (${lv.rr})`;
+        document.getElementById("tm-lot-val").textContent = `${rec.qty} (${rec.leverage}x)`;
+        document.getElementById("tm-rr-pill").textContent = `R:R ${lv.rr}`;
+        document.getElementById("inp-sl").value = lv.sl || "";
+        document.getElementById("inp-tp").value = lv.tp2 || "";
       }
+    }
+
+    async function scanSignals() {
+      const tf = document.getElementById("sel-tf").value;
+      for (const m of markets.slice(0, 12)) {
+        await fetch(`/api/analyze?symbol=${encodeURIComponent(m.symbol)}&interval=${encodeURIComponent(tf)}`);
+      }
+      await refreshAll();
     }
 
     function drawChart(candles, ema9, ema21) {
@@ -783,364 +851,249 @@
       const maxP = Math.max(...slice.map(c => Number(c.high)));
       const minP = Math.min(...slice.map(c => Number(c.low)));
       const span = Math.max(1e-9, maxP - minP);
-      const maxV = Math.max(1e-9, ...slice.map(c => Number(c.volume || 0)));
-
-      const chartH = canvas.height - 60;
-      const volH = 42;
+      const chartH = canvas.height - 24;
       const stepW = canvas.width / slice.length;
       const bodyW = Math.max(3, stepW * 0.6);
 
+      const boxStart = Math.floor(slice.length * 0.65);
+      const bx = boxStart * stepW;
+      const bw = (slice.length - boxStart) * stepW;
+      const entryPx = Number(latestSig?.levels?.entry || slice[slice.length - 1].close);
+      const tpPx = Number(latestSig?.levels?.tp2 || maxP);
+      const slPx = Number(latestSig?.levels?.sl || minP);
+      const yEnt = 12 + ((maxP - entryPx) / span) * chartH;
+      const yTp = 12 + ((maxP - tpPx) / span) * chartH;
+      const ySl = 12 + ((maxP - slPx) / span) * chartH;
+
+      ctx.fillStyle = "rgba(34, 197, 94, 0.22)";
+      ctx.fillRect(bx, Math.min(yTp, yEnt), bw, Math.abs(yEnt - yTp));
+      ctx.fillStyle = "rgba(59, 130, 246, 0.24)";
+      ctx.fillRect(bx, Math.min(yEnt, ySl), bw, Math.abs(ySl - yEnt));
+
       slice.forEach((c, i) => {
         const x = i * stepW + stepW / 2;
-        const o = Number(c.open), h = Number(c.high), l = Number(c.low), cl = Number(c.close), v = Number(c.volume || 0);
+        const o = Number(c.open), h = Number(c.high), l = Number(c.low), cl = Number(c.close);
         const bull = cl >= o;
         const col = bull ? "#22c55e" : "#ef4444";
-
-        const yH = 10 + ((maxP - h) / span) * chartH;
-        const yL = 10 + ((maxP - l) / span) * chartH;
-        const yO = 10 + ((maxP - o) / span) * chartH;
-        const yC = 10 + ((maxP - cl) / span) * chartH;
-
+        const yH = 12 + ((maxP - h) / span) * chartH;
+        const yL = 12 + ((maxP - l) / span) * chartH;
+        const yO = 12 + ((maxP - o) / span) * chartH;
+        const yC = 12 + ((maxP - cl) / span) * chartH;
         ctx.strokeStyle = col;
-        ctx.beginPath();
-        ctx.moveTo(x, yH);
-        ctx.lineTo(x, yL);
-        ctx.stroke();
-
+        ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.stroke();
         ctx.fillStyle = col;
         ctx.fillRect(x - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(1.5, Math.abs(yC - yO)));
-
-        const vh = (v / maxV) * volH;
-        ctx.fillStyle = bull ? "rgba(34,197,94,0.25)" : "rgba(239,68,68,0.25)";
-        ctx.fillRect(x - bodyW / 2, canvas.height - vh, bodyW, vh);
       });
 
-      const drawLine = (arr, color) => {
+      const plot = (arr, color) => {
         if (arr.length !== slice.length) return;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        arr.forEach((val, i) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.beginPath();
+        arr.forEach((v, i) => {
           const x = i * stepW + stepW / 2;
-          const y = 10 + ((maxP - Number(val)) / span) * chartH;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          const y = 12 + ((maxP - Number(v)) / span) * chartH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         });
         ctx.stroke();
       };
-      drawLine(e9, "#38bdf8");
-      drawLine(e21, "#f59e0b");
+      plot(e9, "#38bdf8");
+      plot(e21, "#f59e0b");
     }
 
-    async function fetchChartAndTick() {
+    async function fetchChart() {
       const tf = document.getElementById("sel-tf").value;
-      const res = await fetch(`/api/klines?symbol=${encodeURIComponent(currentSymbol)}&interval=${encodeURIComponent(tf)}&limit=70`);
-      const d = await res.json();
+      const r = await fetch(`/api/klines?symbol=${encodeURIComponent(curSym)}&interval=${encodeURIComponent(tf)}&limit=70`);
+      const d = await r.json();
       if (d.status === "ok") {
-        if (d.lastPrice) {
-          document.getElementById("top-sym-pill").textContent = `${currentSymbol}: ${d.lastPrice}`;
-          document.getElementById("chart-price").textContent = d.lastPrice;
-        }
         drawChart(d.candles || [], d.ema9 || [], d.ema21 || []);
-      }
-      const m = marketsCache.find(x => x.symbol === currentSymbol);
-      if (m) {
-        const chg = Number(m.priceChangePercent || 0);
-        const el = document.getElementById("chart-24h");
-        el.textContent = `24h: ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
-        el.className = `pill ${chg >= 0 ? "pill-ok" : "pill-err"}`;
+        if (d.lastPrice) {
+          document.getElementById("sub-price").textContent = d.lastPrice;
+          document.getElementById("sub-mark").textContent = d.lastPrice;
+        }
       }
     }
 
-    async function sendOneClick(side, sigObj = null) {
-      const tf = document.getElementById("sel-tf").value;
-      const extraPx = Number(document.getElementById("ord-extra-px").value || 0);
-      const payload = sigObj ? {
-        symbol: sigObj.symbol,
+    async function execTM(side, custom = null) {
+      const payload = custom || {
+        symbol: curSym,
         side,
-        interval: tf,
-        order_type: currentOrderType,
-        limit_price: currentOrderType === "LIMIT" ? extraPx : 0,
-        stop_price: currentOrderType === "STOP" ? extraPx : 0,
-        entry: sigObj.levels?.entry || sigObj.price,
-        sl: sigObj.levels?.sl || 0,
-        tp: sigObj.levels?.tp2 || 0,
-        leverage: sigObj.recommended?.leverage,
-        quantity: sigObj.recommended?.qty,
-      } : {
-        symbol: currentSymbol,
-        side,
-        interval: tf,
-        order_type: currentOrderType,
-        limit_price: currentOrderType === "LIMIT" ? extraPx : 0,
-        stop_price: currentOrderType === "STOP" ? extraPx : 0,
-        entry: latestAnalysis?.levels?.entry || 0,
-        sl: Number(document.getElementById("ord-sl").value || 0),
-        tp: Number(document.getElementById("ord-tp").value || 0),
-        leverage: latestAnalysis?.recommended?.leverage,
-        quantity: latestAnalysis?.recommended?.qty,
+        order_type: curOType,
+        interval: document.getElementById("sel-tf").value,
+        entry: latestSig?.levels?.entry || 0,
+        sl: Number(document.getElementById("inp-sl").value || 0),
+        tp: Number(document.getElementById("inp-tp").value || 0),
+        leverage: latestSig?.recommended?.leverage,
       };
-      const res = await fetch("/api/execute_order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+      const r = await fetch("/api/execute_order", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
       });
-      const d = await res.json();
-      alert(d.msg || "Operazione completata");
+      alert((await r.json()).msg || "Eseguito");
       await refreshAll();
     }
 
     async function moveSLToBE() {
-      const res = await fetch("/api/move_be", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol: currentSymbol }),
+      const r = await fetch("/api/move_be", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ symbol: curSym }),
       });
-      const d = await res.json();
-      alert(d.msg || "Operazione completata");
+      alert((await r.json()).msg || "Fatto");
       await refreshAll();
     }
 
     async function adjustSLTP() {
-      const res = await fetch("/api/adjust_sltp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          symbol: currentSymbol,
-          sl: Number(document.getElementById("ord-sl").value || 0),
-          tp: Number(document.getElementById("ord-tp").value || 0),
-        }),
+      const r = await fetch("/api/adjust_sltp", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol: curSym, sl: Number(document.getElementById("inp-sl").value || 0), tp: Number(document.getElementById("inp-tp").value || 0) }),
       });
-      const d = await res.json();
-      alert(d.msg || "Operazione completata");
+      alert((await r.json()).msg || "Fatto");
       await refreshAll();
     }
 
     async function closeFiltered(filter) {
-      if (!confirm(`Eseguire Close Trades (${filter})?`)) return;
-      const res = await fetch("/api/close_filtered", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ filter }),
+      if (!confirm(`Close Trades (${filter})?`)) return;
+      const r = await fetch("/api/close_filtered", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ filter }),
       });
-      const d = await res.json();
-      alert(d.msg || "Operazione completata");
+      alert((await r.json()).msg || "Fatto");
       await refreshAll();
     }
 
     async function closeOpenOrders() {
-      const res = await fetch("/api/close_orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
-      });
-      const d = await res.json();
-      alert(d.msg || "Operazione completata");
+      const r = await fetch("/api/close_orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      alert((await r.json()).msg || "Fatto");
       await refreshAll();
     }
 
     async function closePos(symbol, side, size) {
-      const res = await fetch("/api/close_position", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, side, quantity: size }),
+      const r = await fetch("/api/close_position", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ symbol, side, quantity: size }),
       });
-      const d = await res.json();
-      alert(d.msg || "Posizione chiusa");
+      alert((await r.json()).msg || "Chiusa");
       await refreshAll();
     }
 
     async function closeAllEmergency() {
-      if (!confirm("Confermi la chiusura d'emergenza di TUTTE le posizioni aperte?")) return;
-      const res = await fetch("/api/close_all_positions", { method: "POST" });
-      const d = await res.json();
-      alert(d.msg || "Chiusura completata");
+      if (!confirm("Chiudere tutte le posizioni?")) return;
+      const r = await fetch("/api/close_all_positions", { method: "POST" });
+      alert((await r.json()).msg || "Fatto");
       await refreshAll();
     }
 
     function renderState(st) {
       if (!st || st.status !== "ok") return;
       const mode = st.trading_mode || "VST";
-      const mPill = document.getElementById("top-mode-pill");
-      mPill.textContent = `MODO: ${mode}`;
-      mPill.className = `pill ${mode === "LIVE" ? "pill-err" : "pill-warn"}`;
+      const mp = document.getElementById("top-mode-pill");
+      mp.textContent = mode === "LIVE" ? "LIVE REAL" : "VST DEMO";
+      mp.className = `pill ${mode === "LIVE" ? "pill-err" : "pill-warn"}`;
+      document.getElementById("btn-vst").className = mode === "VST" ? "btn-warn" : "";
+      document.getElementById("btn-live").className = mode === "LIVE" ? "btn-sell" : "";
 
-      document.getElementById("btn-mode-vst").className = mode === "VST" ? "btn-warn" : "";
-      document.getElementById("btn-mode-live").className = mode === "LIVE" ? "btn-sell" : "";
-      document.getElementById("btn-mode-vst").style.flex = "1";
-      document.getElementById("btn-mode-live").style.flex = "1";
+      const ap = document.getElementById("top-auto-pill");
+      ap.textContent = `Auto: ${st.auto_trade_enabled ? "ON" : "OFF"}`;
+      ap.className = `pill ${st.auto_trade_enabled ? "pill-ok" : "pill-warn"}`;
+      document.getElementById("sw-auto").checked = Boolean(st.auto_trade_enabled);
 
       const tm = st.trade_manager || {};
-      if (tm.order_type && tm.order_type !== currentOrderType) {
-        currentOrderType = tm.order_type;
-      }
-      ["MARKET", "LIMIT", "STOP"].forEach(k => {
-        const el = document.getElementById(`btn-otype-${k.toLowerCase()}`);
-        if (el) el.className = (k === currentOrderType) ? "btn-blue" : "";
-        if (el) { el.style.flex = "1"; el.style.padding = "4px"; }
-      });
-      document.getElementById("extra-px-box").style.display = currentOrderType === "MARKET" ? "none" : "block";
-
-      const lotMode = tm.lot_calc_mode || "Risk Balance";
-      document.querySelectorAll('input[name="lotmode"]').forEach(r => {
-        r.checked = (r.value === lotMode);
-      });
-      document.getElementById("tm-cash-usd").value = tm.cash_amount_usd ?? 100.0;
-      document.getElementById("tm-rew-mult").value = tm.reward_multiplier ?? 2.0;
-      document.getElementById("tm-rr-pill").textContent = `R:R 1:${Number(tm.reward_multiplier || 2.0).toFixed(1)}`;
-
-      const autoPill = document.getElementById("top-auto-pill");
-      autoPill.textContent = `Auto-Trade: ${st.auto_trade_enabled ? "ON" : "OFF"}`;
-      autoPill.className = `pill ${st.auto_trade_enabled ? "pill-ok" : "pill-warn"}`;
-      document.getElementById("sw-autotrade").checked = Boolean(st.auto_trade_enabled);
-      document.getElementById("sel-tf").value = st.timeframe || "15m";
+      document.getElementById("tm-acc").value = tm.current_account || "Account 1510";
+      document.getElementById("tm-cash-amt").value = tm.cash_amount_usd ?? 100;
+      document.getElementById("tm-risk-amt").value = tm.risk_amount_usd ?? 100;
+      document.getElementById("tm-rew-m").value = tm.reward_multiplier ?? 1.5;
+      document.getElementById("tm-x-off").value = tm.x_offset ?? 1.0;
+      document.getElementById("tm-y-off").value = tm.y_offset ?? 50;
+      document.getElementById("tm-mkt-mode").checked = Boolean(tm.market_order_mode);
+      document.getElementById("tm-ui-scale").value = tm.ui_scale ?? 1.0;
+      document.getElementById("tm-be-mode").value = tm.be_display_mode || "Profit/Loss";
+      document.querySelectorAll('input[name="tm_lot"]').forEach(r => { r.checked = r.value === (tm.lot_calc_mode || "Cash Amount"); });
 
       const rc = st.risk_settings || {};
-      const rPill = document.getElementById("top-risk-pill");
-      rPill.textContent = rc.emergency_lock ? "EMERGENCY LOCK" : "Risk Manager: ON";
-      rPill.className = `pill ${rc.emergency_lock ? "pill-err" : "pill-ok"}`;
-
-      document.getElementById("sw-volsl").checked = Boolean(rc.volatility_sl_enabled);
-      document.getElementById("sw-partial").checked = Boolean(rc.partial_close_enabled);
       document.getElementById("sw-be").checked = Boolean(rc.break_even_enabled);
+      document.getElementById("sw-part").checked = Boolean(rc.partial_close_enabled);
       document.getElementById("sw-trail").checked = Boolean(rc.trailing_stop_enabled);
 
-      document.getElementById("r-risk-pct").value = rc.risk_per_trade_pct ?? 2.0;
-      document.getElementById("r-max-pos").value = rc.max_concurrent_positions ?? 3;
-      document.getElementById("r-dedup").value = rc.duplicate_cooldown_sec ?? 90;
-      document.getElementById("r-slip").value = rc.max_slippage_pct ?? 0.35;
-      document.getElementById("r-part").value = rc.partial_close_pct ?? 50;
-      document.getElementById("r-be").value = rc.break_even_trigger_pct ?? 0.8;
-      document.getElementById("r-trail").value = rc.trailing_distance_pct ?? 0.6;
-      document.getElementById("r-emerg").checked = Boolean(rc.emergency_lock);
-
       const b = st.balance_info || {};
-      const bal = Number(b.balance_usdt || 0);
-      const avail = Number(b.available_usdt || 0);
       const unpnl = Number(b.unrealized_pnl_usdt || 0);
-      const eq = Number(b.equity_usdt || 0);
+      const beEl = document.getElementById("tm-be-box");
+      beEl.textContent = `${unpnl >= 0 ? "+" : ""}${unpnl.toFixed(2)}`;
+      beEl.className = `pill ${unpnl >= 0 ? "pill-ok" : "pill-err"}`;
 
-      const ordsList = st.open_orders || [];
-      document.getElementById("dash-bal-pill").textContent = `Saldo: ${bal.toFixed(2)} ${b.asset || "USDT"}`;
-      document.getElementById("dash-pnl-pill").textContent = `PnL: ${unpnl >= 0 ? "+" : ""}${unpnl.toFixed(2)}`;
-      document.getElementById("dash-ords-pill").textContent = `Ordini: ${ordsList.length}`;
-      document.getElementById("pos-sync-txt").textContent = `Sync: ${b.last_sync || "--:--:--"}`;
+      document.getElementById("w-bal").textContent = Number(b.balance_usdt || 0).toFixed(2);
+      document.getElementById("w-avail").textContent = Number(b.available_usdt || 0).toFixed(2);
+      document.getElementById("w-unpnl").textContent = `${unpnl >= 0 ? "+" : ""}${unpnl.toFixed(2)}`;
+      document.getElementById("w-eq").textContent = Number(b.equity_usdt || 0).toFixed(2);
+      document.getElementById("w-sync").textContent = b.last_sync || "--:--:--";
 
-      document.getElementById("p-bal").textContent = `${bal.toFixed(2)} ${b.asset || "USDT"}`;
-      document.getElementById("p-avail").textContent = `${avail.toFixed(2)} ${b.asset || "USDT"}`;
-      document.getElementById("p-unpnl").textContent = `${unpnl >= 0 ? "+" : ""}${unpnl.toFixed(2)}`;
-      document.getElementById("p-eq").textContent = `${eq.toFixed(2)}`;
+      document.getElementById("st-day-u").textContent = `${Number(b.daily_pnl_usdt || 0) >= 0 ? "+" : ""}${Number(b.daily_pnl_usdt || 0).toFixed(2)}`;
+      document.getElementById("st-day-p").textContent = `${Number(b.daily_pnl_pct || 0) >= 0 ? "+" : ""}${Number(b.daily_pnl_pct || 0).toFixed(2)}%`;
+      document.getElementById("st-mon-u").textContent = `${Number(b.monthly_pnl_usdt || 0) >= 0 ? "+" : ""}${Number(b.monthly_pnl_usdt || 0).toFixed(2)}`;
+      document.getElementById("st-mon-p").textContent = `${Number(b.monthly_pnl_pct || 0) >= 0 ? "+" : ""}${Number(b.monthly_pnl_pct || 0).toFixed(2)}%`;
 
-      document.getElementById("s-day-u").textContent = `${Number(b.daily_pnl_usdt || 0) >= 0 ? "+" : ""}${Number(b.daily_pnl_usdt || 0).toFixed(2)}`;
-      document.getElementById("s-day-p").textContent = `${Number(b.daily_pnl_pct || 0) >= 0 ? "+" : ""}${Number(b.daily_pnl_pct || 0).toFixed(2)}%`;
-      document.getElementById("s-mon-u").textContent = `${Number(b.monthly_pnl_usdt || 0) >= 0 ? "+" : ""}${Number(b.monthly_pnl_usdt || 0).toFixed(2)}`;
-      document.getElementById("s-mon-p").textContent = `${Number(b.monthly_pnl_pct || 0) >= 0 ? "+" : ""}${Number(b.monthly_pnl_pct || 0).toFixed(2)}%`;
-
-      const cPill = document.getElementById("conn-pill");
-      cPill.textContent = b.api_connected ? `Connesso (${mode})` : "Non connesso";
-      cPill.className = `pill ${b.api_connected ? "pill-ok" : "pill-warn"}`;
-      document.getElementById("api-err-lbl").textContent = b.api_error || "";
-
-      document.getElementById("server-info-box").innerHTML = `
-        <div>Modalità attiva: <strong>${mode}</strong></div>
-        <div>Timeframe / HTF: <strong>${st.timeframe} → ${st.htf}</strong></div>
-        <div>Uptime server: <strong>${st.uptime_sec || 0}s</strong></div>
-        <div>Ultimo scan: <strong>${st.last_run || "--:--:--"}</strong></div>
-      `;
-
-      const sigs = Object.values(st.signals || {}).sort((a, b) => (b.ai_score || 0) - (a.ai_score || 0));
-      const actionable = sigs.filter(s => s.action === "LONG" || s.action === "SHORT");
-      document.getElementById("sig-active-pill").textContent = `${actionable.length} attivi / ${sigs.length}`;
-      const sigBox = document.getElementById("scanner-signals-box");
-      sigBox.innerHTML = sigs.slice(0, 15).map(s => {
-        const act = s.action || "WAIT";
-        const cls = act === "LONG" ? "pill-ok" : (act === "SHORT" ? "pill-err" : "");
-        const side = act === "SHORT" ? "SELL" : "BUY";
-        return `
-          <div style="border: 1px solid #1d2b40; border-radius: 7px; padding: 6px; background: #0a0f18;">
-            <div class="row" style="justify-content: space-between;">
-              <strong style="cursor: pointer;" onclick="selectSymbol('${s.symbol}')">${s.symbol}</strong>
-              <span class="pill ${cls}">${act} • AI ${s.ai_score}</span>
-            </div>
-            <div class="muted" style="margin-top: 3px;">Px ${s.price} | SL ${s.levels?.sl} | TP2 ${s.levels?.tp2}</div>
-            ${act !== "WAIT" ? `<div style="margin-top: 5px;"><button class="${side === "BUY" ? "btn-buy" : "btn-sell"}" style="padding: 3px 8px; font-size: 11px;" onclick='sendOneClick("${side}", ${JSON.stringify(s).replace(/'/g, "&#39;")})'>One-Click ${act}</button></div>` : ""}
-          </div>
-        `;
-      }).join("") || `<div class="muted">Scansione in corso...</div>`;
+      const cp = document.getElementById("conn-pill");
+      cp.textContent = b.api_connected ? `Connesso (${mode})` : "Non connesso";
+      cp.className = `pill ${b.api_connected ? "pill-ok" : "pill-warn"}`;
+      document.getElementById("k-err").textContent = b.api_error || "";
 
       const posList = Object.values(st.open_positions || {});
-      const dBody = document.getElementById("dash-pos-tbody");
-      const fBody = document.getElementById("full-pos-tbody");
-      if (!posList.length) {
-        dBody.innerHTML = `<tr><td colspan="7" class="muted">Nessuna posizione aperta</td></tr>`;
-        fBody.innerHTML = `<tr><td colspan="8" class="muted">Nessuna posizione aperta</td></tr>`;
-      } else {
-        dBody.innerHTML = posList.map(p => {
-          const pnl = Number(p.unrealized_pnl || 0);
-          return `
-            <tr>
-              <td><strong>${p.symbol}</strong></td>
-              <td>${p.side}</td>
-              <td>${p.size}</td>
-              <td>${p.entry_price} / ${p.mark_price}</td>
-              <td>${p.sl_price || "--"} / ${p.tp_price || "--"}</td>
+      document.getElementById("pos-cnt-pill").textContent = `${posList.length} posizioni`;
+      document.getElementById("pos-tbody").innerHTML = posList.length
+        ? posList.map(p => {
+            const pnl = Number(p.unrealized_pnl || 0);
+            return `<tr>
+              <td><strong>${p.symbol}</strong></td><td>${p.side}</td><td>${p.leverage}x</td><td>${p.size}</td>
+              <td>${p.entry_price}</td><td>${p.mark_price}</td>
               <td class="${pnl >= 0 ? "pos-txt" : "neg-txt"}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)}</td>
               <td><button class="btn-sell" onclick="closePos('${p.symbol}', '${p.side}', ${p.size})">Chiudi</button></td>
-            </tr>
-          `;
-        }).join("");
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="8" class="muted">Nessuna posizione aperta</td></tr>`;
 
-        fBody.innerHTML = posList.map(p => {
-          const pnl = Number(p.unrealized_pnl || 0);
-          return `
-            <tr>
-              <td><strong>${p.symbol}</strong></td>
-              <td>${p.side}</td>
-              <td>${p.leverage}x</td>
-              <td>${p.size}</td>
-              <td>${p.entry_price}</td>
-              <td>${p.mark_price}</td>
-              <td class="${pnl >= 0 ? "pos-txt" : "neg-txt"}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)}</td>
-              <td><button class="btn-sell" onclick="closePos('${p.symbol}', '${p.side}', ${p.size})">Chiudi</button></td>
-            </tr>
-          `;
-        }).join("");
+      const sigList = Object.values(st.signals || {}).sort((a, b) => (b.ai_score || 0) - (a.ai_score || 0));
+      latestSignalsList = sigList;
+      const dRows = [];
+      for (const p of posList) {
+        const pnl = Number(p.unrealized_pnl || 0);
+        dRows.push(`<tr>
+          <td><strong>${p.symbol}</strong></td><td><span class="pill pill-ok">POS ${p.side}</span></td>
+          <td>${p.size}</td><td>${p.entry_price} / ${p.mark_price}</td><td>${p.sl_price || "--"} / ${p.tp_price || "--"}</td>
+          <td class="${pnl >= 0 ? "pos-txt" : "neg-txt"}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)}</td>
+          <td><button class="btn-sell" style="padding:2px 6px;" onclick="closePos('${p.symbol}', '${p.side}', ${p.size})">Close</button></td>
+        </tr>`);
       }
+      for (const s of sigList.slice(0, 8)) {
+        const act = s.action || "WAIT";
+        const cls = act === "LONG" ? "pill-ok" : (act === "SHORT" ? "pill-err" : "pill-warn");
+        const side = act === "SHORT" ? "SELL" : "BUY";
+        const safe = JSON.stringify({
+          symbol: s.symbol, side, interval: s.timeframe,
+          entry: s.levels?.entry || s.price, sl: s.levels?.sl || 0, tp: s.levels?.tp2 || 0,
+          leverage: s.recommended?.leverage
+        }).replace(/'/g, "&#39;");
+        dRows.push(`<tr>
+          <td style="cursor:pointer;" onclick="selectSym('${s.symbol}')"><strong>${s.symbol}</strong></td>
+          <td><span class="pill ${cls}">${act}</span></td><td>${s.recommended?.qty ?? "--"}</td>
+          <td>${s.price}</td><td>${s.levels?.sl ?? "--"} / ${s.levels?.tp2 ?? "--"}</td>
+          <td>AI ${s.ai_score}/100</td>
+          <td>${act !== "WAIT" ? `<button class="${side === "BUY" ? "btn-green" : "btn-sell"}" style="padding:2px 6px;" onclick='execTM("${side}", ${safe})'>${act}</button>` : "-"}</td>
+        </tr>`);
+      }
+      document.getElementById("dash-tbody").innerHTML = dRows.join("") || `<tr><td colspan="7" class="muted">In attesa...</td></tr>`;
 
-      const oBody = document.getElementById("open-orders-tbody");
-      oBody.innerHTML = ordsList.length
-        ? ordsList.map(o => `<tr><td>${o.orderId}</td><td>${o.symbol}</td><td>${o.type}</td><td>${o.side}</td><td>${o.price}</td><td>${o.origQty}</td></tr>`).join("")
-        : `<tr><td colspan="6" class="muted">Nessun ordine pendente</td></tr>`;
+      applySignalsFilter();
 
-      const logs = st.trade_logs || [];
-      const alerts = st.signal_alerts || [];
-      const lines = [];
-      for (const l of logs.slice(0, 30)) {
-        lines.push(`[${l.time}] [${l.mode || ""}] ${l.side} ${l.symbol} qty=${l.qty || ""} ${l.reason || ""} -> ${l.response?.msg || ""}`);
-      }
-      for (const a of alerts.slice(0, 20)) {
-        lines.push(`[${a.time}] AI ${a.action} ${a.symbol} [${a.timeframe}] Score:${a.ai_score} @ ${a.price} | SL ${a.sl} / TP2 ${a.tp2}`);
-      }
-      document.getElementById("history-logs").innerHTML = lines.length
-        ? lines.map(x => `<div>${x}</div>`).join("")
-        : "Nessuna operazione registrata.";
+      const logs = (st.trade_logs || []).map(l => `[${l.time}] [${l.mode}] ${l.side} ${l.symbol} qty=${l.qty || ""} ${l.reason || ""} -> ${l.response?.msg || ""}`);
+      document.getElementById("logs-box").innerHTML = logs.length ? logs.map(x => `<div>${x}</div>`).join("") : "Nessun log.";
     }
 
     async function refreshAll() {
-      const res = await fetch("/api/status");
-      const data = await res.json();
-      renderState(data);
-      await fetchChartAndTick();
+      const r = await fetch("/api/status");
+      renderState(await r.json());
+      await fetchChart();
     }
 
     (async function boot() {
-      await loadKeysInfo();
+      await loadKeys();
       await loadMarkets();
       await refreshAll();
       await analyzeCurrent();
-      await fetchOrderBook();
       setInterval(refreshAll, 5000);
-      setInterval(fetchChartAndTick, 2500);
+      setInterval(fetchChart, 2500);
       setInterval(loadMarkets, 15000);
     })();
   </script>
