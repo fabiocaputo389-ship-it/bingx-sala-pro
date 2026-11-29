@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0e1521" />
   <link rel="manifest" href="/manifest.json" />
-  <title>BingX Futures USDT-M • Pro Terminal & Risk Manager</title>
+  <title>BingX Futures USDT-M • Pro Terminal & Trade Manager</title>
   <style>
     :root {
       --bg: #070b12;
@@ -61,18 +61,17 @@
     .pill-ok { background: rgba(22, 163, 74, 0.16); border-color: #22c55e; color: #86efac; }
     .pill-warn { background: rgba(217, 119, 6, 0.16); border-color: #f59e0b; color: #fcd34d; }
     .pill-err { background: rgba(220, 38, 38, 0.18); border-color: #ef4444; color: #fca5a5; }
-    .container { max-width: 1560px; margin: 0 auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .container { max-width: 1580px; margin: 0 auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
     .page { display: none; flex-direction: column; gap: 10px; }
     .page.active { display: flex; }
 
-    /* Griglia Terminale 3 colonne */
     .terminal-grid {
       display: grid;
-      grid-template-columns: 250px 1fr 300px;
+      grid-template-columns: 245px 1fr 320px;
       gap: 10px;
       align-items: start;
     }
-    @media (max-width: 1120px) { .terminal-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1140px) { .terminal-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--panel);
@@ -118,7 +117,7 @@
 
     canvas {
       width: 100%;
-      height: 320px;
+      height: 310px;
       display: block;
       background: #080d16;
       border: 1px solid #1a2638;
@@ -129,8 +128,8 @@
     th, td { border-bottom: 1px solid #192436; padding: 6px 5px; text-align: left; }
     th { color: var(--muted); font-size: 11px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
     .stat {
       background: var(--panel-2);
@@ -161,6 +160,7 @@
       border-bottom: 1px solid #172233;
       font-size: 12px;
     }
+    .radio-line { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 0; }
   </style>
 </head>
 <body>
@@ -175,6 +175,7 @@
     <div class="row">
       <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
       <button class="nav-tab" data-tab="posizioni" onclick="switchTab('posizioni')">Posizioni</button>
+      <button class="nav-tab" data-tab="book" onclick="switchTab('book')">Order Book & Analytics</button>
       <button class="nav-tab" data-tab="storico" onclick="switchTab('storico')">Storico & Performance</button>
       <button class="nav-tab" data-tab="impostazioni" onclick="switchTab('impostazioni')">Impostazioni</button>
       <button class="btn-sell" onclick="closeAllEmergency()">Emergenza Chiudi Tutto</button>
@@ -185,7 +186,7 @@
     <!-- TAB 1: DASHBOARD -->
     <div id="page-dashboard" class="page active">
       <div class="terminal-grid">
-        <!-- Sinistra: Watchlist & Scanner Segnali -->
+        <!-- Sinistra: Watchlist + Motore AI Segnali -->
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <div class="card">
             <div class="card-hd">
@@ -193,7 +194,7 @@
               <span id="tot-pairs-pill" class="pill">0</span>
             </div>
             <input type="text" id="watch-search" placeholder="Cerca pair (BTC, ETH, SOL...)" oninput="renderWatchlist()" style="width: 100%; margin-bottom: 8px;" />
-            <div id="watchlist-box" style="max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;"></div>
+            <div id="watchlist-box" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;"></div>
           </div>
 
           <div class="card">
@@ -205,7 +206,7 @@
           </div>
         </div>
 
-        <!-- Centro: Header Mercato + Grafico EMA9/EMA21/RSI/ATR + Attività & Posizioni -->
+        <!-- Centro: Grafico EMA9/EMA21/RSI/ATR + Posizioni & Ordini -->
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <div class="card">
             <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
@@ -233,16 +234,17 @@
                 <button onclick="refreshAll()">Aggiorna</button>
               </div>
             </div>
-            <canvas id="chart-canvas" width="920" height="320"></canvas>
+            <canvas id="chart-canvas" width="920" height="310"></canvas>
             <div id="signal-banner" class="muted" style="margin-top: 8px;">In attesa di analisi...</div>
           </div>
 
           <div class="card">
             <div class="card-hd">
-              <span>Live Market Activity & Posizioni Aperte</span>
+              <span>Posizioni Aperte & Ordini Attivi</span>
               <div class="row">
                 <span id="dash-bal-pill" class="pill">Saldo: 0.00</span>
                 <span id="dash-pnl-pill" class="pill">PnL: +0.00</span>
+                <span id="dash-ords-pill" class="pill">Ordini: 0</span>
               </div>
             </div>
             <table>
@@ -264,37 +266,81 @@
           </div>
         </div>
 
-        <!-- Destra: Pannello One-Click Trading + Smart Orders / Risk Manager -->
+        <!-- Destra: Trade Manager (Limit/Stop/Market, Lot Calc, BE, Close Trades/Orders) + Smart Risk -->
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <div class="card">
             <div class="card-hd">
-              <span>One-Click Futures</span>
+              <span>Trade Manager</span>
               <span id="ord-lev-pill" class="pill">Leva --x</span>
             </div>
+
             <div class="row" style="margin-bottom: 8px;">
               <button id="btn-mode-vst" style="flex: 1;" onclick="setTradingMode('VST')">VST Demo</button>
               <button id="btn-mode-live" style="flex: 1;" onclick="setTradingMode('LIVE')">Reale LIVE</button>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 6px;">
+
+            <div class="row" style="margin-bottom: 8px;">
+              <button id="btn-otype-market" class="btn-blue" style="flex: 1; padding: 4px;" onclick="setOrderType('MARKET')">MARKET</button>
+              <button id="btn-otype-limit" style="flex: 1; padding: 4px;" onclick="setOrderType('LIMIT')">LIMIT</button>
+              <button id="btn-otype-stop" style="flex: 1; padding: 4px;" onclick="setOrderType('STOP')">STOP</button>
+            </div>
+
+            <div class="row" style="margin-bottom: 6px;">
+              <button class="btn-sell" style="flex: 1; padding: 8px;" onclick="sendOneClick('SELL')">SELL / SHORT</button>
+              <button class="btn-buy" style="flex: 1; padding: 8px;" onclick="sendOneClick('BUY')">BUY / LONG</button>
+            </div>
+
+            <div id="extra-px-box" style="display: none; margin-bottom: 6px;">
+              <div class="muted" id="extra-px-lbl">Prezzo Limit / Stop</div>
+              <input type="number" step="any" id="ord-extra-px" style="width: 100%; margin-top: 2px;" />
+            </div>
+
+            <div style="background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px; margin-bottom: 6px;">
+              <div class="row" style="justify-content: space-between; margin-bottom: 4px;">
+                <strong style="font-size: 12px;">Lot Calc</strong>
+                <span id="tm-rr-pill" class="pill">R:R 1:2.0</span>
+              </div>
+              <label class="radio-line"><input type="radio" name="lotmode" value="None" onchange="saveTradeManager()" /> None (Minimo)</label>
+              <label class="radio-line"><input type="radio" name="lotmode" value="Cash Amount" onchange="saveTradeManager()" /> Cash Amount (USD)</label>
+              <label class="radio-line"><input type="radio" name="lotmode" value="Risk Balance" checked onchange="saveTradeManager()" /> Risk Balance (%)</label>
+              <label class="radio-line"><input type="radio" name="lotmode" value="Risk Equity" onchange="saveTradeManager()" /> Risk Equity (%)</label>
+              <div class="grid-2" style="gap: 6px; margin-top: 6px;">
+                <div>
+                  <div class="muted">Cash USD</div>
+                  <input type="number" step="1" id="tm-cash-usd" value="100.00" onchange="saveTradeManager()" style="width: 100%;" />
+                </div>
+                <div>
+                  <div class="muted">Reward Mult</div>
+                  <input type="number" step="0.1" id="tm-rew-mult" value="2.0" onchange="saveTradeManager()" style="width: 100%;" />
+                </div>
+              </div>
+              <div class="muted" id="ord-summary-line" style="margin-top: 6px;">Qty: -- • Margine: --</div>
+            </div>
+
+            <div class="grid-2" style="gap: 6px; margin-bottom: 6px;">
               <div>
-                <div class="muted">Prezzo Ingresso & Lotto Calcolato</div>
-                <input type="text" id="ord-summary-inp" readonly style="width: 100%; margin-top: 2px;" />
+                <div class="muted">Stop Loss</div>
+                <input type="number" step="any" id="ord-sl" style="width: 100%;" />
               </div>
-              <div class="grid-2" style="gap: 6px;">
-                <div>
-                  <div class="muted">Stop Loss (ATR)</div>
-                  <input type="number" step="any" id="ord-sl" style="width: 100%; margin-top: 2px;" />
-                </div>
-                <div>
-                  <div class="muted">Take Profit (TP2)</div>
-                  <input type="number" step="any" id="ord-tp" style="width: 100%; margin-top: 2px;" />
-                </div>
-              </div>
-              <div class="row" style="margin-top: 4px;">
-                <button class="btn-buy" style="flex: 1;" onclick="sendOneClick('BUY')">BUY / LONG</button>
-                <button class="btn-sell" style="flex: 1;" onclick="sendOneClick('SELL')">SELL / SHORT</button>
+              <div>
+                <div class="muted">Take Profit</div>
+                <input type="number" step="any" id="ord-tp" style="width: 100%;" />
               </div>
             </div>
+
+            <div class="row" style="margin-bottom: 6px;">
+              <button class="btn-warn" style="flex: 1; padding: 5px;" onclick="moveSLToBE()">Move SL To BE</button>
+              <button class="btn-buy" style="flex: 1; padding: 5px;" onclick="adjustSLTP()">Adjust SL/TP</button>
+            </div>
+
+            <div class="muted" style="margin-bottom: 4px;">Close Trades</div>
+            <div class="row" style="margin-bottom: 6px;">
+              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('ALL')">All</button>
+              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('PROFIT')">Profit</button>
+              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('LOSS')">Loss</button>
+              <button style="flex: 1; padding: 4px;" onclick="closeFiltered('STOP')">Stop</button>
+            </div>
+            <button class="btn-sell" style="width: 100%; padding: 5px;" onclick="closeOpenOrders()">Close Orders (Cancella Pendenti)</button>
           </div>
 
           <div class="card">
@@ -307,16 +353,8 @@
               <input type="checkbox" id="sw-autotrade" onchange="updateStatus({auto_trade_enabled: this.checked})" />
             </div>
             <div class="switch-row">
-              <span>Calcolo Automatico Lotto</span>
-              <input type="checkbox" id="sw-autolot" checked onchange="updateRisk({auto_lot_enabled: this.checked})" />
-            </div>
-            <div class="switch-row">
               <span>SL su Volatilità (ATR)</span>
               <input type="checkbox" id="sw-volsl" checked onchange="updateRisk({volatility_sl_enabled: this.checked})" />
-            </div>
-            <div class="switch-row">
-              <span>Take Profit Multipli</span>
-              <input type="checkbox" id="sw-multitp" checked onchange="updateRisk({multi_tp_enabled: this.checked})" />
             </div>
             <div class="switch-row">
               <span>Chiusura Parziale Auto</span>
@@ -375,7 +413,57 @@
       </div>
     </div>
 
-    <!-- TAB 3: STORICO E PERFORMANCE -->
+    <!-- TAB 3: ORDER BOOK & ANALYTICS -->
+    <div id="page-book" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <span>Order Book Bids / Asks</span>
+            <span id="ob-sym-pill" class="pill">BTC-USDT</span>
+          </div>
+          <div class="grid-2" style="gap: 8px;">
+            <div>
+              <div class="pos-txt" style="margin-bottom: 4px;">BIDS (Acquisti)</div>
+              <table>
+                <thead><tr><th>Prezzo</th><th>Size</th></tr></thead>
+                <tbody id="ob-bids-tbody"></tbody>
+              </table>
+            </div>
+            <div>
+              <div class="neg-txt" style="margin-bottom: 4px;">ASKS (Vendite)</div>
+              <table>
+                <thead><tr><th>Prezzo</th><th>Size</th></tr></thead>
+                <tbody id="ob-asks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <span>Ordini Aperti / Pendenti</span>
+            <button class="btn-sell" onclick="closeOpenOrders()">Cancella Tutti</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Coppia</th>
+                <th>Tipo</th>
+                <th>Lato</th>
+                <th>Prezzo</th>
+                <th>Qty</th>
+              </tr>
+            </thead>
+            <tbody id="open-orders-tbody">
+              <tr><td colspan="6" class="muted">Nessun ordine pendente</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: STORICO E PERFORMANCE -->
     <div id="page-storico" class="page">
       <div class="card">
         <div class="card-hd">
@@ -399,7 +487,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: IMPOSTAZIONI (SERVER, EXCHANGE, RISK MANAGER) -->
+    <!-- TAB 5: IMPOSTAZIONI -->
     <div id="page-impostazioni" class="page">
       <div class="grid-2">
         <div class="card">
@@ -489,10 +577,47 @@
     let currentSymbol = "BTC-USDT";
     let marketsCache = [];
     let latestAnalysis = null;
+    let currentOrderType = "MARKET";
 
     function switchTab(tab) {
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === `page-${tab}`));
+      if (tab === "book") fetchOrderBook();
+    }
+
+    function setOrderType(otype) {
+      currentOrderType = otype;
+      ["MARKET", "LIMIT", "STOP"].forEach(k => {
+        const el = document.getElementById(`btn-otype-${k.toLowerCase()}`);
+        if (el) el.className = (k === otype) ? "btn-blue" : "";
+        if (el) { el.style.flex = "1"; el.style.padding = "4px"; }
+      });
+      const box = document.getElementById("extra-px-box");
+      const lbl = document.getElementById("extra-px-lbl");
+      if (otype === "MARKET") {
+        box.style.display = "none";
+      } else {
+        box.style.display = "block";
+        lbl.textContent = otype === "LIMIT" ? "Prezzo Limite (LIMIT)" : "Prezzo Trigger (STOP)";
+      }
+      updateStatus({ trade_manager: { order_type: otype } });
+    }
+
+    async function saveTradeManager() {
+      const checkedRadio = document.querySelector('input[name="lotmode"]:checked');
+      const lotMode = checkedRadio ? checkedRadio.value : "Risk Balance";
+      const cashUsd = Number(document.getElementById("tm-cash-usd").value || 100.0);
+      const rewMult = Number(document.getElementById("tm-rew-mult").value || 2.0);
+      document.getElementById("tm-rr-pill").textContent = `R:R 1:${rewMult.toFixed(1)}`;
+      await updateStatus({
+        trade_manager: {
+          order_type: currentOrderType,
+          lot_calc_mode: lotMode,
+          cash_amount_usd: cashUsd,
+          reward_multiplier: rewMult,
+        }
+      });
+      await analyzeCurrent();
     }
 
     async function loadMarkets() {
@@ -530,8 +655,9 @@
     async function selectSymbol(sym) {
       currentSymbol = sym;
       document.getElementById("chart-title").textContent = sym;
+      document.getElementById("ob-sym-pill").textContent = sym;
       renderWatchlist();
-      await Promise.all([fetchChartAndTick(), analyzeCurrent()]);
+      await Promise.all([fetchChartAndTick(), analyzeCurrent(), fetchOrderBook()]);
     }
 
     async function setTradingMode(mode) {
@@ -606,6 +732,21 @@
       }
     }
 
+    async function fetchOrderBook() {
+      const res = await fetch(`/api/orderbook?symbol=${encodeURIComponent(currentSymbol)}&limit=10`);
+      const d = await res.json();
+      if (d.status === "ok" && d.data) {
+        const bids = d.data.bids || [];
+        const asks = d.data.asks || [];
+        document.getElementById("ob-bids-tbody").innerHTML = bids.length
+          ? bids.map(b => `<tr><td class="pos-txt">${b.price}</td><td>${b.qty}</td></tr>`).join("")
+          : `<tr><td colspan="2" class="muted">--</td></tr>`;
+        document.getElementById("ob-asks-tbody").innerHTML = asks.length
+          ? asks.map(a => `<tr><td class="neg-txt">${a.price}</td><td>${a.qty}</td></tr>`).join("")
+          : `<tr><td colspan="2" class="muted">--</td></tr>`;
+      }
+    }
+
     async function analyzeCurrent() {
       const tf = document.getElementById("sel-tf").value;
       const res = await fetch(`/api/analyze?symbol=${encodeURIComponent(currentSymbol)}&interval=${encodeURIComponent(tf)}`);
@@ -618,10 +759,13 @@
         document.getElementById("chart-ind-pill").textContent =
           `EMA9: ${ind.ema9} | EMA21: ${ind.ema21} | RSI: ${ind.rsi} | ATR: ${ind.atr}`;
         document.getElementById("ord-lev-pill").textContent = `Leva ${rec.leverage}x`;
-        document.getElementById("ord-summary-inp").value =
-          `Entry ${lv.entry} • Margine $${rec.margin_usdt} • Qty ${rec.qty}`;
+        document.getElementById("ord-summary-line").textContent =
+          `Entry ${lv.entry} • Margine $${rec.margin_usdt} • Qty ${rec.qty} (${lv.rr})`;
         document.getElementById("ord-sl").value = lv.sl || "";
         document.getElementById("ord-tp").value = lv.tp2 || "";
+        if (!document.getElementById("ord-extra-px").value) {
+          document.getElementById("ord-extra-px").value = lv.entry || "";
+        }
         document.getElementById("signal-banner").textContent =
           `[${d.data.action}] Score AI: ${d.data.ai_score}/100 | ${d.data.reason} | TP1 ${lv.tp1} • TP2 ${lv.tp2} • TP3 ${lv.tp3} • SL ${lv.sl} (${lv.rr})`;
       }
@@ -710,10 +854,14 @@
 
     async function sendOneClick(side, sigObj = null) {
       const tf = document.getElementById("sel-tf").value;
+      const extraPx = Number(document.getElementById("ord-extra-px").value || 0);
       const payload = sigObj ? {
         symbol: sigObj.symbol,
         side,
         interval: tf,
+        order_type: currentOrderType,
+        limit_price: currentOrderType === "LIMIT" ? extraPx : 0,
+        stop_price: currentOrderType === "STOP" ? extraPx : 0,
         entry: sigObj.levels?.entry || sigObj.price,
         sl: sigObj.levels?.sl || 0,
         tp: sigObj.levels?.tp2 || 0,
@@ -723,6 +871,9 @@
         symbol: currentSymbol,
         side,
         interval: tf,
+        order_type: currentOrderType,
+        limit_price: currentOrderType === "LIMIT" ? extraPx : 0,
+        stop_price: currentOrderType === "STOP" ? extraPx : 0,
         entry: latestAnalysis?.levels?.entry || 0,
         sl: Number(document.getElementById("ord-sl").value || 0),
         tp: Number(document.getElementById("ord-tp").value || 0),
@@ -733,6 +884,55 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+      });
+      const d = await res.json();
+      alert(d.msg || "Operazione completata");
+      await refreshAll();
+    }
+
+    async function moveSLToBE() {
+      const res = await fetch("/api/move_be", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol: currentSymbol }),
+      });
+      const d = await res.json();
+      alert(d.msg || "Operazione completata");
+      await refreshAll();
+    }
+
+    async function adjustSLTP() {
+      const res = await fetch("/api/adjust_sltp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          symbol: currentSymbol,
+          sl: Number(document.getElementById("ord-sl").value || 0),
+          tp: Number(document.getElementById("ord-tp").value || 0),
+        }),
+      });
+      const d = await res.json();
+      alert(d.msg || "Operazione completata");
+      await refreshAll();
+    }
+
+    async function closeFiltered(filter) {
+      if (!confirm(`Eseguire Close Trades (${filter})?`)) return;
+      const res = await fetch("/api/close_filtered", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filter }),
+      });
+      const d = await res.json();
+      alert(d.msg || "Operazione completata");
+      await refreshAll();
+    }
+
+    async function closeOpenOrders() {
+      const res = await fetch("/api/close_orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
       });
       const d = await res.json();
       alert(d.msg || "Operazione completata");
@@ -770,6 +970,25 @@
       document.getElementById("btn-mode-vst").style.flex = "1";
       document.getElementById("btn-mode-live").style.flex = "1";
 
+      const tm = st.trade_manager || {};
+      if (tm.order_type && tm.order_type !== currentOrderType) {
+        currentOrderType = tm.order_type;
+      }
+      ["MARKET", "LIMIT", "STOP"].forEach(k => {
+        const el = document.getElementById(`btn-otype-${k.toLowerCase()}`);
+        if (el) el.className = (k === currentOrderType) ? "btn-blue" : "";
+        if (el) { el.style.flex = "1"; el.style.padding = "4px"; }
+      });
+      document.getElementById("extra-px-box").style.display = currentOrderType === "MARKET" ? "none" : "block";
+
+      const lotMode = tm.lot_calc_mode || "Risk Balance";
+      document.querySelectorAll('input[name="lotmode"]').forEach(r => {
+        r.checked = (r.value === lotMode);
+      });
+      document.getElementById("tm-cash-usd").value = tm.cash_amount_usd ?? 100.0;
+      document.getElementById("tm-rew-mult").value = tm.reward_multiplier ?? 2.0;
+      document.getElementById("tm-rr-pill").textContent = `R:R 1:${Number(tm.reward_multiplier || 2.0).toFixed(1)}`;
+
       const autoPill = document.getElementById("top-auto-pill");
       autoPill.textContent = `Auto-Trade: ${st.auto_trade_enabled ? "ON" : "OFF"}`;
       autoPill.className = `pill ${st.auto_trade_enabled ? "pill-ok" : "pill-warn"}`;
@@ -781,9 +1000,7 @@
       rPill.textContent = rc.emergency_lock ? "EMERGENCY LOCK" : "Risk Manager: ON";
       rPill.className = `pill ${rc.emergency_lock ? "pill-err" : "pill-ok"}`;
 
-      document.getElementById("sw-autolot").checked = Boolean(rc.auto_lot_enabled);
       document.getElementById("sw-volsl").checked = Boolean(rc.volatility_sl_enabled);
-      document.getElementById("sw-multitp").checked = Boolean(rc.multi_tp_enabled);
       document.getElementById("sw-partial").checked = Boolean(rc.partial_close_enabled);
       document.getElementById("sw-be").checked = Boolean(rc.break_even_enabled);
       document.getElementById("sw-trail").checked = Boolean(rc.trailing_stop_enabled);
@@ -803,8 +1020,10 @@
       const unpnl = Number(b.unrealized_pnl_usdt || 0);
       const eq = Number(b.equity_usdt || 0);
 
+      const ordsList = st.open_orders || [];
       document.getElementById("dash-bal-pill").textContent = `Saldo: ${bal.toFixed(2)} ${b.asset || "USDT"}`;
       document.getElementById("dash-pnl-pill").textContent = `PnL: ${unpnl >= 0 ? "+" : ""}${unpnl.toFixed(2)}`;
+      document.getElementById("dash-ords-pill").textContent = `Ordini: ${ordsList.length}`;
       document.getElementById("pos-sync-txt").textContent = `Sync: ${b.last_sync || "--:--:--"}`;
 
       document.getElementById("p-bal").textContent = `${bal.toFixed(2)} ${b.asset || "USDT"}`;
@@ -829,7 +1048,6 @@
         <div>Ultimo scan: <strong>${st.last_run || "--:--:--"}</strong></div>
       `;
 
-      // Segnali Scanner AI
       const sigs = Object.values(st.signals || {}).sort((a, b) => (b.ai_score || 0) - (a.ai_score || 0));
       const actionable = sigs.filter(s => s.action === "LONG" || s.action === "SHORT");
       document.getElementById("sig-active-pill").textContent = `${actionable.length} attivi / ${sigs.length}`;
@@ -850,7 +1068,6 @@
         `;
       }).join("") || `<div class="muted">Scansione in corso...</div>`;
 
-      // Posizioni
       const posList = Object.values(st.open_positions || {});
       const dBody = document.getElementById("dash-pos-tbody");
       const fBody = document.getElementById("full-pos-tbody");
@@ -890,7 +1107,11 @@
         }).join("");
       }
 
-      // Storico & Log
+      const oBody = document.getElementById("open-orders-tbody");
+      oBody.innerHTML = ordsList.length
+        ? ordsList.map(o => `<tr><td>${o.orderId}</td><td>${o.symbol}</td><td>${o.type}</td><td>${o.side}</td><td>${o.price}</td><td>${o.origQty}</td></tr>`).join("")
+        : `<tr><td colspan="6" class="muted">Nessun ordine pendente</td></tr>`;
+
       const logs = st.trade_logs || [];
       const alerts = st.signal_alerts || [];
       const lines = [];
@@ -917,6 +1138,7 @@
       await loadMarkets();
       await refreshAll();
       await analyzeCurrent();
+      await fetchOrderBook();
       setInterval(refreshAll, 5000);
       setInterval(fetchChartAndTick, 2500);
       setInterval(loadMarkets, 15000);
