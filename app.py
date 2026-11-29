@@ -698,6 +698,7 @@ def _background_engine():
             risk_cfg = st.get("risk_settings") or {}
             pos_list = list((st.get("open_positions") or {}).values())
 
+            # Break-even / Partial close / Trailing stop di base sulle posizioni aperte
             for p in pos_list:
                 sym = p.get("symbol")
                 side = p.get("side")
@@ -721,6 +722,22 @@ def _background_engine():
                         if sl <= 0 or trail_sl < sl:
                             p["sl_price"] = round(trail_sl, 6)
 
+            # Scanner automatico multi-coppia in background (aggiorna segnali su tutto il mercato)
+            tf = st.get("timeframe") or "15m"
+            scan_cursor = int(st.get("market_scan_cursor") or 0)
+            scan_pool = _fetch_all_usdt_markets()[:30]
+            if scan_pool:
+                batch_size = 6
+                batch = [scan_pool[(scan_cursor + i) % len(scan_pool)] for i in range(min(batch_size, len(scan_pool)))]
+                signals_map = dict(st.get("signals") or {})
+                for m in batch:
+                    m_sym = m.get("symbol")
+                    if m_sym:
+                        signals_map[m_sym] = _compute_signal_for_symbol(st, m_sym, interval=tf)
+                st["signals"] = signals_map
+                st["market_scan_cursor"] = (scan_cursor + len(batch)) % len(scan_pool)
+
+            # Auto Trading AI: rispetta ai_min_score e signal_filter_directions (default LONG/SHORT)
             if st.get("auto_trade_enabled") and not risk_cfg.get("emergency_lock"):
                 max_pos = int(risk_cfg.get("max_concurrent_positions") or 3)
                 min_score = float(st.get("ai_min_score") if st.get("ai_min_score") is not None else 75)
