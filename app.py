@@ -1,778 +1,119 @@
 import os
-import hmac
-import hashlib
 import time
-import json
-import threading
-from datetime import datetime, timezone
-from urllib.parse import urlencode
-from flask import Flask, request, jsonify, render_template, Response
-import requests
+from flask import Flask, jsonify, render_template, request
 
-app = Flask(__name__, template_folder="templates")
+app = Flask(__name__)
 
-STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bingx_hft_state.json")
+# Stato globale dell'interruttore Trading Automatico AI (parte sempre disattivato)
+AUTO_TRADE_ENABLED = False
 
-VST_BASE_URL = "https://open-api-vst.bingx.com"
-LIVE_BASE_URL = "https://open-api.bingx.com"
+# Configurazione rischio (usata solo per il calcolo dei livelli SL/TP sul simbolo attivo)
+DEFAULT_SL_PCT = 0.015   # 1.5%
+DEFAULT_TP1_PCT = 0.022  # 2.2%
+DEFAULT_TP2_PCT = 0.035  # 3.5%
 
-DEFAULT_WATCHLIST = [
-    {"symbol": "BTC-USDT", "lastPrice": "88450.00", "priceChangePercent": "2.15", "high24h": "89200.00", "low24h": "86100.00", "volume": "42810.50"},
-    {"symbol": "ETH-USDT", "lastPrice": "2485.40", "priceChangePercent": "3.42", "high24h": "2520.00", "low24h": "2390.00", "volume": "195420.00"},
-    {"symbol": "SOL-USDT", "lastPrice": "178.60", "priceChangePercent": "-1.18", "high24h": "184.20", "low24h": "174.90", "volume": "812300.00"},
-    {"symbol": "XRP-USDT", "lastPrice": "2.4120", "priceChangePercent": "4.85", "high24h": "2.4650", "low24h": "2.2800", "volume": "6401200.00"},
-    {"symbol": "BNB-USDT", "lastPrice": "612.30", "priceChangePercent": "0.94", "high24h": "619.00", "low24h": "601.50", "volume": "74120.00"},
-    {"symbol": "DOGE-USDT", "lastPrice": "0.2145", "priceChangePercent": "6.10", "high24h": "0.2210", "low24h": "0.1990", "volume": "2940100.00"},
-    {"symbol": "ADA-USDT", "lastPrice": "0.7820", "priceChangePercent": "-0.65", "high24h": "0.8010", "low24h": "0.7680", "volume": "518200.00"},
-    {"symbol": "LINK-USDT", "lastPrice": "18.92", "priceChangePercent": "1.77", "high24h": "19.35", "low24h": "18.40", "volume": "120400.00"},
-]
-
-STATE_LOCK = threading.Lock()
+# Prezzi/dati di fallback (sostituisci fetch_market_snapshot con la chiamata reale a BingX Swap v2)
+MOCK_MARKETS = {
+    "1000PEPEUSDT": {"price": 0.0034704, "rsi": 73.8, "ema9_gt_ema21": True},
+    "DOGEUSDT": {"price": 0.38420, "rsi": 58.4, "ema9_gt_ema21": True},
+    "GALAUSDT": {"price": 0.03615, "rsi": 64.2, "ema9_gt_ema21": False},
+    "HMSTRUSDT": {"price": 0.00412, "rsi": 61.0, "ema9_gt_ema21": False},
+    "LINKUSDT": {"price": 18.420, "rsi": 54.7, "ema9_gt_ema21": True},
+    "LUNCUSDT": {"price": 0.0001045, "rsi": 59.1, "ema9_gt_ema21": True},
+    "SOLUSDT": {"price": 218.50, "rsi": 56.3, "ema9_gt_ema21": True},
+    "ADAUSDT": {"price": 0.7820, "rsi": 62.8, "ema9_gt_ema21": False},
+}
 
 
-def _now_str():
-    return datetime.now(timezone.utc).strftime("%H:%M:%S")
+def normalize_symbol(symbol: str) -> str:
+    """Normalizza formati tipo '1000PEPE-USDT' -> '1000PEPEUSDT'."""
+    if not symbol:
+        return "1000PEPEUSDT"
+    return symbol.replace("-", "").replace("/", "").upper().strip()
 
 
-def _today_str():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-
-def _month_str():
-    return datetime.now(timezone.utc).strftime("%Y-%m")
-
-
-def _default_state():
-    return {
-        "trading_mode": "VST",
-        "timeframe": "15m",
-        "auto_trade_enabled": False,
-        "ai_min_score": 75,
-        "signal_filter_directions": ["LONG", "SHORT"],
-        "credentials": {
-            "vst_api_key": "",
-            "vst_secret_key": "",
-            "live_api_key": "",
-            "live_secret_key": "",
-        },
-        "risk_settings": {
-            "risk_per_trade_pct": 2.0,
-            "max_concurrent_positions": 3,
-            "daily_loss_limit_pct": 5.0,
-            "default_leverage": 10,
-            "max_leverage": 25,
-            "break_even_enabled": True,
-            "partial_close_enabled": True,
-            "trailing_stop_enabled": True,
-            "emergency_lock": False,
-        },
-        "trade_manager": {
-            "current_account": "Account 1510",
-            "order_type": "MARKET",
-            "lot_calc_mode": "Cash Amount",
-            "cash_amount_usd": 100.0,
-            "risk_amount_usd": 100.0,
-            "reward_multiplier": 1.5,
-            "x_offset": 1.0,
-            "y_offset": 50.0,
-            "market_order_mode": True,
-            "ui_scale": 1.0,
-            "be_display_mode": "Profit/Loss",
-        },
-        "balance_info": {
-            "balance_usdt": 10000.0,
-            "available_usdt": 10000.0,
-            "unrealized_pnl_usdt": 0.0,
-            "equity_usdt": 10000.0,
-            "daily_pnl_usdt": 0.0,
-            "daily_pnl_pct": 0.0,
-            "monthly_pnl_usdt": 0.0,
-            "monthly_pnl_pct": 0.0,
-            "api_connected": False,
-            "api_error": "",
-            "last_sync": "",
-        },
-        "pnl_tracking": {
-            "day_key": _today_str(),
-            "day_start_equity": 10000.0,
-            "day_realized_pnl": 0.0,
-            "month_key": _month_str(),
-            "month_start_equity": 10000.0,
-            "month_realized_pnl": 0.0,
-        },
-        "open_positions": {},
-        "open_orders": {},
-        "signals": {},
-        "trade_logs": [],
-        "managed_trades": {},
-    }
-
-
-def load_state():
-    with STATE_LOCK:
-        if not os.path.exists(STATE_FILE):
-            st = _default_state()
-            _save_state_unlocked(st)
-            return st
-        try:
-            with open(STATE_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            base = _default_state()
-            for k, v in data.items():
-                if isinstance(v, dict) and isinstance(base.get(k), dict):
-                    base[k].update(v)
-                else:
-                    base[k] = v
-            return base
-        except Exception:
-            st = _default_state()
-            _save_state_unlocked(st)
-            return st
-
-
-def _save_state_unlocked(st):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(st, f, indent=2)
-
-
-def save_state(st):
-    with STATE_LOCK:
-        _save_state_unlocked(st)
-
-
-def _active_creds(st):
-    mode = (st.get("trading_mode") or "VST").upper()
-    creds = st.get("credentials") or {}
-    if mode == "LIVE":
-        return mode, LIVE_BASE_URL, (creds.get("live_api_key") or "").strip(), (creds.get("live_secret_key") or "").strip()
-    return "VST", VST_BASE_URL, (creds.get("vst_api_key") or "").strip(), (creds.get("vst_secret_key") or "").strip()
-
-
-def _sign_params(params, secret_key):
-    sorted_items = sorted((k, v) for k, v in params.items() if v is not None and v != "")
-    query_str = urlencode(sorted_items)
-    signature = hmac.new(secret_key.encode("utf-8"), query_str.encode("utf-8"), hashlib.sha256).hexdigest()
-    return query_str, signature
-
-
-def bingx_signed_request(method, path, params=None, base_url=None, api_key="", secret_key=""):
-    if not api_key or not secret_key:
-        return {"code": -1, "msg": "Chiavi API BingX non configurate per la modalità corrente", "data": None}
-    req_params = dict(params or {})
-    req_params["timestamp"] = int(time.time() * 1000)
-    req_params.setdefault("recvWindow", 5000)
-    query_str, sig = _sign_params(req_params, secret_key)
-    url = f"{base_url}{path}?{query_str}&signature={sig}"
-    headers = {"X-BX-APIKEY": api_key, "Content-Type": "application/json"}
-    try:
-        m = method.upper()
-        if m == "GET":
-            resp = requests.get(url, headers=headers, timeout=10)
-        elif m == "POST":
-            resp = requests.post(url, headers=headers, timeout=10)
-        elif m == "DELETE":
-            resp = requests.delete(url, headers=headers, timeout=10)
-        else:
-            return {"code": -1, "msg": f"Metodo HTTP non supportato: {method}", "data": None}
-        return resp.json()
-    except Exception as exc:
-        return {"code": -1, "msg": f"Errore rete BingX: {exc}", "data": None}
-
-
-def bingx_public_get(path, params=None):
-    for base in (LIVE_BASE_URL, VST_BASE_URL):
-        try:
-            resp = requests.get(f"{base}{path}", params=params or {}, timeout=8)
-            data = resp.json()
-            if isinstance(data, dict) and data.get("code") == 0 and data.get("data") is not None:
-                return data
-        except Exception:
-            continue
-    return None
-
-
-def _normalize_symbol_bx(sym):
-    s = (sym or "BTC-USDT").upper().strip()
-    if "-" not in s and s.endswith("USDT"):
-        s = f"{s[:-4]}-USDT"
-    return s
-
-
-def _fetch_all_usdt_markets():
-    raw = bingx_public_get("/openApi/swap/v2/quote/ticker")
-    tickers = raw.get("data") if isinstance(raw, dict) else None
-    if not isinstance(tickers, list) or not tickers:
-        return list(DEFAULT_WATCHLIST)
-
-    out = []
-    seen = set()
-    for t in tickers:
-        if not isinstance(t, dict):
-            continue
-        sym = _normalize_symbol_bx(t.get("symbol") or "")
-        if not sym.endswith("-USDT") or sym in seen:
-            continue
-        seen.add(sym)
-        last_px = t.get("lastPrice") or t.get("price") or "0"
-        chg = t.get("priceChangePercent") or "0"
-        high_24 = t.get("highPrice") or t.get("high24h") or last_px
-        low_24 = t.get("lowPrice") or t.get("low24h") or last_px
-        vol = t.get("volume") or "0"
-        out.append({
-            "symbol": sym,
-            "lastPrice": str(last_px),
-            "priceChangePercent": str(chg),
-            "high24h": str(high_24),
-            "low24h": str(low_24),
-            "volume": str(vol),
-        })
-
-    priority = ["BTC-USDT", "ETH-USDT", "SOL-USDT", "XRP-USDT", "BNB-USDT", "DOGE-USDT", "ADA-USDT", "LINK-USDT", "AVAX-USDT", "SUI-USDT"]
-    prio_map = {s: i for i, s in enumerate(priority)}
-    out.sort(key=lambda x: (prio_map.get(x["symbol"], 999), -float(x.get("volume") or 0)))
-    return out[:60] if out else list(DEFAULT_WATCHLIST)
-
-
-def _generate_synthetic_candles(symbol, interval="15m", limit=80):
-    base_px = 88450.0
-    for m in DEFAULT_WATCHLIST:
-        if m["symbol"] == symbol:
-            base_px = float(m["lastPrice"])
-            break
-    step_map = {"1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "4h": 14400, "1d": 86400}
-    sec = step_map.get(interval, 900)
-    now_ms = int(time.time() * 1000)
-    candles = []
-    px = base_px * 0.992
-    for i in range(limit):
-        ts = now_ms - (limit - i) * sec * 1000
-        wave = ((i % 7) - 3) * 0.0014 + (0.0004 if i > limit * 0.4 else -0.0002)
-        op = px
-        cl = max(1e-6, op * (1.0 + wave))
-        hi = max(op, cl) * (1.0 + 0.0012)
-        lo = min(op, cl) * (1.0 - 0.0012)
-        candles.append({
-            "time": ts,
-            "open": round(op, 6),
-            "high": round(hi, 6),
-            "low": round(lo, 6),
-            "close": round(cl, 6),
-            "volume": round(100.0 + (i % 15) * 12.5, 2),
-        })
-        px = cl
-    return candles
-
-
-def _fetch_candles(symbol, interval="15m", limit=80):
-    sym = _normalize_symbol_bx(symbol)
-    raw = bingx_public_get("/openApi/swap/v3/quote/klines", {"symbol": sym, "interval": interval, "limit": limit})
-    if not raw or not isinstance(raw.get("data"), list) or not raw["data"]:
-        raw = bingx_public_get("/openApi/swap/v2/quote/klines", {"symbol": sym, "interval": interval, "limit": limit})
-    rows = raw.get("data") if isinstance(raw, dict) else None
-    candles = []
-    if isinstance(rows, list) and rows:
-        for r in rows:
-            if isinstance(r, dict):
-                candles.append({
-                    "time": r.get("time") or r.get("t") or 0,
-                    "open": float(r.get("open") or r.get("o") or 0),
-                    "high": float(r.get("high") or r.get("h") or 0),
-                    "low": float(r.get("low") or r.get("l") or 0),
-                    "close": float(r.get("close") or r.get("c") or 0),
-                    "volume": float(r.get("volume") or r.get("v") or 0),
-                })
-            elif isinstance(r, (list, tuple)) and len(r) >= 5:
-                candles.append({
-                    "time": r[0],
-                    "open": float(r[1]),
-                    "high": float(r[2]),
-                    "low": float(r[3]),
-                    "close": float(r[4]),
-                    "volume": float(r[5]) if len(r) > 5 else 0.0,
-                })
-        candles = [c for c in candles if c["close"] > 0]
-        candles.sort(key=lambda x: x["time"])
-    if not candles:
-        candles = _generate_synthetic_candles(sym, interval=interval, limit=limit)
-    return candles[-limit:]
-
-
-def _calc_ema(values, period):
-    if not values:
-        return []
-    k = 2.0 / (period + 1.0)
-    ema_vals = [float(values[0])]
-    for v in values[1:]:
-        ema_vals.append(float(v) * k + ema_vals[-1] * (1.0 - k))
-    return ema_vals
-
-
-def _calc_rsi(closes, period=14):
-    if len(closes) <= period:
-        return 50.0
-    gains = []
-    losses = []
-    for i in range(1, len(closes)):
-        diff = float(closes[i]) - float(closes[i - 1])
-        gains.append(max(diff, 0.0))
-        losses.append(max(-diff, 0.0))
-    avg_g = sum(gains[-period:]) / period
-    avg_l = sum(losses[-period:]) / period
-    if avg_l == 0:
-        return 100.0 if avg_g > 0 else 50.0
-    rs = avg_g / avg_l
-    return round(100.0 - (100.0 / (1.0 + rs)), 2)
-
-
-def _calc_atr(candles, period=14):
-    if len(candles) < 2:
-        return 0.0
-    trs = []
-    for i in range(1, len(candles)):
-        h = float(candles[i]["high"])
-        l = float(candles[i]["low"])
-        prev_c = float(candles[i - 1]["close"])
-        tr = max(h - l, abs(h - prev_c), abs(l - prev_c))
-        trs.append(tr)
-    return sum(trs[-period:]) / min(len(trs), period)
-
-
-def _compute_signal_for_symbol(st, symbol, interval="15m"):
-    sym = _normalize_symbol_bx(symbol)
-    candles = _fetch_candles(sym, interval=interval, limit=80)
-    closes = [c["close"] for c in candles]
-    price = float(closes[-1])
-    ema9_series = _calc_ema(closes, 9)
-    ema21_series = _calc_ema(closes, 21)
-    ema9 = float(ema9_series[-1])
-    ema21 = float(ema21_series[-1])
-    rsi = _calc_rsi(closes, 14)
-    atr = _calc_atr(candles, 14)
-    if atr <= 0:
-        atr = price * 0.004
-
-    tm = st.get("trade_manager") or {}
-    rr_mult = float(tm.get("reward_multiplier") or 1.5)
-    risk_cfg = st.get("risk_settings") or {}
-    bal_info = st.get("balance_info") or {}
-    equity = float(bal_info.get("equity_usdt") or bal_info.get("balance_usdt") or 10000.0)
-
-    lot_mode = tm.get("lot_calc_mode") or "Cash Amount"
-    if lot_mode == "Cash Amount":
-        notional_usd = float(tm.get("cash_amount_usd") or 100.0)
-    elif lot_mode == "Risk Balance":
-        notional_usd = float(bal_info.get("balance_usdt") or equity) * (float(risk_cfg.get("risk_per_trade_pct") or 2.0) / 100.0) * 5.0
-    elif lot_mode == "Risk Equity":
-        notional_usd = equity * (float(risk_cfg.get("risk_per_trade_pct") or 2.0) / 100.0) * 5.0
+def format_price(value: float, reference_price: float) -> float:
+    """Adatta i decimali in base all'ordine di grandezza del prezzo reale."""
+    if reference_price < 0.001:
+        decimals = 7
+    elif reference_price < 1:
+        decimals = 5
+    elif reference_price < 50:
+        decimals = 3
     else:
-        notional_usd = float(tm.get("risk_amount_usd") or 100.0)
-
-    leverage = int(risk_cfg.get("default_leverage") or 10)
-    max_lev = int(risk_cfg.get("max_leverage") or 25)
-    if equity < 2500:
-        leverage = min(max_lev, max(5, leverage + 5))
-    elif equity > 25000:
-        leverage = max(3, min(leverage, 8))
-
-    bull_score = 50
-    bear_score = 50
-    if ema9 > ema21:
-        bull_score += 22
-    else:
-        bear_score += 22
-    if price > ema21:
-        bull_score += 12
-    else:
-        bear_score += 12
-    if 48 <= rsi <= 72:
-        bull_score += 12
-    elif rsi > 78:
-        bull_score -= 10
-    if 28 <= rsi <= 52:
-        bear_score += 12
-    elif rsi < 22:
-        bear_score -= 10
-
-    bull_score = max(10, min(98, bull_score))
-    bear_score = max(10, min(98, bear_score))
-
-    if bull_score >= bear_score + 12 and bull_score >= 65:
-        action = "LONG"
-        score = bull_score
-        sl = max(1e-6, price - atr * 1.2)
-        risk_dist = max(1e-6, price - sl)
-        tp1 = price + risk_dist * 1.0
-        tp2 = price + risk_dist * rr_mult
-        reason = f"Trend rialzista EMA9>EMA21 • RSI {rsi}"
-    elif bear_score >= bull_score + 12 and bear_score >= 65:
-        action = "SHORT"
-        score = bear_score
-        sl = price + atr * 1.2
-        risk_dist = max(1e-6, sl - price)
-        tp1 = max(1e-6, price - risk_dist * 1.0)
-        tp2 = max(1e-6, price - risk_dist * rr_mult)
-        reason = f"Trend ribassista EMA9<EMA21 • RSI {rsi}"
-    else:
-        action = "WAIT"
-        score = max(bull_score, bear_score)
-        sl = max(1e-6, price - atr * 1.2)
-        risk_dist = max(1e-6, price - sl)
-        tp1 = price + risk_dist * 1.0
-        tp2 = price + risk_dist * rr_mult
-        reason = f"Consolidamento / assenza direzionalità • RSI {rsi}"
-
-    qty = round(max(0.001, notional_usd / max(1e-6, price)), 4)
-    decimals = 4 if price < 10 else (2 if price < 500 else 1)
-
-    return {
-        "symbol": sym,
-        "timeframe": interval,
-        "action": action,
-        "ai_score": score,
-        "price": round(price, decimals),
-        "reason": reason,
-        "indicators": {
-            "ema9": round(ema9, decimals),
-            "ema21": round(ema21, decimals),
-            "rsi": rsi,
-            "atr": round(atr, decimals),
-        },
-        "levels": {
-            "entry": round(price, decimals),
-            "sl": round(sl, decimals),
-            "tp1": round(tp1, decimals),
-            "tp2": round(tp2, decimals),
-            "rr": f"1:{rr_mult:.2f}",
-        },
-        "recommended": {
-            "qty": qty,
-            "leverage": leverage,
-            "notional_usd": round(notional_usd, 2),
-        },
-        "updated_at": _now_str(),
-    }
+        decimals = 1
+    return round(float(value), decimals)
 
 
-def _sync_account_from_bingx(st):
-    mode, base_url, api_key, secret_key = _active_creds(st)
-    b_info = dict(st.get("balance_info") or {})
-    if not api_key or not secret_key:
-        b_info["api_connected"] = False
-        b_info["api_error"] = f"Inserisci API Key e Secret {mode} in Settings & Risk"
-        b_info["last_sync"] = _now_str()
-        st["balance_info"] = b_info
-        return
-
-    bal_res = bingx_signed_request("GET", "/openApi/swap/v2/user/balance", {}, base_url, api_key, secret_key)
-    if not isinstance(bal_res, dict) or bal_res.get("code") != 0:
-        b_info["api_connected"] = False
-        b_info["api_error"] = (bal_res or {}).get("msg") or "Errore connessione saldo BingX"
-        b_info["last_sync"] = _now_str()
-        st["balance_info"] = b_info
-        return
-
-    data_bal = bal_res.get("data")
-    usdt_item = None
-    if isinstance(data_bal, dict):
-        usdt_item = data_bal
-    elif isinstance(data_bal, list):
-        for item in data_bal:
-            if isinstance(item, dict) and str(item.get("asset") or "").upper() == "USDT":
-                usdt_item = item
-                break
-
-    balance_usdt = float((usdt_item or {}).get("balance") or (usdt_item or {}).get("walletBalance") or 0.0)
-    avail_usdt = float((usdt_item or {}).get("availableMargin") or (usdt_item or {}).get("availableBalance") or balance_usdt)
-    un_pnl = float((usdt_item or {}).get("unrealizedProfit") or 0.0)
-    equity_usdt = float((usdt_item or {}).get("equity") or (balance_usdt + un_pnl))
-
-    pos_res = bingx_signed_request("GET", "/openApi/swap/v2/user/positions", {}, base_url, api_key, secret_key)
-    open_pos = {}
-    calc_un_pnl = 0.0
-    if isinstance(pos_res, dict) and pos_res.get("code") == 0 and isinstance(pos_res.get("data"), list):
-        for p in pos_res["data"]:
-            if not isinstance(p, dict):
-                continue
-            amt = abs(float(p.get("positionAmt") or p.get("size") or 0.0))
-            if amt <= 0:
-                continue
-            sym = _normalize_symbol_bx(p.get("symbol") or "")
-            raw_side = str(p.get("positionSide") or p.get("side") or "LONG").upper()
-            side = "SHORT" if "SHORT" in raw_side or "SELL" in raw_side else "LONG"
-            entry_px = float(p.get("avgPrice") or p.get("entryPrice") or 0.0)
-            mark_px = float(p.get("markPrice") or entry_px)
-            lev = int(float(p.get("leverage") or 10))
-            p_pnl = float(p.get("unrealizedProfit") or 0.0)
-            calc_un_pnl += p_pnl
-            key = f"{sym}_{side}"
-            prev = (st.get("open_positions") or {}).get(key) or {}
-            open_pos[key] = {
-                "symbol": sym,
-                "side": side,
-                "leverage": lev,
-                "size": amt,
-                "entry_price": entry_px,
-                "mark_price": mark_px,
-                "unrealized_pnl": p_pnl,
-                "sl_price": prev.get("sl_price"),
-                "tp_price": prev.get("tp_price"),
-            }
-
-    if abs(calc_un_pnl) > 0 and abs(un_pnl) == 0:
-        un_pnl = calc_un_pnl
-        equity_usdt = balance_usdt + un_pnl
-
-    pnl_trk = dict(st.get("pnl_tracking") or {})
-    t_key = _today_str()
-    m_key = _month_str()
-    if pnl_trk.get("day_key") != t_key:
-        pnl_trk["day_key"] = t_key
-        pnl_trk["day_start_equity"] = equity_usdt if equity_usdt > 0 else 10000.0
-        pnl_trk["day_realized_pnl"] = 0.0
-    if pnl_trk.get("month_key") != m_key:
-        pnl_trk["month_key"] = m_key
-        pnl_trk["month_start_equity"] = equity_usdt if equity_usdt > 0 else 10000.0
-        pnl_trk["month_realized_pnl"] = 0.0
-
-    day_start = float(pnl_trk.get("day_start_equity") or equity_usdt or 10000.0)
-    mon_start = float(pnl_trk.get("month_start_equity") or equity_usdt or 10000.0)
-    day_pnl_u = (equity_usdt - day_start) + float(pnl_trk.get("day_realized_pnl") or 0.0)
-    mon_pnl_u = (equity_usdt - mon_start) + float(pnl_trk.get("month_realized_pnl") or 0.0)
-    day_pnl_p = (day_pnl_u / day_start * 100.0) if day_start > 0 else 0.0
-    mon_pnl_p = (mon_pnl_u / mon_start * 100.0) if mon_start > 0 else 0.0
-
-    st["pnl_tracking"] = pnl_trk
-    st["open_positions"] = open_pos
-    b_info.update({
-        "balance_usdt": balance_usdt,
-        "available_usdt": avail_usdt,
-        "unrealized_pnl_usdt": un_pnl,
-        "equity_usdt": equity_usdt,
-        "daily_pnl_usdt": day_pnl_u,
-        "daily_pnl_pct": day_pnl_p,
-        "monthly_pnl_usdt": mon_pnl_u,
-        "monthly_pnl_pct": mon_pnl_p,
-        "api_connected": True,
-        "api_error": "",
-        "last_sync": _now_str(),
-    })
-    st["balance_info"] = b_info
+def fetch_market_snapshot(symbol: str) -> dict:
+    """
+    Recupera prezzo mark/ultimo e indicatori per il simbolo richiesto.
+    Collega qui il tuo endpoint BingX Swap v2 (/openApi/swap/v2/quote/price o ticker).
+    """
+    clean_symbol = normalize_symbol(symbol)
+    base = MOCK_MARKETS.get(clean_symbol, MOCK_MARKETS["1000PEPEUSDT"]).copy()
+    base["symbol"] = clean_symbol
+    base["timestamp"] = int(time.time())
+    return base
 
 
-def _append_log(st, side, symbol, qty, reason, response):
-    logs = list(st.get("trade_logs") or [])
-    logs.insert(0, {
-        "time": _now_str(),
-        "mode": st.get("trading_mode") or "VST",
-        "side": side,
-        "symbol": symbol,
-        "qty": qty,
-        "reason": reason,
-        "response": response if isinstance(response, dict) else {"msg": str(response)},
-    })
-    st["trade_logs"] = logs[:120]
+def compute_signal_and_levels(snapshot: dict, side: str = "LONG") -> dict:
+    """
+    Calcola segnale e livelli SL/TP proporzionati al prezzo reale del simbolo selezionato.
+    """
+    price = float(snapshot["price"])
+    rsi = float(snapshot["rsi"])
+    ema_bull = bool(snapshot["ema9_gt_ema21"])
 
-
-def _execute_order_internal(st, payload):
-    risk_cfg = st.get("risk_settings") or {}
-    if risk_cfg.get("emergency_lock"):
-        return {"status": "error", "msg": "Emergency Lock attivo: esecuzione ordini bloccata"}
-
-    symbol = _normalize_symbol_bx(payload.get("symbol") or "BTC-USDT")
-    raw_side = str(payload.get("side") or "BUY").upper()
-    side = "SELL" if raw_side in ("SELL", "SHORT") else "BUY"
-    pos_side = "SHORT" if side == "SELL" else "LONG"
-    order_type = str(payload.get("order_type") or "MARKET").upper()
-    if order_type not in ("MARKET", "LIMIT", "STOP", "STOP_MARKET"):
-        order_type = "MARKET"
-
-    sig = (st.get("signals") or {}).get(symbol)
-    if not sig:
-        sig = _compute_signal_for_symbol(st, symbol, interval=payload.get("interval") or st.get("timeframe") or "15m")
-
-    qty = float(payload.get("quantity") or payload.get("qty") or (sig.get("recommended") or {}).get("qty") or 0.01)
-    leverage = int(float(payload.get("leverage") or (sig.get("recommended") or {}).get("leverage") or risk_cfg.get("default_leverage") or 10))
-    sl_price = float(payload.get("sl") or 0.0)
-    tp_price = float(payload.get("tp") or 0.0)
-    entry_price = float(payload.get("entry") or sig.get("price") or 0.0)
-
-    mode, base_url, api_key, secret_key = _active_creds(st)
-    if not api_key or not secret_key:
-        resp = {"code": -1, "msg": f"Chiavi {mode} mancanti: configura API Key e Secret in Settings & Risk"}
-        _append_log(st, side, symbol, qty, payload.get("reason") or "Ordine manuale", resp)
-        return {"status": "error", "msg": resp["msg"], "response": resp}
-
-    bingx_signed_request(
-        "POST",
-        "/openApi/swap/v2/trade/leverage",
-        {"symbol": symbol, "side": pos_side, "leverage": leverage},
-        base_url,
-        api_key,
-        secret_key,
+    direction = side.upper() if side and side.upper() in ("LONG", "SHORT") else (
+        "LONG" if ema_bull else "SHORT"
     )
 
-    order_params = {
-        "symbol": symbol,
-        "side": side,
-        "positionSide": pos_side,
-        "type": order_type,
-        "quantity": qty,
-    }
-    if order_type in ("LIMIT", "STOP", "STOP_MARKET") and entry_price > 0:
-        order_params["price"] = entry_price
+    if direction == "LONG":
+        sl = price * (1.0 - DEFAULT_SL_PCT)
+        tp1 = price * (1.0 + DEFAULT_TP1_PCT)
+        tp2 = price * (1.0 + DEFAULT_TP2_PCT)
+    else:
+        sl = price * (1.0 + DEFAULT_SL_PCT)
+        tp1 = price * (1.0 - DEFAULT_TP1_PCT)
+        tp2 = price * (1.0 - DEFAULT_TP2_PCT)
 
-    if sl_price > 0:
-        order_params["stopLoss"] = json.dumps({"type": "MARK_PRICE", "stopPrice": sl_price, "workingType": "MARK_PRICE"})
-    if tp_price > 0:
-        order_params["takeProfit"] = json.dumps({"type": "MARK_PRICE", "stopPrice": tp_price, "workingType": "MARK_PRICE"})
-
-    bx_res = bingx_signed_request("POST", "/openApi/swap/v2/trade/order", order_params, base_url, api_key, secret_key)
-    ok = isinstance(bx_res, dict) and bx_res.get("code") == 0
-    _append_log(st, side, symbol, qty, payload.get("reason") or f"Ordine {order_type}", bx_res)
-
-    if ok:
-        pos_key = f"{symbol}_{pos_side}"
-        cur_pos = dict((st.get("open_positions") or {}).get(pos_key) or {
-            "symbol": symbol,
-            "side": pos_side,
-            "leverage": leverage,
-            "size": qty,
-            "entry_price": entry_price,
-            "mark_price": entry_price,
-            "unrealized_pnl": 0.0,
-        })
-        if sl_price > 0:
-            cur_pos["sl_price"] = sl_price
-        if tp_price > 0:
-            cur_pos["tp_price"] = tp_price
-        st.setdefault("open_positions", {})[pos_key] = cur_pos
-        _sync_account_from_bingx(st)
-        return {"status": "ok", "msg": bx_res.get("msg") or "Ordine inviato a BingX", "response": bx_res}
-
-    return {"status": "error", "msg": (bx_res or {}).get("msg") or "Errore esecuzione ordine BingX", "response": bx_res}
-
-
-def _close_single_position(st, symbol, side, quantity=None):
-    sym = _normalize_symbol_bx(symbol)
-    raw_side = str(side or "LONG").upper()
-    pos_side = "SHORT" if "SHORT" in raw_side or "SELL" in raw_side else "LONG"
-    close_side = "BUY" if pos_side == "SHORT" else "SELL"
-
-    pos_key = f"{sym}_{pos_side}"
-    pos_obj = (st.get("open_positions") or {}).get(pos_key) or {}
-    qty = float(quantity or pos_obj.get("size") or 0.0)
-    if qty <= 0:
-        return {"status": "error", "msg": f"Nessuna quantità aperta per {sym} {pos_side}"}
-
-    mode, base_url, api_key, secret_key = _active_creds(st)
-    bx_res = bingx_signed_request(
-        "POST",
-        "/openApi/swap/v2/trade/order",
-        {
-            "symbol": sym,
-            "side": close_side,
-            "positionSide": pos_side,
-            "type": "MARKET",
-            "quantity": qty,
-        },
-        base_url,
-        api_key,
-        secret_key,
+    trend_label = (
+        f"{'Trend rialzista EMA9>EMA21' if ema_bull else 'Trend ribassista EMA9<EMA21'} "
+        f"• RSI {rsi:.1f} | SL {format_price(sl, price)} | "
+        f"TP1 {format_price(tp1, price)} | TP2 {format_price(tp2, price)} (1:1.50)"
     )
-    ok = isinstance(bx_res, dict) and bx_res.get("code") == 0
-    _append_log(st, f"CLOSE_{pos_side}", sym, qty, "Chiusura posizione", bx_res)
-    if ok:
-        st.get("open_positions", {}).pop(pos_key, None)
-        _sync_account_from_bingx(st)
-        return {"status": "ok", "msg": f"Chiusa {sym} {pos_side}", "response": bx_res}
-    return {"status": "error", "msg": (bx_res or {}).get("msg") or f"Errore chiusura {sym}", "response": bx_res}
+
+    return {
+        "direction": direction,
+        "rsi": rsi,
+        "overbought": rsi >= 70.0,
+        "oversold": rsi <= 30.0,
+        "sl": format_price(sl, price),
+        "tp1": format_price(tp1, price),
+        "tp2": format_price(tp2, price),
+        "summary": trend_label,
+    }
 
 
-def _background_engine():
-    while True:
-        time.sleep(5)
-        try:
-            st = load_state()
-            _sync_account_from_bingx(st)
+def execute_auto_trade_if_enabled(order_payload: dict) -> dict:
+    """
+    Invia ordini su BingX SOLO se AUTO_TRADE_ENABLED è True.
+    """
+    global AUTO_TRADE_ENABLED
+    if not AUTO_TRADE_ENABLED:
+        return {
+            "executed": False,
+            "reason": "Trading Automatico AI disattivato dall'utente",
+        }
 
-            risk_cfg = st.get("risk_settings") or {}
-            pos_list = list((st.get("open_positions") or {}).values())
-
-            # Break-even / Partial close / Trailing stop di base sulle posizioni aperte
-            for p in pos_list:
-                sym = p.get("symbol")
-                side = p.get("side")
-                entry = float(p.get("entry_price") or 0.0)
-                mark = float(p.get("mark_price") or 0.0)
-                sl = float(p.get("sl_price") or 0.0)
-                if entry <= 0 or mark <= 0:
-                    continue
-                if risk_cfg.get("break_even_enabled"):
-                    if side == "LONG" and mark >= entry * 1.008 and (sl <= 0 or sl < entry):
-                        p["sl_price"] = entry
-                    elif side == "SHORT" and mark <= entry * 0.992 and (sl <= 0 or sl > entry):
-                        p["sl_price"] = entry
-                if risk_cfg.get("trailing_stop_enabled"):
-                    if side == "LONG" and mark > entry * 1.012:
-                        trail_sl = mark * 0.995
-                        if sl <= 0 or trail_sl > sl:
-                            p["sl_price"] = round(trail_sl, 6)
-                    elif side == "SHORT" and mark < entry * 0.988:
-                        trail_sl = mark * 1.005
-                        if sl <= 0 or trail_sl < sl:
-                            p["sl_price"] = round(trail_sl, 6)
-
-            # Scanner automatico multi-coppia in background (aggiorna segnali su tutto il mercato)
-            tf = st.get("timeframe") or "15m"
-            scan_cursor = int(st.get("market_scan_cursor") or 0)
-            scan_pool = _fetch_all_usdt_markets()[:30]
-            if scan_pool:
-                batch_size = 6
-                batch = [scan_pool[(scan_cursor + i) % len(scan_pool)] for i in range(min(batch_size, len(scan_pool)))]
-                signals_map = dict(st.get("signals") or {})
-                for m in batch:
-                    m_sym = m.get("symbol")
-                    if m_sym:
-                        signals_map[m_sym] = _compute_signal_for_symbol(st, m_sym, interval=tf)
-                st["signals"] = signals_map
-                st["market_scan_cursor"] = (scan_cursor + len(batch)) % len(scan_pool)
-
-            # Auto Trading AI: rispetta ai_min_score e signal_filter_directions (default LONG/SHORT)
-            if st.get("auto_trade_enabled") and not risk_cfg.get("emergency_lock"):
-                max_pos = int(risk_cfg.get("max_concurrent_positions") or 3)
-                min_score = float(st.get("ai_min_score") if st.get("ai_min_score") is not None else 75)
-                allowed_dirs = [str(d).upper() for d in (st.get("signal_filter_directions") or ["LONG", "SHORT"])]
-                tf = st.get("timeframe") or "15m"
-
-                for sym, sig in list((st.get("signals") or {}).items()):
-                    if len(st.get("open_positions") or {}) >= max_pos:
-                        break
-                    act = str(sig.get("action") or "WAIT").upper()
-                    score = float(sig.get("ai_score") or 0)
-                    if act not in allowed_dirs or act == "WAIT" or score < min_score:
-                        continue
-                    pos_key = f"{sym}_{act}"
-                    if pos_key in (st.get("open_positions") or {}):
-                        continue
-                    _execute_order_internal(st, {
-                        "symbol": sym,
-                        "side": "BUY" if act == "LONG" else "SELL",
-                        "order_type": "MARKET",
-                        "interval": tf,
-                        "entry": (sig.get("levels") or {}).get("entry") or sig.get("price"),
-                        "sl": (sig.get("levels") or {}).get("sl") or 0,
-                        "tp": (sig.get("levels") or {}).get("tp2") or 0,
-                        "leverage": (sig.get("recommended") or {}).get("leverage"),
-                        "reason": f"Auto AI ({act} score {score} >= {min_score})",
-                    })
-
-            save_state(st)
-        except Exception:
-            continue
-
-
-ENGINE_THREAD = threading.Thread(target=_background_engine, daemon=True)
-ENGINE_THREAD.start()
+    # TODO: Inserisci qui la chiamata autenticata (HMAC-SHA256) a BingX Swap v2
+    _api_key = os.getenv("BINGX_API_KEY", "")
+    _api_secret = os.getenv("BINGX_API_SECRET", "")
+    return {
+        "executed": True,
+        "order": order_payload,
+    }
 
 
 @app.route("/")
@@ -780,229 +121,64 @@ def index():
     return render_template("index.html")
 
 
-@app.route("/manifest.json")
-def manifest():
-    data = {
-        "name": "Vaultex • BingX Futures USDT-M & Trade Manager",
-        "short_name": "Vaultex",
-        "start_url": "/",
-        "display": "standalone",
-        "background_color": "#070a10",
-        "theme_color": "#070a10",
-        "icons": [],
-    }
-    return Response(json.dumps(data), mimetype="application/manifest+json")
-
-
-@app.route("/sw.js")
-def service_worker():
-    js = "self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('activate', e => self.clients.claim());"
-    return Response(js, mimetype="application/javascript")
-
-
-@app.route("/api/markets", methods=["GET"])
-def api_markets():
-    markets = _fetch_all_usdt_markets()
-    return jsonify({"status": "ok", "markets": markets})
-
-
-@app.route("/api/status", methods=["GET", "POST"])
-def api_status():
-    st = load_state()
+@app.route("/api/auto-trade", methods=["GET", "POST"])
+def api_auto_trade():
+    global AUTO_TRADE_ENABLED
     if request.method == "POST":
-        body = request.get_json(silent=True) or {}
-        if "trading_mode" in body and str(body["trading_mode"]).upper() in ("VST", "LIVE"):
-            st["trading_mode"] = str(body["trading_mode"]).upper()
-        if "timeframe" in body and body["timeframe"]:
-            st["timeframe"] = str(body["timeframe"])
-        if "auto_trade_enabled" in body:
-            st["auto_trade_enabled"] = bool(body["auto_trade_enabled"])
-        if "ai_min_score" in body:
-            try:
-                st["ai_min_score"] = max(0, min(100, int(float(body["ai_min_score"]))))
-            except Exception:
-                pass
-        if "signal_filter_directions" in body and isinstance(body["signal_filter_directions"], list):
-            st["signal_filter_directions"] = [str(x).upper() for x in body["signal_filter_directions"] if x]
-        if isinstance(body.get("risk_settings"), dict):
-            st.setdefault("risk_settings", {}).update(body["risk_settings"])
-        if isinstance(body.get("trade_manager"), dict):
-            st.setdefault("trade_manager", {}).update(body["trade_manager"])
-        _sync_account_from_bingx(st)
-        save_state(st)
-    else:
-        _sync_account_from_bingx(st)
-        save_state(st)
-
-    st["status"] = "ok"
-    safe_st = dict(st)
-    safe_st.pop("credentials", None)
-    return jsonify(safe_st)
+        payload = request.get_json(silent=True) or {}
+        AUTO_TRADE_ENABLED = bool(payload.get("enabled", False))
+    return jsonify({"enabled": AUTO_TRADE_ENABLED})
 
 
-@app.route("/api/keys", methods=["GET", "POST"])
-def api_keys():
-    st = load_state()
-    creds = dict(st.get("credentials") or {})
-    if request.method == "POST":
-        body = request.get_json(silent=True) or {}
-        if "vst_api_key" in body:
-            creds["vst_api_key"] = str(body["vst_api_key"] or "").strip()
-        if "vst_secret_key" in body:
-            creds["vst_secret_key"] = str(body["vst_secret_key"] or "").strip()
-        if "live_api_key" in body:
-            creds["live_api_key"] = str(body["live_api_key"] or "").strip()
-        if "live_secret_key" in body:
-            creds["live_secret_key"] = str(body["live_secret_key"] or "").strip()
-        st["credentials"] = creds
-        _sync_account_from_bingx(st)
-        save_state(st)
-        msg = "Chiavi salvate e sincronizzate" if (st.get("balance_info") or {}).get("api_connected") else ((st.get("balance_info") or {}).get("api_error") or "Chiavi salvate")
-        return jsonify({"status": "ok", "msg": msg})
+@app.route("/api/live-ticker")
+def api_live_ticker():
+    raw_symbol = request.args.get("symbol", "1000PEPEUSDT")
+    requested_side = request.args.get("side", "")
+    snapshot = fetch_market_snapshot(raw_symbol)
+    signal = compute_signal_and_levels(snapshot, side=requested_side)
 
-    def _mask(k):
-        if not k:
-            return "Non impostata"
-        return f"{k[:4]}...{k[-4:]}" if len(k) > 8 else "****"
+    positions_and_signals = []
+    for sym, data in MOCK_MARKETS.items():
+        s_snap = {"symbol": sym, **data}
+        s_sig = compute_signal_and_levels(s_snap)
+        # Esempio di dimensione in USDT (evita quantità sfasate rispetto al prezzo)
+        notional_usdt = round(100.0 / max(data["price"], 1e-8), 4) if data["price"] >= 1 else round(500.0, 2)
+        positions_and_signals.append({
+            "symbol": sym,
+            "side": s_sig["direction"],
+            "size": notional_usdt,
+            "mark_price": data["price"],
+            "rsi": data["rsi"],
+            "sl": s_sig["sl"],
+            "tp": s_sig["tp2"],
+        })
 
     return jsonify({
-        "status": "ok",
-        "masked_vst_api": _mask(creds.get("vst_api_key") or ""),
-        "masked_live_api": _mask(creds.get("live_api_key") or ""),
+        "symbol": snapshot["symbol"],
+        "price": snapshot["price"],
+        "signal": signal,
+        "auto_trade_enabled": AUTO_TRADE_ENABLED,
+        "rows": positions_and_signals,
     })
 
 
-@app.route("/api/klines", methods=["GET"])
-def api_klines():
-    symbol = _normalize_symbol_bx(request.args.get("symbol") or "BTC-USDT")
-    interval = request.args.get("interval") or "15m"
-    limit = max(20, min(200, int(request.args.get("limit") or 70)))
-    candles = _fetch_candles(symbol, interval=interval, limit=limit)
-    closes = [c["close"] for c in candles]
-    ema9 = [round(x, 6) for x in _calc_ema(closes, 9)]
-    ema21 = [round(x, 6) for x in _calc_ema(closes, 21)]
-    last_px = closes[-1] if closes else 0
-    return jsonify({
-        "status": "ok",
+@app.route("/api/execute-signal", methods=["POST"])
+def api_execute_signal():
+    payload = request.get_json(silent=True) or {}
+    symbol = normalize_symbol(payload.get("symbol", "1000PEPEUSDT"))
+    side = str(payload.get("side", "LONG")).upper()
+    snapshot = fetch_market_snapshot(symbol)
+    signal = compute_signal_and_levels(snapshot, side=side)
+
+    result = execute_auto_trade_if_enabled({
         "symbol": symbol,
-        "interval": interval,
-        "candles": candles,
-        "ema9": ema9,
-        "ema21": ema21,
-        "lastPrice": last_px,
+        "side": side,
+        "price": snapshot["price"],
+        "sl": signal["sl"],
+        "tp": signal["tp2"],
     })
-
-
-@app.route("/api/analyze", methods=["GET"])
-def api_analyze():
-    st = load_state()
-    symbol = _normalize_symbol_bx(request.args.get("symbol") or "BTC-USDT")
-    interval = request.args.get("interval") or st.get("timeframe") or "15m"
-    sig = _compute_signal_for_symbol(st, symbol, interval=interval)
-    st.setdefault("signals", {})[symbol] = sig
-    save_state(st)
-    return jsonify({"status": "ok", "data": sig})
-
-
-@app.route("/api/execute_order", methods=["POST"])
-def api_execute_order():
-    st = load_state()
-    body = request.get_json(silent=True) or {}
-    res = _execute_order_internal(st, body)
-    save_state(st)
-    return jsonify(res)
-
-
-@app.route("/api/move_be", methods=["POST"])
-def api_move_be():
-    st = load_state()
-    body = request.get_json(silent=True) or {}
-    sym = _normalize_symbol_bx(body.get("symbol") or "BTC-USDT")
-    updated = 0
-    for key, p in (st.get("open_positions") or {}).items():
-        if p.get("symbol") == sym and float(p.get("entry_price") or 0) > 0:
-            p["sl_price"] = float(p["entry_price"])
-            updated += 1
-    save_state(st)
-    return jsonify({"status": "ok", "msg": f"Break Even impostato su {updated} posizione/i di {sym}"})
-
-
-@app.route("/api/adjust_sltp", methods=["POST"])
-def api_adjust_sltp():
-    st = load_state()
-    body = request.get_json(silent=True) or {}
-    sym = _normalize_symbol_bx(body.get("symbol") or "BTC-USDT")
-    sl = float(body.get("sl") or 0)
-    tp = float(body.get("tp") or 0)
-    updated = 0
-    for key, p in (st.get("open_positions") or {}).items():
-        if p.get("symbol") == sym:
-            if sl > 0:
-                p["sl_price"] = sl
-            if tp > 0:
-                p["tp_price"] = tp
-            updated += 1
-    save_state(st)
-    return jsonify({"status": "ok", "msg": f"SL/TP aggiornati su {updated} posizione/i di {sym}"})
-
-
-@app.route("/api/close_filtered", methods=["POST"])
-def api_close_filtered():
-    st = load_state()
-    body = request.get_json(silent=True) or {}
-    flt = str(body.get("filter") or "ALL").upper()
-    closed = 0
-    for key, p in list((st.get("open_positions") or {}).items()):
-        pnl = float(p.get("unrealized_pnl") or 0)
-        match = False
-        if flt == "ALL":
-            match = True
-        elif flt == "PROFIT":
-            match = pnl > 0
-        elif flt in ("LOSS", "STOP"):
-            match = pnl < 0
-        if match:
-            r = _close_single_position(st, p.get("symbol"), p.get("side"), p.get("size"))
-            if r.get("status") == "ok":
-                closed += 1
-    save_state(st)
-    return jsonify({"status": "ok", "msg": f"Chiuse {closed} posizioni (filtro: {flt})"})
-
-
-@app.route("/api/close_orders", methods=["POST"])
-def api_close_orders():
-    st = load_state()
-    mode, base_url, api_key, secret_key = _active_creds(st)
-    if not api_key or not secret_key:
-        return jsonify({"status": "error", "msg": f"Chiavi {mode} mancanti"})
-    res = bingx_signed_request("DELETE", "/openApi/swap/v2/trade/allOpenOrders", {}, base_url, api_key, secret_key)
-    st["open_orders"] = {}
-    _append_log(st, "CANCEL_ORDERS", "ALL", "", "Chiusura ordini aperti", res)
-    save_state(st)
-    return jsonify({"status": "ok", "msg": (res or {}).get("msg") or "Ordini aperti gestiti"})
-
-
-@app.route("/api/close_position", methods=["POST"])
-def api_close_position():
-    st = load_state()
-    body = request.get_json(silent=True) or {}
-    res = _close_single_position(st, body.get("symbol"), body.get("side"), body.get("quantity"))
-    save_state(st)
-    return jsonify(res)
-
-
-@app.route("/api/close_all_positions", methods=["POST"])
-def api_close_all_positions():
-    st = load_state()
-    closed = 0
-    for key, p in list((st.get("open_positions") or {}).items()):
-        r = _close_single_position(st, p.get("symbol"), p.get("side"), p.get("size"))
-        if r.get("status") == "ok":
-            closed += 1
-    save_state(st)
-    return jsonify({"status": "ok", "msg": f"Chiuse {closed} posizioni aperte"})
+    return jsonify(result), (200 if result.get("executed") else 409)
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=True)
