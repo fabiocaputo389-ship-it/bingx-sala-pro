@@ -74,7 +74,7 @@ def _default_state():
         "trading_mode": "VST",
         "timeframe": "15m",
         "market_filter": "ALL",
-        "auto_trade_enabled": False,
+        "auto_trade_enabled": True,
         "ai_min_score": 75,
         "signal_filter_directions": ["LONG", "SHORT"],
         "credentials": {
@@ -553,7 +553,7 @@ def _compute_signal_for_symbol(st, symbol, interval="15m"):
         reason = f"[{mkt_label}] Consolidamento / assenza direzionalità • RSI {rsi}"
 
     qty = round(max(0.001, notional_usd / max(1e-6, price)), 4)
-    decimals = 4 if price < 10 else (2 if price < 500 else 1)
+    decimals = 6 if price < 0.01 else (4 if price < 10 else (2 if price < 500 else 1))
 
     return {
         "symbol": sym,
@@ -986,7 +986,14 @@ def api_status():
         if "market_filter" in body and body["market_filter"]:
             st["market_filter"] = str(body["market_filter"]).upper()
         if "auto_trade_enabled" in body:
-            st["auto_trade_enabled"] = bool(body["auto_trade_enabled"])
+            enabled_val = bool(body["auto_trade_enabled"])
+            st["auto_trade_enabled"] = enabled_val
+            if enabled_val:
+                # Se l'utente abilita esplicitamente l'auto trading, sblocca eventuale emergency_lock residuo
+                st.setdefault("risk_settings", {})["emergency_lock"] = False
+                _append_log(st, "AUTO_TRADE", "SYSTEM", "", "Abilitazione Trading Automatico AI", {"code": 0, "msg": "AUTO-TRADE ATTIVO"})
+            else:
+                _append_log(st, "AUTO_TRADE", "SYSTEM", "", "Disattivazione Trading Automatico AI", {"code": 0, "msg": "AUTO-TRADE DISATTIVO"})
         if "ai_min_score" in body:
             try:
                 st["ai_min_score"] = max(0, min(100, int(float(body["ai_min_score"]))))
