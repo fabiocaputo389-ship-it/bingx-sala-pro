@@ -20,21 +20,51 @@ MIN_START_MARGIN_USDT = 2.0
 TZ_ROME = ZoneInfo("Europe/Rome")
 ALLOWED_TIMEFRAMES = {"1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "12h", "1d"}
 
+# Mappa automatica del timeframe superiore per conferma trend multi-timeframe
+HIGHER_TIMEFRAME_MAP = {
+    "1m": "5m",
+    "3m": "15m",
+    "5m": "15m",
+    "15m": "1h",
+    "30m": "2h",
+    "1h": "4h",
+    "2h": "6h",
+    "4h": "1d",
+    "6h": "1d",
+    "12h": "1d",
+    "1d": "1d",
+}
+
+# Parametri automatici calibrati per ogni timeframe scelto dall'utente
+TF_PROFILES = {
+    "1m":  {"rsi_long": 57.0, "rsi_short": 43.0, "vol_min": 1.15, "sl_atr": 1.4, "tp1_atr": 1.2, "tp2_atr": 2.2, "tp3_atr": 3.2, "max_drift_atr": 0.45, "max_24h_chg": 16.0},
+    "3m":  {"rsi_long": 56.0, "rsi_short": 44.0, "vol_min": 1.10, "sl_atr": 1.5, "tp1_atr": 1.3, "tp2_atr": 2.4, "tp3_atr": 3.4, "max_drift_atr": 0.50, "max_24h_chg": 18.0},
+    "5m":  {"rsi_long": 55.0, "rsi_short": 45.0, "vol_min": 1.05, "sl_atr": 1.5, "tp1_atr": 1.3, "tp2_atr": 2.5, "tp3_atr": 3.5, "max_drift_atr": 0.55, "max_24h_chg": 18.0},
+    "15m": {"rsi_long": 54.0, "rsi_short": 46.0, "vol_min": 1.00, "sl_atr": 1.6, "tp1_atr": 1.4, "tp2_atr": 2.6, "tp3_atr": 3.8, "max_drift_atr": 0.60, "max_24h_chg": 20.0},
+    "30m": {"rsi_long": 53.5, "rsi_short": 46.5, "vol_min": 0.95, "sl_atr": 1.7, "tp1_atr": 1.5, "tp2_atr": 2.8, "tp3_atr": 4.0, "max_drift_atr": 0.65, "max_24h_chg": 22.0},
+    "1h":  {"rsi_long": 53.0, "rsi_short": 47.0, "vol_min": 0.90, "sl_atr": 1.8, "tp1_atr": 1.6, "tp2_atr": 3.0, "tp3_atr": 4.2, "max_drift_atr": 0.70, "max_24h_chg": 24.0},
+    "2h":  {"rsi_long": 53.0, "rsi_short": 47.0, "vol_min": 0.90, "sl_atr": 1.8, "tp1_atr": 1.6, "tp2_atr": 3.0, "tp3_atr": 4.5, "max_drift_atr": 0.75, "max_24h_chg": 25.0},
+    "4h":  {"rsi_long": 52.5, "rsi_short": 47.5, "vol_min": 0.85, "sl_atr": 2.0, "tp1_atr": 1.8, "tp2_atr": 3.2, "tp3_atr": 4.8, "max_drift_atr": 0.80, "max_24h_chg": 28.0},
+    "6h":  {"rsi_long": 52.5, "rsi_short": 47.5, "vol_min": 0.85, "sl_atr": 2.0, "tp1_atr": 1.8, "tp2_atr": 3.2, "tp3_atr": 4.8, "max_drift_atr": 0.80, "max_24h_chg": 28.0},
+    "12h": {"rsi_long": 52.0, "rsi_short": 48.0, "vol_min": 0.80, "sl_atr": 2.2, "tp1_atr": 2.0, "tp2_atr": 3.5, "tp3_atr": 5.0, "max_drift_atr": 0.85, "max_24h_chg": 30.0},
+    "1d":  {"rsi_long": 52.0, "rsi_short": 48.0, "vol_min": 0.80, "sl_atr": 2.2, "tp1_atr": 2.0, "tp2_atr": 3.5, "tp3_atr": 5.0, "max_drift_atr": 0.90, "max_24h_chg": 30.0},
+}
+
 STATE_LOCK = threading.RLock()
 
 DEFAULT_STATE = {
     "api_key": "",
     "secret_key": "",
     "monitor_enabled": True,
-    "auto_trade_enabled": True,
+    "auto_trade_enabled": False,  # Disattivato di default: lo attivi tu quando vuoi
     "anti_fomo_enabled": True,
     "auto_close_on_tp": True,
     "auto_close_on_candle_end": True,
     "auto_close_on_candle_signal": True,
     "active_category": "ALL",
     "only_certain_and_early": False,
-    "interval": "1m",
-    "timeframe": "1m",
+    "interval": "15m",
+    "timeframe": "15m",
     "scan_interval_sec": 8,
     "custom_leverage": None,
     "daily_reset_ts_ms": int(time.time() * 1000),
@@ -62,6 +92,10 @@ DEFAULT_STATE = {
 
 STATE = json.loads(json.dumps(DEFAULT_STATE))
 MARKETS_CACHE = {"ts": 0.0, "data": [], "specs": {}}
+
+
+def get_tf_profile(tf: str) -> dict:
+    return TF_PROFILES.get(tf, TF_PROFILES["15m"])
 
 
 def now_rome_str() -> str:
@@ -93,8 +127,8 @@ def resolve_active_timeframe(req_tf: str | None = None) -> str:
     if req_tf and str(req_tf).strip() in ALLOWED_TIMEFRAMES:
         return str(req_tf).strip()
     with STATE_LOCK:
-        st_tf = str(STATE.get("timeframe") or STATE.get("interval") or "1m").strip()
-    return st_tf if st_tf in ALLOWED_TIMEFRAMES else "1m"
+        st_tf = str(STATE.get("timeframe") or STATE.get("interval") or "15m").strip()
+    return st_tf if st_tf in ALLOWED_TIMEFRAMES else "15m"
 
 
 def load_persisted_keys():
@@ -312,7 +346,7 @@ def round_step_down(value: float, decimals: int) -> float:
     return math.floor(value * factor) / factor
 
 
-def fetch_klines(symbol: str, interval: str = "1m", limit: int = 80):
+def fetch_klines(symbol: str, interval: str = "15m", limit: int = 210):
     tf = resolve_active_timeframe(interval)
     res = bingx_request(
         "GET",
@@ -327,21 +361,24 @@ def fetch_klines(symbol: str, interval: str = "1m", limit: int = 80):
     for r in rows:
         try:
             if isinstance(r, dict):
+                ts = int(r.get("time") or 0)
                 o = float(r.get("open"))
                 h = float(r.get("high"))
                 l = float(r.get("low"))
                 c = float(r.get("close"))
                 v = float(r.get("volume") or 0.0)
             else:
+                ts = int(r[0]) if len(r) > 0 else 0
                 o = float(r[1])
                 h = float(r[2])
                 l = float(r[3])
                 c = float(r[4])
                 v = float(r[5]) if len(r) > 5 else 0.0
             if o > 0 and h > 0 and l > 0 and c > 0:
-                candles.append({"open": o, "high": h, "low": l, "close": c, "volume": v})
+                candles.append({"time": ts, "open": o, "high": h, "low": l, "close": c, "volume": v})
         except Exception:
             continue
+    candles.sort(key=lambda x: x["time"])
     return candles
 
 
@@ -428,18 +465,45 @@ def compute_order_qty(balance_usdt: float, available_usdt: float, price: float, 
     return qty
 
 
-def analyze_symbol(symbol: str, interval: str = "1m"):
+def get_htf_bias(symbol: str, base_tf: str) -> str:
+    htf = HIGHER_TIMEFRAME_MAP.get(base_tf, "1h")
+    if htf == base_tf:
+        return "BOTH"
+    htf_candles = fetch_klines(symbol, interval=htf, limit=80)
+    if len(htf_candles) < 30:
+        return "BOTH"
+    closed_htf = htf_candles[:-1]
+    closes = [c["close"] for c in closed_htf]
+    ema9 = compute_ema(closes, 9)
+    ema21 = compute_ema(closes, 21)
+    ema50 = compute_ema(closes, 50)
+    rsi = compute_rsi(closes, 14)
+
+    if ema9 > ema21 and closes[-1] > ema50 and rsi >= 51.0:
+        return "LONG"
+    if ema9 < ema21 and closes[-1] < ema50 and rsi <= 49.0:
+        return "SHORT"
+    return "NEUTRAL"
+
+
+def analyze_symbol(symbol: str, interval: str = None):
     sym = symbol.upper().strip()
     if not sym.endswith("-USDT") and "-" not in sym:
         sym = f"{sym}-USDT"
 
     tf = resolve_active_timeframe(interval)
+    prof = get_tf_profile(tf)
+    htf = HIGHER_TIMEFRAME_MAP.get(tf, "1h")
+
     markets = fetch_bingx_markets(force=False)
     mkt_obj = next((m for m in markets if m["symbol"] == sym), None)
-    candles = fetch_klines(sym, interval=tf, limit=80)
+    candles = fetch_klines(sym, interval=tf, limit=210)
 
-    price = float(mkt_obj["lastPrice"]) if mkt_obj else (candles[-1]["close"] if candles else 0.0)
-    if price <= 0 or not candles:
+    if len(candles) < 30:
+        return None
+
+    live_price = float(mkt_obj["lastPrice"]) if mkt_obj else float(candles[-1]["close"])
+    if live_price <= 0:
         return None
 
     spec = get_contract_spec(sym)
@@ -448,22 +512,21 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     price_prec = int(spec["pricePrecision"])
     sess = (mkt_obj["session"] if mkt_obj else None) or current_session_info()
 
-    working_candles = [dict(c) for c in candles]
-    working_candles[-1]["close"] = price
-    working_candles[-1]["high"] = max(float(working_candles[-1]["high"]), price)
-    working_candles[-1]["low"] = min(float(working_candles[-1]["low"]), price)
-
-    closes = [c["close"] for c in working_candles]
-    prev_closes = closes[:-1] if len(closes) > 1 else closes
-    vols = [c["volume"] for c in working_candles]
+    # Usa SOLO candele già chiuse per evitare repainting
+    closed_candles = candles[:-1]
+    closes = [c["close"] for c in closed_candles]
+    prev_closes = closes[:-1]
+    vols = [c["volume"] for c in closed_candles]
 
     ema9 = compute_ema(closes, 9)
     ema21 = compute_ema(closes, 21)
+    ema50 = compute_ema(closes, 50)
+    ema200 = compute_ema(closes, min(len(closes), 200))
+
     prev_ema9 = compute_ema(prev_closes, 9)
     prev_ema21 = compute_ema(prev_closes, 21)
-    ema200 = compute_ema(closes, min(len(closes), 50))
     rsi = compute_rsi(closes, 14)
-    atr = compute_atr(working_candles, 14)
+    atr = compute_atr(closed_candles, 14)
 
     avg_vol = (sum(vols[-20:]) / max(1, len(vols[-20:]))) if vols else 0.0
     curr_vol = vols[-1] if vols else 0.0
@@ -471,8 +534,9 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     curr_vol_ratio = round(curr_vol / avg_vol, 2) if avg_vol > 0 else 0.0
     prev_vol_ratio = round(prev_vol / avg_vol, 2) if avg_vol > 0 else 0.0
 
-    last_c = working_candles[-1]
-    swing_3 = closes[-1] - closes[-4] if len(closes) >= 4 else (last_c["close"] - last_c["open"])
+    last_closed = closed_candles[-1]
+    prev_closed = closed_candles[-2]
+    swing_3 = closes[-1] - closes[-4] if len(closes) >= 4 else (last_closed["close"] - last_closed["open"])
 
     cross_bull = prev_ema9 <= prev_ema21 and ema9 > ema21
     cross_bear = prev_ema9 >= prev_ema21 and ema9 < ema21
@@ -480,97 +544,135 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
     bull_score = 0.0
     bear_score = 0.0
 
-    if ema9 > ema21:
-        bull_score += 3.0
+    if ema9 > ema21 > ema50:
+        bull_score += 3.5
+    elif ema9 > ema21:
+        bull_score += 2.0
+
+    if ema9 < ema21 < ema50:
+        bear_score += 3.5
     elif ema9 < ema21:
-        bear_score += 3.0
+        bear_score += 2.0
+
+    if closes[-1] > ema200:
+        bull_score += 1.5
+    elif closes[-1] < ema200:
+        bear_score += 1.5
 
     if cross_bull:
         bull_score += 2.0
     if cross_bear:
         bear_score += 2.0
 
-    if rsi >= 50:
-        bull_score += 1.5
-    else:
-        bear_score += 1.5
+    if rsi >= prof["rsi_long"]:
+        bull_score += 2.0
+    elif rsi <= prof["rsi_short"]:
+        bear_score += 2.0
 
-    if last_c["close"] >= last_c["open"]:
+    if last_closed["close"] > last_closed["open"] and last_closed["close"] > prev_closed["high"]:
         bull_score += 1.5
-    else:
+    elif last_closed["close"] < last_closed["open"] and last_closed["close"] < prev_closed["low"]:
         bear_score += 1.5
-
-    if swing_3 >= 0:
-        bull_score += 1.0
-    else:
-        bear_score += 1.0
 
     is_short = bear_score > bull_score
     direction = "SHORT" if is_short else "LONG"
 
-    rsi_ok = (rsi >= 48) if not is_short else (rsi <= 52)
-    ema_ok = (ema9 >= ema21) if not is_short else (ema9 <= ema21)
-    candle_ok = (last_c["close"] >= last_c["open"] or swing_3 >= 0) if not is_short else (last_c["close"] <= last_c["open"] or swing_3 <= 0)
-    is_certain = bool(ema_ok and rsi_ok and candle_ok)
+    step = atr if atr > 0 else max(live_price * 0.0015, abs(last_closed["high"] - last_closed["low"]))
+    drift_atr = abs(live_price - last_closed["close"]) / step if step > 0 else 0.0
+    entry_window_exceeded = drift_atr > prof["max_drift_atr"]
+
+    htf_bias = get_htf_bias(sym, tf)
+    htf_ok = htf_bias in {"BOTH", direction}
+
+    if not is_short:
+        ema_ok = (ema9 > ema21) and (closes[-1] > ema50) and (live_price >= ema9)
+        rsi_ok = prof["rsi_long"] <= rsi <= 72.0
+        candle_ok = (last_closed["close"] > last_closed["open"]) and (swing_3 > 0)
+    else:
+        ema_ok = (ema9 < ema21) and (closes[-1] < ema50) and (live_price <= ema9)
+        rsi_ok = 28.0 <= rsi <= prof["rsi_short"]
+        candle_ok = (last_closed["close"] < last_closed["open"]) and (swing_3 < 0)
+
+    vol_ok = curr_vol_ratio >= prof["vol_min"]
+
+    with STATE_LOCK:
+        anti_fomo_on = bool(STATE.get("anti_fomo_enabled", True))
+        bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
+        avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
+
+    chg_24h = float(mkt_obj.get("priceChangePercent", 0.0)) if mkt_obj else 0.0
+    fomo_blocked = anti_fomo_on and (
+        (not is_short and chg_24h > prof["max_24h_chg"]) or
+        (is_short and chg_24h < -prof["max_24h_chg"])
+    )
+
+    is_certain = bool(
+        ema_ok
+        and rsi_ok
+        and candle_ok
+        and vol_ok
+        and htf_ok
+        and not entry_window_exceeded
+        and not fomo_blocked
+    )
 
     signal_code = f"STRONG_{direction}" if is_certain else f"FOLLOW_{direction}"
     certain_signal = f"CERTAIN_{direction}" if is_certain else ""
 
-    confidence = int(round(min(95, max(55, 60 + abs(bull_score - bear_score) * 4.5 + (8 if is_certain else 0)))))
+    raw_conf = 52 + abs(bull_score - bear_score) * 4.2 + (10 if is_certain else 0) + (5 if htf_ok else -6)
+    confidence = int(round(min(96, max(50, raw_conf))))
     power_charge_pct = min(100, max(0, int(round(min(100.0, curr_vol_ratio * 50.0)))))
     flow_certainty_pct = min(100, max(0, int(round(confidence * 0.75 + power_charge_pct * 0.25))))
 
-    step = atr if atr > 0 else max(price * 0.0015, abs(last_c["high"] - last_c["low"]))
     decimals = max(2, min(8, price_prec))
-
     if not is_short:
-        sl_p = round(price - step * 1.5, decimals)
-        tp1_p = round(price + step * 1.25, decimals)
-        tp2_p = round(price + step * 2.5, decimals)
-        tp3_p = round(price + step * 3.5, decimals)
+        sl_p = round(live_price - step * prof["sl_atr"], decimals)
+        tp1_p = round(live_price + step * prof["tp1_atr"], decimals)
+        tp2_p = round(live_price + step * prof["tp2_atr"], decimals)
+        tp3_p = round(live_price + step * prof["tp3_atr"], decimals)
     else:
-        sl_p = round(price + step * 1.5, decimals)
-        tp1_p = round(price - step * 1.25, decimals)
-        tp2_p = round(price - step * 2.5, decimals)
-        tp3_p = round(price - step * 3.5, decimals)
+        sl_p = round(live_price + step * prof["sl_atr"], decimals)
+        tp1_p = round(live_price - step * prof["tp1_atr"], decimals)
+        tp2_p = round(live_price - step * prof["tp2_atr"], decimals)
+        tp3_p = round(live_price - step * prof["tp3_atr"], decimals)
 
-    with STATE_LOCK:
-        bal_usdt = float(STATE["balance_info"].get("balance_usdt") or 0.0)
-        avail_usdt = float(STATE["balance_info"].get("available_usdt") or 0.0)
+    rr_val = round(prof["tp2_atr"] / prof["sl_atr"], 2)
 
     margin_capital = compute_real_margin_usdt(bal_usdt, avail_usdt)
     lev = compute_dynamic_leverage(margin_capital, max_lev)
-    qty = compute_order_qty(bal_usdt, avail_usdt, price, lev, spec=spec)
+    qty = compute_order_qty(bal_usdt, avail_usdt, live_price, lev, spec=spec)
 
-    chg_24h = float(mkt_obj.get("priceChangePercent", 0.0)) if mkt_obj else 0.0
-    fomo_blocked = (not is_short and chg_24h > 22.0) or (is_short and chg_24h < -22.0)
-
-    adx_est = round(min(100.0, max(0.0, (abs(ema9 - ema21) / price) * 10000.0)), 1) if price > 0 else 0.0
-    z_est = round((price - ema21) / step, 2) if step > 0 else 0.0
+    adx_est = round(min(100.0, max(0.0, (abs(ema9 - ema21) / live_price) * 10000.0)), 1)
+    z_est = round((live_price - ema21) / step, 2) if step > 0 else 0.0
 
     action_word = "SELL" if is_short else "BUY"
-    badge_txt = f"SEGNALE AGGANCIATO: {action_word} ({direction})" if is_certain else f"ANDAMENTO {direction} ({action_word})"
+    badge_txt = (
+        f"SEGNALE AGGANCIATO: {action_word} ({direction})"
+        if is_certain
+        else f"ANDAMENTO {direction} ({action_word}) • HTF {htf}:{htf_bias}"
+    )
 
     return {
         "symbol": sym,
         "bingx_name": bx_name,
         "category": cat,
         "timeframe": tf,
-        "price": round(price, decimals),
+        "htf_confirmation": {"timeframe": htf, "bias": htf_bias, "aligned": htf_ok},
+        "price": round(live_price, decimals),
         "signal": signal_code,
         "certain_signal": certain_signal,
         "confidence": confidence,
         "session": sess,
         "levels": {
-            "entry": round(price, decimals),
+            "entry": round(live_price, decimals),
             "sl": sl_p,
             "tp1": tp1_p,
             "tp2": tp2_p,
             "tp3": tp3_p,
-            "rr": "1:1.67",
+            "rr": f"1:{rr_val}",
         },
         "tp_plan": {
-            "label": "SL 1.5xATR • TP 2.5xATR",
+            "label": f"SL {prof['sl_atr']}xATR • TP {prof['tp2_atr']}xATR [{tf}]",
         },
         "recommended_params": {
             "leverage": lev,
@@ -581,13 +683,13 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
         },
         "early_setup": {
             "direction": direction,
-            "setup_type": f"EMA 9/21 + RSI 14 ({tf} • 1.5x/2.5x ATR)",
-            "limit_price": round(price, decimals),
+            "setup_type": f"EMA 9/21/50 + RSI 14 + HTF {htf} ({tf})",
+            "limit_price": round(live_price, decimals),
             "trigger_sound": bool(is_certain),
-            "candle_id": int(time.time()) // 60,
+            "candle_id": int(last_closed["time"] // 1000) if last_closed.get("time") else (int(time.time()) // 60),
         },
         "candle_timing": {
-            "candle_index": int(time.time()) // 60,
+            "candle_index": int(last_closed["time"] // 1000) if last_closed.get("time") else (int(time.time()) // 60),
         },
         "candle_flow": {
             "flow_direction": direction,
@@ -596,27 +698,27 @@ def analyze_symbol(symbol: str, interval: str = "1m"):
             "prev_vol_ratio": prev_vol_ratio,
             "curr_vol_ratio": curr_vol_ratio,
             "is_power_charging": power_charge_pct >= 65,
-            "banner_label": f"[{tf}] EMA9 {'<' if ema9 < ema21 else '>'} EMA21 • RSI {rsi:.1f}",
+            "banner_label": f"[{tf}→{htf}] EMA9 {'<' if ema9 < ema21 else '>'} EMA21 • RSI {rsi:.1f} • Vol {curr_vol_ratio}x",
         },
         "entry_window": {
-            "exceeded": False,
-            "status_badge": "🟢 Segnale Attivo",
+            "exceeded": entry_window_exceeded,
+            "status_badge": "🟠 Prezzo già scappato" if entry_window_exceeded else "🟢 Finestra Ingresso OK",
         },
         "sn_rejection": {
-            "rejected": False,
-            "badge": "🛡️ SN OK",
+            "rejected": not htf_ok,
+            "badge": f"🛡️ HTF {htf} OK" if htf_ok else f"⚠️ HTF {htf} ({htf_bias})",
         },
         "anti_fomo": {
             "blocked": fomo_blocked,
             "badge": "🛡️ FOMO Bloccato" if fomo_blocked else "🛡️ FOMO Libero",
-            "reason": "Escursione 24h estrema" if fomo_blocked else "Filtro attivo",
+            "reason": f"Escursione 24h > {prof['max_24h_chg']}%" if fomo_blocked else "Filtro attivo",
         },
         "manual_sign": {
-            "status": "ACTIVE",
+            "status": "ACTIVE" if is_certain else "WATCH",
             "badge": badge_txt,
-            "reason": f"{direction} su {bx_name} [{tf}] • EMA9/21 + RSI14 • SL 1.5xATR / TP 2.5xATR",
-            "show_get_ready": bool(power_charge_pct >= 65),
-            "show_enter_now": bool(is_certain and not fomo_blocked),
+            "reason": f"{direction} su {bx_name} [{tf}] • Conferma {htf}: {htf_bias} • Vol {curr_vol_ratio}x",
+            "show_get_ready": bool(ema_ok and rsi_ok and not is_certain),
+            "show_enter_now": bool(is_certain),
         },
         "indicators": {
             "rsi": round(rsi, 1),
@@ -870,6 +972,8 @@ def monitor_worker():
                         STATE["signals"] = new_sigs
                     STATE["last_run"] = now_rome_str()
 
+                # Esegue ordini automatici SOLO se hai attivato tu auto_trade_enabled
+                # e SOLO su segnali CERTAIN validati da tutti i filtri
                 if auto_trade and has_keys and new_sigs:
                     with STATE_LOCK:
                         open_pos = dict(STATE["open_positions"])
@@ -878,12 +982,15 @@ def monitor_worker():
 
                     start_margin = compute_real_margin_usdt(bal_usdt, avail_usdt)
                     if len(open_pos) < 3:
-                        candidates = sorted(new_sigs.values(), key=lambda x: x["confidence"], reverse=True)
-                        for cand in candidates:
+                        certain_candidates = [
+                            s for s in new_sigs.values()
+                            if s.get("certain_signal") and not s.get("anti_fomo", {}).get("blocked")
+                        ]
+                        certain_candidates.sort(key=lambda x: x["confidence"], reverse=True)
+
+                        for cand in certain_candidates:
                             c_sym = cand["symbol"]
-                            if cand.get("anti_fomo", {}).get("blocked"):
-                                continue
-                            raw_dir = str(cand.get("certain_signal") or cand.get("signal") or "").upper()
+                            raw_dir = str(cand.get("certain_signal") or "").upper()
                             side_to_exec = "SELL" if "SHORT" in raw_dir else "BUY"
                             target_pos_side = "SHORT" if side_to_exec == "SELL" else "LONG"
                             existing = open_pos.get(c_sym)
@@ -903,7 +1010,7 @@ def monitor_worker():
                                             "sl": 0,
                                             "tp": 0,
                                             "pnl": existing.get("unrealized_pnl"),
-                                            "reason": f"SEGNALE OPPOSTO [{tf}]",
+                                            "reason": f"SEGNALE OPPOSTO CERTAIN [{tf}]",
                                             "response": {"code": 0, "msg": "CLOSED"},
                                         })
                                         STATE["trade_logs"] = STATE["trade_logs"][:80]
@@ -925,7 +1032,7 @@ def monitor_worker():
                                         "sl": lv["sl"],
                                         "tp": lv["tp2"],
                                         "entry": lv["entry"],
-                                        "reason": f"AUTO-REAL [{tf}] ${start_margin:.2f}",
+                                        "reason": f"AUTO-REAL CERTAIN [{tf}] ${start_margin:.2f}",
                                         "response": api_resp,
                                     })
                                     STATE["trade_logs"] = STATE["trade_logs"][:80]
@@ -1051,21 +1158,22 @@ def api_analyze():
 
     with STATE_LOCK:
         STATE["signals"][res["symbol"]] = res
-        alert_item = {
-            "id": f"{res['symbol']}_{tf}_{int(time.time())}",
-            "time": now_rome_str(),
-            "symbol": res["symbol"],
-            "timeframe": tf,
-            "title": res["manual_sign"]["badge"],
-            "order_type": res["certain_signal"] or res["signal"],
-            "price": res["price"],
-            "sl": res["levels"]["sl"],
-            "tp1": res["levels"]["tp1"],
-            "tp2": res["levels"]["tp2"],
-            "tp3": res["levels"]["tp3"],
-        }
-        STATE["audio_alerts"].insert(0, alert_item)
-        STATE["audio_alerts"] = STATE["audio_alerts"][:40]
+        if res.get("certain_signal"):
+            alert_item = {
+                "id": f"{res['symbol']}_{tf}_{int(time.time())}",
+                "time": now_rome_str(),
+                "symbol": res["symbol"],
+                "timeframe": tf,
+                "title": res["manual_sign"]["badge"],
+                "order_type": res["certain_signal"],
+                "price": res["price"],
+                "sl": res["levels"]["sl"],
+                "tp1": res["levels"]["tp1"],
+                "tp2": res["levels"]["tp2"],
+                "tp3": res["levels"]["tp3"],
+            }
+            STATE["audio_alerts"].insert(0, alert_item)
+            STATE["audio_alerts"] = STATE["audio_alerts"][:40]
 
     return jsonify({"status": "ok", "data": res})
 
