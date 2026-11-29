@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vaultex • Terminal</title>
+  <title>Vaultex • Dashboard</title>
   <style>
     :root {
       --bg: #0b0e14;
       --card: #131822;
+      --card-2: #0d111a;
       --border: #232b3b;
       --text: #e6edf7;
       --muted: #8b96ab;
@@ -16,14 +17,52 @@
       --amber: #d97706;
       --blue: #2563eb;
     }
-    * { box-sizing: border-box; touch-action: manipulation; }
+
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 14px;
+      line-height: 1.45;
     }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -31,6 +70,13 @@
       padding: 14px;
       margin-bottom: 14px;
     }
+
+    .card-title {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
     .row-flex {
       display: flex;
       gap: 10px;
@@ -38,146 +84,310 @@
       justify-content: space-between;
       flex-wrap: wrap;
     }
-    select, input[type="text"] {
-      background: #0d111a;
+
+    .ticker-main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .symbol-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .price-label {
+      font-size: 15px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    select,
+    input[type="text"] {
+      background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
+      border-radius: 8px;
+      padding: 9px 11px;
       font-size: 14px;
       width: 100%;
     }
-    label.field-label {
+
+    select {
+      width: auto;
+      min-width: 155px;
+      cursor: pointer;
+    }
+
+    .chart-box {
+      margin-top: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .candles {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      height: 110px;
+      padding: 10px 4px 4px;
+    }
+
+    .candle {
+      flex: 1;
+      border-radius: 3px;
+      min-height: 14px;
+      opacity: 0.9;
+    }
+
+    .candle.up {
+      background: var(--green);
+    }
+
+    .candle.down {
+      background: var(--red);
+    }
+
+    .summary-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-long {
+      background: rgba(22, 163, 74, 0.22);
+      color: #4ade80;
+    }
+
+    .badge-short {
+      background: rgba(220, 38, 38, 0.22);
+      color: #f87171;
+    }
+
+    .clickable-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .clickable-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .field-label {
       display: block;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       margin-top: 10px;
     }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
     .toggle-box {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 8px;
-      background: #0d111a;
+      background: var(--card-2);
       border: 1px solid var(--border);
-      margin-top: 12px;
       cursor: pointer;
+      user-select: none;
     }
+
+    .toggle-box.primary {
+      border-color: rgba(37, 99, 235, 0.6);
+      background: rgba(37, 99, 235, 0.08);
+    }
+
     .toggle-box input[type="checkbox"] {
       width: 20px;
       height: 20px;
+      min-width: 20px;
       cursor: pointer;
       accent-color: var(--blue);
     }
+
     .status-pill {
-      font-size: 12px;
-      padding: 3px 8px;
+      font-size: 11px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .pill-off { background: rgba(220, 38, 38, 0.18); color: #fca5a5; }
-    .pill-on { background: rgba(22, 163, 74, 0.22); color: #86efac; }
+
+    .pill-off {
+      background: rgba(220, 38, 38, 0.2);
+      color: #fca5a5;
+    }
+
+    .pill-on {
+      background: rgba(22, 163, 74, 0.24);
+      color: #86efac;
+    }
+
     .warn-banner {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 6px;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
       background: rgba(217, 119, 6, 0.15);
       border: 1px solid rgba(217, 119, 6, 0.45);
       color: #fcd34d;
       font-size: 12px;
       display: none;
     }
-    .summary-bar {
+
+    .helper-note {
+      margin-top: 8px;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    th { color: var(--muted); font-weight: 600; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .badge-long { background: rgba(22, 163, 74, 0.22); color: #4ade80; }
-    .badge-short { background: rgba(220, 38, 38, 0.22); color: #f87171; }
-    .clickable-row { cursor: pointer; }
-    .clickable-row:hover { background: rgba(255, 255, 255, 0.03); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="row-flex">
-      <div>
-        <strong id="activeSymbolLabel">1000PEPEUSDT</strong>
-        <span id="activePriceLabel" style="margin-left:8px; color: var(--muted);">0.0034704</span>
+  <div class="container">
+    <!-- Barra superiore -->
+    <div class="topbar">
+      <div class="brand">Vaultex • Dashboard</div>
+      <div class="status-group">
+        <span id="topAutoTradeBadge" class="status-pill pill-off">AUTO-TRADE: DISATTIVO</span>
+        <span id="lastSyncLabel" style="font-size:12px; color:var(--muted);">Sincronizzazione...</span>
       </div>
-      <select id="symbolSelect" style="width:auto; min-width:150px;">
-        <option value="1000PEPEUSDT">1000PEPEUSDT</option>
-        <option value="DOGEUSDT">DOGEUSDT</option>
-        <option value="GALAUSDT">GALAUSDT</option>
-        <option value="HMSTRUSDT">HMSTRUSDT</option>
-        <option value="LINKUSDT">LINKUSDT</option>
-        <option value="LUNCUSDT">LUNCUSDT</option>
-        <option value="SOLUSDT">SOLUSDT</option>
-        <option value="ADAUSDT">ADAUSDT</option>
-      </select>
     </div>
-    <div id="signalSummary" class="summary-bar">Caricamento indicatori...</div>
-  </div>
 
-  <div class="card">
-    <h3 style="margin:0 0 8px 0; font-size:16px;">Posizioni Live e Segnali AI</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Coppia</th>
-          <th>Lato / Segnale</th>
-          <th>Dimensione / Qtà</th>
-        </tr>
-      </thead>
-      <tbody id="signalsTableBody"></tbody>
-    </table>
-  </div>
+    <!-- Card 1: Grafico / Coppia attiva -->
+    <div class="card">
+      <div class="row-flex">
+        <div class="ticker-main">
+          <span id="activeSymbolLabel" class="symbol-title">1000PEPEUSDT</span>
+          <span id="activePriceLabel" class="price-label">0.0034704</span>
+        </div>
+        <select id="symbolSelect" aria-label="Seleziona coppia">
+          <option value="1000PEPEUSDT">1000PEPEUSDT</option>
+          <option value="DOGEUSDT">DOGEUSDT</option>
+          <option value="GALAUSDT">GALAUSDT</option>
+          <option value="HMSTRUSDT">HMSTRUSDT</option>
+          <option value="LINKUSDT">LINKUSDT</option>
+          <option value="LUNCUSDT">LUNCUSDT</option>
+          <option value="SOLUSDT">SOLUSDT</option>
+          <option value="ADAUSDT">ADAUSDT</option>
+        </select>
+      </div>
 
-  <div class="card">
-    <h3 style="margin:0 0 8px 0; font-size:16px;">SL / TP e Gestione Rischio</h3>
+      <div class="chart-box">
+        <div class="candles" aria-hidden="true">
+          <div class="candle up" style="height: 36%;"></div>
+          <div class="candle up" style="height: 48%;"></div>
+          <div class="candle down" style="height: 32%;"></div>
+          <div class="candle up" style="height: 55%;"></div>
+          <div class="candle down" style="height: 40%;"></div>
+          <div class="candle up" style="height: 68%;"></div>
+          <div class="candle up" style="height: 76%;"></div>
+          <div class="candle down" style="height: 52%;"></div>
+          <div class="candle up" style="height: 82%;"></div>
+          <div class="candle up" style="height: 92%;"></div>
+        </div>
+        <div id="signalSummary" class="summary-bar">Caricamento indicatori...</div>
+      </div>
+    </div>
 
-    <label class="field-label" for="slInput">Stop Loss</label>
-    <input id="slInput" type="text" readonly />
+    <!-- Card 2: Posizioni Live e Segnali AI -->
+    <div class="card">
+      <h2 class="card-title">Posizioni Live e Segnali AI</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Coppia</th>
+            <th>Lato / Segnale</th>
+            <th>Dimensione / Qtà</th>
+          </tr>
+        </thead>
+        <tbody id="signalsTableBody"></tbody>
+      </table>
+      <div class="helper-note">Suggerimento: tocca una riga per allineare simbolo, SL e TP alla coppia selezionata.</div>
+    </div>
 
-    <label class="field-label" for="tpInput">Take Profit</label>
-    <input id="tpInput" type="text" readonly />
+    <!-- Card 3: SL / TP e Gestione Rischio -->
+    <div class="card">
+      <h2 class="card-title">SL / TP e Gestione Rischio</h2>
 
-    <label class="toggle-box" for="autoTradeToggle">
-      <!-- Mai disabilitato: l'utente può sempre attivare o disattivare -->
-      <input id="autoTradeToggle" type="checkbox" />
-      <span style="flex:1;">Trading Automatico AI</span>
-      <span id="autoTradePill" class="status-pill pill-off">DISATTIVO</span>
-    </label>
+      <label class="field-label" for="slInput">Stop Loss</label>
+      <input id="slInput" type="text" readonly />
 
-    <div id="rsiWarning" class="warn-banner">
-      Attenzione: RSI elevato/esteso sul simbolo selezionato. Verifica prima di attivare l'esecuzione automatica.
+      <label class="field-label" for="tpInput">Take Profit</label>
+      <input id="tpInput" type="text" readonly />
+
+      <div class="toggle-list">
+        <!-- Tasto Trading Automatico AI sempre sbloccato -->
+        <label class="toggle-box primary" for="autoTradeToggle">
+          <input id="autoTradeToggle" type="checkbox" />
+          <span style="flex:1; font-weight:600;">Trading Automatico AI</span>
+          <span id="autoTradePill" class="status-pill pill-off">DISATTIVO</span>
+        </label>
+
+        <label class="toggle-box" for="breakEvenToggle">
+          <input id="breakEvenToggle" type="checkbox" checked />
+          <span style="flex:1;">Pareggio Automatico (Break Even)</span>
+        </label>
+
+        <label class="toggle-box" for="partialCloseToggle">
+          <input id="partialCloseToggle" type="checkbox" checked />
+          <span style="flex:1;">Chiusura Parziale Automatica</span>
+        </label>
+
+        <label class="toggle-box" for="trailingStopToggle">
+          <input id="trailingStopToggle" type="checkbox" checked />
+          <span style="flex:1;">Trailing Stop</span>
+        </label>
+      </div>
+
+      <div id="rsiWarning" class="warn-banner">
+        Attenzione: RSI su livelli estremi per la coppia selezionata. Controlla SL, TP e margine prima di attivare l'esecuzione automatica.
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "vaultex_auto_trade_enabled";
+    const AUTO_TRADE_KEY = "vaultex_auto_trade_enabled";
+    const RISK_PREFS_KEY = "vaultex_risk_prefs";
+
     const symbolSelect = document.getElementById("symbolSelect");
     const activeSymbolLabel = document.getElementById("activeSymbolLabel");
     const activePriceLabel = document.getElementById("activePriceLabel");
@@ -185,111 +395,172 @@
     const signalsTableBody = document.getElementById("signalsTableBody");
     const slInput = document.getElementById("slInput");
     const tpInput = document.getElementById("tpInput");
+    const lastSyncLabel = document.getElementById("lastSyncLabel");
+    const rsiWarning = document.getElementById("rsiWarning");
+
     const autoTradeToggle = document.getElementById("autoTradeToggle");
     const autoTradePill = document.getElementById("autoTradePill");
-    const rsiWarning = document.getElementById("rsiWarning");
+    const topAutoTradeBadge = document.getElementById("topAutoTradeBadge");
+
+    const breakEvenToggle = document.getElementById("breakEvenToggle");
+    const partialCloseToggle = document.getElementById("partialCloseToggle");
+    const trailingStopToggle = document.getElementById("trailingStopToggle");
 
     let currentSymbol = symbolSelect.value;
 
-    function renderAutoTradeBadge(enabled) {
+    function unlockAllControls() {
       autoTradeToggle.disabled = false;
-      autoTradeToggle.checked = Boolean(enabled);
-      autoTradePill.textContent = enabled ? "ATTIVO" : "DISATTIVO";
-      autoTradePill.className = "status-pill " + (enabled ? "pill-on" : "pill-off");
+      breakEvenToggle.disabled = false;
+      partialCloseToggle.disabled = false;
+      trailingStopToggle.disabled = false;
     }
 
-    async function syncAutoTrade(enabled) {
-      localStorage.setItem(STORAGE_KEY, String(Boolean(enabled)));
-      renderAutoTradeBadge(enabled);
+    function renderAutoTradeState(enabled) {
+      const isActive = Boolean(enabled);
+      unlockAllControls();
+      autoTradeToggle.checked = isActive;
+
+      autoTradePill.textContent = isActive ? "ATTIVO" : "DISATTIVO";
+      autoTradePill.className = "status-pill " + (isActive ? "pill-on" : "pill-off");
+
+      topAutoTradeBadge.textContent = isActive ? "AUTO-TRADE: ATTIVO" : "AUTO-TRADE: DISATTIVO";
+      topAutoTradeBadge.className = "status-pill " + (isActive ? "pill-on" : "pill-off");
+    }
+
+    async function setAutoTradeEnabled(enabled) {
+      const isActive = Boolean(enabled);
+      localStorage.setItem(AUTO_TRADE_KEY, String(isActive));
+      renderAutoTradeState(isActive);
+
       try {
         await fetch("/api/auto-trade", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ enabled: Boolean(enabled) })
+          body: JSON.stringify({ enabled: isActive })
         });
       } catch (err) {
-        console.error("Errore sincronizzazione auto-trade:", err);
+        console.error("Errore salvataggio stato Trading Automatico:", err);
       }
     }
 
-    async function initAutoTradeState() {
-      const savedLocal = localStorage.getItem(STORAGE_KEY);
+    function saveRiskPrefs() {
+      const prefs = {
+        breakEven: Boolean(breakEvenToggle.checked),
+        partialClose: Boolean(partialCloseToggle.checked),
+        trailingStop: Boolean(trailingStopToggle.checked)
+      };
+      localStorage.setItem(RISK_PREFS_KEY, JSON.stringify(prefs));
+    }
+
+    function loadRiskPrefs() {
+      try {
+        const raw = localStorage.getItem(RISK_PREFS_KEY);
+        if (!raw) return;
+        const prefs = JSON.parse(raw);
+        if (typeof prefs.breakEven === "boolean") breakEvenToggle.checked = prefs.breakEven;
+        if (typeof prefs.partialClose === "boolean") partialCloseToggle.checked = prefs.partialClose;
+        if (typeof prefs.trailingStop === "boolean") trailingStopToggle.checked = prefs.trailingStop;
+      } catch (_) {
+        // Ignora eventuali dati corrotti in localStorage
+      }
+    }
+
+    async function initAutoTrade() {
+      unlockAllControls();
+      loadRiskPrefs();
+
+      const savedLocal = localStorage.getItem(AUTO_TRADE_KEY);
       if (savedLocal !== null) {
-        await syncAutoTrade(savedLocal === "true");
+        await setAutoTradeEnabled(savedLocal === "true");
         return;
       }
+
       try {
         const res = await fetch("/api/auto-trade");
         const data = await res.json();
-        renderAutoTradeBadge(Boolean(data.enabled));
+        renderAutoTradeState(Boolean(data.enabled));
       } catch (_) {
-        renderAutoTradeBadge(false);
+        renderAutoTradeState(false);
       }
     }
 
-    async function refreshTicker() {
+    async function refreshDashboard() {
       try {
         const res = await fetch(`/api/live-ticker?symbol=${encodeURIComponent(currentSymbol)}`);
         const data = await res.json();
 
-        activeSymbolLabel.textContent = data.symbol;
-        activePriceLabel.textContent = data.price;
-        signalSummary.textContent = data.signal.summary;
+        activeSymbolLabel.textContent = data.symbol || currentSymbol;
+        activePriceLabel.textContent = data.price ?? "";
 
-        // Aggiorna SL e TP sulla scala reale del simbolo selezionato
-        slInput.value = String(data.signal.sl).replace(".", ",");
-        tpInput.value = String(data.signal.tp2).replace(".", ",");
-
-        // Avviso visivo se RSI è in ipercomprato/ipervenduto senza bloccare il tasto
-        rsiWarning.style.display = (data.signal.overbought || data.signal.oversold) ? "block" : "none";
-
-        // Rispetta sempre la scelta locale dell'utente se presente
-        const savedLocal = localStorage.getItem(STORAGE_KEY);
-        if (savedLocal === null) {
-          renderAutoTradeBadge(Boolean(data.auto_trade_enabled));
-        } else {
-          renderAutoTradeBadge(savedLocal === "true");
+        if (data.signal) {
+          signalSummary.textContent = data.signal.summary || "";
+          if (data.signal.sl !== undefined) {
+            slInput.value = String(data.signal.sl).replace(".", ",");
+          }
+          if (data.signal.tp2 !== undefined) {
+            tpInput.value = String(data.signal.tp2).replace(".", ",");
+          }
+          rsiWarning.style.display =
+            (data.signal.overbought || data.signal.oversold) ? "block" : "none";
         }
 
-        // Aggiorna tabella posizioni/segnali
+        // Non sovrascrive mai la scelta locale dell'utente se già salvata
+        const savedLocal = localStorage.getItem(AUTO_TRADE_KEY);
+        if (savedLocal !== null) {
+          renderAutoTradeState(savedLocal === "true");
+        } else if (typeof data.auto_trade_enabled === "boolean") {
+          renderAutoTradeState(data.auto_trade_enabled);
+        }
+
         signalsTableBody.innerHTML = "";
         for (const row of (data.rows || [])) {
           const tr = document.createElement("tr");
           tr.className = "clickable-row";
-          const formattedPair = row.symbol.endsWith("USDT")
+          const pairText = row.symbol.endsWith("USDT")
             ? row.symbol.slice(0, -4) + "-USDT"
             : row.symbol;
           const badgeClass = row.side === "LONG" ? "badge-long" : "badge-short";
+
           tr.innerHTML = `
-            <td>${formattedPair}</td>
+            <td>${pairText}</td>
             <td><span class="badge ${badgeClass}">${row.side}</span></td>
             <td>${row.size}</td>
           `;
+
           tr.addEventListener("click", () => {
             currentSymbol = row.symbol;
             symbolSelect.value = row.symbol;
-            refreshTicker();
+            refreshDashboard();
           });
+
           signalsTableBody.appendChild(tr);
         }
+
+        const now = new Date();
+        lastSyncLabel.textContent = `Aggiornato ${now.toLocaleTimeString("it-IT")}`;
       } catch (err) {
-        console.error("Errore aggiornamento live-ticker:", err);
+        console.error("Errore aggiornamento dashboard:", err);
+        lastSyncLabel.textContent = "Errore aggiornamento";
       }
     }
 
     autoTradeToggle.addEventListener("change", (e) => {
-      syncAutoTrade(e.target.checked);
+      setAutoTradeEnabled(e.target.checked);
     });
+
+    breakEvenToggle.addEventListener("change", saveRiskPrefs);
+    partialCloseToggle.addEventListener("change", saveRiskPrefs);
+    trailingStopToggle.addEventListener("change", saveRiskPrefs);
 
     symbolSelect.addEventListener("change", (e) => {
       currentSymbol = e.target.value;
-      refreshTicker();
+      refreshDashboard();
     });
 
     (async () => {
-      await initAutoTradeState();
-      await refreshTicker();
-      setInterval(refreshTicker, 3000);
+      await initAutoTrade();
+      await refreshDashboard();
+      setInterval(refreshDashboard, 3000);
     })();
   </script>
 </body>
