@@ -11,14 +11,13 @@ import requests
 
 app = Flask(__name__, template_folder="templates")
 
-STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bingx_hft_state.json")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATE_FILE = os.path.join(BASE_DIR, "bingx_hft_state.json")
 
 VST_BASE_URL = "https://open-api-vst.bingx.com"
 LIVE_BASE_URL = "https://open-api.bingx.com"
 
-# Catalogo multi-asset predefinito (Cripto, Azioni, Materie Prime, Indici, Forex)
 MULTI_ASSET_CATALOG = [
-    # Cripto (BingX Futures / Spot)
     {"symbol": "BTC-USDT", "market": "CRYPTO", "category": "Cripto", "provider": "bingx", "lastPrice": "88450.00", "priceChangePercent": "2.15", "high24h": "89200.00", "low24h": "86100.00", "volume": "42810.50"},
     {"symbol": "ETH-USDT", "market": "CRYPTO", "category": "Cripto", "provider": "bingx", "lastPrice": "2485.40", "priceChangePercent": "3.42", "high24h": "2520.00", "low24h": "2390.00", "volume": "195420.00"},
     {"symbol": "SOL-USDT", "market": "CRYPTO", "category": "Cripto", "provider": "bingx", "lastPrice": "178.60", "priceChangePercent": "-1.18", "high24h": "184.20", "low24h": "174.90", "volume": "812300.00"},
@@ -27,7 +26,6 @@ MULTI_ASSET_CATALOG = [
     {"symbol": "DOGE-USDT", "market": "CRYPTO", "category": "Cripto", "provider": "bingx", "lastPrice": "0.2145", "priceChangePercent": "6.10", "high24h": "0.2210", "low24h": "0.1990", "volume": "2940100.00"},
     {"symbol": "ADA-USDT", "market": "CRYPTO", "category": "Cripto", "provider": "bingx", "lastPrice": "0.7820", "priceChangePercent": "-0.65", "high24h": "0.8010", "low24h": "0.7680", "volume": "518200.00"},
     {"symbol": "LINK-USDT", "market": "CRYPTO", "category": "Cripto", "provider": "bingx", "lastPrice": "18.92", "priceChangePercent": "1.77", "high24h": "19.35", "low24h": "18.40", "volume": "120400.00"},
-    # Azioni (USA & Europa)
     {"symbol": "AAPL", "market": "STOCKS", "category": "Azioni", "provider": "yahoo", "lastPrice": "228.50", "priceChangePercent": "0.82", "high24h": "230.10", "low24h": "226.00", "volume": "48200000"},
     {"symbol": "MSFT", "market": "STOCKS", "category": "Azioni", "provider": "yahoo", "lastPrice": "432.10", "priceChangePercent": "1.15", "high24h": "435.00", "low24h": "427.40", "volume": "21900000"},
     {"symbol": "NVDA", "market": "STOCKS", "category": "Azioni", "provider": "yahoo", "lastPrice": "138.40", "priceChangePercent": "2.64", "high24h": "140.20", "low24h": "134.80", "volume": "198000000"},
@@ -35,26 +33,19 @@ MULTI_ASSET_CATALOG = [
     {"symbol": "AMZN", "market": "STOCKS", "category": "Azioni", "provider": "yahoo", "lastPrice": "196.30", "priceChangePercent": "0.95", "high24h": "198.00", "low24h": "194.20", "volume": "34500000"},
     {"symbol": "RACE.MI", "market": "STOCKS", "category": "Azioni", "provider": "yahoo", "lastPrice": "418.00", "priceChangePercent": "0.55", "high24h": "421.50", "low24h": "414.20", "volume": "620000"},
     {"symbol": "ENEL.MI", "market": "STOCKS", "category": "Azioni", "provider": "yahoo", "lastPrice": "6.84", "priceChangePercent": "-0.32", "high24h": "6.91", "low24h": "6.79", "volume": "18400000"},
-    # Materie Prime (Oro, Petrolio, Argento, Gas, Rame)
     {"symbol": "GC=F", "market": "COMMODITIES", "category": "Materie Prime", "provider": "yahoo", "lastPrice": "2745.00", "priceChangePercent": "0.68", "high24h": "2760.00", "low24h": "2722.00", "volume": "184000"},
     {"symbol": "CL=F", "market": "COMMODITIES", "category": "Materie Prime", "provider": "yahoo", "lastPrice": "69.80", "priceChangePercent": "-0.92", "high24h": "71.10", "low24h": "69.20", "volume": "312000"},
     {"symbol": "BZ=F", "market": "COMMODITIES", "category": "Materie Prime", "provider": "yahoo", "lastPrice": "73.40", "priceChangePercent": "-0.74", "high24h": "74.50", "low24h": "72.90", "volume": "245000"},
     {"symbol": "SI=F", "market": "COMMODITIES", "category": "Materie Prime", "provider": "yahoo", "lastPrice": "32.15", "priceChangePercent": "1.22", "high24h": "32.60", "low24h": "31.50", "volume": "92000"},
     {"symbol": "NG=F", "market": "COMMODITIES", "category": "Materie Prime", "provider": "yahoo", "lastPrice": "2.94", "priceChangePercent": "2.10", "high24h": "3.02", "low24h": "2.85", "volume": "154000"},
     {"symbol": "HG=F", "market": "COMMODITIES", "category": "Materie Prime", "provider": "yahoo", "lastPrice": "4.28", "priceChangePercent": "0.45", "high24h": "4.33", "low24h": "4.22", "volume": "78000"},
-    # Indici & Forex
     {"symbol": "^GSPC", "market": "INDICES", "category": "Indici", "provider": "yahoo", "lastPrice": "5940.00", "priceChangePercent": "0.52", "high24h": "5962.00", "low24h": "5910.00", "volume": "0"},
     {"symbol": "^NDX", "market": "INDICES", "category": "Indici", "provider": "yahoo", "lastPrice": "20850.00", "priceChangePercent": "0.98", "high24h": "20940.00", "low24h": "20680.00", "volume": "0"},
     {"symbol": "EURUSD=X", "market": "FOREX", "category": "Forex", "provider": "yahoo", "lastPrice": "1.0840", "priceChangePercent": "0.18", "high24h": "1.0875", "low24h": "1.0810", "volume": "0"},
     {"symbol": "USDJPY=X", "market": "FOREX", "category": "Forex", "provider": "yahoo", "lastPrice": "153.20", "priceChangePercent": "-0.25", "high24h": "154.00", "low24h": "152.60", "volume": "0"},
 ]
 
-DEFAULT_WATCHLIST = [
-    {"symbol": x["symbol"], "lastPrice": x["lastPrice"], "priceChangePercent": x["priceChangePercent"], "high24h": x["high24h"], "low24h": x["low24h"], "volume": x["volume"], "market": x["market"], "category": x["category"], "provider": x["provider"]}
-    for x in MULTI_ASSET_CATALOG if x["market"] == "CRYPTO"
-]
-
-STATE_LOCK = threading.Lock()
+STATE_LOCK = threading.RLock()
 
 
 def _now_str():
@@ -74,7 +65,7 @@ def _default_state():
         "trading_mode": "VST",
         "timeframe": "15m",
         "market_filter": "ALL",
-        "auto_trade_enabled": True,
+        "auto_trade_enabled": False,
         "ai_min_score": 75,
         "signal_filter_directions": ["LONG", "SHORT"],
         "credentials": {
@@ -136,6 +127,13 @@ def _default_state():
     }
 
 
+def _save_state_unlocked(st):
+    tmp_path = f"{STATE_FILE}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=2)
+    os.replace(tmp_path, STATE_FILE)
+
+
 def load_state():
     with STATE_LOCK:
         if not os.path.exists(STATE_FILE):
@@ -148,9 +146,12 @@ def load_state():
             base = _default_state()
             for k, v in data.items():
                 if isinstance(v, dict) and isinstance(base.get(k), dict):
-                    base[k].update(v)
+                    merged = dict(base[k])
+                    merged.update(v)
+                    base[k] = merged
                 else:
                     base[k] = v
+            base["auto_trade_enabled"] = bool(base.get("auto_trade_enabled", False))
             return base
         except Exception:
             st = _default_state()
@@ -158,14 +159,18 @@ def load_state():
             return st
 
 
-def _save_state_unlocked(st):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(st, f, indent=2)
-
-
 def save_state(st):
     with STATE_LOCK:
         _save_state_unlocked(st)
+
+
+def mutate_state(fn):
+    """Esegue una modifica atomica su bingx_hft_state.json evitando sovrascritture."""
+    with STATE_LOCK:
+        st = load_state()
+        result = fn(st)
+        _save_state_unlocked(st)
+        return st, result
 
 
 def _active_creds(st):
@@ -350,10 +355,6 @@ def _fetch_all_markets(market_filter="ALL"):
         combined = [x for x in combined if (x.get("market") or "").upper() == flt]
 
     return combined if combined else list(catalog_map.values())
-
-
-def _fetch_all_usdt_markets():
-    return _fetch_all_markets("CRYPTO")
 
 
 def _generate_synthetic_candles(symbol, interval="15m", limit=80):
@@ -860,80 +861,78 @@ def _background_engine():
     while True:
         time.sleep(5)
         try:
-            st = load_state()
-            _sync_account_from_bingx(st)
+            def _tick(st):
+                _sync_account_from_bingx(st)
+                risk_cfg = st.get("risk_settings") or {}
+                pos_list = list((st.get("open_positions") or {}).values())
 
-            risk_cfg = st.get("risk_settings") or {}
-            pos_list = list((st.get("open_positions") or {}).values())
+                for p in pos_list:
+                    side = p.get("side")
+                    entry = float(p.get("entry_price") or 0.0)
+                    mark = float(p.get("mark_price") or 0.0)
+                    sl = float(p.get("sl_price") or 0.0)
+                    if entry <= 0 or mark <= 0:
+                        continue
+                    if risk_cfg.get("break_even_enabled"):
+                        if side == "LONG" and mark >= entry * 1.008 and (sl <= 0 or sl < entry):
+                            p["sl_price"] = entry
+                        elif side == "SHORT" and mark <= entry * 0.992 and (sl <= 0 or sl > entry):
+                            p["sl_price"] = entry
+                    if risk_cfg.get("trailing_stop_enabled"):
+                        if side == "LONG" and mark > entry * 1.012:
+                            trail_sl = mark * 0.995
+                            if sl <= 0 or trail_sl > sl:
+                                p["sl_price"] = round(trail_sl, 6)
+                        elif side == "SHORT" and mark < entry * 0.988:
+                            trail_sl = mark * 1.005
+                            if sl <= 0 or trail_sl < sl:
+                                p["sl_price"] = round(trail_sl, 6)
 
-            for p in pos_list:
-                sym = p.get("symbol")
-                side = p.get("side")
-                entry = float(p.get("entry_price") or 0.0)
-                mark = float(p.get("mark_price") or 0.0)
-                sl = float(p.get("sl_price") or 0.0)
-                if entry <= 0 or mark <= 0:
-                    continue
-                if risk_cfg.get("break_even_enabled"):
-                    if side == "LONG" and mark >= entry * 1.008 and (sl <= 0 or sl < entry):
-                        p["sl_price"] = entry
-                    elif side == "SHORT" and mark <= entry * 0.992 and (sl <= 0 or sl > entry):
-                        p["sl_price"] = entry
-                if risk_cfg.get("trailing_stop_enabled"):
-                    if side == "LONG" and mark > entry * 1.012:
-                        trail_sl = mark * 0.995
-                        if sl <= 0 or trail_sl > sl:
-                            p["sl_price"] = round(trail_sl, 6)
-                    elif side == "SHORT" and mark < entry * 0.988:
-                        trail_sl = mark * 1.005
-                        if sl <= 0 or trail_sl < sl:
-                            p["sl_price"] = round(trail_sl, 6)
-
-            tf = st.get("timeframe") or "15m"
-            scan_cursor = int(st.get("market_scan_cursor") or 0)
-            scan_pool = _fetch_all_markets("ALL")[:40]
-            if scan_pool:
-                batch_size = 8
-                batch = [scan_pool[(scan_cursor + i) % len(scan_pool)] for i in range(min(batch_size, len(scan_pool)))]
-                signals_map = dict(st.get("signals") or {})
-                for m in batch:
-                    m_sym = m.get("symbol")
-                    if m_sym:
-                        signals_map[m_sym] = _compute_signal_for_symbol(st, m_sym, interval=tf)
-                st["signals"] = signals_map
-                st["market_scan_cursor"] = (scan_cursor + len(batch)) % len(scan_pool)
-
-            if st.get("auto_trade_enabled") and not risk_cfg.get("emergency_lock"):
-                max_pos = int(risk_cfg.get("max_concurrent_positions") or 3)
-                min_score = float(st.get("ai_min_score") if st.get("ai_min_score") is not None else 75)
-                allowed_dirs = [str(d).upper() for d in (st.get("signal_filter_directions") or ["LONG", "SHORT"])]
                 tf = st.get("timeframe") or "15m"
+                scan_cursor = int(st.get("market_scan_cursor") or 0)
+                scan_pool = _fetch_all_markets("ALL")[:40]
+                if scan_pool:
+                    batch_size = 8
+                    batch = [scan_pool[(scan_cursor + i) % len(scan_pool)] for i in range(min(batch_size, len(scan_pool)))]
+                    signals_map = dict(st.get("signals") or {})
+                    for m in batch:
+                        m_sym = m.get("symbol")
+                        if m_sym:
+                            signals_map[m_sym] = _compute_signal_for_symbol(st, m_sym, interval=tf)
+                    st["signals"] = signals_map
+                    st["market_scan_cursor"] = (scan_cursor + len(batch)) % len(scan_pool)
 
-                for sym, sig in list((st.get("signals") or {}).items()):
-                    if len(st.get("open_positions") or {}) >= max_pos:
-                        break
-                    if (sig.get("market") or "CRYPTO") != "CRYPTO":
-                        continue
-                    act = str(sig.get("action") or "WAIT").upper()
-                    score = float(sig.get("ai_score") or 0)
-                    if act not in allowed_dirs or act == "WAIT" or score < min_score:
-                        continue
-                    pos_key = f"{sym}_{act}"
-                    if pos_key in (st.get("open_positions") or {}):
-                        continue
-                    _execute_order_internal(st, {
-                        "symbol": sym,
-                        "side": "BUY" if act == "LONG" else "SELL",
-                        "order_type": "MARKET",
-                        "interval": tf,
-                        "entry": (sig.get("levels") or {}).get("entry") or sig.get("price"),
-                        "sl": (sig.get("levels") or {}).get("sl") or 0,
-                        "tp": (sig.get("levels") or {}).get("tp2") or 0,
-                        "leverage": (sig.get("recommended") or {}).get("leverage"),
-                        "reason": f"Auto AI ({act} punteggio {score} >= {min_score})",
-                    })
+                # Esegue ordini automatici SOLO se l'utente ha attivato auto_trade_enabled
+                if bool(st.get("auto_trade_enabled")) and not risk_cfg.get("emergency_lock"):
+                    max_pos = int(risk_cfg.get("max_concurrent_positions") or 3)
+                    min_score = float(st.get("ai_min_score") if st.get("ai_min_score") is not None else 75)
+                    allowed_dirs = [str(d).upper() for d in (st.get("signal_filter_directions") or ["LONG", "SHORT"])]
 
-            save_state(st)
+                    for sym, sig in list((st.get("signals") or {}).items()):
+                        if len(st.get("open_positions") or {}) >= max_pos:
+                            break
+                        if (sig.get("market") or "CRYPTO") != "CRYPTO":
+                            continue
+                        act = str(sig.get("action") or "WAIT").upper()
+                        score = float(sig.get("ai_score") or 0)
+                        if act not in allowed_dirs or act == "WAIT" or score < min_score:
+                            continue
+                        pos_key = f"{sym}_{act}"
+                        if pos_key in (st.get("open_positions") or {}):
+                            continue
+                        _execute_order_internal(st, {
+                            "symbol": sym,
+                            "side": "BUY" if act == "LONG" else "SELL",
+                            "order_type": "MARKET",
+                            "interval": tf,
+                            "entry": (sig.get("levels") or {}).get("entry") or sig.get("price"),
+                            "sl": (sig.get("levels") or {}).get("sl") or 0,
+                            "tp": (sig.get("levels") or {}).get("tp2") or 0,
+                            "leverage": (sig.get("recommended") or {}).get("leverage"),
+                            "reason": f"Auto AI ({act} punteggio {score} >= {min_score})",
+                        })
+
+            mutate_state(_tick)
         except Exception:
             continue
 
@@ -976,66 +975,81 @@ def api_markets():
 
 @app.route("/api/status", methods=["GET", "POST"])
 def api_status():
-    st = load_state()
     if request.method == "POST":
         body = request.get_json(silent=True) or {}
-        if "trading_mode" in body and str(body["trading_mode"]).upper() in ("VST", "LIVE"):
-            st["trading_mode"] = str(body["trading_mode"]).upper()
-        if "timeframe" in body and body["timeframe"]:
-            st["timeframe"] = str(body["timeframe"])
-        if "market_filter" in body and body["market_filter"]:
-            st["market_filter"] = str(body["market_filter"]).upper()
-        if "auto_trade_enabled" in body:
-            enabled_val = bool(body["auto_trade_enabled"])
-            st["auto_trade_enabled"] = enabled_val
-            if enabled_val:
-                # Se l'utente abilita esplicitamente l'auto trading, sblocca eventuale emergency_lock residuo
-                st.setdefault("risk_settings", {})["emergency_lock"] = False
-                _append_log(st, "AUTO_TRADE", "SYSTEM", "", "Abilitazione Trading Automatico AI", {"code": 0, "msg": "AUTO-TRADE ATTIVO"})
-            else:
-                _append_log(st, "AUTO_TRADE", "SYSTEM", "", "Disattivazione Trading Automatico AI", {"code": 0, "msg": "AUTO-TRADE DISATTIVO"})
-        if "ai_min_score" in body:
-            try:
-                st["ai_min_score"] = max(0, min(100, int(float(body["ai_min_score"]))))
-            except Exception:
-                pass
-        if "signal_filter_directions" in body and isinstance(body["signal_filter_directions"], list):
-            st["signal_filter_directions"] = [str(x).upper() for x in body["signal_filter_directions"] if x]
-        if isinstance(body.get("risk_settings"), dict):
-            st.setdefault("risk_settings", {}).update(body["risk_settings"])
-        if isinstance(body.get("trade_manager"), dict):
-            st.setdefault("trade_manager", {}).update(body["trade_manager"])
-        _sync_account_from_bingx(st)
-        save_state(st)
-    else:
-        _sync_account_from_bingx(st)
-        save_state(st)
 
-    st["status"] = "ok"
+        def _apply_post(st):
+            if "trading_mode" in body and str(body["trading_mode"]).upper() in ("VST", "LIVE"):
+                st["trading_mode"] = str(body["trading_mode"]).upper()
+            if "timeframe" in body and body["timeframe"]:
+                st["timeframe"] = str(body["timeframe"])
+            if "market_filter" in body and body["market_filter"]:
+                st["market_filter"] = str(body["market_filter"]).upper()
+            if "auto_trade_enabled" in body:
+                prev_val = bool(st.get("auto_trade_enabled", False))
+                new_val = bool(body["auto_trade_enabled"])
+                st["auto_trade_enabled"] = new_val
+                if new_val:
+                    st.setdefault("risk_settings", {})["emergency_lock"] = False
+                if prev_val != new_val:
+                    _append_log(
+                        st,
+                        "AUTO_TRADE",
+                        "SYSTEM",
+                        "",
+                        "Cambio stato Trading Automatico AI",
+                        {"code": 0, "msg": "AUTO-TRADE ATTIVO" if new_val else "AUTO-TRADE DISATTIVO"},
+                    )
+            if "ai_min_score" in body:
+                try:
+                    st["ai_min_score"] = max(0, min(100, int(float(body["ai_min_score"]))))
+                except Exception:
+                    pass
+            if "signal_filter_directions" in body and isinstance(body["signal_filter_directions"], list):
+                st["signal_filter_directions"] = [str(x).upper() for x in body["signal_filter_directions"] if x]
+            if isinstance(body.get("risk_settings"), dict):
+                st.setdefault("risk_settings", {}).update(body["risk_settings"])
+            if isinstance(body.get("trade_manager"), dict):
+                st.setdefault("trade_manager", {}).update(body["trade_manager"])
+            _sync_account_from_bingx(st)
+
+        st, _ = mutate_state(_apply_post)
+    else:
+        def _apply_get(st):
+            _sync_account_from_bingx(st)
+
+        st, _ = mutate_state(_apply_get)
+
     safe_st = dict(st)
+    safe_st["status"] = "ok"
+    safe_st["auto_trade_enabled"] = bool(st.get("auto_trade_enabled", False))
     safe_st.pop("credentials", None)
     return jsonify(safe_st)
 
 
 @app.route("/api/keys", methods=["GET", "POST"])
 def api_keys():
-    st = load_state()
-    creds = dict(st.get("credentials") or {})
     if request.method == "POST":
         body = request.get_json(silent=True) or {}
-        if "vst_api_key" in body:
-            creds["vst_api_key"] = str(body["vst_api_key"] or "").strip()
-        if "vst_secret_key" in body:
-            creds["vst_secret_key"] = str(body["vst_secret_key"] or "").strip()
-        if "live_api_key" in body:
-            creds["live_api_key"] = str(body["live_api_key"] or "").strip()
-        if "live_secret_key" in body:
-            creds["live_secret_key"] = str(body["live_secret_key"] or "").strip()
-        st["credentials"] = creds
-        _sync_account_from_bingx(st)
-        save_state(st)
-        msg = "Chiavi salvate e sincronizzate" if (st.get("balance_info") or {}).get("api_connected") else ((st.get("balance_info") or {}).get("api_error") or "Chiavi salvate")
-        return jsonify({"status": "ok", "msg": msg})
+
+        def _save_keys(st):
+            creds = dict(st.get("credentials") or {})
+            for field in ("vst_api_key", "vst_secret_key", "live_api_key", "live_secret_key"):
+                if field in body:
+                    val = str(body[field] or "").strip()
+                    # Se un campo arriva vuoto ma era già impostato, preserva il valore esistente
+                    if val != "" or not creds.get(field):
+                        creds[field] = val
+            st["credentials"] = creds
+            _sync_account_from_bingx(st)
+            return (st.get("balance_info") or {}).get("api_connected"), (st.get("balance_info") or {}).get("api_error")
+
+        _, (connected, api_err) = mutate_state(_save_keys)
+        msg = "Chiavi salvate e sincronizzate" if connected else (api_err or "Chiavi salvate")
+        return jsonify({"status": "ok", "connected": bool(connected), "msg": msg})
+
+    st = load_state()
+    creds = st.get("credentials") or {}
 
     def _mask(k):
         if not k:
@@ -1075,77 +1089,82 @@ def api_klines():
 
 @app.route("/api/analyze", methods=["GET"])
 def api_analyze():
-    st = load_state()
     symbol = _normalize_symbol_bx(request.args.get("symbol") or "BTC-USDT")
-    interval = request.args.get("interval") or st.get("timeframe") or "15m"
-    sig = _compute_signal_for_symbol(st, symbol, interval=interval)
-    st.setdefault("signals", {})[symbol] = sig
-    save_state(st)
+    req_tf = request.args.get("interval")
+
+    def _run_analyze(st):
+        tf = req_tf or st.get("timeframe") or "15m"
+        sig = _compute_signal_for_symbol(st, symbol, interval=tf)
+        st.setdefault("signals", {})[symbol] = sig
+        return sig
+
+    _, sig = mutate_state(_run_analyze)
     return jsonify({"status": "ok", "data": sig})
 
 
 @app.route("/api/execute_order", methods=["POST"])
 def api_execute_order():
-    st = load_state()
     body = request.get_json(silent=True) or {}
-    res = _execute_order_internal(st, body)
-    save_state(st)
+    _, res = mutate_state(lambda st: _execute_order_internal(st, body))
     return jsonify(res)
 
 
 @app.route("/api/move_be", methods=["POST"])
 def api_move_be():
-    st = load_state()
     body = request.get_json(silent=True) or {}
     sym = _normalize_symbol_bx(body.get("symbol") or "BTC-USDT")
-    updated = 0
-    for key, p in (st.get("open_positions") or {}).items():
-        if p.get("symbol") == sym and float(p.get("entry_price") or 0) > 0:
-            p["sl_price"] = float(p["entry_price"])
-            updated += 1
-    save_state(st)
+
+    def _move(st):
+        updated = 0
+        for _, p in (st.get("open_positions") or {}).items():
+            if p.get("symbol") == sym and float(p.get("entry_price") or 0) > 0:
+                p["sl_price"] = float(p["entry_price"])
+                updated += 1
+        return updated
+
+    _, updated = mutate_state(_move)
     return jsonify({"status": "ok", "msg": f"Break Even impostato su {updated} posizione/i di {sym}"})
 
 
 @app.route("/api/adjust_sltp", methods=["POST"])
 def api_adjust_sltp():
-    st = load_state()
     body = request.get_json(silent=True) or {}
     sym = _normalize_symbol_bx(body.get("symbol") or "BTC-USDT")
     sl = float(body.get("sl") or 0)
     tp = float(body.get("tp") or 0)
-    updated = 0
-    for key, p in (st.get("open_positions") or {}).items():
-        if p.get("symbol") == sym:
-            if sl > 0:
-                p["sl_price"] = sl
-            if tp > 0:
-                p["tp_price"] = tp
-            updated += 1
-    save_state(st)
+
+    def _adj(st):
+        updated = 0
+        for _, p in (st.get("open_positions") or {}).items():
+            if p.get("symbol") == sym:
+                if sl > 0:
+                    p["sl_price"] = sl
+                if tp > 0:
+                    p["tp_price"] = tp
+                updated += 1
+        return updated
+
+    _, updated = mutate_state(_adj)
     return jsonify({"status": "ok", "msg": f"SL/TP aggiornati su {updated} posizione/i di {sym}"})
 
 
 @app.route("/api/close_filtered", methods=["POST"])
 def api_close_filtered():
-    st = load_state()
     body = request.get_json(silent=True) or {}
     flt = str(body.get("filter") or "ALL").upper()
-    closed = 0
-    for key, p in list((st.get("open_positions") or {}).items()):
-        pnl = float(p.get("unrealized_pnl") or 0)
-        match = False
-        if flt == "ALL":
-            match = True
-        elif flt == "PROFIT":
-            match = pnl > 0
-        elif flt in ("LOSS", "STOP"):
-            match = pnl < 0
-        if match:
-            r = _close_single_position(st, p.get("symbol"), p.get("side"), p.get("size"))
-            if r.get("status") == "ok":
-                closed += 1
-    save_state(st)
+
+    def _close_flt(st):
+        closed = 0
+        for _, p in list((st.get("open_positions") or {}).items()):
+            pnl = float(p.get("unrealized_pnl") or 0)
+            match = (flt == "ALL") or (flt == "PROFIT" and pnl > 0) or (flt in ("LOSS", "STOP") and pnl < 0)
+            if match:
+                r = _close_single_position(st, p.get("symbol"), p.get("side"), p.get("size"))
+                if r.get("status") == "ok":
+                    closed += 1
+        return closed
+
+    _, closed = mutate_state(_close_flt)
     return jsonify({"status": "ok", "msg": f"Chiuse {closed} posizioni (filtro: {flt})"})
 
 
@@ -1156,30 +1175,33 @@ def api_close_orders():
     if not api_key or not secret_key:
         return jsonify({"status": "error", "msg": f"Chiavi {mode} mancanti"})
     res = bingx_signed_request("DELETE", "/openApi/swap/v2/trade/allOpenOrders", {}, base_url, api_key, secret_key)
-    st["open_orders"] = {}
-    _append_log(st, "CANCEL_ORDERS", "ALL", "", "Chiusura ordini aperti", res)
-    save_state(st)
+
+    def _clear_ord(s):
+        s["open_orders"] = {}
+        _append_log(s, "CANCEL_ORDERS", "ALL", "", "Chiusura ordini aperti", res)
+
+    mutate_state(_clear_ord)
     return jsonify({"status": "ok", "msg": (res or {}).get("msg") or "Ordini aperti gestiti"})
 
 
 @app.route("/api/close_position", methods=["POST"])
 def api_close_position():
-    st = load_state()
     body = request.get_json(silent=True) or {}
-    res = _close_single_position(st, body.get("symbol"), body.get("side"), body.get("quantity"))
-    save_state(st)
+    _, res = mutate_state(lambda st: _close_single_position(st, body.get("symbol"), body.get("side"), body.get("quantity")))
     return jsonify(res)
 
 
 @app.route("/api/close_all_positions", methods=["POST"])
 def api_close_all_positions():
-    st = load_state()
-    closed = 0
-    for key, p in list((st.get("open_positions") or {}).items()):
-        r = _close_single_position(st, p.get("symbol"), p.get("side"), p.get("size"))
-        if r.get("status") == "ok":
-            closed += 1
-    save_state(st)
+    def _close_all(st):
+        closed = 0
+        for _, p in list((st.get("open_positions") or {}).items()):
+            r = _close_single_position(st, p.get("symbol"), p.get("side"), p.get("size"))
+            if r.get("status") == "ok":
+                closed += 1
+        return closed
+
+    _, closed = mutate_state(_close_all)
     return jsonify({"status": "ok", "msg": f"Chiuse {closed} posizioni aperte"})
 
 
