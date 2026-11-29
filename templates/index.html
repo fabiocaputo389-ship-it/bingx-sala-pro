@@ -141,7 +141,28 @@
       margin-bottom: 6px;
     }
     .tm-sub-types { display: flex; flex-direction: column; gap: 3px; }
-    .tm-radio { display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 1px 0; }
+    .tm-radio {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tm-radio input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      accent-color: #3b82f6;
+    }
+    .auto-toggle-card {
+      background: #0e1624;
+      border: 1px solid #2b3f63;
+      justify-content: space-between;
+      padding: 7px 8px;
+    }
     .tm-set-row {
       display: flex;
       justify-content: space-between;
@@ -220,7 +241,7 @@
 
     <div class="row">
       <span id="top-mode-pill" class="pill pill-warn">DEMO VST</span>
-      <span id="top-auto-pill" class="pill pill-warn">Auto: OFF</span>
+      <span id="top-auto-pill" class="pill pill-warn" style="cursor:pointer;" onclick="toggleAutoTradingAI(!document.getElementById('sw-auto').checked)">Auto: OFF</span>
       <button class="btn-sell" onclick="closeAllEmergency()">Chiudi Tutto</button>
     </div>
   </div>
@@ -425,17 +446,26 @@
         </div>
 
         <div class="card">
-          <div class="card-hd"><span>SL / TP e Gestione Rischio</span></div>
+          <div class="card-hd">
+            <span>SL / TP e Gestione Rischio</span>
+            <span id="risk-sym-badge" class="pill">BTC-USDT</span>
+          </div>
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <div>
               <div class="muted">Stop Loss</div>
-              <input type="number" step="any" id="inp-sl" style="width: 100%;" />
+              <input type="number" step="any" id="inp-sl" style="width: 100%;" oninput="manualLevelsEdited = true" />
             </div>
             <div>
               <div class="muted">Take Profit</div>
-              <input type="number" step="any" id="inp-tp" style="width: 100%;" />
+              <input type="number" step="any" id="inp-tp" style="width: 100%;" oninput="manualLevelsEdited = true" />
             </div>
-            <label class="tm-radio"><input type="checkbox" id="sw-auto" onchange="toggleAutoTradingAI(this.checked)" /> Trading Automatico AI</label>
+            <label class="tm-radio auto-toggle-card" for="sw-auto">
+              <span style="display:flex;align-items:center;gap:7px;">
+                <input type="checkbox" id="sw-auto" onchange="toggleAutoTradingAI(this.checked)" />
+                <strong>Trading Automatico AI</strong>
+              </span>
+              <span id="sw-auto-pill" class="pill pill-warn">OFF</span>
+            </label>
             <label class="tm-radio"><input type="checkbox" id="sw-be" checked onchange="updateRisk({break_even_enabled: this.checked})" /> Pareggio Automatico (Break Even)</label>
             <label class="tm-radio"><input type="checkbox" id="sw-part" checked onchange="updateRisk({partial_close_enabled: this.checked})" /> Chiusura Parziale Automatica</label>
             <label class="tm-radio"><input type="checkbox" id="sw-trail" checked onchange="updateRisk({trailing_stop_enabled: this.checked})" /> Trailing Stop</label>
@@ -537,10 +567,10 @@
         <div class="card">
           <div class="card-hd"><span>API BingX (VST e REALE)</span><span id="conn-pill" class="pill pill-warn">Non connesso</span></div>
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <input type="text" id="k-vst-key" placeholder="Chiave API VST" />
-            <input type="password" id="k-vst-sec" placeholder="Chiave Segreta VST" />
-            <input type="text" id="k-live-key" placeholder="Chiave API REALE" />
-            <input type="password" id="k-live-sec" placeholder="Chiave Segreta REALE" />
+            <input type="text" id="k-vst-key" placeholder="Chiave API VST" autocomplete="off" />
+            <input type="password" id="k-vst-sec" placeholder="Chiave Segreta VST" autocomplete="off" />
+            <input type="text" id="k-live-key" placeholder="Chiave API REALE" autocomplete="off" />
+            <input type="password" id="k-live-sec" placeholder="Chiave Segreta REALE" autocomplete="off" />
             <button class="btn-green" onclick="saveKeys()">Salva Chiavi</button>
             <div id="k-mask" class="muted"></div>
             <div id="k-err" class="neg-txt"></div>
@@ -563,12 +593,45 @@
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
+    const AUTO_STORAGE_KEY = "vaultex_auto_trade_enabled";
     let latestSignalsList = [];
     let curSym = "BTC-USDT";
     let curOType = "MARKET";
     let curMarketFilter = "ALL";
     let markets = [];
     let latestSig = null;
+    let manualLevelsEdited = false;
+    let autoToggleLockUntil = 0;
+
+    function fmtPx(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n === 0) return "--";
+      const abs = Math.abs(n);
+      if (abs >= 1000) return n.toFixed(1);
+      if (abs >= 1) return n.toFixed(4);
+      if (abs >= 0.01) return n.toFixed(5);
+      if (abs >= 0.0001) return n.toFixed(6);
+      return n.toFixed(8);
+    }
+
+    function applyAutoToggleUI(enabled) {
+      const active = Boolean(enabled);
+      const sw = document.getElementById("sw-auto");
+      const swPill = document.getElementById("sw-auto-pill");
+      const topPill = document.getElementById("top-auto-pill");
+      if (sw) {
+        sw.disabled = false;
+        sw.checked = active;
+      }
+      if (swPill) {
+        swPill.textContent = active ? "ATTIVO" : "OFF";
+        swPill.className = `pill ${active ? "pill-ok" : "pill-warn"}`;
+      }
+      if (topPill) {
+        topPill.textContent = `Auto: ${active ? "ATTIVO" : "OFF"}`;
+        topPill.className = `pill ${active ? "pill-ok" : "pill-warn"}`;
+      }
+    }
 
     function drawSignalsScoreChart(items) {
       const canvas = document.getElementById("signals-score-canvas");
@@ -676,9 +739,9 @@
             return `<tr>
               <td style="cursor:pointer;" onclick="selectSym('${s.symbol}'); switchTab('trade')"><strong>${s.symbol}</strong></td>
               <td><span class="pill">${s.category || s.market || "Cripto"}</span></td>
-              <td><span class="pill ${cls}">${act}</span></td><td><strong>${s.ai_score}/100</strong></td><td>${s.price}</td>
-              <td>${s.indicators?.ema9} / ${s.indicators?.ema21}</td><td>RSI ${s.indicators?.rsi} • ATR ${s.indicators?.atr}</td>
-              <td class="neg-txt">${s.levels?.sl}</td><td class="pos-txt">${s.levels?.tp2}</td><td>${s.levels?.rr}</td>
+              <td><span class="pill ${cls}">${act}</span></td><td><strong>${s.ai_score}/100</strong></td><td>${fmtPx(s.price)}</td>
+              <td>${fmtPx(s.indicators?.ema9)} / ${fmtPx(s.indicators?.ema21)}</td><td>RSI ${s.indicators?.rsi} • ATR ${fmtPx(s.indicators?.atr)}</td>
+              <td class="neg-txt">${fmtPx(s.levels?.sl)}</td><td class="pos-txt">${fmtPx(s.levels?.tp2)}</td><td>${s.levels?.rr}</td>
               <td>${act !== "WAIT" ? `<button class="${side === "BUY" ? "btn-green" : "btn-sell"}" style="padding:2px 6px;" onclick='execTM("${side}", ${safe})'>Esegui</button>` : "-"}</td>
             </tr>`;
           }).join("")
@@ -746,7 +809,7 @@
             <div class="muted" style="font-size: 9px;">${m.category || m.market || ""}</div>
           </div>
           <div style="text-align:right;">
-            <div>${m.lastPrice}</div>
+            <div>${fmtPx(m.lastPrice)}</div>
             <div class="${chg >= 0 ? "pos-txt" : "neg-txt"}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</div>
           </div>
         </div>`;
@@ -756,26 +819,30 @@
     function updateHeader() {
       const m = markets.find(x => x.symbol === curSym);
       document.getElementById("sub-symbol").textContent = curSym;
+      const riskSym = document.getElementById("risk-sym-badge");
+      if (riskSym) riskSym.textContent = curSym;
+
       if (m) {
         document.getElementById("sub-market-badge").textContent = m.category || m.market || "Multi-Mercato";
         const px = Number(m.lastPrice || 0);
         const chg = Number(m.priceChangePercent || 0);
-        document.getElementById("sub-price").textContent = px;
-        document.getElementById("sub-mark").textContent = px;
-        document.getElementById("sub-high").textContent = m.high24h;
-        document.getElementById("sub-low").textContent = m.low24h;
+        document.getElementById("sub-price").textContent = fmtPx(px);
+        document.getElementById("sub-mark").textContent = fmtPx(px);
+        document.getElementById("sub-high").textContent = fmtPx(m.high24h);
+        document.getElementById("sub-low").textContent = fmtPx(m.low24h);
         const chgEl = document.getElementById("sub-chg");
         chgEl.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
         chgEl.className = `metric-val ${chg >= 0 ? "pos-txt" : "neg-txt"}`;
-        document.getElementById("tm-sell-px").textContent = (px * 0.9999).toFixed(4);
-        document.getElementById("tm-buy-px").textContent = (px * 1.0001).toFixed(4);
-        document.getElementById("tm-left-px").textContent = px.toFixed(4);
-        document.getElementById("tm-right-px").textContent = px.toFixed(4);
+        document.getElementById("tm-sell-px").textContent = fmtPx(px * 0.9999);
+        document.getElementById("tm-buy-px").textContent = fmtPx(px * 1.0001);
+        document.getElementById("tm-left-px").textContent = fmtPx(px);
+        document.getElementById("tm-right-px").textContent = fmtPx(px);
       }
     }
 
     async function selectSym(sym) {
       curSym = sym;
+      manualLevelsEdited = false;
       updateHeader();
       renderWatchlist();
       await Promise.all([fetchChart(), analyzeCurrent()]);
@@ -795,19 +862,30 @@
     }
 
     async function toggleAutoTradingAI(enabled) {
+      const targetState = Boolean(enabled);
+      autoToggleLockUntil = Date.now() + 2000;
+      localStorage.setItem(AUTO_STORAGE_KEY, String(targetState));
+      applyAutoToggleUI(targetState);
+
       const minScore = Math.max(0, Math.min(100, Number(document.getElementById("sig-min-score")?.value || 75)));
-      await updateStatus({
-        auto_trade_enabled: Boolean(enabled),
+      const payload = {
+        auto_trade_enabled: targetState,
         ai_min_score: minScore,
-        signal_filter_directions: ["LONG", "SHORT"]
-      });
+        signal_filter_directions: ["LONG", "SHORT"],
+      };
+      if (targetState) {
+        payload.risk_settings = { emergency_lock: false };
+      }
+      await updateStatus(payload);
     }
 
     async function updateStatus(patch) {
       const r = await fetch("/api/status", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch),
       });
-      renderState(await r.json());
+      if (r.ok) {
+        renderState(await r.json());
+      }
     }
     async function updateRisk(patch) { await updateStatus({ risk_settings: patch }); }
     async function saveRisk() {
@@ -853,13 +931,15 @@
         const ind = d.data.indicators || {};
         const lv = d.data.levels || {};
         const rec = d.data.recommended || {};
-        document.getElementById("ind-pill").textContent = `EMA9: ${ind.ema9} | EMA21: ${ind.ema21} | RSI: ${ind.rsi} | ATR: ${ind.atr}`;
+        document.getElementById("ind-pill").textContent = `EMA9: ${fmtPx(ind.ema9)} | EMA21: ${fmtPx(ind.ema21)} | RSI: ${ind.rsi} | ATR: ${fmtPx(ind.atr)}`;
         document.getElementById("sub-ai").textContent = `${d.data.action} (${d.data.ai_score})`;
-        document.getElementById("sig-line").textContent = `${d.data.reason} | SL ${lv.sl} | TP1 ${lv.tp1} | TP2 ${lv.tp2} (${lv.rr})`;
+        document.getElementById("sig-line").textContent = `${d.data.reason} | SL ${fmtPx(lv.sl)} | TP1 ${fmtPx(lv.tp1)} | TP2 ${fmtPx(lv.tp2)} (${lv.rr})`;
         document.getElementById("tm-lot-val").textContent = `${rec.qty} (${rec.leverage}x)`;
         document.getElementById("tm-rr-pill").textContent = `R:R ${lv.rr}`;
-        document.getElementById("inp-sl").value = lv.sl || "";
-        document.getElementById("inp-tp").value = lv.tp2 || "";
+        if (!manualLevelsEdited) {
+          document.getElementById("inp-sl").value = lv.sl ?? "";
+          document.getElementById("inp-tp").value = lv.tp2 ?? "";
+        }
       }
     }
 
@@ -938,8 +1018,8 @@
       if (d.status === "ok") {
         drawChart(d.candles || [], d.ema9 || [], d.ema21 || []);
         if (d.lastPrice) {
-          document.getElementById("sub-price").textContent = d.lastPrice;
-          document.getElementById("sub-mark").textContent = d.lastPrice;
+          document.getElementById("sub-price").textContent = fmtPx(d.lastPrice);
+          document.getElementById("sub-mark").textContent = fmtPx(d.lastPrice);
           if (d.category) document.getElementById("sub-market-badge").textContent = d.category;
         }
       }
@@ -976,6 +1056,7 @@
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ symbol: curSym, sl: Number(document.getElementById("inp-sl").value || 0), tp: Number(document.getElementById("inp-tp").value || 0) }),
       });
+      manualLevelsEdited = false;
       alert((await r.json()).msg || "Operazione completata");
       await refreshAll();
     }
@@ -1019,10 +1100,11 @@
       document.getElementById("btn-vst").className = mode === "VST" ? "btn-warn" : "";
       document.getElementById("btn-live").className = mode === "LIVE" ? "btn-sell" : "";
 
-      const ap = document.getElementById("top-auto-pill");
-      ap.textContent = `Auto: ${st.auto_trade_enabled ? "ATTIVO" : "OFF"}`;
-      ap.className = `pill ${st.auto_trade_enabled ? "pill-ok" : "pill-warn"}`;
-      document.getElementById("sw-auto").checked = Boolean(st.auto_trade_enabled);
+      if (Date.now() > autoToggleLockUntil) {
+        const autoEnabled = Boolean(st.auto_trade_enabled);
+        localStorage.setItem(AUTO_STORAGE_KEY, String(autoEnabled));
+        applyAutoToggleUI(autoEnabled);
+      }
 
       const tm = st.trade_manager || {};
       document.getElementById("tm-acc").value = tm.current_account || "Account 1510";
@@ -1040,6 +1122,7 @@
       document.getElementById("sw-be").checked = Boolean(rc.break_even_enabled);
       document.getElementById("sw-part").checked = Boolean(rc.partial_close_enabled);
       document.getElementById("sw-trail").checked = Boolean(rc.trailing_stop_enabled);
+      document.getElementById("rk-em").checked = Boolean(rc.emergency_lock);
 
       const b = st.balance_info || {};
       const unpnl = Number(b.unrealized_pnl_usdt || 0);
@@ -1071,7 +1154,7 @@
             const pnl = Number(p.unrealized_pnl || 0);
             return `<tr>
               <td><strong>${p.symbol}</strong></td><td>${p.side}</td><td>${p.leverage}x</td><td>${p.size}</td>
-              <td>${p.entry_price}</td><td>${p.mark_price}</td>
+              <td>${fmtPx(p.entry_price)}</td><td>${fmtPx(p.mark_price)}</td>
               <td class="${pnl >= 0 ? "pos-txt" : "neg-txt"}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)}</td>
               <td><button class="btn-sell" onclick="closePos('${p.symbol}', '${p.side}', ${p.size})">Chiudi</button></td>
             </tr>`;
@@ -1084,8 +1167,8 @@
       for (const p of posList) {
         const pnl = Number(p.unrealized_pnl || 0);
         dRows.push(`<tr>
-          <td><strong>${p.symbol}</strong></td><td><span class="pill pill-ok">POS ${p.side}</span></td>
-          <td>${p.size}</td><td>${p.entry_price} / ${p.mark_price}</td><td>${p.sl_price || "--"} / ${p.tp_price || "--"}</td>
+          <td style="cursor:pointer;" onclick="selectSym('${p.symbol}')"><strong>${p.symbol}</strong></td><td><span class="pill pill-ok">POS ${p.side}</span></td>
+          <td>${p.size}</td><td>${fmtPx(p.entry_price)} / ${fmtPx(p.mark_price)}</td><td>${fmtPx(p.sl_price)} / ${fmtPx(p.tp_price)}</td>
           <td class="${pnl >= 0 ? "pos-txt" : "neg-txt"}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)}</td>
           <td><button class="btn-sell" style="padding:2px 6px;" onclick="closePos('${p.symbol}', '${p.side}', ${p.size})">Chiudi</button></td>
         </tr>`);
@@ -1102,7 +1185,7 @@
         dRows.push(`<tr>
           <td style="cursor:pointer;" onclick="selectSym('${s.symbol}')"><strong>${s.symbol}</strong> <span class="muted" style="font-size:9px;">(${s.category || s.market || "Cripto"})</span></td>
           <td><span class="pill ${cls}">${act}</span></td><td>${s.recommended?.qty ?? "--"}</td>
-          <td>${s.price}</td><td>${s.levels?.sl ?? "--"} / ${s.levels?.tp2 ?? "--"}</td>
+          <td>${fmtPx(s.price)}</td><td>${fmtPx(s.levels?.sl)} / ${fmtPx(s.levels?.tp2)}</td>
           <td>AI ${s.ai_score}/100</td>
           <td>${act !== "WAIT" ? `<button class="${side === "BUY" ? "btn-green" : "btn-sell"}" style="padding:2px 6px;" onclick='execTM("${side}", ${safe})'>${act}</button>` : "-"}</td>
         </tr>`);
@@ -1117,15 +1200,23 @@
 
     async function refreshAll() {
       const r = await fetch("/api/status");
-      renderState(await r.json());
+      if (r.ok) {
+        renderState(await r.json());
+      }
       await fetchChart();
     }
 
     (async function boot() {
+      const savedAuto = localStorage.getItem(AUTO_STORAGE_KEY);
+      if (savedAuto !== null) {
+        applyAutoToggleUI(savedAuto === "true");
+      }
+
       await loadKeys();
       await loadMarkets();
       await refreshAll();
       await analyzeCurrent();
+
       setInterval(refreshAll, 5000);
       setInterval(fetchChart, 2500);
       setInterval(loadMarkets, 15000);
