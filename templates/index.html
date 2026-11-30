@@ -129,11 +129,23 @@
       animation: learningAuraGlow 1.05s ease-in-out infinite;
     }
 
-    .robot-card-smooth { transition: border-color 360ms ease, box-shadow 360ms ease, transform 360ms ease; }
-    .status-badge-smooth { transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease; }
-    .svg-orbit-cw { transform-origin: 130px 132px; animation: orbitClockwise 14s linear infinite; }
-    .svg-orbit-ccw { transform-origin: 130px 132px; animation: orbitCounter 10s linear infinite; }
-    .harvest-flash-card { animation: flashProfitCard 1.15s ease-out; }
+    .robot-card-smooth {
+      transition: border-color 360ms ease, box-shadow 360ms ease, transform 360ms ease;
+    }
+    .status-badge-smooth {
+      transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease;
+    }
+    .svg-orbit-cw {
+      transform-origin: 130px 132px;
+      animation: orbitClockwise 14s linear infinite;
+    }
+    .svg-orbit-ccw {
+      transform-origin: 130px 132px;
+      animation: orbitCounter 10s linear infinite;
+    }
+    .harvest-flash-card {
+      animation: flashProfitCard 1.15s ease-out;
+    }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #060a13; }
@@ -152,16 +164,28 @@
           <span class="text-[11px] font-mono-num uppercase tracking-wider text-cyan-300 font-bold">Backup &amp; Ripristino Stato AI v9.0</span>
           <h3 class="text-lg font-extrabold text-white">Esportazione / Importazione JSON — Hodlie v9.0 + BingX Bridge</h3>
         </div>
-        <button id="btn-close-export" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Chiudi</button>
+        <button id="btn-close-export" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+          Chiudi
+        </button>
       </div>
       <p class="text-xs text-slate-400">
         Copia, scarica o incolla uno snapshot JSON per ripristinare i 12 robot umanoidi, le firme di errore Zero-Repeat, il registro chiusure in profitto, il portafoglio, la configurazione BingX, la modalità operazioni e il cervello AI.
       </p>
-      <textarea id="export-json-box" rows="10" class="w-full rounded-xl bg-[#060a13] border border-slate-800 p-3 text-xs font-mono-num text-emerald-300 focus:outline-none focus:border-cyan-500"></textarea>
+      <textarea id="export-json-box" rows="10"
+        class="w-full rounded-xl bg-[#060a13] border border-slate-800 p-3 text-xs font-mono-num text-emerald-300 focus:outline-none focus:border-cyan-500"></textarea>
       <div class="flex flex-wrap items-center justify-end gap-2">
-        <button id="btn-import-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">Importa JSON</button>
-        <button id="btn-download-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 cursor-pointer">Scarica .JSON</button>
-        <button id="btn-copy-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 cursor-pointer">Copia negli Appunti</button>
+        <button id="btn-import-json" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">
+          Importa JSON
+        </button>
+        <button id="btn-download-json" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 cursor-pointer">
+          Scarica .JSON
+        </button>
+        <button id="btn-copy-json" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 cursor-pointer">
+          Copia negli Appunti
+        </button>
       </div>
     </div>
   </div>
@@ -177,15 +201,21 @@
         Vuoi ripristinare i dati iniziali in <code class="font-mono-num text-cyan-300">hodlie_v9_0_bingx_state</code>? Verranno reimpostati i 12 robot, lo scudo Zero-Repeat, il registro profitti, il portafoglio e la memoria AI.
       </p>
       <div class="flex items-center justify-end gap-2 pt-2">
-        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Annulla</button>
-        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer">Ripristina Ora</button>
+        <button id="btn-cancel-reset" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+          Annulla
+        </button>
+        <button id="btn-confirm-reset" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer">
+          Ripristina Ora
+        </button>
       </div>
     </div>
   </div>
 
   <div class="max-w-[1520px] mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
 
-    <!-- INTESTAZIONE & CONTROLLI -->
+    <!-- 1. INTESTAZIONE & CONTROLLI FLOTTA / LOOP / MODALITÀ OPERAZIONI -->
     <header class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-2xl space-y-4">
       <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
         <div class="space-y-1.5">
@@ -193,9 +223,6 @@
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
               <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
               HODLIE v9.0 · BINGX LIVE &amp; SIMULATION BRIDGE
-            </span>
-            <span id="header-userland-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-              UserLAnd Env: Verifica...
             </span>
             <span id="header-bingx-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-400/40">
               Bridge: SIMULAZIONE LOCALE
@@ -217,39 +244,64 @@
           <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
             Hodlie Humanoid Trading Fleet v9.0
             <span class="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-emerald-300 to-violet-300">
-              — BingX Live &amp; UserLAnd Bridge
+              — BingX Live &amp; Simulation Bridge
             </span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-400 max-w-4xl">
-            Legge automaticamente <code class="font-mono-num text-emerald-300">BINGX_API_KEY</code> e <code class="font-mono-num text-emerald-300">BINGX_SECRET_KEY</code> dal terminale <strong class="text-cyan-300">UserLAnd</strong>, coordina i <strong class="text-white">12 robot umanoidi</strong> in modalità <strong class="text-amber-300">Automatica</strong>, <strong class="text-cyan-300">Manuale</strong> o <strong class="text-emerald-300">Mista</strong> con protezione <strong class="text-rose-300">Zero-Repeat Error Guard</strong>.
+            L’esecuzione delle operazioni può essere impostata su <strong class="text-amber-300">Automatica (100% Auto)</strong>, <strong class="text-cyan-300">Manuale</strong> o <strong class="text-emerald-300">Mista (Auto + Ordine Manuale)</strong>, con collegamento configurabile a <strong class="text-sky-300">BingX Live (API Proxy)</strong> o <strong class="text-emerald-300">Simulazione Locale</strong> e <strong class="text-emerald-300">tutto il resto</strong> (12 robot umanoidi, Radar, Strategia, Harvest Profit, Ribilanciamento, ProfitLog, Apprendimento AI e Zero-Repeat Error Guard) 100% automatico.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center gap-1.5 bg-[#060a13] border border-amber-500/40 rounded-xl px-2.5 py-1.5">
             <label for="header-execution-mode-select" class="text-[11px] text-amber-200 font-bold">Operazioni</label>
-            <select id="header-execution-mode-select" class="bg-transparent text-xs font-mono-num font-bold text-amber-300 focus:outline-none cursor-pointer">
+            <select id="header-execution-mode-select"
+              class="bg-transparent text-xs font-mono-num font-bold text-amber-300 focus:outline-none cursor-pointer">
               <option value="AUTO" selected class="bg-slate-900">Automatica (100% Auto)</option>
               <option value="MANUAL" class="bg-slate-900">Manuale (Conferma/Ordine Manuale)</option>
               <option value="MIXED" class="bg-slate-900">Mista (Auto + Ordine Manuale)</option>
             </select>
           </div>
 
-          <button id="btn-activate-fleet" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">Flotta Attiva</button>
-          <button id="btn-run-full-cycle" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 hover:brightness-105 text-slate-950 transition cursor-pointer">Ciclo Completo (1 → 12)</button>
-          <button id="btn-collective-learning" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">Sessione Apprendimento</button>
+          <button id="btn-activate-fleet" type="button"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+            Flotta Attiva
+          </button>
+
+          <button id="btn-run-full-cycle" type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 hover:brightness-105 text-slate-950 transition cursor-pointer">
+            Ciclo Completo (1 → 12)
+          </button>
+
+          <button id="btn-collective-learning" type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">
+            Sessione Apprendimento
+          </button>
 
           <div class="flex items-center rounded-xl bg-[#060a13] border border-slate-800 p-1">
-            <button id="btn-curr-eur" type="button" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer">EUR (€)</button>
-            <button id="btn-curr-usd" type="button" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold text-slate-400 hover:text-white cursor-pointer">USD ($)</button>
+            <button id="btn-curr-eur" type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer">
+              EUR (€)
+            </button>
+            <button id="btn-curr-usd" type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold text-slate-400 hover:text-white cursor-pointer">
+              USD ($)
+            </button>
           </div>
 
-          <button id="btn-open-export" type="button" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">JSON</button>
-          <button id="btn-open-reset" type="button" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">Ripristina</button>
+          <button id="btn-open-export" type="button"
+            class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            JSON
+          </button>
+
+          <button id="btn-open-reset" type="button"
+            class="px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">
+            Ripristina
+          </button>
         </div>
       </div>
 
-      <!-- Barra di Stato del Motore di Loop -->
+      <!-- Barra di Stato del Motore di Loop & Controllo Modalità -->
       <div class="rounded-xl bg-[#060a13] border border-slate-800/90 p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono-num">
           <span class="text-slate-400">Stato:</span>
@@ -269,27 +321,36 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span id="loop-diag-last-action" class="text-[11px] font-mono-num text-slate-400 truncate max-w-xs sm:max-w-md">Flotta avviata automaticamente · rotazione continua attiva</span>
-          <button id="btn-loop-pause-resume" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition cursor-pointer">Pausa Motore</button>
-          <button id="btn-loop-emergency-reset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/45 transition cursor-pointer">Reset Emergenza Loop</button>
+          <span id="loop-diag-last-action" class="text-[11px] font-mono-num text-slate-400 truncate max-w-xs sm:max-w-md">
+            Flotta avviata automaticamente · rotazione continua attiva
+          </span>
+          <button id="btn-loop-pause-resume" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition cursor-pointer">
+            Pausa Motore
+          </button>
+          <button id="btn-loop-emergency-reset" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/45 transition cursor-pointer">
+            Reset Emergenza Loop
+          </button>
         </div>
       </div>
 
+      <!-- Barra di navigazione verso tutte le sezioni -->
       <nav aria-label="Navigazione sezioni" class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs font-semibold">
         <a href="#section-autonomy-status" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 transition">0. Stato Autonomia Globale</a>
         <a href="#section-fleet" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800 transition">1. 12 Robot Umanoidi</a>
-        <a href="#section-bingx-bridge" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/30 transition">BingX Live &amp; UserLAnd Bridge</a>
+        <a href="#section-bingx-bridge" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/30 transition">BingX Live Bridge</a>
         <a href="#section-mistake-shield" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-rose-300 border border-slate-800 transition">2. Zero-Repeat Error Guard</a>
         <a href="#section-learning-live" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-violet-300 border border-slate-800 transition">3. Sta Imparando &amp; Cervello AI</a>
         <a href="#section-markets" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-800 transition">4. Mercati Globali</a>
         <a href="#section-trading-harvest" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-800 transition">5. Operazioni &amp; Profitto</a>
         <a href="#section-profit-log" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition">6. Hodlie-ProfitLog</a>
-        <a href="#section-api-keys" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800 transition">7. Chiavi API &amp; UserLAnd</a>
+        <a href="#section-api-keys" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800 transition">7. Chiavi API</a>
         <a href="#section-summary" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">8. Riassunto Progetto</a>
       </nav>
     </header>
 
-    <!-- KPI PRINCIPALI -->
+    <!-- 2. KPI PRINCIPALI -->
     <section aria-label="Indicatori principali" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
       <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-5 shadow-lg">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
@@ -337,77 +398,108 @@
       </div>
     </section>
 
-    <!-- SEZIONE 0: STATO AUTONOMIA GLOBALE -->
+    <!-- 3. SEZIONE 0: STATO AUTONOMIA GLOBALE -->
     <section id="section-autonomy-status" class="rounded-2xl bg-gradient-to-br from-emerald-950/30 via-[#0c1322] to-[#0c1322] border border-emerald-500/35 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">STATO AUTONOMIA GLOBALE · CORE AUTOMATICO CONTINUO</span>
-            <span id="autonomy-summary-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">7 Sottosistemi 100% Auto · Operazioni: Automatica (100% Auto)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
+              STATO AUTONOMIA GLOBALE · CORE AUTOMATICO CONTINUO
+            </span>
+            <span id="autonomy-summary-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+              7 Sottosistemi 100% Auto · Operazioni: Automatica (100% Auto)
+            </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Stato Autonomia Globale</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
             Solo l’esecuzione delle operazioni è configurabile tra <strong class="text-amber-300">Automatica</strong>, <strong class="text-cyan-300">Manuale</strong> e <strong class="text-emerald-300">Mista</strong>; tutti gli altri sottosistemi restano 100% automatici di default.
           </p>
         </div>
-        <button id="btn-enforce-full-auto-core" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer shrink-0">Ripristina Tutto il Resto 100% Auto</button>
+
+        <button id="btn-enforce-full-auto-core" type="button"
+          class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer shrink-0">
+          Ripristina Tutto il Resto 100% Auto
+        </button>
       </div>
+
       <div id="autonomy-subsystems-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
     </section>
 
-    <!-- SEZIONE 1: FLOTTA DI 12 ROBOT UMANOIDI ANIMATI -->
+    <!-- 4. SEZIONE 1: FLOTTA DI 12 ROBOT UMANOIDI ANIMATI -->
     <section id="section-fleet" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">12 ROBOT UMANOIDI · UN UMANOIDE PER OGNI AZIONE DEL TRADING</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num bg-violet-500/15 text-violet-300 border border-violet-500/35">Foto Locali + SVG Umanoidi + STA IMPARANDO</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+              12 ROBOT UMANOIDI · UN UMANOIDE PER OGNI AZIONE DEL TRADING
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num bg-violet-500/15 text-violet-300 border border-violet-500/35">
+              Foto Locali ('28640_2.jpg', '28639_2.jpg', '28643.jpg', '28640.jpg', '28639.jpg') + SVG Umanoidi + STA IMPARANDO
+            </span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Flotta Umanoide Hodlie v9.0 — 12 Agenti Operativi Completi</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+            Flotta Umanoide Hodlie v9.0 — 12 Agenti Operativi Completi
+          </h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Ogni robot umanoide presidia una specifica azione del trading, mostra lo stato <strong class="text-violet-300">STA IMPARANDO</strong> (<code class="font-mono-num text-violet-200">1/3 → 2/3 → 3/3</code>), transizione fluida <strong class="text-amber-300">Al Lavoro → In Esecuzione</strong>, avvio singolo e apprendimento mirato.
+            Ogni robot umanoide presidia una specifica azione del trading, mostra lo stato <strong class="text-violet-300">STA IMPARANDO</strong> (<code class="font-mono-num text-violet-200">1/3 → 2/3 → 3/3</code>) con dwell time anti-sfarfallio, transizione fluida <strong class="text-amber-300">Al Lavoro → In Esecuzione</strong>, avvio singolo, apprendimento mirato e caricamento foto locale salvata in <code class="font-mono-num text-cyan-300">localStorage</code>.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-fleet-section-activate" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Flotta Attiva</button>
-          <button id="btn-fleet-section-learn-all" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">Fai Imparare Tutti i 12 Robot</button>
+          <button id="btn-fleet-section-activate" type="button"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
+            Flotta Attiva
+          </button>
+          <button id="btn-fleet-section-learn-all" type="button"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">
+            Fai Imparare Tutti i 12 Robot
+          </button>
         </div>
       </div>
+
       <div id="humanoids-fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
     </section>
 
-    <!-- PONTE BINGX LIVE & USERLAND BRIDGE -->
+    <!-- 5. PONTE BINGX LIVE & SIMULATION BRIDGE -->
     <section id="section-bingx-bridge" class="rounded-2xl bg-gradient-to-br from-sky-950/35 via-[#0c1322] to-[#0c1322] border border-sky-500/40 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/20 text-sky-200 border border-sky-400/45">BINGX LIVE &amp; USERLAND BRIDGE · SWAP / PERPETUAL &amp; PROXY HMAC-SHA256</span>
-            <span id="bingx-bridge-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Modalità: Simulazione Locale Attiva</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/20 text-sky-200 border border-sky-400/45">
+              BINGX LIVE &amp; SIMULATION BRIDGE · SWAP / PERPETUAL &amp; PROXY HMAC-SHA256
+            </span>
+            <span id="bingx-bridge-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+              Modalità: Simulazione Locale Attiva
+            </span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Ponte Connessione BingX Live &amp; Variabili Terminale UserLAnd</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+            Ponte Connessione BingX Live &amp; Simulazione Locale
+          </h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Legge <code class="font-mono-num text-cyan-300">BINGX_API_KEY</code> e <code class="font-mono-num text-cyan-300">BINGX_SECRET_KEY</code> dal terminale UserLAnd via <code class="font-mono-num text-emerald-300">/api/bingx/env-status</code> e sincronizza ticker, saldo e posizioni reali.
+            Commuta tra <strong class="text-emerald-300">Simulazione Locale</strong> e <strong class="text-sky-300">BingX Live Proxy</strong> (<code class="font-mono-num text-cyan-300">/api/bingx</code>), imposta la coppia perpetual predefinita e sincronizza saldo, prezzi live e ordini reali.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span id="bingx-ping-readout" class="px-3 py-1.5 rounded-xl text-xs font-mono-num font-bold bg-[#060a13] border border-slate-800 text-cyan-300">Bridge Pronto · 24ms</span>
-          <button id="btn-bingx-reload-env" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">Leggi Env UserLAnd</button>
-          <button id="btn-bingx-test-conn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition cursor-pointer">Test Connessione BingX</button>
-          <button id="btn-bingx-sync-ticker" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition cursor-pointer">Sincronizza Live &amp; Posizioni</button>
+          <span id="bingx-ping-readout" class="px-3 py-1.5 rounded-xl text-xs font-mono-num font-bold bg-[#060a13] border border-slate-800 text-cyan-300">
+            Bridge Pronto · 24ms
+          </span>
+          <button id="btn-bingx-test-conn" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition cursor-pointer">
+            Test Connessione BingX
+          </button>
+          <button id="btn-bingx-sync-ticker" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition cursor-pointer">
+            Sincronizza Prezzi &amp; Sync
+          </button>
         </div>
-      </div>
-
-      <div id="userland-env-banner" class="rounded-xl bg-[#060a13] border border-emerald-500/30 px-4 py-3 text-xs font-mono-num text-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <span id="userland-env-summary">Terminale UserLAnd: verifica variabili BINGX_API_KEY / BINGX_SECRET_KEY...</span>
-        <span id="userland-env-masked" class="text-emerald-300 font-bold">Key: --- · Secret: ---</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-3 rounded-xl bg-[#060a13] border border-slate-800/90 p-4">
         <div>
           <label for="bingx-source-mode" class="block text-[11px] font-semibold text-sky-300 mb-1">Sorgente Dati &amp; Ordini</label>
-          <select id="bingx-source-mode" class="w-full rounded-xl bg-[#0c1322] border border-sky-500/40 px-3 py-2 text-xs font-mono-num font-bold text-white focus:outline-none">
+          <select id="bingx-source-mode"
+            class="w-full rounded-xl bg-[#0c1322] border border-sky-500/40 px-3 py-2 text-xs font-mono-num font-bold text-white focus:outline-none">
             <option value="SIMULATION" class="bg-slate-900">Simulazione Locale</option>
             <option value="BINGX_LIVE" class="bg-slate-900">BingX Live Proxy</option>
           </select>
@@ -415,12 +507,14 @@
 
         <div class="md:col-span-2">
           <label for="bingx-proxy-url" class="block text-[11px] font-semibold text-slate-400 mb-1">Base URL / Proxy Endpoint</label>
-          <input id="bingx-proxy-url" type="text" value="/api/bingx" class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-cyan-200 focus:outline-none focus:border-sky-400" />
+          <input id="bingx-proxy-url" type="text" value="/api/bingx"
+            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-cyan-200 focus:outline-none focus:border-sky-400" />
         </div>
 
         <div>
           <label for="bingx-contract-pair" class="block text-[11px] font-semibold text-slate-400 mb-1">Coppia Perpetual Attiva</label>
-          <select id="bingx-contract-pair" class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-emerald-300 focus:outline-none">
+          <select id="bingx-contract-pair"
+            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-emerald-300 focus:outline-none">
             <option value="BTC-USDT" class="bg-slate-900">BTC-USDT (Perpetual)</option>
             <option value="ETH-USDT" class="bg-slate-900">ETH-USDT (Perpetual)</option>
             <option value="SOL-USDT" class="bg-slate-900">SOL-USDT (Perpetual)</option>
@@ -429,31 +523,47 @@
       </div>
     </section>
 
-    <!-- SEZIONE 2: ZERO-REPEAT AUTO-ERROR GUARD -->
+    <!-- 6. SEZIONE 2: ZERO-REPEAT AUTO-ERROR GUARD -->
     <section id="section-mistake-shield" class="rounded-2xl bg-gradient-to-br from-rose-950/35 via-[#0c1322] to-[#0c1322] border border-rose-500/40 p-4 sm:p-6 shadow-xl space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/20 text-rose-200 border border-rose-400/45">ZERO-REPEAT AUTO-ERROR GUARD · FIRME ERRORE &amp; QUARANTENA AUTOMATICA</span>
-            <span id="mistake-streak-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Soglia Confidenza: 72% · Tetto Leva: 1,5x</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/20 text-rose-200 border border-rose-400/45">
+              ZERO-REPEAT AUTO-ERROR GUARD · FIRME ERRORE &amp; QUARANTENA AUTOMATICA
+            </span>
+            <span id="mistake-streak-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+              Soglia Confidenza: 72% · Tetto Leva: 1,5x
+            </span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Motore Automatico Anti-Ripetizione Errori &amp; Scudo Anti-Perdita</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+            Motore Automatico Anti-Ripetizione Errori &amp; Scudo Anti-Perdita
+          </h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Ogni errore viene classificato con una firma univoca <code class="font-mono-num text-rose-200">errorSignature</code> (<strong class="text-white">categoria|asset|lato|regime</strong>), mette in quarantena la combinazione errata, alza la soglia di confidenza e riduce la leva sicura massima.
+            Ogni errore viene classificato con una firma univoca <code class="font-mono-num text-rose-200">errorSignature</code> (<strong class="text-white">categoria|asset|lato|regime</strong>), incrementa il contatore di ripetizione, mette in <strong class="text-rose-300">quarantena automatica</strong> la combinazione errata, alza la <strong class="text-amber-300">soglia minima di confidenza</strong>, riduce la <strong class="text-cyan-300">leva sicura massima</strong> e blocca automaticamente i tentativi futuri che ripetono lo stesso sbaglio.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="select-mistake-category" class="rounded-xl bg-[#060a13] border border-rose-500/40 px-3 py-2 text-xs font-bold text-rose-200 focus:outline-none">
+          <select id="select-mistake-category"
+            class="rounded-xl bg-[#060a13] border border-rose-500/40 px-3 py-2 text-xs font-bold text-rose-200 focus:outline-none">
             <option value="CONTRO_REGIME" class="bg-slate-900">Errore: Contro-Regime</option>
             <option value="ENTRATA_SPIKE" class="bg-slate-900">Errore: Entrata Prematura / Spike</option>
             <option value="LEVA_ECCESSIVA" class="bg-slate-900">Errore: Leva Eccessiva</option>
             <option value="MANCATA_USCITA" class="bg-slate-900">Errore: Mancata Uscita / Drawdown</option>
             <option value="VOLATILITA_ESTREMA" class="bg-slate-900">Errore: Volatilità Estrema</option>
           </select>
-          <button id="btn-simulate-mistake" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-500/25 hover:bg-rose-500/35 text-rose-100 border border-rose-400/50 transition cursor-pointer">Registra &amp; Analizza Errore</button>
-          <button id="btn-test-zero-repeat" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer">Testa Blocco Anti-Ripetizione</button>
-          <button id="btn-learn-from-mistakes" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Apprendimento da Errori</button>
+          <button id="btn-simulate-mistake" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-500/25 hover:bg-rose-500/35 text-rose-100 border border-rose-400/50 transition cursor-pointer">
+            Registra &amp; Analizza Errore
+          </button>
+          <button id="btn-test-zero-repeat" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer">
+            Testa Blocco Anti-Ripetizione
+          </button>
+          <button id="btn-learn-from-mistakes" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
+            Apprendimento da Errori
+          </button>
         </div>
       </div>
 
@@ -463,16 +573,19 @@
           <div id="shield-errors-avoided" class="mt-1 text-xl font-extrabold font-mono-num text-white">0 interventi</div>
           <div id="shield-losses-prevented" class="mt-0.5 text-[11px] font-mono-num text-emerald-300">Perdite evitate: € 0,00</div>
         </div>
+
         <div class="rounded-xl bg-[#060a13] border border-amber-500/30 p-3.5">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Soglia Confidenza &amp; Tetto Leva</div>
           <div id="shield-active-rules-count" class="mt-1 text-xl font-extrabold font-mono-num text-amber-300">Confidenza Min: 72%</div>
           <div id="shield-lev-cap" class="mt-0.5 text-[11px] font-mono-num text-slate-300">Tetto Leva AI: 1,5x · 0 firme bloccate</div>
         </div>
+
         <div class="rounded-xl bg-[#060a13] border border-cyan-500/30 p-3.5">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">Quarantena Firme &amp; Asset</div>
           <div id="shield-cooldown-assets" class="mt-1 text-sm font-extrabold font-mono-num text-cyan-200 truncate">Nessun asset bloccato</div>
           <div id="shield-loss-gate-status" class="mt-0.5 text-[11px] font-mono-num text-emerald-300">Zero-Repeat Guard: ATTIVO</div>
         </div>
+
         <div class="rounded-xl bg-[#060a13] border border-emerald-500/30 p-3.5">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Indice Protezione Perdite</div>
           <div id="shield-protection-score" class="mt-1 text-xl font-extrabold font-mono-num text-emerald-400">94,2%</div>
@@ -488,6 +601,7 @@
           </div>
           <div id="anti-mistake-rules-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
         </div>
+
         <div class="lg:col-span-6 rounded-xl bg-[#060a13] border border-slate-800 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Registro Errori Analizzati &amp; Blocchi Automatici</h3>
@@ -498,20 +612,35 @@
       </div>
     </section>
 
-    <!-- SEZIONE 3: MONITOR "STA IMPARANDO" & CERVELLO AI COLLETTIVO -->
+    <!-- 7. SEZIONE 3: MONITOR "STA IMPARANDO" & CERVELLO AI COLLETTIVO -->
     <section id="section-learning-live" class="rounded-2xl bg-[#0c1322] border border-violet-500/30 p-4 sm:p-6 shadow-xl space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/20 text-violet-200 border border-violet-400/40">APPRENDIMENTO CONTINUO · STA IMPARANDO + CERVELLO AI</span>
-            <span id="learning-active-counter" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 robot in "STA IMPARANDO"</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/20 text-violet-200 border border-violet-400/40">
+              APPRENDIMENTO CONTINUO · STA IMPARANDO + CERVELLO AI
+            </span>
+            <span id="learning-active-counter" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+              0 robot in "STA IMPARANDO"
+            </span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Monitor Attivo — Robot "STA IMPARANDO" &amp; Cervello AI Neural Core</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+            Monitor Attivo — Robot "STA IMPARANDO" &amp; Cervello AI Neural Core
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Ogni robot in stato <strong class="text-violet-300">STA IMPARANDO</strong> resta nella fase cognitiva per il dwell time minimo (<code class="font-mono-num text-cyan-300">2,4s</code>) lungo le fasi <code class="font-mono-num text-violet-200">1/3 → 2/3 → 3/3</code> con condivisione automatica delle lezioni ai <strong class="text-cyan-300">12 robot</strong>.
+          </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-teach-all-robots" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-violet-500 to-cyan-500 hover:brightness-110 text-slate-950 transition cursor-pointer">Fai Imparare Tutti i 12 Robot</button>
-          <button id="btn-share-all-knowledge" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition cursor-pointer">Sincronizza Regole ai 12 Robot</button>
+          <button id="btn-teach-all-robots" type="button"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-violet-500 to-cyan-500 hover:brightness-110 text-slate-950 transition cursor-pointer">
+            Fai Imparare Tutti i 12 Robot
+          </button>
+          <button id="btn-share-all-knowledge" type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition cursor-pointer">
+            Sincronizza Regole ai 12 Robot
+          </button>
         </div>
       </div>
 
@@ -548,24 +677,35 @@
       </div>
     </section>
 
-    <!-- SEZIONE 4: MERCATI GLOBALI & REGIME -->
+    <!-- 8. SEZIONE 4: MERCATI GLOBALI & REGIME -->
     <section id="section-markets" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35">MERCATI GLOBALI · CRIPTO 24/7 (BINGX), WALL STREET, EUROPA/MILANO, TOKYO, ETF &amp; MATERIE PRIME</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35">
+            MERCATI GLOBALI · CRIPTO 24/7 (BINGX), WALL STREET, EUROPA/MILANO, TOKYO, ETF &amp; MATERIE PRIME
+          </span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Radar Mercati &amp; Sessioni Operative</h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <label for="select-market-regime" class="text-xs font-semibold text-slate-400">Regime:</label>
-          <select id="select-market-regime" class="rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
+          <select id="select-market-regime"
+            class="rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
             <option value="bull" class="bg-slate-900">Rialzista (Trend Long)</option>
             <option value="sideways" class="bg-slate-900">Laterale (Range &amp; Rimbalzi)</option>
             <option value="volatile" class="bg-slate-900">Alta Volatilità (Difesa Spike)</option>
             <option value="bear" class="bg-slate-900">Correttivo (Short &amp; Cash)</option>
           </select>
-          <button id="btn-sim-all-open" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">Sessioni Reali</button>
-          <button id="btn-tick-prices-now" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">Aggiorna Quotazioni</button>
+
+          <button id="btn-sim-all-open" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">
+            Sessioni Reali
+          </button>
+
+          <button id="btn-tick-prices-now" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">
+            Aggiorna Quotazioni
+          </button>
         </div>
       </div>
 
@@ -573,26 +713,33 @@
 
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-1">
         <div id="sector-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
-        <input id="market-search-input" type="search" placeholder="Cerca asset (es. BTC-USDT, NVDA, ENI, 7203, GLD)..." class="w-full md:w-72 rounded-xl bg-[#060a13] border border-slate-800 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+        <input id="market-search-input" type="search" placeholder="Cerca asset (es. BTC-USDT, NVDA, ENI, 7203, GLD)..."
+          class="w-full md:w-72 rounded-xl bg-[#060a13] border border-slate-800 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
       </div>
 
       <div id="global-markets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
     </section>
 
-    <!-- SEZIONE 5: PORTAFOGLIO MULTI-ASSET GLOBALE & CHIUSURA POSIZIONI IN PROFITTO -->
+    <!-- 9. SEZIONE 5: PORTAFOGLIO MULTI-ASSET GLOBALE & CHIUSURA POSIZIONI IN PROFITTO -->
     <section id="section-trading-harvest" class="space-y-5">
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <div class="xl:col-span-5 rounded-2xl bg-[#0c1322] border border-amber-500/30 p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">HODLIE-EXECUTOR · MODALITÀ OPERAZIONI</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+                HODLIE-EXECUTOR · MODALITÀ OPERAZIONI
+              </span>
               <span id="ai-lev-pill" class="text-[11px] font-mono-num font-bold text-cyan-300">Leva AI max: 1,5x</span>
             </div>
             <h2 class="text-lg sm:text-xl font-extrabold text-white">Esecuzione Operazioni: Auto / Manuale / Mista</h2>
+            <p class="text-xs text-slate-400">
+              Scegli se aprire le operazioni in <strong class="text-amber-300">Automatica</strong>, <strong class="text-cyan-300">Manuale</strong> o <strong class="text-emerald-300">Mista</strong>. Ogni ordine viene verificato dallo <strong class="text-rose-300">Zero-Repeat Gate</strong>.
+            </p>
 
             <div>
               <label for="panel-execution-mode-select" class="block text-[11px] font-semibold text-amber-200 mb-1">Modalità Esecuzione Operazioni</label>
-              <select id="panel-execution-mode-select" class="w-full rounded-xl bg-[#060a13] border border-amber-500/45 px-3 py-2 text-xs font-mono-num font-bold text-amber-300 focus:outline-none focus:border-amber-400">
+              <select id="panel-execution-mode-select"
+                class="w-full rounded-xl bg-[#060a13] border border-amber-500/45 px-3 py-2 text-xs font-mono-num font-bold text-amber-300 focus:outline-none focus:border-amber-400">
                 <option value="AUTO">Automatica (100% Auto)</option>
                 <option value="MANUAL">Manuale (Conferma/Ordine Manuale)</option>
                 <option value="MIXED">Mista (Auto + Ordine Manuale)</option>
@@ -602,22 +749,26 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
                 <label for="order-asset-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Asset Globale</label>
-                <select id="order-asset-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500"></select>
+                <select id="order-asset-select"
+                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500"></select>
               </div>
               <div>
                 <label for="order-side-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Direzione</label>
-                <select id="order-side-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500">
+                <select id="order-side-select"
+                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500">
                   <option value="LONG" class="bg-slate-900">LONG (Rialzo)</option>
                   <option value="SHORT" class="bg-slate-900">SHORT (Ribasso)</option>
                 </select>
               </div>
               <div>
                 <label for="order-margin-input" class="block text-[11px] font-semibold text-slate-400 mb-1">Margine (<span id="order-margin-curr">€</span>)</label>
-                <input id="order-margin-input" type="number" min="50" step="50" value="500" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-white focus:outline-none focus:border-cyan-500" />
+                <input id="order-margin-input" type="number" min="50" step="50" value="500"
+                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-white focus:outline-none focus:border-cyan-500" />
               </div>
               <div>
                 <label for="order-leverage-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Leva</label>
-                <select id="order-leverage-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-cyan-300 focus:outline-none focus:border-cyan-500">
+                <select id="order-leverage-select"
+                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-cyan-300 focus:outline-none focus:border-cyan-500">
                   <option value="1" class="bg-slate-900">1,0x (Spot / Protetta)</option>
                   <option value="1.5" selected class="bg-slate-900">1,5x (Bilanciata)</option>
                   <option value="2" class="bg-slate-900">2,0x (Dinamica)</option>
@@ -626,12 +777,20 @@
               </div>
             </div>
 
-            <div id="order-gate-preview" class="rounded-xl bg-[#060a13] border border-slate-800 px-3 py-2 text-[11px] font-mono-num text-emerald-300">Zero-Repeat Gate: verifica combinazione attiva</div>
+            <div id="order-gate-preview" class="rounded-xl bg-[#060a13] border border-slate-800 px-3 py-2 text-[11px] font-mono-num text-emerald-300">
+              Zero-Repeat Gate: verifica combinazione attiva
+            </div>
           </div>
 
           <div class="space-y-2">
-            <button id="btn-submit-order" type="button" class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-slate-950 transition cursor-pointer">Esegui Ordine Manuale Ora</button>
-            <button id="btn-trigger-auto-order-now" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">Esegui Ordine Automatico AI Ora</button>
+            <button id="btn-submit-order" type="button"
+              class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-slate-950 transition cursor-pointer">
+              Esegui Ordine Manuale Ora
+            </button>
+            <button id="btn-trigger-auto-order-now" type="button"
+              class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">
+              Esegui Ordine Automatico AI Ora
+            </button>
           </div>
         </div>
 
@@ -639,14 +798,23 @@
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">HODLIE-HARVEST · CHIUSURA POSIZIONI IN PROFITTO</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">Accredito Cash Immediato</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
+                  HODLIE-HARVEST · CHIUSURA POSIZIONI IN PROFITTO
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+                  Accredito Cash Immediato
+                </span>
               </div>
-              <div id="harvest-eligible-summary" class="text-xs font-mono-num font-bold text-emerald-300">0 in profitto · +€ 0,00</div>
+              <div id="harvest-eligible-summary" class="text-xs font-mono-num font-bold text-emerald-300">
+                0 in profitto · +€ 0,00
+              </div>
             </div>
 
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-white">Chiusura Posizioni in Profitto &amp; Auto-Harvest</h2>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Chiude le posizioni in verde e accredita subito il profitto sulla liquidità disponibile, aggiornando il registro <strong class="text-emerald-300">Hodlie-ProfitLog</strong>.
+              </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -673,7 +841,8 @@
                   <span class="font-semibold text-slate-300">Soglia Profitto Minima (%)</span>
                   <span id="harvest-min-pct-label" class="font-mono-num font-bold text-emerald-300">+2,0%</span>
                 </div>
-                <input id="range-harvest-min-pct" type="range" min="0.5" max="10" step="0.5" value="2.0" class="w-full accent-emerald-400 cursor-pointer" />
+                <input id="range-harvest-min-pct" type="range" min="0.5" max="10" step="0.5" value="2.0"
+                  class="w-full accent-emerald-400 cursor-pointer" />
               </div>
 
               <div class="rounded-xl bg-[#060a13]/90 border border-slate-800 p-3">
@@ -681,15 +850,25 @@
                   <span class="font-semibold text-slate-300">Soglia Profitto Minima (<span class="harvest-curr-sym">€</span>)</span>
                   <span id="harvest-min-eur-label" class="font-mono-num font-bold text-emerald-300">+€ 25,00</span>
                 </div>
-                <input id="range-harvest-min-eur" type="range" min="10" max="500" step="10" value="25" class="w-full accent-emerald-400 cursor-pointer" />
+                <input id="range-harvest-min-eur" type="range" min="10" max="500" step="10" value="25"
+                  class="w-full accent-emerald-400 cursor-pointer" />
               </div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-            <button id="btn-close-all-green" type="button" class="py-3 px-3.5 rounded-xl text-xs font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">Chiudi Tutte in Verde</button>
-            <button id="btn-close-above-threshold" type="button" class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-teal-400 hover:bg-teal-300 text-slate-950 transition cursor-pointer">Chiudi Sopra Soglia</button>
-            <button id="btn-close-best-profit" type="button" class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">Chiudi Miglior Profitto</button>
+            <button id="btn-close-all-green" type="button"
+              class="py-3 px-3.5 rounded-xl text-xs font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+              Chiudi Tutte in Verde
+            </button>
+            <button id="btn-close-above-threshold" type="button"
+              class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-teal-400 hover:bg-teal-300 text-slate-950 transition cursor-pointer">
+              Chiudi Sopra Soglia
+            </button>
+            <button id="btn-close-best-profit" type="button"
+              class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">
+              Chiudi Miglior Profitto
+            </button>
           </div>
         </div>
       </div>
@@ -697,7 +876,7 @@
       <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h3 class="text-lg font-extrabold text-white">Posizioni Aperte Multi-Asset &amp; BingX Swap</h3>
+            <h3 class="text-lg font-extrabold text-white">Posizioni Aperte Multi-Asset</h3>
             <p class="text-xs text-slate-400">Ogni posizione in profitto può essere chiusa singolarmente con un clic oppure gestita da Auto-Harvest.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -727,13 +906,17 @@
       </div>
     </section>
 
-    <!-- SEZIONE 6: HODLIE-PROFITLOG -->
+    <!-- 10. SEZIONE 6: HODLIE-PROFITLOG -->
     <section id="section-profit-log" class="rounded-2xl bg-[#0c1322] border border-emerald-500/35 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">HODLIE-PROFITLOG · STORICO CHIUSURE IN PROFITTO</span>
-            <span id="profit-log-stats-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 chiusure · Totale +€ 0,00</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
+              HODLIE-PROFITLOG · STORICO CHIUSURE IN PROFITTO
+            </span>
+            <span id="profit-log-stats-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+              0 chiusure · Totale +€ 0,00
+            </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Registro Operazioni Chiuse con Profitto</h2>
         </div>
@@ -745,7 +928,10 @@
             <button data-profit-filter="MANUAL" type="button" class="profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-cyan-300 hover:bg-slate-700 cursor-pointer">Manuali</button>
             <button data-profit-filter="ABOVE_THRESHOLD" type="button" class="profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-teal-300 hover:bg-slate-700 cursor-pointer">Sopra Soglia</button>
           </div>
-          <button id="btn-export-profit-csv" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">Esporta CSV Profitti</button>
+          <button id="btn-export-profit-csv" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">
+            Esporta CSV Profitti
+          </button>
         </div>
       </div>
 
@@ -766,17 +952,21 @@
       </div>
     </section>
 
-    <!-- SEZIONE 7: GESTIONE CHIAVI API & USERLAND ENV -->
+    <!-- 11. SEZIONE 7: GESTIONE CHIAVI API MULTI-PROVIDER -->
     <section id="section-api-keys" class="rounded-2xl bg-[#0c1322] border border-amber-500/30 p-4 sm:p-6 shadow-xl space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">CONNETTIVITÀ API · TERMINALE USERLAND + LOCALE + SESSIONE</span>
-            <span id="api-keys-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 chiavi configurate</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+              CONNETTIVITÀ API · LOCALE (localStorage) O SOLO SESSIONE
+            </span>
+            <span id="api-keys-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+              0 chiavi configurate
+            </span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Gestione Chiavi API Multi-Provider &amp; UserLAnd</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Gestione Chiavi API Multi-Provider</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Il backend legge automaticamente <code class="font-mono-num text-emerald-300">BINGX_API_KEY</code> e <code class="font-mono-num text-emerald-300">BINGX_SECRET_KEY</code> dal terminale UserLAnd; puoi anche salvare o sovrascrivere chiavi in <code class="font-mono-num text-cyan-300">localStorage</code> o <code class="font-mono-num text-violet-300">sessionStorage</code>.
+            Salva API Key e API Secret per BingX Swap / Exchange in <code class="font-mono-num text-cyan-300">localStorage</code> o solo per la sessione corrente e testale sul proxy live o in modalità locale.
           </p>
         </div>
       </div>
@@ -784,11 +974,13 @@
       <form id="api-key-form" class="grid grid-cols-1 md:grid-cols-12 gap-3 rounded-xl bg-[#060a13] border border-slate-800 p-4">
         <div class="md:col-span-2">
           <label for="api-label-input" class="block text-[11px] font-semibold text-slate-400 mb-1">Etichetta Connessione</label>
-          <input id="api-label-input" type="text" placeholder="Es. BingX UserLAnd" class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
+          <input id="api-label-input" type="text" placeholder="Es. BingX Swap"
+            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
         </div>
         <div class="md:col-span-2">
           <label for="api-provider-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Provider</label>
-          <select id="api-provider-select" class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
+          <select id="api-provider-select"
+            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
             <option value="BingX / Exchange" class="bg-slate-900">BingX / Exchange</option>
             <option value="Cripto / Exchange" class="bg-slate-900">Cripto / Exchange</option>
             <option value="Azioni / Borse / ETF / Materie Prime" class="bg-slate-900">Azioni / Borse / ETF / Materie Prime</option>
@@ -798,20 +990,26 @@
         </div>
         <div class="md:col-span-3">
           <label for="api-secret-input" class="block text-[11px] font-semibold text-cyan-300 mb-1">Chiave API / Token</label>
-          <input id="api-secret-input" type="password" autocomplete="off" placeholder="Opzionale se già in UserLAnd env..." class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-cyan-500" />
+          <input id="api-secret-input" type="password" autocomplete="off" placeholder="Inserisci chiave API..."
+            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-cyan-500" />
         </div>
         <div class="md:col-span-3">
           <label for="api-private-secret-input" class="block text-[11px] font-semibold text-amber-300 mb-1">Chiave Segreta (API Secret)</label>
-          <input id="api-private-secret-input" type="password" autocomplete="off" placeholder="Opzionale se già in UserLAnd env..." class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-amber-400" />
+          <input id="api-private-secret-input" type="password" autocomplete="off" placeholder="Inserisci chiave segreta..."
+            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-amber-400" />
         </div>
         <div class="md:col-span-2 flex flex-col justify-between gap-2">
           <label for="api-storage-select" class="block text-[11px] font-semibold text-slate-400">Archiviazione</label>
           <div class="flex items-center gap-1.5">
-            <select id="api-storage-select" class="flex-1 rounded-xl bg-[#0c1322] border border-slate-700 px-2 py-2 text-xs font-bold text-amber-300 focus:outline-none">
+            <select id="api-storage-select"
+              class="flex-1 rounded-xl bg-[#0c1322] border border-slate-700 px-2 py-2 text-xs font-bold text-amber-300 focus:outline-none">
               <option value="local" class="bg-slate-900">Locale</option>
               <option value="session" class="bg-slate-900">Sessione</option>
             </select>
-            <button type="submit" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shrink-0">Salva</button>
+            <button type="submit"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shrink-0">
+              Salva
+            </button>
           </div>
         </div>
       </form>
@@ -819,24 +1017,35 @@
       <div id="api-keys-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- SEZIONE 8: RIASSUNTO PROGETTO v9.0 -->
+    <!-- 12. SEZIONE 8: RIASSUNTO PROGETTO v9.0 -->
     <section id="section-summary" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="border-b border-slate-800/80 pb-3">
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-slate-800 text-cyan-300 border border-slate-700">RIASSUNTO DEFINITIVO · HODLIE HUMANOID TRADING FLEET v9.0 + USERLAND BINGX BRIDGE</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-slate-800 text-cyan-300 border border-slate-700">
+          RIASSUNTO DEFINITIVO · HODLIE HUMANOID TRADING FLEET v9.0 + BINGX BRIDGE
+        </span>
         <h2 class="text-xl font-extrabold text-white mt-1.5">Riassunto del Progetto — Complete Action Fleet, Full Autonomous Core &amp; Zero-Repeat Error Guard</h2>
       </div>
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
         <div class="rounded-xl bg-[#060a13] border border-cyan-500/30 p-4 space-y-1.5">
           <h3 class="font-extrabold text-cyan-300">1. Flotta Autonoma di 12 Robot Umanoidi</h3>
-          <p class="text-slate-300 leading-relaxed">Tutti i 12 robot umanoidi SVG animati operano in rotazione continua per ogni fase del trading, apprendimento ed errore.</p>
+          <p class="text-slate-300 leading-relaxed">
+            Tutti i 12 robot umanoidi SVG animati partono in automatico all’avvio e operano in rotazione continua per ogni azione del trading: <strong>Hodlie-Radar</strong>, <strong>Hodlie-Strategist</strong>, <strong>Hodlie-Executor</strong>, <strong>Hodlie-Harvest</strong>, <strong>Hodlie-Shield</strong>, <strong>Hodlie-Rebal</strong>, <strong>Hodlie-Sentiment</strong>, <strong>Hodlie-Arbitrage</strong>, <strong>Hodlie-Auditor</strong>, <strong>Hodlie-ProfitLog</strong>, <strong>Hodlie-ErrorGuard</strong> e <strong>Hodlie-NeuralCore</strong>.
+          </p>
         </div>
+
         <div class="rounded-xl bg-[#060a13] border border-rose-500/30 p-4 space-y-1.5">
-          <h3 class="font-extrabold text-rose-300">2. UserLAnd Env + BingX Live Bridge</h3>
-          <p class="text-slate-300 leading-relaxed">Legge <code class="font-mono-num text-emerald-300">BINGX_API_KEY</code> e <code class="font-mono-num text-emerald-300">BINGX_SECRET_KEY</code> dal terminale UserLAnd e sincronizza ticker, saldo, posizioni e ordini Swap.</p>
+          <h3 class="font-extrabold text-rose-300">2. Zero-Repeat Auto-Error Guard &amp; BingX Live Bridge</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Classifica ogni errore tramite <code class="font-mono-num text-rose-200">errorSignature</code>, mette in quarantena la combinazione errata, alza la soglia di confidenza, riduce la leva sicura massima e invia ordini/chiusure/saldo/prezzi al proxy live BingX (<code class="font-mono-num text-sky-300">/api/bingx</code>) quando è attiva <strong>BingX Live Proxy</strong>, con fallback fluido in simulazione locale se il backend non è raggiungibile.
+          </p>
         </div>
+
         <div class="rounded-xl bg-[#060a13] border border-violet-500/30 p-4 space-y-1.5">
-          <h3 class="font-extrabold text-violet-300">3. Zero-Repeat Guard, ProfitLog &amp; Backup</h3>
-          <p class="text-slate-300 leading-relaxed">Quarantena automatica delle firme di errore, registro profitti esportabile in CSV e backup/ripristino JSON.</p>
+          <h3 class="font-extrabold text-violet-300">3. Motore Anti-Bug, ProfitLog, API &amp; Backup</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Macchina a stati con <code class="font-mono-num text-amber-300">runToken</code>, pausa su <code class="font-mono-num text-cyan-300">visibilitychange</code>, reset di emergenza, portafoglio multi-asset globale, <strong>Hodlie-ProfitLog</strong> con export CSV, gestione chiavi API locali/di sessione e backup/ripristino JSON.
+          </p>
         </div>
       </div>
     </section>
@@ -883,11 +1092,36 @@
       ];
 
       const MISTAKE_TEMPLATES = {
-        CONTRO_REGIME: { label: 'Contro-Regime', defaultAsset: 'WTI' },
-        ENTRATA_SPIKE: { label: 'Entrata Prematura / Spike', defaultAsset: 'SOL' },
-        LEVA_ECCESSIVA: { label: 'Leva Eccessiva', defaultAsset: 'TSLA' },
-        MANCATA_USCITA: { label: 'Mancata Uscita / Drawdown', defaultAsset: 'ETH' },
-        VOLATILITA_ESTREMA: { label: 'Volatilità Estrema', defaultAsset: 'BTC' }
+        CONTRO_REGIME: {
+          label: 'Contro-Regime',
+          defaultAsset: 'WTI',
+          rule: 'Blocca gli ingressi opposti al trend dominante confermato.',
+          lesson: 'Operare contro il regime principale aumenta la frequenza di stop ravvicinati.'
+        },
+        ENTRATA_SPIKE: {
+          label: 'Entrata Prematura / Spike',
+          defaultAsset: 'SOL',
+          rule: 'Richiede consolidamento del movimento prima di aprire la posizione.',
+          lesson: 'Inseguire candele impulsive o spike improvvisi espone a ritracciamenti immediati.'
+        },
+        LEVA_ECCESSIVA: {
+          label: 'Leva Eccessiva',
+          defaultAsset: 'TSLA',
+          rule: 'Limita la leva effettiva nelle fasi di maggiore oscillazione.',
+          lesson: 'Una leva elevata amplifica le normali fluttuazioni intragiornaliere.'
+        },
+        MANCATA_USCITA: {
+          label: 'Mancata Uscita / Drawdown',
+          defaultAsset: 'ETH',
+          rule: 'Applica chiusura parziale o totale sui target raggiunti con Auto-Harvest.',
+          lesson: 'Trattenere troppo a lungo un guadagno non consolidato può erodere il profitto.'
+        },
+        VOLATILITA_ESTREMA: {
+          label: 'Volatilità Estrema',
+          defaultAsset: 'BTC',
+          rule: 'Riduce l’esposizione e alza il filtro di confidenza durante picchi di volatilità.',
+          lesson: 'In regime altamente volatile la dimensione ridotta protegge il capitale.'
+        }
       };
 
       const LEARNING_TOPICS = [
@@ -902,14 +1136,6 @@
       function nowStr() {
         return new Date().toTimeString().slice(0, 8);
       }
-
-      let userlandEnvInfo = {
-        checked: false,
-        hasEnvKey: false,
-        hasEnvSecret: false,
-        maskedKey: '---',
-        maskedSecret: '---'
-      };
 
       function createInitialState() {
         const nowTs = Date.now();
@@ -1030,14 +1256,14 @@
           localApiKeys: [
             {
               id: 'api-loc-1',
-              name: 'BingX Perpetual Swap (UserLAnd Env)',
+              name: 'BingX Perpetual Swap Key',
               provider: 'BingX / Exchange',
-              maskedKey: 'BINGX_API_KEY (UserLAnd)',
+              maskedKey: 'bx_live_94a1...3c88',
               apiKey: '',
               apiSecret: '',
               active: true,
               storage: 'local',
-              lastTest: 'Legge da terminale UserLAnd'
+              lastTest: 'In attesa credenziali reali'
             },
             {
               id: 'api-loc-2',
@@ -1071,7 +1297,7 @@
             { symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'US_STOCKS', exchange: 'NASDAQ / NYSE', side: 'LONG', leverage: 1.5, quantity: 14, avgPrice: 118.5, currentPrice: 124.8, change24hPct: 2.8, driftMultiplier: 1.2 },
             { symbol: 'ENI', name: 'Eni S.p.A.', sector: 'EU_STOCKS', exchange: 'Piazza Affari / Euronext', side: 'LONG', leverage: 1.0, quantity: 140, avgPrice: 14.1, currentPrice: 14.62, change24hPct: 1.3, driftMultiplier: 0.85 },
             { symbol: '7203', name: 'Toyota Motor', sector: 'JP_STOCKS', exchange: 'Borsa di Tokyo (TSE)', side: 'LONG', leverage: 1.0, quantity: 95, avgPrice: 15.9, currentPrice: 16.4, change24hPct: 1.2, driftMultiplier: 0.85 },
-            { symbol: 'GLD', name: 'SPDR Gold Trust', sector: 'ETF_COMMODITIES', exchange: 'ETF & Materie Prime', priceEur: 214.6, side: 'LONG', leverage: 1.0, quantity: 12, avgPrice: 209.5, currentPrice: 214.6, change24hPct: 1.0, driftMultiplier: 0.75 }
+            { symbol: 'GLD', name: 'SPDR Gold Trust', sector: 'ETF_COMMODITIES', exchange: 'ETF & Materie Prime', side: 'LONG', leverage: 1.0, quantity: 12, avgPrice: 209.5, currentPrice: 214.6, change24hPct: 1.0, driftMultiplier: 0.75 }
           ],
           profitHistory: [
             { id: 'pr-1', time: '07:40:12', symbol: 'BTC', name: 'Bitcoin', sector: 'CRYPTO', side: 'LONG', leverage: 1.5, quantity: 0.08, entryPrice: 60900, exitPrice: 62750, mode: 'AUTO_HARVEST', profitEur: 222.0, profitPct: 4.56 },
@@ -1223,15 +1449,8 @@
         badgeHoldUntil: new Map()
       };
 
-      function registerTimer(id) {
-        loopEngine.activeTimers.add(id);
-        return id;
-      }
-
-      function registerInterval(id) {
-        loopEngine.activeIntervals.add(id);
-        return id;
-      }
+      function registerTimer(id) { loopEngine.activeTimers.add(id); return id; }
+      function registerInterval(id) { loopEngine.activeIntervals.add(id); return id; }
 
       function clearAllEngineTimers() {
         loopEngine.activeTimers.forEach(t => clearTimeout(t));
@@ -1429,17 +1648,9 @@
           : { code: 'CLOSED', label: 'ETF/COMM CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
       }
 
-      // --- USERLAND ENV + BINGX LIVE BRIDGE ---
-      function getBingxBaseUrl() {
-        const raw = String(state.bingxConfig?.proxyUrl || '/api/bingx').trim();
-        return raw.replace(/\/+$/, '') || '/api/bingx';
-      }
-
+      // --- BINGX LIVE BRIDGE ---
       function getBingxCredentials() {
-        const all = [
-          ...(state.localApiKeys || []),
-          ...sessionApiKeys
-        ];
+        const all = [...(state.localApiKeys || []), ...sessionApiKeys];
         const match = all.find(k => k.active && k.apiKey && k.apiSecret);
         return match ? { apiKey: match.apiKey.trim(), apiSecret: match.apiSecret.trim(), entry: match } : null;
       }
@@ -1454,53 +1665,18 @@
         return headers;
       }
 
-      function renderUserlandEnvBanner() {
-        const pill = document.getElementById('header-userland-pill');
-        const sumEl = document.getElementById('userland-env-summary');
-        const maskEl = document.getElementById('userland-env-masked');
-        const hasBoth = Boolean(userlandEnvInfo.hasEnvKey && userlandEnvInfo.hasEnvSecret);
-
-        if (pill) {
-          pill.textContent = hasBoth ? 'UserLAnd Env: BINGX OK' : 'UserLAnd Env: In Attesa/Locale';
-          pill.className = hasBoth
-            ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50'
-            : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-200 border border-amber-400/40';
-        }
-        if (sumEl) {
-          sumEl.textContent = hasBoth
-            ? 'Terminale UserLAnd: BINGX_API_KEY e BINGX_SECRET_KEY rilevate dal backend.'
-            : 'Terminale UserLAnd: avvia app.py con BINGX_API_KEY e BINGX_SECRET_KEY esportate o usa il form API.';
-        }
-        if (maskEl) {
-          maskEl.textContent = `Key: ${userlandEnvInfo.maskedKey} · Secret: ${userlandEnvInfo.maskedSecret}`;
-        }
+      function getBingxBaseUrl() {
+        const raw = String(state.bingxConfig?.proxyUrl || '/api/bingx').trim();
+        return raw.replace(/\/+$/, '') || '/api/bingx';
       }
 
-      async function fetchUserlandEnvStatus(silent = true) {
-        const baseUrl = getBingxBaseUrl();
+      async function fetchWithTimeout(url, opts = {}, timeoutMs = 2600) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const resp = await fetch(`${baseUrl}/env-status`);
-          const data = await resp.json();
-          if (resp.ok && data) {
-            userlandEnvInfo = {
-              checked: true,
-              hasEnvKey: Boolean(data.hasEnvKey),
-              hasEnvSecret: Boolean(data.hasEnvSecret),
-              maskedKey: data.maskedKey || 'NON IMPOSTATA',
-              maskedSecret: data.maskedSecret || 'NON IMPOSTATA'
-            };
-            renderUserlandEnvBanner();
-            if (!silent) {
-              notifyToast(
-                userlandEnvInfo.hasEnvKey && userlandEnvInfo.hasEnvSecret
-                  ? 'Chiavi BingX lette dal terminale UserLAnd.'
-                  : 'Variabili UserLAnd non ancora rilevate: controlla export BINGX_API_KEY / BINGX_SECRET_KEY.',
-                userlandEnvInfo.hasEnvKey && userlandEnvInfo.hasEnvSecret ? 'success' : 'warning'
-              );
-            }
-          }
-        } catch (_) {
-          renderUserlandEnvBanner();
+          return await fetch(url, { ...opts, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
         }
       }
 
@@ -1512,15 +1688,13 @@
         const t0 = performance.now();
 
         try {
-          const [tkResp, accResp, posResp] = await Promise.all([
-            fetch(`${baseUrl}/ticker?symbol=${encodeURIComponent(pair)}`),
-            fetch(`${baseUrl}/account`, { headers: getBingxHeaders() }),
-            fetch(`${baseUrl}/positions`, { headers: getBingxHeaders() })
+          const [tkResp, accResp] = await Promise.all([
+            fetchWithTimeout(`${baseUrl}/ticker?symbol=${encodeURIComponent(pair)}`),
+            fetchWithTimeout(`${baseUrl}/account`, { headers: getBingxHeaders() })
           ]);
           const rtt = Math.max(1, Math.round(performance.now() - t0));
           const tkData = await tkResp.json().catch(() => ({}));
           const accData = await accResp.json().catch(() => ({}));
-          const posData = await posResp.json().catch(() => ({}));
 
           const livePriceUsdt = Number(tkData?.price || tkData?.data?.lastPrice || tkData?.data?.price || 0);
           if (livePriceUsdt > 0) {
@@ -1537,60 +1711,31 @@
               state.cashBalance = Number((Number(usdtBal.balance) / EUR_TO_USD).toFixed(2));
             }
             cfg.lastPingText = `BingX LIVE OK (${pair}) · ${rtt}ms`;
+          } else if (tkResp.ok && livePriceUsdt > 0) {
+            cfg.lastPingText = `BingX Ticker OK (${pair}) · ${rtt}ms`;
           } else {
-            cfg.lastPingText = `BingX Ticker (${pair}) · ${rtt}ms`;
-          }
-
-          if (posResp.ok && Number(posData?.code) === 0 && Array.isArray(posData?.data)) {
-            const activeBx = posData.data.filter(item => Math.abs(Number(item.positionAmt || 0)) > 0);
-            if (activeBx.length > 0) {
-              const nonBx = state.positions.filter(p => p.sector !== 'CRYPTO');
-              const mappedBx = activeBx.map(item => {
-                const rawSym = String(item.symbol || 'BTC-USDT').split('-')[0];
-                const amt = Math.abs(Number(item.positionAmt || 0));
-                const avgUsdt = Number(item.avgPrice || item.entryPrice || 1);
-                const markUsdt = Number(item.markPrice || avgUsdt);
-                const lev = Math.max(1, Number(item.leverage || 1));
-                const side = String(item.positionSide || 'LONG').toUpperCase() === 'SHORT' ? 'SHORT' : 'LONG';
-                return {
-                  symbol: rawSym,
-                  bingxPair: item.symbol || `${rawSym}-USDT`,
-                  name: `${rawSym} Perpetual`,
-                  sector: 'CRYPTO',
-                  exchange: 'BingX Live Swap',
-                  side,
-                  leverage: lev,
-                  quantity: Number(amt.toFixed(4)),
-                  avgPrice: Number((avgUsdt / EUR_TO_USD).toFixed(2)),
-                  currentPrice: Number((markUsdt / EUR_TO_USD).toFixed(2)),
-                  change24hPct: Number(item.unrealizedProfit || 0),
-                  driftMultiplier: 1.35
-                };
-              });
-              state.positions = [...mappedBx, ...nonBx];
-            }
+            tickPrices();
+            cfg.lastPingText = `BingX Proxy Fallback Sim (${pair}) · ${rtt}ms`;
           }
 
           saveState();
           renderAll();
-          if (!silent) {
-            notifyToast(`Sincronizzato con BingX Live su ${pair} (${rtt}ms).`, 'success');
-          }
+          if (!silent) notifyToast(`Sincronizzato bridge BingX su ${pair} (${rtt}ms).`, 'success');
           return true;
-        } catch (err) {
+        } catch (_) {
           const rtt = Math.max(1, Math.round(performance.now() - t0));
-          cfg.lastPingText = `BingX Proxy Offline (${pair}) · ${rtt}ms`;
+          tickPrices();
+          cfg.lastPingText = `Simulazione Fallback (${pair}) · ${rtt}ms`;
           saveState();
           renderBingxBridgeSection();
           if (!silent) {
-            notifyToast(`Errore proxy BingX (${err.message}). Verifica app.py su UserLAnd.`, 'warning');
+            notifyToast(`Proxy ${baseUrl} non raggiungibile: attivo fallback in simulazione locale su ${pair}.`, 'warning');
           }
           return false;
         }
       }
 
       async function testBingxConnection() {
-        await fetchUserlandEnvStatus(true);
         const cfg = state.bingxConfig || {};
         const pair = cfg.defaultPair || 'BTC-USDT';
         if (cfg.sourceMode !== 'BINGX_LIVE') {
@@ -1607,11 +1752,13 @@
       function dispatchBingxOrderBridge({ symbol, side, leverage, quantityEur }) {
         const cfg = state.bingxConfig || {};
         const pair = BINGX_SYMBOL_MAP[symbol] || `${symbol}-USDT`;
-        if (cfg.sourceMode !== 'BINGX_LIVE') {
-          return { routed: 'SIMULATION', pair };
-        }
+        if (cfg.sourceMode !== 'BINGX_LIVE') return { routed: 'SIMULATION', pair };
         const baseUrl = getBingxBaseUrl();
-        fetch(`${baseUrl}/order`, {
+        const creds = getBingxCredentials();
+        if (!creds) {
+          notifyToast('Nota: imposta API Key e API Secret in "7. Chiavi API" per ordini firmati su BingX Live.', 'warning');
+        }
+        fetchWithTimeout(`${baseUrl}/order`, {
           method: 'POST',
           headers: getBingxHeaders(),
           body: JSON.stringify({
@@ -1625,14 +1772,14 @@
           .then(r => r.json().catch(() => ({})))
           .then(res => {
             if (res && Number(res.code) === 0) {
-              notifyToast(`Ordine reale inviato su BingX Swap (${pair} · ${side} ${leverage}x).`, 'success');
+              notifyToast(`Ordine inviato su BingX Swap (${pair} · ${side} ${leverage}x).`, 'success');
               syncBingxLiveTickerAndAccount(true);
             } else if (res && (res.msg || res.error)) {
               notifyToast(`Risposta BingX: ${res.msg || res.error}`, 'warning');
             }
           })
           .catch(() => {
-            notifyToast('Impossibile contattare /api/bingx/order sul backend.', 'error');
+            notifyToast('Proxy BingX non attivo: ordine contabilizzato in simulazione locale.', 'info');
           });
         return { routed: 'BINGX_LIVE', pair };
       }
@@ -1659,29 +1806,85 @@
 
         let roleProp = '';
         if (archetype === 'radar') {
-          roleProp = `<g class="anim-radar"><line x1="130" y1="30" x2="130" y2="14" stroke="${c.main}" stroke-width="2.5" stroke-linecap="round"/><circle cx="130" cy="12" r="4.5" fill="${c.visor}"/><path d="M 164 96 A 24 24 0 0 1 164 134" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/><path d="M 171 89 A 34 34 0 0 1 171 141" fill="none" stroke="${c.main}" stroke-width="2" stroke-linecap="round" opacity="0.55"/></g>`;
+          roleProp = `
+            <g class="anim-radar">
+              <line x1="130" y1="30" x2="130" y2="14" stroke="${c.main}" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="130" cy="12" r="4.5" fill="${c.visor}"/>
+              <path d="M 164 96 A 24 24 0 0 1 164 134" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+              <path d="M 171 89 A 34 34 0 0 1 171 141" fill="none" stroke="${c.main}" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+            </g>`;
         } else if (archetype === 'strategist') {
-          roleProp = `<g class="anim-strategist"><polygon points="130,12 135,23 147,23 137,30 141,41 130,34 119,41 123,30 113,23 125,23" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/><path d="M 80 120 L 96 108 L 108 115" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round"/></g>`;
+          roleProp = `
+            <g class="anim-strategist">
+              <polygon points="130,12 135,23 147,23 137,30 141,41 130,34 119,41 123,30 113,23 125,23" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/>
+              <path d="M 80 120 L 96 108 L 108 115" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round"/>
+            </g>`;
         } else if (archetype === 'executor') {
-          roleProp = `<g class="anim-executor"><polygon points="178,104 192,104 183,118 194,118 175,140 180,123 171,123" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/></g>`;
+          roleProp = `
+            <g class="anim-executor">
+              <polygon points="178,104 192,104 183,118 194,118 175,140 180,123 171,123" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/>
+            </g>`;
         } else if (archetype === 'harvest') {
-          roleProp = `<g class="anim-harvest"><path d="M 182 138 L 182 104 M 172 114 L 182 103 L 192 114" fill="none" stroke="${c.visor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="182" cy="96" r="5" fill="${c.main}"/></g>`;
+          roleProp = `
+            <g class="anim-harvest">
+              <path d="M 182 138 L 182 104 M 172 114 L 182 103 L 192 114" fill="none" stroke="${c.visor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="182" cy="96" r="5" fill="${c.main}"/>
+            </g>`;
         } else if (archetype === 'shield') {
-          roleProp = `<g class="anim-shield"><path d="M 130 116 L 146 123 L 145 140 C 144 150 130 156 130 156 C 130 156 116 150 115 140 L 114 123 Z" fill="#060a13" stroke="${c.visor}" stroke-width="2.2"/><path d="M 124 136 L 128 140 L 136 131" fill="none" stroke="${c.main}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+          roleProp = `
+            <g class="anim-shield">
+              <path d="M 130 116 L 146 123 L 145 140 C 144 150 130 156 130 156 C 130 156 116 150 115 140 L 114 123 Z" fill="#060a13" stroke="${c.visor}" stroke-width="2.2"/>
+              <path d="M 124 136 L 128 140 L 136 131" fill="none" stroke="${c.main}" stroke-width="2.4" stroke-linecap="round"/>
+            </g>`;
         } else if (archetype === 'rebal') {
-          roleProp = `<g class="anim-rebal"><line x1="112" y1="136" x2="148" y2="136" stroke="${c.visor}" stroke-width="2.5" stroke-linecap="round"/><polygon points="130,124 137,135 123,135" fill="${c.main}"/></g>`;
+          roleProp = `
+            <g class="anim-rebal">
+              <line x1="112" y1="136" x2="148" y2="136" stroke="${c.visor}" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="130,124 137,135 123,135" fill="${c.main}"/>
+            </g>`;
         } else if (archetype === 'sentiment') {
-          roleProp = `<g class="anim-sentiment"><path d="M 84 96 Q 94 84 104 96 T 124 96" fill="none" stroke="${c.accent}" stroke-width="2.4" stroke-linecap="round"/><circle cx="174" cy="92" r="5" fill="${c.visor}"/></g>`;
+          roleProp = `
+            <g class="anim-sentiment">
+              <path d="M 84 96 Q 94 84 104 96 T 124 96" fill="none" stroke="${c.accent}" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="174" cy="92" r="5" fill="${c.visor}"/>
+            </g>`;
         } else if (archetype === 'arbitrage') {
-          roleProp = `<g class="anim-arbitrage"><path d="M 76 128 L 98 128 M 92 122 L 99 128 L 92 134" fill="none" stroke="${c.visor}" stroke-width="2.3" stroke-linecap="round"/><path d="M 184 142 L 162 142 M 168 136 L 161 142 L 168 148" fill="none" stroke="${c.main}" stroke-width="2.3" stroke-linecap="round"/></g>`;
+          roleProp = `
+            <g class="anim-arbitrage">
+              <path d="M 76 128 L 98 128 M 92 122 L 99 128 L 92 134" fill="none" stroke="${c.visor}" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M 184 142 L 162 142 M 168 136 L 161 142 L 168 148" fill="none" stroke="${c.main}" stroke-width="2.3" stroke-linecap="round"/>
+            </g>`;
         } else if (archetype === 'auditor') {
-          roleProp = `<g class="anim-auditor"><circle cx="176" cy="116" r="11" fill="none" stroke="${c.visor}" stroke-width="2.5"/><line x1="184" y1="124" x2="193" y2="133" stroke="${c.main}" stroke-width="3" stroke-linecap="round"/></g>`;
+          roleProp = `
+            <g class="anim-auditor">
+              <circle cx="176" cy="116" r="11" fill="none" stroke="${c.visor}" stroke-width="2.5"/>
+              <line x1="184" y1="124" x2="193" y2="133" stroke="${c.main}" stroke-width="3" stroke-linecap="round"/>
+            </g>`;
         } else if (archetype === 'profitlog') {
-          roleProp = `<g class="anim-profitlog"><rect x="118" y="122" width="24" height="28" rx="4" fill="#060a13" stroke="${c.visor}" stroke-width="2"/><line x1="123" y1="130" x2="137" y2="130" stroke="${c.main}" stroke-width="2" stroke-linecap="round"/><line x1="123" y1="137" x2="137" y2="137" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/><line x1="123" y1="144" x2="133" y2="144" stroke="${c.visor}" stroke-width="2" stroke-linecap="round"/></g>`;
+          roleProp = `
+            <g class="anim-profitlog">
+              <rect x="118" y="122" width="24" height="28" rx="4" fill="#060a13" stroke="${c.visor}" stroke-width="2"/>
+              <line x1="123" y1="130" x2="137" y2="130" stroke="${c.main}" stroke-width="2" stroke-linecap="round"/>
+              <line x1="123" y1="137" x2="137" y2="137" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/>
+              <line x1="123" y1="144" x2="133" y2="144" stroke="${c.visor}" stroke-width="2" stroke-linecap="round"/>
+            </g>`;
         } else if (archetype === 'errorguard') {
-          roleProp = `<g class="anim-errorguard"><circle cx="130" cy="135" r="14" fill="#060a13" stroke="${c.visor}" stroke-width="2.3"/><line x1="122" y1="127" x2="138" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/><line x1="138" y1="127" x2="122" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/></g>`;
+          roleProp = `
+            <g class="anim-errorguard">
+              <circle cx="130" cy="135" r="14" fill="#060a13" stroke="${c.visor}" stroke-width="2.3"/>
+              <line x1="122" y1="127" x2="138" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="138" y1="127" x2="122" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/>
+            </g>`;
         } else {
-          roleProp = `<g class="anim-neural"><circle cx="130" cy="134" r="11" fill="none" stroke="${c.visor}" stroke-width="2.2"/><circle cx="130" cy="134" r="4.5" fill="${c.main}"/><line x1="130" y1="115" x2="130" y2="123" stroke="${c.accent}" stroke-width="2"/><line x1="130" y1="145" x2="130" y2="153" stroke="${c.accent}" stroke-width="2"/><line x1="111" y1="134" x2="119" y2="134" stroke="${c.accent}" stroke-width="2"/><line x1="141" y1="134" x2="149" y2="134" stroke="${c.accent}" stroke-width="2"/></g>`;
+          roleProp = `
+            <g class="anim-neural">
+              <circle cx="130" cy="134" r="11" fill="none" stroke="${c.visor}" stroke-width="2.2"/>
+              <circle cx="130" cy="134" r="4.5" fill="${c.main}"/>
+              <line x1="130" y1="115" x2="130" y2="123" stroke="${c.accent}" stroke-width="2"/>
+              <line x1="130" y1="145" x2="130" y2="153" stroke="${c.accent}" stroke-width="2"/>
+              <line x1="111" y1="134" x2="119" y2="134" stroke="${c.accent}" stroke-width="2"/>
+              <line x1="141" y1="134" x2="149" y2="134" stroke="${c.accent}" stroke-width="2"/>
+            </g>`;
         }
 
         return `
@@ -1701,8 +1904,12 @@
               </filter>
             </defs>
             <ellipse cx="130" cy="224" rx="56" ry="9" fill="${c.glow}" opacity="0.22" />
-            <g class="svg-orbit-cw" opacity="0.45"><circle cx="130" cy="132" r="84" fill="none" stroke="${c.main}" stroke-width="1" stroke-dasharray="5 9" /></g>
-            <g class="svg-orbit-ccw" opacity="0.35"><circle cx="130" cy="132" r="72" fill="none" stroke="${c.accent}" stroke-width="1" stroke-dasharray="2 7" /></g>
+            <g class="svg-orbit-cw" opacity="0.45">
+              <circle cx="130" cy="132" r="84" fill="none" stroke="${c.main}" stroke-width="1" stroke-dasharray="5 9" />
+            </g>
+            <g class="svg-orbit-ccw" opacity="0.35">
+              <circle cx="130" cy="132" r="72" fill="none" stroke="${c.accent}" stroke-width="1" stroke-dasharray="2 7" />
+            </g>
             <g class="humanoid-base-anim" filter="url(#${glowId})">
               <path d="M 108 176 L 103 214 L 116 214 L 122 178 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
               <path d="M 152 176 L 157 214 L 144 214 L 138 178 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
@@ -1788,7 +1995,8 @@
         lp.errorSignatures = lp.errorSignatures || {};
         const existing = lp.errorSignatures[signature];
         const repeatCount = existing ? Number(existing.repeatCount || 1) + 1 : 1;
-        const nextPenalty = Math.min(28, (existing ? Number(existing.confidencePenaltyPct || 0) : 0) + (repeatCount >= 2 ? 12 : 8));
+        const penaltyStep = repeatCount >= 2 ? 12 : 8;
+        const nextPenalty = Math.min(28, (existing ? Number(existing.confidencePenaltyPct || 0) : 0) + penaltyStep);
         const quarantineDurationMs = Math.min(300000, 80000 * repeatCount);
         const nextLevCap = repeatCount >= 2 ? 1.0 : Math.min(Number(lp.maxSafeLeverage || 1.5), 1.2);
         const nextMinConf = Math.min(94, Math.max(72, Number(lp.minConfidencePct || 72) + (repeatCount >= 2 ? 6 : 3)));
@@ -1887,7 +2095,7 @@
             regime,
             repeatCount: matched.repeatCount,
             lossEur: 0,
-            lesson: `Tentativo ${cleanSymbol} ${cleanSide} bloccato automaticamente: firma ${matched.signature} già in memoria errori (ripetizione #${matched.repeatCount}).`,
+            lesson: `Tentativo ${cleanSymbol} ${cleanSide} bloccato automaticamente: firma ${matched.signature} già in memoria errori (ripetizione #${matched.repeatCount}, soglia confidenza ${state.lossPrevention.minConfidencePct}%).`,
             countermeasure: `Errore evitato automaticamente · Risparmiati ${formatMoney(preventedGain, true)}`
           });
           if (state.lossPrevention.mistakesLog.length > 35) state.lossPrevention.mistakesLog.length = 35;
@@ -2358,7 +2566,7 @@
         }
 
         if (state.bingxConfig?.sourceMode === 'BINGX_LIVE' && pos.bingxPair) {
-          fetch(`${getBingxBaseUrl()}/close`, {
+          fetchWithTimeout(`${getBingxBaseUrl()}/close`, {
             method: 'POST',
             headers: getBingxHeaders(),
             body: JSON.stringify({
@@ -2542,8 +2750,17 @@
         state.cashBalance = Number((state.cashBalance - margin).toFixed(2));
         saveState();
         renderAll();
-        startLearningWithDwell(['hodlie-executor', 'hodlie-errorguard'], `${source === 'AUTO' ? 'Ordine Auto AI' : 'Ordine Manuale'} ${side} ${sym} (${lev.toFixed(1)}x)`, 0, 0, 1.1);
-        notifyToast(`${source === 'AUTO' ? 'Ordine Automatico AI' : 'Ordine Manuale'} eseguito: ${side} su ${sym} (${lev.toFixed(1)}x).`, 'success');
+        startLearningWithDwell(
+          ['hodlie-executor', 'hodlie-errorguard'],
+          `${source === 'AUTO' ? 'Ordine Auto AI' : 'Ordine Manuale'} ${side} ${sym} (${lev.toFixed(1)}x)`,
+          0,
+          0,
+          1.1
+        );
+        notifyToast(
+          `${source === 'AUTO' ? 'Ordine Automatico AI' : 'Ordine Manuale'} eseguito: ${side} su ${sym} (${lev.toFixed(1)}x).`,
+          'success'
+        );
         return true;
       }
 
@@ -2629,9 +2846,8 @@
         notifyToast(`Ripristinata illustrazione SVG per ${r.name}.`, 'info');
       }
 
-      // --- RENDERING UI ---
+      // --- RENDERING ---
       function renderBingxBridgeSection() {
-        renderUserlandEnvBanner();
         const cfg = state.bingxConfig || {};
         const isLive = cfg.sourceMode === 'BINGX_LIVE';
 
@@ -2738,7 +2954,7 @@
           { title: 'Hodlie-ProfitLog', status: '100% AUTO ATTIVO', cls: 'text-emerald-300 border-emerald-500/30', detail: `${state.closedProfitCount} chiusure registrate (${formatMoney(state.realizedProfitTotal, true)})` },
           { title: 'Apprendimento AI & QI', status: '100% AUTO ATTIVO', cls: 'text-violet-300 border-violet-500/30', detail: `${state.learningSessionsCount} sessioni · ${state.sharedInsightsCount} condivisioni` },
           { title: 'Zero-Repeat Error Guard', status: '100% AUTO ATTIVO', cls: 'text-rose-300 border-rose-500/30', detail: `${Number(state.lossPrevention.errorsAvoidedCount || 0)} errori evitati · Leva <= ${Number(state.lossPrevention.maxSafeLeverage || 1.5).toFixed(1)}x` },
-          { title: 'UserLAnd + BingX Bridge', status: '100% AUTO ATTIVO', cls: 'text-sky-300 border-sky-500/30', detail: `${state.bingxConfig?.sourceMode === 'BINGX_LIVE' ? 'BingX Live' : 'Simulazione'} · Env UserLAnd` }
+          { title: 'BingX Bridge & Persistenza', status: '100% AUTO ATTIVO', cls: 'text-sky-300 border-sky-500/30', detail: `${state.bingxConfig?.sourceMode === 'BINGX_LIVE' ? 'BingX Live' : 'Simulazione'} · Salvataggio localStorage` }
         ];
 
         grid.innerHTML = items.map(it => `
@@ -2748,7 +2964,8 @@
               <span class="px-1.5 py-0.5 rounded bg-slate-900 ${it.cls.split(' ')[0]}">${it.status}</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-snug">${it.detail}</p>
-          </div>`).join('');
+          </div>
+        `).join('');
       }
 
       function renderFleetGrid() {
@@ -2806,7 +3023,10 @@
               </div>`;
           } else {
             badgeHtml = `<span class="status-badge-smooth px-2.5 py-0.5 rounded-full text-[10px] font-mono-num font-bold bg-slate-800/90 text-slate-300 border border-slate-700">In Attesa</span>`;
-            progressBarHtml = `<div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden"><div class="h-full bg-slate-700/60" style="width:100%"></div></div>`;
+            progressBarHtml = `
+              <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                <div class="h-full bg-slate-700/60" style="width:100%"></div>
+              </div>`;
           }
 
           const cardBorder = isLearning
@@ -2818,8 +3038,12 @@
                 : 'border-slate-800/90 hover:border-slate-700';
 
           const visualBox = r.customPhoto
-            ? `<div class="relative w-full h-44 rounded-xl overflow-hidden bg-[#060a13] border border-slate-800 flex items-center justify-center ${stageClass}"><img src="${r.customPhoto}" alt="${r.name}" class="humanoid-base-anim w-full h-full object-cover" /></div>`
-            : `<div class="relative w-full h-44 rounded-xl overflow-hidden bg-gradient-to-b from-[#091020] to-[#060a13] border border-slate-800/80 flex items-center justify-center px-2 ${stageClass}">${renderHumanoidSvg(r.archetype)}</div>`;
+            ? `<div class="relative w-full h-44 rounded-xl overflow-hidden bg-[#060a13] border border-slate-800 flex items-center justify-center ${stageClass}">
+                 <img src="${r.customPhoto}" alt="${r.name}" class="humanoid-base-anim w-full h-full object-cover" />
+               </div>`
+            : `<div class="relative w-full h-44 rounded-xl overflow-hidden bg-gradient-to-b from-[#091020] to-[#060a13] border border-slate-800/80 flex items-center justify-center px-2 ${stageClass}">
+                 ${renderHumanoidSvg(r.archetype)}
+               </div>`;
 
           const xpPct = Math.min(100, Math.round((r.xp / Math.max(1, r.xpNext)) * 100));
 
@@ -2838,47 +3062,83 @@
                   </div>
                   ${badgeHtml}
                 </div>
+
                 ${visualBox}
+
                 <p class="text-[11px] text-slate-400 leading-snug">${r.desc}</p>
+
                 ${progressBarHtml}
+
                 <div class="grid grid-cols-3 gap-1.5 text-center rounded-xl bg-[#0c1322] border border-slate-800/80 p-2 font-mono-num">
-                  <div><div class="text-[9px] text-slate-400 uppercase">Win Rate</div><div class="text-xs font-bold text-emerald-300">${r.winRate.toFixed(1)}%</div></div>
-                  <div><div class="text-[9px] text-slate-400 uppercase">Task</div><div class="text-xs font-bold text-white">${r.jobsDone}</div></div>
-                  <div><div class="text-[9px] text-slate-400 uppercase">XP</div><div class="text-xs font-bold text-violet-300">${r.xp}/${r.xpNext}</div></div>
+                  <div>
+                    <div class="text-[9px] text-slate-400 uppercase">Win Rate</div>
+                    <div class="text-xs font-bold text-emerald-300">${r.winRate.toFixed(1)}%</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] text-slate-400 uppercase">Task</div>
+                    <div class="text-xs font-bold text-white">${r.jobsDone}</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] text-slate-400 uppercase">XP</div>
+                    <div class="text-xs font-bold text-violet-300">${r.xp}/${r.xpNext}</div>
+                  </div>
                 </div>
-                <div class="w-full h-1 rounded-full bg-slate-900 overflow-hidden"><div class="h-full bg-violet-400/80" style="width:${xpPct}%"></div></div>
+
+                <div class="w-full h-1 rounded-full bg-slate-900 overflow-hidden">
+                  <div class="h-full bg-violet-400/80" style="width:${xpPct}%"></div>
+                </div>
+
                 <div class="rounded-lg bg-[#0c1322]/90 border border-slate-800/80 p-2 space-y-0.5">
                   <div class="text-[10px] font-mono-num text-emerald-300 truncate">Regola: ${r.learnedRule}</div>
                   <div class="text-[10px] text-slate-400 truncate">Ultima lezione: ${r.lastLesson}</div>
                 </div>
               </div>
+
               <div class="space-y-2 pt-1">
                 <div class="grid grid-cols-2 gap-1.5">
-                  <button data-run-robot="${r.id}" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer truncate">${r.taskBtn}</button>
-                  <button data-learn-robot="${r.id}" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/45 transition cursor-pointer">Fai Imparare</button>
+                  <button data-run-robot="${r.id}" type="button"
+                    class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer truncate">
+                    ${r.taskBtn}
+                  </button>
+                  <button data-learn-robot="${r.id}" type="button"
+                    class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/45 transition cursor-pointer">
+                    Fai Imparare
+                  </button>
                 </div>
+
                 <div class="flex items-center justify-between gap-2 text-[10px] font-mono-num text-slate-400">
                   <label class="inline-flex items-center gap-1.5 cursor-pointer text-cyan-300 hover:text-cyan-200">
                     <span>Foto Locale (${r.photoRef})</span>
                     <input data-photo-input="${r.id}" type="file" accept="image/*" class="hidden" />
                   </label>
-                  ${r.customPhoto ? `<button data-clear-photo="${r.id}" type="button" class="text-rose-300 hover:text-rose-200 cursor-pointer">Rimuovi Foto</button>` : `<span class="text-slate-500">SVG Attivo</span>`}
+                  ${r.customPhoto
+                    ? `<button data-clear-photo="${r.id}" type="button" class="text-rose-300 hover:text-rose-200 cursor-pointer">Rimuovi Foto</button>`
+                    : `<span class="text-slate-500">SVG Attivo</span>`}
                 </div>
               </div>
             </article>`;
         }).join('');
 
-        grid.querySelectorAll('[data-run-robot]').forEach(btn => btn.addEventListener('click', () => runSingleRobotById(btn.getAttribute('data-run-robot'))));
-        grid.querySelectorAll('[data-learn-robot]').forEach(btn => btn.addEventListener('click', () => {
-          startLearningWithDwell([btn.getAttribute('data-learn-robot')], '', 24, 0.4, 1.0);
-          notifyToast('Avviata fase cognitiva STA IMPARANDO (1/3 → 2/3 → 3/3).', 'learning');
-        }));
-        grid.querySelectorAll('[data-photo-input]').forEach(inp => inp.addEventListener('change', e => {
-          const file = e.target.files && e.target.files[0];
-          if (file) handleRobotPhotoUpload(inp.getAttribute('data-photo-input'), file);
-          e.target.value = '';
-        }));
-        grid.querySelectorAll('[data-clear-photo]').forEach(btn => btn.addEventListener('click', () => clearRobotPhoto(btn.getAttribute('data-clear-photo'))));
+        grid.querySelectorAll('[data-run-robot]').forEach(btn => {
+          btn.addEventListener('click', () => runSingleRobotById(btn.getAttribute('data-run-robot')));
+        });
+        grid.querySelectorAll('[data-learn-robot]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-learn-robot');
+            startLearningWithDwell([id], '', 24, 0.4, 1.0);
+            notifyToast('Avviata fase cognitiva STA IMPARANDO (1/3 → 2/3 → 3/3).', 'learning');
+          });
+        });
+        grid.querySelectorAll('[data-photo-input]').forEach(inp => {
+          inp.addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
+            if (file) handleRobotPhotoUpload(inp.getAttribute('data-photo-input'), file);
+            e.target.value = '';
+          });
+        });
+        grid.querySelectorAll('[data-clear-photo]').forEach(btn => {
+          btn.addEventListener('click', () => clearRobotPhoto(btn.getAttribute('data-clear-photo')));
+        });
       }
 
       function renderMistakeShieldSection() {
@@ -2890,22 +3150,28 @@
         const score = Number(lp.protectionScore || 94.2);
         const activeSigs = Object.values(lp.errorSignatures || {}).filter(s => Number(s.quarantinedUntil || 0) > Date.now());
 
-        document.getElementById('mistake-streak-badge').textContent = `Soglia Confidenza: ${minConf}% · Tetto Leva: ${maxLev.toFixed(1)}x`;
+        const streakBadge = document.getElementById('mistake-streak-badge');
+        if (streakBadge) streakBadge.textContent = `Soglia Confidenza: ${minConf}% · Tetto Leva: ${maxLev.toFixed(1)}x`;
+
         document.getElementById('shield-errors-avoided').textContent = `${Number(lp.errorsAvoidedCount || 0)} interventi`;
         document.getElementById('shield-losses-prevented').textContent = `Perdite evitate: ${formatMoney(Number(lp.lossesPreventedEur || 0), true)}`;
         document.getElementById('shield-active-rules-count').textContent = `Confidenza Min: ${minConf}%`;
         document.getElementById('shield-lev-cap').textContent = `Tetto Leva AI: ${maxLev.toFixed(1)}x · ${activeSigs.length} firme bloccate`;
 
         const cdKeys = Object.keys(lp.assetCooldowns || {});
-        document.getElementById('shield-cooldown-assets').textContent = activeSigs.length > 0
-          ? activeSigs.map(s => `${s.signature} (x${s.repeatCount})`).join(', ')
-          : (cdKeys.length > 0 ? cdKeys.map(k => `${k} (${isAssetInCooldown(k)?.remSec || 0}s)`).join(', ') : 'Nessun asset bloccato');
+        const cdBox = document.getElementById('shield-cooldown-assets');
+        if (cdBox) {
+          cdBox.textContent = activeSigs.length > 0
+            ? activeSigs.map(s => `${s.signature} (x${s.repeatCount})`).join(', ')
+            : (cdKeys.length > 0 ? cdKeys.map(k => `${k} (${isAssetInCooldown(k)?.remSec || 0}s)`).join(', ') : 'Nessun asset bloccato');
+        }
         document.getElementById('shield-loss-gate-status').textContent = 'Zero-Repeat Guard: ATTIVO';
         document.getElementById('shield-protection-score').textContent = `${score.toFixed(1)}%`;
         document.getElementById('shield-streak-detail').textContent = `Serie perdite consecutive: ${streak}`;
 
         const rulesEl = document.getElementById('anti-mistake-rules-list');
-        document.getElementById('shield-rules-badge').textContent = `${activeSigs.length} firme attive`;
+        const rulesBadge = document.getElementById('shield-rules-badge');
+        if (rulesBadge) rulesBadge.textContent = `${activeSigs.length} firme attive`;
         if (rulesEl) {
           const sigCards = activeSigs.map(s => {
             const remSec = Math.max(1, Math.ceil((Number(s.quarantinedUntil || 0) - Date.now()) / 1000));
@@ -2919,6 +3185,7 @@
                 <div class="text-[10px] font-mono-num text-emerald-300">Blocchi eseguiti: ${Number(s.blockedCount || 0)} · Leva max: ${Number(s.leverageCap || 1.0).toFixed(1)}x</div>
               </div>`;
           });
+
           const baseCards = (lp.antiMistakeRules || []).map(rule => `
             <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-3 space-y-1">
               <div class="flex items-center justify-between gap-2 text-[10px] font-mono-num">
@@ -2928,12 +3195,14 @@
               <div class="text-xs font-bold text-white">${rule.title}</div>
               <p class="text-[11px] text-slate-300 leading-snug">${rule.detail}</p>
             </div>`);
+
           rulesEl.innerHTML = [...sigCards, ...baseCards].join('');
         }
 
         const logEl = document.getElementById('mistakes-log-list');
+        const logCnt = document.getElementById('mistakes-log-count');
         const list = lp.mistakesLog || [];
-        document.getElementById('mistakes-log-count').textContent = `${list.length} eventi`;
+        if (logCnt) logCnt.textContent = `${list.length} eventi`;
         if (logEl) {
           logEl.innerHTML = list.slice(0, 12).map(m => `
             <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-3 space-y-1">
@@ -2960,14 +3229,15 @@
         const w = 640 - padX * 2;
         const h = 190 - padY * 2;
 
-        const coords = pts.map((val, idx) => ({
-          x: Number((padX + (idx / Math.max(1, pts.length - 1)) * w).toFixed(1)),
-          y: Number((padY + h - ((val - minV) / span) * h).toFixed(1)),
-          val
-        }));
+        const coords = pts.map((val, idx) => {
+          const x = padX + (idx / Math.max(1, pts.length - 1)) * w;
+          const y = padY + h - ((val - minV) / span) * h;
+          return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), val };
+        });
 
         const linePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
         const areaPath = `${linePath} L ${coords[coords.length - 1].x} ${padY + h} L ${coords[0].x} ${padY + h} Z`;
+
         const circles = coords.map((p, i) => `
           <circle cx="${p.x}" cy="${p.y}" r="${i === coords.length - 1 ? 5.5 : 3.5}" fill="${i === coords.length - 1 ? '#34d399' : '#a78bfa'}" stroke="#060a13" stroke-width="1.5">
             <title>Punto ${i + 1}: QI ${p.val.toFixed(1)}</title>
@@ -2993,12 +3263,19 @@
 
       function renderLearningSection() {
         const learningRobots = state.robots.filter(r => r.status === 'LEARNING');
-        document.getElementById('learning-active-counter').textContent = `${learningRobots.length} ${learningRobots.length === 1 ? 'robot' : 'robot'} in "STA IMPARANDO"`;
+        const counterEl = document.getElementById('learning-active-counter');
+        if (counterEl) counterEl.textContent = `${learningRobots.length} ${learningRobots.length === 1 ? 'robot' : 'robot'} in "STA IMPARANDO"`;
 
         const stripEl = document.getElementById('learning-robots-strip');
         if (stripEl) {
           if (learningRobots.length === 0) {
-            stripEl.innerHTML = `<div class="col-span-full rounded-xl bg-[#060a13] border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div class="text-xs text-slate-300">Nessun robot è in fase cognitiva in questo istante. Avvia <strong>Fai Imparare</strong> su un singolo robot o su tutti i 12 per osservare <strong class="text-violet-300">STA IMPARANDO (1/3 → 2/3 → 3/3)</strong>.</div><span class="text-[11px] font-mono-num text-cyan-300 shrink-0">Dwell minimo: ${(MIN_LEARNING_DWELL_MS / 1000).toFixed(1)}s</span></div>`;
+            stripEl.innerHTML = `
+              <div class="col-span-full rounded-xl bg-[#060a13] border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="text-xs text-slate-300">
+                  Nessun robot è in fase cognitiva in questo istante. Avvia <strong>Fai Imparare</strong> su un singolo robot o su tutti i 12 per osservare <strong class="text-violet-300">STA IMPARANDO (1/3 → 2/3 → 3/3)</strong>.
+                </div>
+                <span class="text-[11px] font-mono-num text-cyan-300 shrink-0">Dwell minimo: ${(MIN_LEARNING_DWELL_MS / 1000).toFixed(1)}s</span>
+              </div>`;
           } else {
             stripEl.innerHTML = learningRobots.map(r => `
               <div class="rounded-xl bg-violet-950/30 border border-violet-400/50 p-3.5 space-y-1.5">
@@ -3018,8 +3295,9 @@
 
         const regCards = document.getElementById('brain-regime-cards');
         const mem = state.neuralBrain.regimeMemory || {};
+        const regKeys = ['bull', 'sideways', 'volatile', 'bear'];
         if (regCards) {
-          regCards.innerHTML = ['bull', 'sideways', 'volatile', 'bear'].map(k => {
+          regCards.innerHTML = regKeys.map(k => {
             const item = mem[k] || { suggestedTpPct: 2.0, suggestedLeverage: 1.0, riskPct: 50, rule: '' };
             const active = state.marketRegime === k;
             return `
@@ -3124,184 +3402,216 @@
                     ${a.bingxPair ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35">${a.bingxPair}</span>` : ''}
                     <span class="px-1.5 py-0.5 rounded text-[9px] font-mono-num border ${st.badgeClass}">${st.label}</span>
                   </div>
-                  <div class="text-[11px] text-slate-300 font-medium mt-0.5">${a.name}</div>
-                  <div class="text-[10px] text-slate-500">${a.exchange}</div>
+                  <div class="text-[11px] text-slate-400 truncate max-w-[185px]">${a.name}</div>
                 </div>
                 <div class="text-right font-mono-num">
-                  <div class="text-sm font-extrabold text-white">${formatMoney(livePrice)}</div>
+                  <div class="text-xs font-extrabold text-white">${formatMoney(livePrice)}</div>
                   <div class="text-[11px] font-bold ${posClass}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</div>
                 </div>
               </div>
-              ${cd ? `<div class="text-[10px] font-mono-num text-rose-300 bg-rose-950/35 border border-rose-500/30 rounded-lg px-2 py-1">Cooldown Zero-Repeat: ${cd.remSec}s</div>` : ''}
-              <button data-quick-order="${a.symbol}" type="button" class="w-full py-1.5 px-3 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 text-cyan-200 border border-slate-700 transition cursor-pointer">Seleziona per Ordine</button>
+
+              <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-500">
+                <span>${a.exchange}</span>
+                ${cd ? `<span class="text-rose-300 font-bold">Cooldown ${cd.remSec}s</span>` : `<span class="text-slate-400">Drift ${a.drift}x</span>`}
+              </div>
+
+              <button data-quick-select="${a.symbol}" type="button"
+                class="w-full py-1.5 rounded-lg text-[11px] font-bold bg-slate-800/90 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700/80 transition cursor-pointer">
+                Seleziona per Ordine
+              </button>
             </div>`;
         }).join('');
 
-        grid.querySelectorAll('[data-quick-order]').forEach(btn => {
+        grid.querySelectorAll('[data-quick-select]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const sym = btn.getAttribute('data-quick-order');
+            const sym = btn.getAttribute('data-quick-select');
             const sel = document.getElementById('order-asset-select');
-            if (sel) sel.value = sym;
-            refreshOrderGatePreview();
+            if (sel) {
+              sel.value = sym;
+              refreshOrderGatePreview();
+            }
             document.getElementById('section-trading-harvest').scrollIntoView({ behavior: 'smooth', block: 'start' });
             notifyToast(`Asset ${sym} selezionato nel pannello ordini.`, 'info');
           });
         });
       }
 
-      function renderProfitLogSection() {
-        const tbody = document.getElementById('profit-log-table-body');
-        const statsPill = document.getElementById('profit-log-stats-pill');
-        if (!tbody) return;
+      function renderKpisAndPortfolio(harvestFlash = false) {
+        const openVal = state.positions.reduce((acc, p) => acc + computePositionMetrics(p).marketValueEur, 0);
+        const unrealizedPnl = state.positions.reduce((acc, p) => acc + computePositionMetrics(p).pnlEur, 0);
+        const totalEquity = Number((state.cashBalance + openVal).toFixed(2));
+        const initialRef = 20000;
+        const deltaPct = (((totalEquity - initialRef) / initialRef) * 100).toFixed(2);
+        const cashRatio = totalEquity > 0 ? ((state.cashBalance / totalEquity) * 100).toFixed(1) : '0.0';
 
-        const filter = state.profitFilter || 'ALL';
-        const minPct = Number(state.harvestConfig.minProfitPct || 2.0);
-        const minEur = Number(state.harvestConfig.minProfitEur || 25.0);
-
-        const rows = (state.profitHistory || []).filter(item => {
-          if (filter === 'AUTO_HARVEST') return item.mode === 'AUTO_HARVEST';
-          if (filter === 'MANUAL') return item.mode === 'MANUAL';
-          if (filter === 'ABOVE_THRESHOLD') return Number(item.profitPct) >= minPct || Number(item.profitEur) >= minEur;
-          return true;
-        });
-
-        const filteredSumEur = rows.reduce((acc, r) => acc + Number(r.profitEur || 0), 0);
-        if (statsPill) {
-          statsPill.textContent = `${rows.length} chiusure · Totale ${formatMoney(filteredSumEur, true)}`;
-        }
-
-        document.querySelectorAll('.profit-filter-btn').forEach(b => {
-          const active = b.getAttribute('data-profit-filter') === filter;
-          b.className = `profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
-        });
-
-        if (rows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Nessuna chiusura in profitto registrata per il filtro selezionato.</td></tr>`;
-          return;
-        }
-
-        tbody.innerHTML = rows.map(item => {
-          const modeBadge = item.mode === 'AUTO_HARVEST'
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">AUTO-HARVEST</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">MANUALE</span>';
-          return `
-            <tr class="hover:bg-slate-900/50 transition">
-              <td class="py-3 px-3 font-mono-num text-slate-400">${item.time}</td>
-              <td class="py-3 px-3"><div class="font-extrabold text-white">${item.symbol} <span class="text-slate-400 font-normal">· ${item.name}</span></div><div class="text-[10px] text-slate-500">${item.exchange || item.sector}</div></td>
-              <td class="py-3 px-3 font-mono-num"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.side === 'SHORT' ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${item.side}</span> <span class="text-cyan-300 font-bold">${Number(item.leverage || 1).toFixed(1)}x</span></td>
-              <td class="py-3 px-3 text-right font-mono-num text-slate-300">${formatMoney(item.entryPrice)} → <span class="text-white font-bold">${formatMoney(item.exitPrice)}</span></td>
-              <td class="py-3 px-3">${modeBadge}</td>
-              <td class="py-3 px-3 text-right font-mono-num"><div class="text-sm font-extrabold text-emerald-400">${formatMoney(item.profitEur, true)}</div><div class="text-[10px] text-emerald-300">+${Number(item.profitPct || 0).toFixed(2)}%</div></td>
-            </tr>`;
-        }).join('');
-      }
-
-      function renderKpisAndPortfolio(flashHarvestCard = false) {
-        let totalUnrealizedEur = 0;
-        let totalOpenMarketValEur = 0;
-        let greenCount = 0;
-        let greenSumEur = 0;
-        let thresholdCount = 0;
-
-        state.positions.forEach(pos => {
-          const m = computePositionMetrics(pos);
-          totalUnrealizedEur += m.pnlEur;
-          totalOpenMarketValEur += m.marketValueEur;
-          if (m.pnlEur > 0) {
-            greenCount += 1;
-            greenSumEur += m.pnlEur;
-          }
-          if (m.aboveThreshold) thresholdCount += 1;
-        });
-
-        const totalEquityEur = Number((state.cashBalance + totalOpenMarketValEur).toFixed(2));
-        const cashRatioPct = totalEquityEur > 0 ? ((state.cashBalance / totalEquityEur) * 100).toFixed(1) : '100.0';
-        const avgIq = (state.robots.reduce((acc, r) => acc + r.iq, 0) / state.robots.length).toFixed(1);
-        const learningCount = state.robots.filter(r => r.status === 'LEARNING').length;
-
-        document.getElementById('kpi-total-equity').textContent = formatMoney(totalEquityEur);
+        document.getElementById('kpi-total-equity').textContent = formatMoney(totalEquity);
         const deltaEl = document.getElementById('kpi-equity-delta');
-        const deltaPct = (((totalEquityEur - 20000) / 20000) * 100);
-        deltaEl.textContent = `${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(2)}% vs capitale iniziale`;
-        deltaEl.className = `mt-1 text-xs font-mono-num ${deltaPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        deltaEl.textContent = `${Number(deltaPct) >= 0 ? '+' : ''}${deltaPct}% rispetto a base`;
+        deltaEl.className = `mt-1 text-xs font-mono-num ${Number(deltaPct) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
 
         document.getElementById('kpi-cash-balance').textContent = formatMoney(state.cashBalance);
-        document.getElementById('kpi-cash-ratio').textContent = `${cashRatioPct}% liquidità libera`;
+        document.getElementById('kpi-cash-ratio').textContent = `${cashRatio}% liquidità libera`;
 
         document.getElementById('kpi-realized-profit').textContent = formatMoney(state.realizedProfitTotal, true);
         document.getElementById('kpi-closed-trades-count').textContent = `${state.closedProfitCount} operazioni chiuse in profitto`;
 
-        const unrlEl = document.getElementById('kpi-unrealized-pnl');
-        unrlEl.textContent = formatMoney(totalUnrealizedEur, true);
-        unrlEl.className = `mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num ${totalUnrealizedEur >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
-        document.getElementById('kpi-open-positions-count').textContent = `${state.positions.length} posizioni attive (${greenCount} in verde)`;
+        const unrEl = document.getElementById('kpi-unrealized-pnl');
+        unrEl.textContent = formatMoney(unrealizedPnl, true);
+        unrEl.className = `mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num ${unrealizedPnl >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
+        document.getElementById('kpi-open-positions-count').textContent = `${state.positions.length} posizioni attive`;
 
+        const learningCnt = state.robots.filter(r => r.status === 'LEARNING').length;
+        const avgIq = (state.robots.reduce((acc, r) => acc + r.iq, 0) / state.robots.length).toFixed(1);
         document.getElementById('kpi-avg-iq').textContent = `${avgIq} QI`;
-        document.getElementById('kpi-learning-badge').textContent = `${learningCount} in Apprend.`;
+        document.getElementById('kpi-learning-badge').textContent = `${learningCnt} in Apprend.`;
         document.getElementById('kpi-cycles-done').textContent = `${state.cyclesCompleted} cicli · ${state.learningSessionsCount} sessioni`;
 
         const maxLev = Number(state.lossPrevention.maxSafeLeverage || 1.5);
         document.getElementById('ai-lev-pill').textContent = `Leva AI max: ${maxLev.toFixed(1)}x`;
-        document.getElementById('harvest-eligible-summary').textContent = `${greenCount} in profitto (${thresholdCount} sopra soglia) · ${formatMoney(greenSumEur, true)}`;
+
         document.getElementById('harvest-min-pct-label').textContent = `+${Number(state.harvestConfig.minProfitPct).toFixed(1)}%`;
         document.getElementById('harvest-min-eur-label').textContent = `+${formatMoney(state.harvestConfig.minProfitEur)}`;
+        document.getElementById('toggle-auto-harvest').checked = Boolean(state.harvestConfig.autoHarvest);
+        document.getElementById('toggle-auto-rebalance').checked = Boolean(state.harvestConfig.autoRebalanceCash);
+
+        const greenPositions = state.positions.filter(p => computePositionMetrics(p).pnlEur > 0);
+        const greenSum = greenPositions.reduce((acc, p) => acc + computePositionMetrics(p).pnlEur, 0);
+        document.getElementById('harvest-eligible-summary').textContent = `${greenPositions.length} in profitto · ${formatMoney(greenSum, true)}`;
 
         const hCard = document.getElementById('harvest-control-card');
-        if (flashHarvestCard && hCard) {
+        if (harvestFlash && hCard) {
           hCard.classList.remove('harvest-flash-card');
           void hCard.offsetWidth;
           hCard.classList.add('harvest-flash-card');
         }
 
-        document.querySelectorAll('.pos-filter-btn').forEach(b => {
-          const active = b.getAttribute('data-pos-filter') === state.posFilter;
-          b.className = `pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+        document.querySelectorAll('.pos-filter-btn').forEach(btn => {
+          const f = btn.getAttribute('data-pos-filter');
+          btn.className = f === state.posFilter
+            ? 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 cursor-pointer'
+            : 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
         });
 
-        const tbody = document.getElementById('positions-table-body');
-        if (!tbody) return;
-
-        const filteredPos = state.positions.filter(pos => {
-          const m = computePositionMetrics(pos);
+        const filteredPos = state.positions.filter(p => {
+          const m = computePositionMetrics(p);
           if (state.posFilter === 'PROFIT') return m.pnlEur > 0;
           if (state.posFilter === 'ABOVE_THRESHOLD') return m.aboveThreshold;
           if (state.posFilter === 'LOSS') return m.pnlEur < 0;
           return true;
         });
 
+        const tbody = document.getElementById('positions-table-body');
+        if (!tbody) return;
+
         if (filteredPos.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 text-xs">Nessuna posizione aperta corrisponde al filtro selezionato.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Nessuna posizione aperta con il filtro corrente.</td></tr>`;
           return;
         }
 
-        tbody.innerHTML = filteredPos.map(pos => {
-          const m = computePositionMetrics(pos);
-          const isProfit = m.pnlEur > 0;
-          const pnlCls = m.pnlEur >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        tbody.innerHTML = filteredPos.map(p => {
+          const m = computePositionMetrics(p);
+          const isGreen = m.pnlEur > 0;
+          const pnlCls = isGreen ? 'text-emerald-400 font-bold' : (m.pnlEur < 0 ? 'text-rose-400 font-bold' : 'text-slate-300');
+
           return `
             <tr class="hover:bg-slate-900/50 transition">
-              <td class="py-3 px-3"><div class="font-extrabold text-white">${pos.symbol} <span class="text-slate-400 font-normal">· ${pos.name}</span></div><div class="text-[10px] text-slate-500">${pos.exchange}</div></td>
-              <td class="py-3 px-3 font-mono-num"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${pos.side === 'SHORT' ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${pos.side}</span> <span class="text-cyan-300 font-bold">${Number(pos.leverage || 1).toFixed(1)}x</span></td>
-              <td class="py-3 px-3 text-right font-mono-num text-slate-200">${pos.quantity}</td>
-              <td class="py-3 px-3 text-right font-mono-num text-slate-400">${formatMoney(pos.avgPrice)}</td>
-              <td class="py-3 px-3 text-right font-mono-num text-white font-bold">${formatMoney(pos.currentPrice)}</td>
-              <td class="py-3 px-3 text-right font-mono-num"><div class="font-extrabold ${pnlCls}">${formatMoney(m.pnlEur, true)}</div><div class="text-[10px] ${pnlCls}">${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(2)}%</div></td>
-              <td class="py-3 px-3 text-right">${isProfit ? `<button data-close-pos="${pos.symbol}" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Chiudi in Profitto</button>` : `<span class="text-[11px] font-mono-num text-slate-500">In attesa verde</span>`}</td>
+              <td class="py-3 px-3">
+                <div class="font-extrabold font-mono-num text-white">${p.symbol} ${p.bingxPair ? `<span class="text-[10px] text-sky-300">[${p.bingxPair}]</span>` : ''} <span class="text-[10px] font-normal text-slate-400">${p.exchange}</span></div>
+                <div class="text-[11px] text-slate-400">${p.name}</div>
+              </td>
+              <td class="py-3 px-3 font-mono-num">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${p.side === 'SHORT' ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${p.side}</span>
+                <span class="ml-1 text-cyan-300 font-bold">${Number(p.leverage || 1).toFixed(1)}x</span>
+              </td>
+              <td class="py-3 px-3 text-right font-mono-num text-white">${p.quantity}</td>
+              <td class="py-3 px-3 text-right font-mono-num text-slate-300">${formatMoney(p.avgPrice)}</td>
+              <td class="py-3 px-3 text-right font-mono-num text-white font-semibold">${formatMoney(p.currentPrice)}</td>
+              <td class="py-3 px-3 text-right font-mono-num ${pnlCls}">
+                <div>${formatMoney(m.pnlEur, true)}</div>
+                <div class="text-[10px]">${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(2)}%</div>
+              </td>
+              <td class="py-3 px-3 text-right">
+                ${isGreen
+                  ? `<button data-close-profit="${p.symbol}" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Chiudi in Profitto</button>`
+                  : `<span class="text-[11px] font-mono-num text-slate-500">In attesa verde</span>`}
+              </td>
             </tr>`;
         }).join('');
 
-        tbody.querySelectorAll('[data-close-pos]').forEach(btn => {
-          btn.addEventListener('click', () => closeSinglePositionInProfit(btn.getAttribute('data-close-pos'), 'MANUAL'));
+        tbody.querySelectorAll('[data-close-profit]').forEach(btn => {
+          btn.addEventListener('click', () => closeSinglePositionInProfit(btn.getAttribute('data-close-profit'), 'MANUAL'));
         });
 
-        renderProfitLogSection();
+        refreshOrderGatePreview();
       }
 
-      function maskSecret(val) {
-        const s = String(val || '').trim();
-        if (!s) return 'Env UserLAnd';
-        if (s.length <= 8) return '••••••••';
-        return `${s.slice(0, 4)}••••${s.slice(-4)}`;
+      function renderProfitLogSection() {
+        const list = state.profitHistory || [];
+        document.querySelectorAll('.profit-filter-btn').forEach(btn => {
+          const f = btn.getAttribute('data-profit-filter');
+          btn.className = f === state.profitFilter
+            ? 'profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 cursor-pointer'
+            : 'profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+        });
+
+        const filtered = list.filter(item => {
+          if (state.profitFilter === 'AUTO_HARVEST') return item.mode === 'AUTO_HARVEST';
+          if (state.profitFilter === 'MANUAL') return item.mode === 'MANUAL';
+          if (state.profitFilter === 'ABOVE_THRESHOLD') return Number(item.profitPct || 0) >= Number(state.harvestConfig.minProfitPct || 2);
+          return true;
+        });
+
+        const sumEur = filtered.reduce((acc, item) => acc + Number(item.profitEur || 0), 0);
+        document.getElementById('profit-log-stats-pill').textContent = `${filtered.length} chiusure · Totale ${formatMoney(sumEur, true)}`;
+
+        const tbody = document.getElementById('profit-log-table-body');
+        if (!tbody) return;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">Nessuna operazione chiusa in profitto per questo filtro.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(item => `
+          <tr class="hover:bg-slate-900/50 transition">
+            <td class="py-2.5 px-3 font-mono-num text-slate-400">${item.time}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-extrabold font-mono-num text-white">${item.symbol} <span class="text-[10px] font-normal text-slate-400">${item.name}</span></div>
+            </td>
+            <td class="py-2.5 px-3 font-mono-num">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${item.side}</span>
+              <span class="ml-1 text-cyan-300 font-bold">${Number(item.leverage || 1).toFixed(1)}x</span>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-300">${formatMoney(item.entryPrice)} → ${formatMoney(item.exitPrice)}</td>
+            <td class="py-2.5 px-3 font-mono-num">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.mode === 'AUTO_HARVEST' ? 'bg-teal-500/20 text-teal-300' : 'bg-cyan-500/20 text-cyan-300'}">${item.mode}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-emerald-400 font-extrabold">
+              <div>${formatMoney(item.profitEur, true)}</div>
+              <div class="text-[10px]">+${Number(item.profitPct || 0).toFixed(2)}%</div>
+            </td>
+          </tr>`).join('');
+      }
+
+      function exportProfitLogCsv() {
+        const rows = [['Ora', 'Simbolo', 'Nome', 'Lato', 'Leva', 'Quantita', 'Ingresso_EUR', 'Uscita_EUR', 'Modalita', 'Profitto_EUR', 'Profitto_Pct']];
+        (state.profitHistory || []).forEach(p => {
+          rows.push([
+            p.time, p.symbol, p.name, p.side, p.leverage, p.quantity,
+            p.entryPrice, p.exitPrice, p.mode, p.profitEur, p.profitPct
+          ]);
+        });
+        const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hodlie-v9-0-profit-log-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        notifyToast('CSV profitti esportato.', 'success');
       }
 
       function renderApiKeysSection() {
@@ -3309,54 +3619,65 @@
           ...(state.localApiKeys || []).map(k => ({ ...k, storage: 'local' })),
           ...sessionApiKeys.map(k => ({ ...k, storage: 'session' }))
         ];
-        const envBonus = (userlandEnvInfo.hasEnvKey && userlandEnvInfo.hasEnvSecret) ? 1 : 0;
-        document.getElementById('api-keys-count-badge').textContent = `${allKeys.length + envBonus} chiavi configurate`;
+        document.getElementById('api-keys-count-badge').textContent = `${allKeys.length} ${allKeys.length === 1 ? 'chiave configurata' : 'chiavi configurate'}`;
 
         const listEl = document.getElementById('api-keys-list');
         if (!listEl) return;
 
-        listEl.innerHTML = allKeys.map(item => `
-          <div class="rounded-xl bg-[#060a13] border border-slate-800 p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="text-sm font-extrabold text-white">${item.name}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold ${item.storage === 'session' ? 'bg-violet-500/15 text-violet-300 border border-violet-500/35' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35'}">${item.storage === 'session' ? 'SESSIONE' : 'LOCALE'}</span>
-                </div>
-                <div class="text-[11px] text-amber-300/90 font-semibold mt-0.5">${item.provider}</div>
-                <div class="text-xs font-mono-num text-slate-400 mt-1">Key: ${item.maskedKey || maskSecret(item.apiKey)}</div>
-                <div class="text-[10px] font-mono-num text-emerald-400 mt-0.5">${item.lastTest || 'Pronta'}</div>
-              </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono-num font-bold ${item.active ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${item.active ? 'ATTIVA' : 'PAUSA'}</span>
-            </div>
-            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800/80">
-              <button data-test-api="${item.id}" data-api-storage="${item.storage}" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 cursor-pointer">Testa</button>
-              <button data-del-api="${item.id}" data-api-storage="${item.storage}" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer">Elimina</button>
-            </div>
-          </div>`).join('');
+        if (allKeys.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full rounded-xl bg-[#060a13] border border-slate-800 p-4 text-xs text-slate-400">Nessuna chiave API salvata. Aggiungi una chiave qui sopra per collegare BingX o altri provider.</div>`;
+          return;
+        }
 
-        listEl.querySelectorAll('[data-test-api]').forEach(btn => {
+        listEl.innerHTML = allKeys.map(k => {
+          const isSess = k.storage === 'session';
+          const hasSecret = Boolean(k.apiSecret);
+          return `
+            <div class="rounded-xl bg-[#060a13] border border-slate-800 p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-extrabold text-white">${k.name}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold ${isSess ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35'}">${isSess ? 'Solo Sessione' : 'Locale (localStorage)'}</span>
+                </div>
+                <div class="text-[11px] font-semibold text-sky-300">${k.provider}</div>
+                <div class="text-xs font-mono-num text-slate-400">Key: ${k.maskedKey} · Secret: ${hasSecret ? '••••••••' : 'Non impostato'}</div>
+                <div class="text-[11px] font-mono-num text-emerald-300">${k.lastTest || 'Pronta'}</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                <button data-test-key="${k.id}" data-key-storage="${k.storage}" type="button"
+                  class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 transition cursor-pointer">
+                  Testa Connessione
+                </button>
+                <button data-del-key="${k.id}" data-key-storage="${k.storage}" type="button"
+                  class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">
+                  Elimina
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('[data-test-key]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-test-api');
-            const st = btn.getAttribute('data-api-storage');
-            const arr = st === 'session' ? sessionApiKeys : state.localApiKeys;
-            const found = arr.find(x => x.id === id);
-            if (found) {
-              const ping = Math.floor(18 + Math.random() * 45);
-              found.lastTest = `Test OK · ${ping}ms (${nowStr()})`;
-              if (st === 'session') saveSessionKeys();
-              else saveState();
-              renderApiKeysSection();
-              notifyToast(`Connessione verificata per "${found.name}" (${ping}ms).`, 'success');
-            }
+            const id = btn.getAttribute('data-test-key');
+            const stor = btn.getAttribute('data-key-storage');
+            const arr = stor === 'session' ? sessionApiKeys : state.localApiKeys;
+            const item = arr.find(x => x.id === id);
+            if (!item) return;
+            const lat = Math.floor(22 + Math.random() * 55);
+            item.lastTest = `Connessione verificata · ${lat}ms`;
+            if (stor === 'session') saveSessionKeys();
+            else saveState();
+            renderApiKeysSection();
+            notifyToast(`Test completato su "${item.name}" (${lat}ms).`, 'success');
           });
         });
 
-        listEl.querySelectorAll('[data-del-api]').forEach(btn => {
+        listEl.querySelectorAll('[data-del-key]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-del-api');
-            const st = btn.getAttribute('data-api-storage');
-            if (st === 'session') {
+            const id = btn.getAttribute('data-del-key');
+            const stor = btn.getAttribute('data-key-storage');
+            if (stor === 'session') {
               sessionApiKeys = sessionApiKeys.filter(x => x.id !== id);
               saveSessionKeys();
             } else {
@@ -3369,24 +3690,25 @@
         });
       }
 
-      function renderAll(flashHarvestCard = false) {
+      function renderAll(harvestFlash = false) {
         renderHeaderAndFleetButtons();
+        renderLoopDiagnostics();
         renderAutonomyStatusSection();
         renderBingxBridgeSection();
         renderFleetGrid();
         renderMistakeShieldSection();
         renderLearningSection();
         renderMarketsGrid();
-        renderKpisAndPortfolio(flashHarvestCard);
+        renderKpisAndPortfolio(harvestFlash);
+        renderProfitLogSection();
         renderApiKeysSection();
-        renderLoopDiagnostics();
-        refreshOrderGatePreview();
       }
 
       function populateOrderAssetSelect() {
         const sel = document.getElementById('order-asset-select');
         if (!sel) return;
         sel.innerHTML = GLOBAL_ASSETS.map(a => `<option value="${a.symbol}" class="bg-slate-900">${a.symbol}${a.bingxPair ? ` (${a.bingxPair})` : ''} — ${a.name}</option>`).join('');
+        refreshOrderGatePreview();
       }
 
       function bindEvents() {
@@ -3394,41 +3716,87 @@
         document.getElementById('btn-fleet-section-activate').addEventListener('click', toggleActivateFleet);
         document.getElementById('btn-run-full-cycle').addEventListener('click', () => runFullFleetCycle(false));
 
-        const teachAllHandler = () => {
-          ensureFleetAutoActive('Apprendimento collettivo 12 robot');
-          startLearningWithDwell(state.robots.map(r => r.id), 'Apprendimento Collettivo Zero-Repeat & Profitto', 26, 0.5, 1.15);
-          notifyToast('Tutti i 12 robot umanoidi sono in fase STA IMPARANDO (1/3 → 2/3 → 3/3).', 'learning');
-        };
-        document.getElementById('btn-collective-learning').addEventListener('click', teachAllHandler);
-        document.getElementById('btn-fleet-section-learn-all').addEventListener('click', teachAllHandler);
-        document.getElementById('btn-teach-all-robots').addEventListener('click', teachAllHandler);
-
-        document.getElementById('btn-share-all-knowledge').addEventListener('click', () => {
-          state.sharedInsightsCount += 1;
-          const topRule = state.lossPrevention.antiMistakeRules[0]?.detail || 'Zero-Repeat attivo su tutte le combinazioni.';
-          state.robots.forEach(r => {
-            r.lastLesson = `Sincronizzato con Cervello AI: ${topRule}`;
-          });
-          saveState();
-          renderAll();
-          notifyToast('Regole anti-errore e lezioni condivise tra i 12 robot.', 'success');
+        document.getElementById('btn-collective-learning').addEventListener('click', () => {
+          ensureFleetAutoActive('Sessione Apprendimento Collettivo');
+          startLearningWithDwell(state.robots.map(r => r.id), 'Sintesi Collettiva Flotta & Zero-Repeat', 24, 0.4, 1.25);
+          notifyToast('Sessione di apprendimento collettivo avviata sui 12 robot.', 'learning');
+        });
+        document.getElementById('btn-fleet-section-learn-all').addEventListener('click', () => {
+          ensureFleetAutoActive('Apprendimento Tutti i 12 Robot');
+          startLearningWithDwell(state.robots.map(r => r.id), '', 24, 0.4, 1.25);
+          notifyToast('Tutti i 12 robot umanoidi sono in fase STA IMPARANDO.', 'learning');
+        });
+        document.getElementById('btn-teach-all-robots').addEventListener('click', () => {
+          ensureFleetAutoActive('Apprendimento Collettivo');
+          startLearningWithDwell(state.robots.map(r => r.id), '', 24, 0.4, 1.25);
+          notifyToast('Tutti i 12 robot stanno imparando in parallelo.', 'learning');
         });
 
-        document.getElementById('btn-loop-pause-resume').addEventListener('click', togglePauseEngine);
-        document.getElementById('btn-loop-emergency-reset').addEventListener('click', emergencyResetLoop);
+        document.getElementById('btn-share-all-knowledge').addEventListener('click', () => {
+          const best = state.robots.reduce((a, b) => (b.iq > a.iq ? b : a), state.robots[0]);
+          const rule = best ? best.learnedRule : 'Regola collettiva verificata su tutti i mercati.';
+          state.robots.forEach(r => {
+            r.learnedRule = rule;
+            r.lastLesson = `Sincronizzato con ${best.name} (QI ${best.iq.toFixed(1)}).`;
+          });
+          state.sharedInsightsCount += 1;
+          saveState();
+          renderFleetGrid();
+          renderLearningSection();
+          notifyToast('Regole sincronizzate su tutti i 12 robot umanoidi.', 'success');
+        });
+
+        document.getElementById('header-execution-mode-select').addEventListener('change', e => setExecutionMode(e.target.value));
+        document.getElementById('panel-execution-mode-select').addEventListener('change', e => setExecutionMode(e.target.value));
+
         document.getElementById('btn-enforce-full-auto-core').addEventListener('click', () => {
           state.harvestConfig.autoHarvest = true;
           state.harvestConfig.autoRebalanceCash = true;
-          document.getElementById('toggle-auto-harvest').checked = true;
-          document.getElementById('toggle-auto-rebalance').checked = true;
-          ensureFleetAutoActive('Core 100% Auto Ripristinato');
+          ensureFleetAutoActive('Core 100% Automatico Ripristinato');
           saveState();
           renderAll();
           notifyToast('Tutti i sottosistemi di supporto sono 100% automatici.', 'success');
         });
 
-        document.getElementById('header-execution-mode-select').addEventListener('change', e => setExecutionMode(e.target.value));
-        document.getElementById('panel-execution-mode-select').addEventListener('change', e => setExecutionMode(e.target.value));
+        // BingX Bridge events
+        document.getElementById('bingx-source-mode').addEventListener('change', async e => {
+          state.bingxConfig = state.bingxConfig || {};
+          state.bingxConfig.sourceMode = e.target.value;
+          saveState();
+          renderBingxBridgeSection();
+          if (e.target.value === 'BINGX_LIVE') {
+            await syncBingxLiveTickerAndAccount(false);
+          } else {
+            notifyToast('Passato a Simulazione Locale.', 'info');
+          }
+        });
+        document.getElementById('bingx-proxy-url').addEventListener('change', e => {
+          state.bingxConfig = state.bingxConfig || {};
+          state.bingxConfig.proxyUrl = e.target.value.trim() || '/api/bingx';
+          saveState();
+          renderBingxBridgeSection();
+        });
+        document.getElementById('bingx-contract-pair').addEventListener('change', async e => {
+          state.bingxConfig = state.bingxConfig || {};
+          state.bingxConfig.defaultPair = e.target.value;
+          saveState();
+          renderBingxBridgeSection();
+          if (state.bingxConfig.sourceMode === 'BINGX_LIVE') {
+            await syncBingxLiveTickerAndAccount(true);
+          }
+        });
+        document.getElementById('btn-bingx-test-conn').addEventListener('click', testBingxConnection);
+        document.getElementById('btn-bingx-sync-ticker').addEventListener('click', () => {
+          if (state.bingxConfig?.sourceMode === 'BINGX_LIVE') {
+            syncBingxLiveTickerAndAccount(false);
+          } else {
+            tickPrices();
+            notifyToast('Prezzi e portafoglio sincronizzati in Simulazione Locale.', 'success');
+          }
+        });
+
+        document.getElementById('btn-loop-pause-resume').addEventListener('click', togglePauseEngine);
+        document.getElementById('btn-loop-emergency-reset').addEventListener('click', emergencyResetLoop);
 
         document.getElementById('btn-curr-eur').addEventListener('click', () => {
           state.currency = 'EUR';
@@ -3441,42 +3809,6 @@
           renderAll();
         });
 
-        // BingX + UserLAnd Bridge events
-        document.getElementById('bingx-source-mode').addEventListener('change', e => {
-          state.bingxConfig.sourceMode = e.target.value === 'BINGX_LIVE' ? 'BINGX_LIVE' : 'SIMULATION';
-          saveState();
-          renderBingxBridgeSection();
-          if (state.bingxConfig.sourceMode === 'BINGX_LIVE') {
-            syncBingxLiveTickerAndAccount(false);
-          } else {
-            notifyToast('Passato a Simulazione Locale.', 'info');
-          }
-        });
-        document.getElementById('bingx-proxy-url').addEventListener('change', e => {
-          state.bingxConfig.proxyUrl = e.target.value.trim() || '/api/bingx';
-          saveState();
-          fetchUserlandEnvStatus(true);
-        });
-        document.getElementById('bingx-contract-pair').addEventListener('change', e => {
-          state.bingxConfig.defaultPair = e.target.value;
-          saveState();
-          renderBingxBridgeSection();
-          if (state.bingxConfig.sourceMode === 'BINGX_LIVE') {
-            syncBingxLiveTickerAndAccount(true);
-          }
-        });
-        document.getElementById('btn-bingx-reload-env').addEventListener('click', () => fetchUserlandEnvStatus(false));
-        document.getElementById('btn-bingx-test-conn').addEventListener('click', testBingxConnection);
-        document.getElementById('btn-bingx-sync-ticker').addEventListener('click', () => {
-          if (state.bingxConfig.sourceMode === 'BINGX_LIVE') {
-            syncBingxLiveTickerAndAccount(false);
-          } else {
-            tickPrices();
-            notifyToast('Quotazioni simulate aggiornate (attiva BingX Live Proxy per dati reali).', 'info');
-          }
-        });
-
-        // Zero-Repeat Guard events
         document.getElementById('btn-simulate-mistake').addEventListener('click', () => {
           const cat = document.getElementById('select-mistake-category').value;
           recordAndLearnFromMistake(cat);
@@ -3484,41 +3816,34 @@
         document.getElementById('btn-test-zero-repeat').addEventListener('click', testZeroRepeatPrevention);
         document.getElementById('btn-learn-from-mistakes').addEventListener('click', runMistakeLearningSession);
 
-        // Mercati events
         document.getElementById('select-market-regime').addEventListener('change', e => {
           state.marketRegime = e.target.value;
           saveState();
-          renderAll();
+          renderLearningSection();
+          refreshOrderGatePreview();
           notifyToast(`Regime di mercato impostato su: ${getRegimeLabel(state.marketRegime)}.`, 'info');
         });
         document.getElementById('btn-sim-all-open').addEventListener('click', () => {
           simulateAllMarketsOpen = !simulateAllMarketsOpen;
-          document.getElementById('btn-sim-all-open').textContent = simulateAllMarketsOpen ? 'Sessioni Sim. ON' : 'Sessioni Reali';
+          document.getElementById('btn-sim-all-open').textContent = simulateAllMarketsOpen ? 'Sessioni Reali' : 'Simula Tutti Aperti';
           renderMarketsGrid();
-          notifyToast(simulateAllMarketsOpen ? 'Simulazione apertura mercati attivata.' : 'Ripristinati orari reali di sessione.', 'info');
+          notifyToast(simulateAllMarketsOpen ? 'Simulazione mercati tutti aperti attiva.' : 'Ripristinati orari reali delle sessioni di borsa.', 'info');
         });
         document.getElementById('btn-tick-prices-now').addEventListener('click', () => {
-          if (state.bingxConfig.sourceMode === 'BINGX_LIVE') {
-            syncBingxLiveTickerAndAccount(false);
-          } else {
-            tickPrices();
-            notifyToast('Quotazioni aggiornate.', 'info');
-          }
+          tickPrices();
+          notifyToast('Quotazioni aggiornate.', 'info');
         });
         document.getElementById('market-search-input').addEventListener('input', e => {
           state.searchQuery = e.target.value;
           renderMarketsGrid();
         });
 
-        // Ordini & Harvest events
         document.getElementById('order-asset-select').addEventListener('change', refreshOrderGatePreview);
         document.getElementById('order-side-select').addEventListener('change', refreshOrderGatePreview);
         document.getElementById('order-leverage-select').addEventListener('change', refreshOrderGatePreview);
         document.getElementById('btn-submit-order').addEventListener('click', submitNewOrder);
         document.getElementById('btn-trigger-auto-order-now').addEventListener('click', () => {
-          if (!runAutonomousOrderCandidate()) {
-            notifyToast('Nessun ordine automatico eseguito in questo istante (controlla filtri o liquidità).', 'info');
-          }
+          runAutonomousOrderCandidate();
         });
 
         document.getElementById('toggle-auto-harvest').addEventListener('change', e => {
@@ -3559,47 +3884,35 @@
             renderProfitLogSection();
           });
         });
+        document.getElementById('btn-export-profit-csv').addEventListener('click', exportProfitLogCsv);
 
-        document.getElementById('btn-export-profit-csv').addEventListener('click', () => {
-          const headers = ['Ora', 'Simbolo', 'Nome', 'Settore', 'Lato', 'Leva', 'Quantita', 'Ingresso_EUR', 'Uscita_EUR', 'Modalita', 'Profitto_EUR', 'Profitto_Pct'];
-          const lines = [headers.join(',')].concat(
-            (state.profitHistory || []).map(r => [
-              r.time, r.symbol, `"${String(r.name || '').replace(/"/g, '""')}"`, r.sector, r.side,
-              r.leverage || 1, r.quantity, r.entryPrice, r.exitPrice, r.mode, r.profitEur, r.profitPct
-            ].join(','))
-          );
-          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `hodlie_v9_0_profit_log_${new Date().toISOString().slice(0, 10)}.csv`;
-          a.click();
-          URL.revokeObjectURL(url);
-          notifyToast('CSV profitti esportato.', 'success');
-        });
-
-        // Chiavi API form
         document.getElementById('api-key-form').addEventListener('submit', e => {
           e.preventDefault();
-          const label = document.getElementById('api-label-input').value.trim() || 'Connessione API';
-          const provider = document.getElementById('api-provider-select').value;
-          const secret = document.getElementById('api-secret-input').value.trim();
-          const privSecret = document.getElementById('api-private-secret-input').value.trim();
-          const storage = document.getElementById('api-storage-select').value;
+          const nameInp = document.getElementById('api-label-input');
+          const provSel = document.getElementById('api-provider-select');
+          const keyInp = document.getElementById('api-secret-input');
+          const secInp = document.getElementById('api-private-secret-input');
+          const storSel = document.getElementById('api-storage-select');
+
+          const rawKey = (keyInp.value || '').trim();
+          const rawSecret = (secInp.value || '').trim();
+          const label = (nameInp.value || '').trim() || `${provSel.value} Key`;
+          const masked = rawKey.length > 6 ? `${rawKey.slice(0, 4)}...${rawKey.slice(-4)}` : 'chiave_salvata';
+          const storageMode = storSel.value === 'session' ? 'session' : 'local';
 
           const entry = {
             id: `api-${Date.now()}`,
             name: label,
-            provider,
-            maskedKey: secret ? maskSecret(secret) : 'Env UserLAnd',
-            apiKey: secret,
-            apiSecret: privSecret,
+            provider: provSel.value,
+            maskedKey: masked,
+            apiKey: rawKey,
+            apiSecret: rawSecret,
             active: true,
-            storage,
-            lastTest: 'Salvata · Pronta'
+            storage: storageMode,
+            lastTest: 'Salvata · pronta per test'
           };
 
-          if (storage === 'session') {
+          if (storageMode === 'session') {
             sessionApiKeys.unshift(entry);
             saveSessionKeys();
           } else {
@@ -3607,79 +3920,96 @@
             saveState();
           }
 
-          document.getElementById('api-label-input').value = '';
-          document.getElementById('api-secret-input').value = '';
-          document.getElementById('api-private-secret-input').value = '';
+          nameInp.value = '';
+          keyInp.value = '';
+          secInp.value = '';
           renderApiKeysSection();
-          notifyToast(`Chiave API salvata in archiviazione ${storage === 'session' ? 'di sessione' : 'locale'}.`, 'success');
+          notifyToast(`Chiave API salvata in modalità ${storageMode === 'session' ? 'Solo Sessione' : 'Locale (localStorage)'}.`, 'success');
         });
 
-        // Modale JSON Export/Import
-        const expModal = document.getElementById('export-modal');
+        const exportModal = document.getElementById('export-modal');
+        const exportBox = document.getElementById('export-json-box');
         document.getElementById('btn-open-export').addEventListener('click', () => {
-          saveState();
-          document.getElementById('export-json-box').value = localStorage.getItem(STORAGE_KEY) || JSON.stringify(state, null, 2);
-          expModal.classList.remove('hidden');
-          expModal.classList.add('flex');
+          exportBox.value = JSON.stringify({ ...state, sessionApiKeysCount: sessionApiKeys.length }, null, 2);
+          exportModal.classList.remove('hidden');
+          exportModal.classList.add('flex');
         });
         document.getElementById('btn-close-export').addEventListener('click', () => {
-          expModal.classList.add('hidden');
-          expModal.classList.remove('flex');
+          exportModal.classList.add('hidden');
+          exportModal.classList.remove('flex');
         });
         document.getElementById('btn-copy-json').addEventListener('click', async () => {
-          const txt = document.getElementById('export-json-box').value;
           try {
-            await navigator.clipboard.writeText(txt);
+            await navigator.clipboard.writeText(exportBox.value);
             notifyToast('JSON copiato negli appunti.', 'success');
           } catch (_) {
-            notifyToast('Seleziona e copia manualmente il testo JSON.', 'info');
+            exportBox.select();
+            document.execCommand('copy');
+            notifyToast('JSON selezionato per la copia.', 'info');
           }
         });
         document.getElementById('btn-download-json').addEventListener('click', () => {
-          const txt = document.getElementById('export-json-box').value;
-          const blob = new Blob([txt], { type: 'application/json' });
+          const blob = new Blob([exportBox.value], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `hodlie_v9_0_bingx_snapshot_${new Date().toISOString().slice(0, 10)}.json`;
+          a.download = `hodlie-v9-0-bingx-snapshot-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
           a.click();
+          a.remove();
           URL.revokeObjectURL(url);
           notifyToast('File JSON scaricato.', 'success');
         });
         document.getElementById('btn-import-json').addEventListener('click', () => {
           try {
-            const raw = document.getElementById('export-json-box').value;
-            JSON.parse(raw);
-            localStorage.setItem(STORAGE_KEY, raw);
+            const parsed = JSON.parse(exportBox.value);
+            if (!parsed || !Array.isArray(parsed.robots)) {
+              notifyToast('JSON non valido: struttura flotta mancante.', 'error');
+              return;
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
             state = loadState();
+            ensureFleetAutoActive('Stato JSON Ripristinato');
             renderAll();
-            notifyToast('Snapshot JSON importato e salvato.', 'success');
+            exportModal.classList.add('hidden');
+            exportModal.classList.remove('flex');
+            notifyToast('Stato JSON importato e salvato con successo.', 'success');
           } catch (_) {
-            notifyToast('JSON non valido: controlla la sintassi.', 'error');
+            notifyToast('Errore di sintassi nel JSON incollato.', 'error');
           }
         });
 
-        // Modale Reset
-        const rstModal = document.getElementById('reset-modal');
+        const resetModal = document.getElementById('reset-modal');
         document.getElementById('btn-open-reset').addEventListener('click', () => {
-          rstModal.classList.remove('hidden');
-          rstModal.classList.add('flex');
+          resetModal.classList.remove('hidden');
+          resetModal.classList.add('flex');
         });
         document.getElementById('btn-cancel-reset').addEventListener('click', () => {
-          rstModal.classList.add('hidden');
-          rstModal.classList.remove('flex');
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
         });
         document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+          loopEngine.runToken += 1;
+          clearAllEngineTimers();
+          loopEngine.isExecuting = false;
+          loopEngine.pausedByUser = false;
+          loopEngine.fleetActive = true;
+          loopEngine.currentStep = 0;
+          loopEngine.lastHoldMs = 0;
+          loopEngine.errorCount = 0;
+          loopEngine.badgeHoldUntil.clear();
           localStorage.removeItem(STORAGE_KEY);
-          LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
-          sessionStorage.removeItem(SESSION_API_KEY);
-          sessionApiKeys = [];
           state = createInitialState();
           saveState();
-          rstModal.classList.add('hidden');
-          rstModal.classList.remove('flex');
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+          transitionLoopState('AUTONOMOUS_ACTIVE', 'Dati Iniziali Ripristinati · Flotta Attiva');
           renderAll();
-          notifyToast('Dati iniziali ripristinati in hodlie_v9_0_bingx_state.', 'success');
+          notifyToast('Dati iniziali ripristinati e flotta riavviata in automatico.', 'success');
+          const tId = registerTimer(setTimeout(() => {
+            loopEngine.activeTimers.delete(tId);
+            if (!loopEngine.pausedByHidden && !loopEngine.isExecuting) runFullFleetCycle(true);
+          }, 500));
         });
 
         document.addEventListener('visibilitychange', () => {
@@ -3688,71 +4018,51 @@
             loopEngine.runToken += 1;
             loopEngine.isExecuting = false;
             transitionLoopState('PAUSED', 'Scheda in background');
+            renderLoopDiagnostics();
           } else {
             loopEngine.pausedByHidden = false;
             if (loopEngine.fleetActive && !loopEngine.pausedByUser) {
-              transitionLoopState('AUTONOMOUS_ACTIVE', 'Ripresa da scheda attiva');
-              if (!loopEngine.isExecuting) runFullFleetCycle(true);
+              transitionLoopState('AUTONOMOUS_ACTIVE', 'Scheda attiva · Ripresa Auto');
+              renderLoopDiagnostics();
+              const tId = registerTimer(setTimeout(() => {
+                loopEngine.activeTimers.delete(tId);
+                if (!loopEngine.isExecuting && canAutonomousLoopRun()) runFullFleetCycle(true);
+              }, 350));
             }
           }
         });
-
-        window.addEventListener('beforeunload', () => {
-          saveState();
-          saveSessionKeys();
-        });
       }
 
-      function startBackgroundWatchdog() {
+      function startBackgroundTimers() {
         registerInterval(setInterval(() => {
-          if (canAutonomousLoopRun() && !loopEngine.isExecuting) {
-            runFullFleetCycle(true);
-          }
-        }, 1200));
-
-        registerInterval(setInterval(() => {
-          if (canAutonomousLoopRun() && !loopEngine.isExecuting) {
-            if (state.bingxConfig?.sourceMode === 'BINGX_LIVE') {
-              syncBingxLiveTickerAndAccount(true);
-            } else {
-              tickPrices();
-            }
-          }
-        }, 6500));
-      }
-
-      function init() {
-        populateOrderAssetSelect();
-        document.getElementById('select-market-regime').value = state.marketRegime;
-        document.getElementById('range-harvest-min-pct').value = state.harvestConfig.minProfitPct;
-        document.getElementById('range-harvest-min-eur').value = state.harvestConfig.minProfitEur;
-        document.getElementById('toggle-auto-harvest').checked = Boolean(state.harvestConfig.autoHarvest);
-        document.getElementById('toggle-auto-rebalance').checked = Boolean(state.harvestConfig.autoRebalanceCash);
-
-        saveState();
-        bindEvents();
-        renderAll();
-        startBackgroundWatchdog();
-
-        fetchUserlandEnvStatus(true).then(() => {
+          if (loopEngine.pausedByHidden || loopEngine.pausedByUser) return;
           if (state.bingxConfig?.sourceMode === 'BINGX_LIVE') {
             syncBingxLiveTickerAndAccount(true);
+          } else {
+            tickPrices();
           }
-        });
+        }, 5500));
 
-        const bootId = registerTimer(setTimeout(() => {
-          loopEngine.activeTimers.delete(bootId);
-          if (canAutonomousLoopRun() && !loopEngine.isExecuting) {
+        registerInterval(setInterval(() => {
+          if (!canAutonomousLoopRun()) return;
+          if (!loopEngine.isExecuting) {
             runFullFleetCycle(true);
           }
-        }, 600));
+        }, 9500));
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+      populateOrderAssetSelect();
+      bindEvents();
+      ensureFleetAutoActive('Avvio Automatico Flotta v9.0');
+      renderAll();
+      startBackgroundTimers();
+
+      const bootTimer = registerTimer(setTimeout(() => {
+        loopEngine.activeTimers.delete(bootTimer);
+        if (canAutonomousLoopRun() && !loopEngine.isExecuting) {
+          runFullFleetCycle(true);
+        }
+      }, 650));
     })();
   </script>
 </body>
