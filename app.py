@@ -9,164 +9,156 @@ import requests
 
 app = Flask(__name__, static_folder=".", static_url_path="")
 
-ENV_API_KEY = os.getenv("BINGX_API_KEY", "").strip()
-ENV_API_SECRET = os.getenv("BINGX_API_SECRET", "").strip()
-USE_DEMO = os.getenv("BINGX_DEMO", "false").lower() == "true"
+BINGX_BASE_URL = os.getenv("BINGX_BASE_URL", "https://open-api.bingx.com")
 
-BASE_URL = (
-    "https://open-api-vst.bingx.com"
-    if USE_DEMO
-    else "https://open-api.bingx.com"
-)
+# Credenziali in memoria di sessione (sovrascrivibili dalla dashboard via /api/bingx/credentials)
+RUNTIME_CREDS = {
+    "api_key": os.getenv("BINGX_API_KEY", "").strip(),
+    "api_secret": os.getenv("BINGX_API_SECRET", "").strip(),
+}
 
 
-def get_credentials() -> tuple[str, str]:
-    ui_key = (request.headers.get("X-BX-APIKEY") or "").strip()
-    ui_secret = (request.headers.get("X-BX-APISECRET") or "").strip()
-    api_key = ui_key or ENV_API_KEY
-    api_secret = ui_secret or ENV_API_SECRET
-    return api_key, api_secret
+def get_creds(req):
+    hdr_key = (req.headers.get("X-BingX-Api-Key") or "").strip()
+    hdr_sec = (req.headers.get("X-BingX-Api-Secret") or "").strip()
+    return (
+        hdr_key or RUNTIME_CREDS["api_key"],
+        hdr_sec or RUNTIME_CREDS["api_secret"],
+    )
 
 
-def bingx_sign(secret: str, params: dict) -> tuple[str, str]:
+def bingx_signed_request(method: str, path: str, params: dict, api_key: str, api_secret: str):
+    if not api_key or not api_secret:
+        raise ValueError("API Key o API Secret BingX mancanti. Inseriscili nella sezione Chiavi API.")
+
     clean_params = {k: v for k, v in params.items() if v is not None and v != ""}
     clean_params["timestamp"] = int(time.time() * 1000)
-    clean_params.setdefault("recvWindow", 5000)
+
+    # Ordine deterministico dei parametri per firma HMAC-SHA256
     sorted_items = sorted(clean_params.items(), key=lambda item: item[0])
     query_string = urlencode(sorted_items)
     signature = hmac.new(
-        secret.encode("utf-8"),
+        api_secret.encode("utf-8"),
         query_string.encode("utf-8"),
         hashlib.sha256,
     ).hexdigest()
-    return query_string, signature
 
-
-def bingx_signed_request(method: str, path: str, extra_params: dict | None = None):
-    api_key, api_secret = get_credentials()
-    if not api_key or not api_secret:
-        return {
-            "code": -1,
-            "msg": "Inserisci API Key e API Secret sulla Dashboard prima di operare in Live.",
-        }, 400
-
-    query_string, signature = bingx_sign(api_secret, extra_params or {})
-    url = f"{BASE_URL}{path}?{query_string}&signature={signature}"
+    url = f"{BINGX_BASE_URL}{path}?{query_string}&signature={signature}"
     headers = {"X-BX-APIKEY": api_key}
 
-    resp = requests.request(method.upper(), url, headers=headers, timeout=12)
-    try:
-        data = resp.json()
-    except ValueError:
-        data = {"code": resp.status_code, "msg": resp.text}
-    return data, resp.status_code
+    if method.upper() == "POST":
+        resp = requests.post(url, headers=headers, timeout=10)
+    elif method.upper() == "DELETE":
+        resp = requests.delete(url, headers=headers, timeout=10)
+    else:
+        resp = requests.get(url, headers=headers, timeout=10)
+
+    resp.raise_for_status()
+    return resp.json()
 
 
 @app.route("/")
 def index():
-    return send_from_directory(".", "index.html")
+    return send_from_directory(".", "hodlie_bingx.html")
 
 
-@app.get("/api/bingx/health")
-def bingx_health():
-    api_key, api_secret = get_credentials()
+@app.route("/api/bingx/credentials", methods=["POST"])
+def set_credentials():
+    data = request.get_json(silent=True) or {}
+    api_key = (data.get("api_key") or "").strip()
+    api_secret = (data.get("api_secret") or "").strip()
+    if api_key:
+        RUNTIME_CREDS["api_key"] = api_key
+    if api_secret:
+        RUNTIME_CREDS["api_secret"] = api_secret
     return jsonify({
         "ok": True,
-        "mode": "DEMO_VST" if USE_DEMO else "LIVE",
-        "baseUrl": BASE_URL,
-        "keysProvided": bool(api_key and api_secret),
+        "hasKey": bool(RUNTIME_CREDS["api_key"]),
+        "hasSecret": bool(RUNTIME_CREDS["api_secret"]),
     })
 
 
-@app.get("/api/bingx/ticker")
-def bingx_ticker():
-    symbol = request.args.get("symbol", "BTC-USDT").strip().upper()
-    url = f"{BASE_URL}/openApi/swap/v2/quote/price"
-    resp = requests.get(url, params={"symbol": symbol}, timeout=10)
-    payload = resp.json()
-    price = 0.0
-    data = payload.get("data")
-    if isinstance(data, dict):
-        price = float(data.get("price") or data.get("lastPrice") or 0.0)
-    elif isinstance(data, list) and data:
-        price = float(data[0].get("price") or data[0].get("lastPrice") or 0.0)
-    return jsonify({"symbol": symbol, "price": price, "raw": payload}), resp.status_code
-
-
-@app.get("/api/bingx/account")
-def bingx_account():
-    data, status = bingx_signed_request("GET", "/openApi/swap/v2/user/balance")
-    return jsonify(data), status
-
-
-@app.get("/api/bingx/positions")
-def bingx_positions():
-    symbol = request.args.get("symbol", "").strip().upper()
-    params = {"symbol": symbol} if symbol else {}
-    data, status = bingx_signed_request("GET", "/openApi/swap/v2/user/positions", params)
-    return jsonify(data), status
-
-
-@app.post("/api/bingx/order")
-def bingx_order():
-    body = request.get_json(force=True, silent=True) or {}
-    symbol = str(body.get("symbol", "BTC-USDT")).strip().upper()
-    side = str(body.get("side", "BUY")).strip().upper()
-    position_side = str(body.get("positionSide", "LONG")).strip().upper()
-    leverage = int(float(body.get("leverage", 1)))
-    margin_usdt = float(body.get("marginUsdt", 0))
-
-    if margin_usdt <= 0:
-        return jsonify({"code": -1, "msg": "marginUsdt deve essere maggiore di 0"}), 400
-
-    bingx_signed_request(
-        "POST",
-        "/openApi/swap/v2/trade/leverage",
-        {"symbol": symbol, "side": position_side, "leverage": max(1, leverage)},
+@app.route("/api/bingx/ticker", methods=["GET"])
+def live_ticker():
+    symbol = (request.args.get("symbol") or "BTC-USDT").strip().upper()
+    resp = requests.get(
+        f"{BINGX_BASE_URL}/openApi/swap/v2/quote/price",
+        params={"symbol": symbol},
+        timeout=8,
     )
-
-    t_resp = requests.get(f"{BASE_URL}/openApi/swap/v2/quote/price", params={"symbol": symbol}, timeout=10).json()
-    t_data = t_resp.get("data") or {}
-    price = float(t_data.get("price") or t_data.get("lastPrice") or 0.0)
-    if price <= 0:
-        return jsonify({"code": -1, "msg": f"Impossibile leggere il prezzo per {symbol}"}), 502
-
-    quantity = round((margin_usdt * max(1, leverage)) / price, 4)
-    order_params = {
-        "symbol": symbol,
-        "side": side,
-        "positionSide": position_side,
-        "type": "MARKET",
-        "quantity": quantity,
-    }
-    data, status = bingx_signed_request("POST", "/openApi/swap/v2/trade/order", order_params)
-    return jsonify({"order": data, "quantity": quantity, "referencePrice": price}), status
+    resp.raise_for_status()
+    return jsonify(resp.json())
 
 
-@app.post("/api/bingx/close")
-def bingx_close():
-    body = request.get_json(force=True, silent=True) or {}
-    symbol = str(body.get("symbol", "BTC-USDT")).strip().upper()
-    position_side = str(body.get("positionSide", "LONG")).strip().upper()
-    quantity = float(body.get("quantity", 0))
+@app.route("/api/bingx/account", methods=["GET"])
+def account_snapshot():
+    api_key, api_secret = get_creds(request)
+    try:
+        balance = bingx_signed_request("GET", "/openApi/swap/v2/user/balance", {}, api_key, api_secret)
+        positions = bingx_signed_request("GET", "/openApi/swap/v2/user/positions", {}, api_key, api_secret)
+        income = bingx_signed_request(
+            "GET",
+            "/openApi/swap/v2/user/income",
+            {"incomeType": "REALIZED_PNL", "limit": 20},
+            api_key,
+            api_secret,
+        )
+        return jsonify({"ok": True, "balance": balance, "positions": positions, "income": income})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 400
 
-    if quantity <= 0:
-        return jsonify({"code": -1, "msg": "quantity deve essere maggiore di 0"}), 400
 
-    close_side = "SELL" if position_side == "LONG" else "BUY"
-    data, status = bingx_signed_request(
-        "POST",
-        "/openApi/swap/v2/trade/order",
-        {
-            "symbol": symbol,
-            "side": close_side,
-            "positionSide": position_side,
-            "type": "MARKET",
-            "quantity": quantity,
-        },
-    )
-    return jsonify(data), status
+@app.route("/api/bingx/order", methods=["POST"])
+def place_order():
+    api_key, api_secret = get_creds(request)
+    data = request.get_json(silent=True) or {}
+    symbol = (data.get("symbol") or "BTC-USDT").strip().upper()
+    side = (data.get("side") or "BUY").strip().upper()  # BUY | SELL
+    position_side = (data.get("positionSide") or "LONG").strip().upper()  # LONG | SHORT
+    leverage = int(float(data.get("leverage") or 1))
+    margin_usdt = float(data.get("marginUsdt") or 10)
+
+    try:
+        # Imposta leva e invia ordine market su BingX Swap V2
+        bingx_signed_request(
+            "POST",
+            "/openApi/swap/v2/trade/leverage",
+            {"symbol": symbol, "side": position_side, "leverage": leverage},
+            api_key,
+            api_secret,
+        )
+
+        ticker = requests.get(
+            f"{BINGX_BASE_URL}/openApi/swap/v2/quote/price",
+            params={"symbol": symbol},
+            timeout=8,
+        ).json()
+        last_price = float(
+            (ticker.get("data") or {}).get("price")
+            or (ticker.get("data") or [{}])[0].get("price")
+            or 0
+        )
+        if last_price <= 0:
+            raise ValueError(f"Impossibile leggere il prezzo live per {symbol}")
+
+        qty = round((margin_usdt * leverage) / last_price, 4)
+        order_res = bingx_signed_request(
+            "POST",
+            "/openApi/swap/v2/trade/order",
+            {
+                "symbol": symbol,
+                "side": side,
+                "positionSide": position_side,
+                "type": "MARKET",
+                "quantity": qty,
+            },
+            api_key,
+            api_secret,
+        )
+        return jsonify({"ok": True, "quantity": qty, "price": last_price, "order": order_res})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 400
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=True)
