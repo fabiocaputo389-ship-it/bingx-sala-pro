@@ -907,4 +907,2448 @@ cat << 'EOF' > index.html
             { id: 'hodlie-rebal', step: 6, name: 'Hodlie-Rebal', role: 'Ribilanciamento Portafoglio & Cash', taskBtn: 'Ribilancia Cash', desc: 'Ribilancia liquidità e peso delle posizioni per mantenere equilibrio.', accent: 'cyan', archetype: 'rebal', photoRef: LOCAL_ROBOT_PHOTO_REFS[0], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 56, xpNext: 100, iq: 129.9, winRate: 91.7, jobsDone: 15, learnedRule: 'Preserva una riserva di liquidità adeguata.', lastLesson: 'Ribilanciamento liquidità eseguito.', sharedWith: ['Hodlie-Shield', 'Hodlie-Harvest'] },
             { id: 'hodlie-sentiment', step: 7, name: 'Hodlie-Sentiment', role: 'Sentiment, Flussi & Notizie di Mercato', taskBtn: 'Analizza Sentiment', desc: 'Valuta sentiment e flussi per evitare ingressi emotivi su spike.', accent: 'sky', archetype: 'sentiment', photoRef: LOCAL_ROBOT_PHOTO_REFS[1], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 45, xpNext: 100, iq: 128.4, winRate: 91.0, jobsDone: 14, learnedRule: 'Evita acquisti impulsivi su euforia o panico temporaneo.', lastLesson: 'Sentiment globale monitorato.', sharedWith: ['Hodlie-Radar', 'Hodlie-Strategist'] },
             { id: 'hodlie-arbitrage', step: 8, name: 'Hodlie-Arbitrage', role: 'Spread, Correlazioni & Efficienza Prezzi', taskBtn: 'Controlla Spread', desc: 'Verifica spread e correlazioni tra mercati per evitare ingressi inefficaci.', accent: 'orange', archetype: 'arbitrage', photoRef: LOCAL_ROBOT_PHOTO_REFS[2], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 64, xpNext: 100, iq: 127.8, winRate: 90.8, jobsDone: 13, learnedRule: 'Filtra esecuzioni con spread sfavorevoli.', lastLesson: 'Mappatura efficienza spread completata.', sharedWith: ['Hodlie-Auditor', 'Hodlie-Executor'] },
-            { id: 'hodlie-auditor', step: 9, name: 'Hodlie-Auditor', role: 'Audit Rischi, Slippage & Qualità Esecuzione', taskBtn: 'Audita Esecuzione', desc: 'Controlla rischi, slippage e stabilità della macchina a stati.', accent: 'indigo', archetype: 'auditor', photoRef: LOCAL_ROBOT_
+            { id: 'hodlie-auditor', step: 9, name: 'Hodlie-Auditor', role: 'Audit Rischi, Slippage & Qualità Esecuzione', taskBtn: 'Audita Esecuzione', desc: 'Controlla rischi, slippage e stabilità della macchina a stati.', accent: 'indigo', archetype: 'auditor', photoRef: LOCAL_ROBOT_PHOTO_REFS[3], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 58, xpNext: 100, iq: 130.9, winRate: 93.2, jobsDone: 15, learnedRule: 'Verifica integrità stati e dwell time.', lastLesson: 'Audit eseguito: zero anomalie.', sharedWith: ['Hodlie-ErrorGuard', 'Hodlie-NeuralCore'] },
+            { id: 'hodlie-profitlog', step: 10, name: 'Hodlie-ProfitLog', role: 'Registro Operazioni Chiuse con Profitto & Export CSV', taskBtn: 'Registra Profitti', desc: 'Cataloga e verifica ogni operazione chiusa in profitto con export CSV.', accent: 'emerald', archetype: 'profitlog', photoRef: LOCAL_ROBOT_PHOTO_REFS[4], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 68, xpNext: 100, iq: 134.1, winRate: 100.0, jobsDone: 16, learnedRule: 'Apprende dai setup chiusi in verde.', lastLesson: 'Registro profitti aggiornato.', sharedWith: ['Hodlie-Harvest', 'Hodlie-NeuralCore'] },
+            { id: 'hodlie-errorguard', step: 11, name: 'Hodlie-ErrorGuard', role: 'Apprendimento Automatico dagli Errori & Zero-Repeat Guard', taskBtn: 'Blocca Ripetizioni', desc: 'Cataloga ogni errorSignature, mette in quarantena gli sbagli e impedisce ripetizioni.', accent: 'rose', archetype: 'errorguard', photoRef: LOCAL_ROBOT_PHOTO_REFS[0], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 7, xp: 80, xpNext: 100, iq: 135.2, winRate: 95.6, jobsDone: 20, learnedRule: 'Zero-Repeat: ogni errore crea una firma bloccata e alza la soglia di confidenza.', lastLesson: 'Firme di errore verificate.', sharedWith: ['Tutti i 12 Robot'] },
+            { id: 'hodlie-neuralcore', step: 12, name: 'Hodlie-NeuralCore', role: 'Cervello AI Collettivo, QI & Apprendimento Inter-Agente', taskBtn: 'Sintetizza Flotta', desc: 'Unisce lezioni da profitti ed errori e propaga le difese ai 12 robot.', accent: 'violet', archetype: 'neural', photoRef: LOCAL_ROBOT_PHOTO_REFS[1], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 7, xp: 72, xpNext: 100, iq: 135.8, winRate: 94.3, jobsDone: 17, learnedRule: 'Propaga subito ogni regola anti-ripetizione a tutta la flotta.', lastLesson: 'Sintesi collettiva completata.', sharedWith: ['Tutti i 12 Robot'] }
+          ],
+          positions: [
+            { symbol: 'BTC', name: 'Bitcoin', sector: 'CRYPTO', exchange: 'Cripto 24/7', side: 'LONG', leverage: 1.5, quantity: 0.14, avgPrice: 61800, currentPrice: 64200, change24hPct: 2.4, driftMultiplier: 1.35 },
+            { symbol: 'ETH', name: 'Ethereum', sector: 'CRYPTO', exchange: 'Cripto 24/7', side: 'LONG', leverage: 1.5, quantity: 2.6, avgPrice: 2380, currentPrice: 2480, change24hPct: 1.9, driftMultiplier: 1.25 },
+            { symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'US_STOCKS', exchange: 'NASDAQ / NYSE', side: 'LONG', leverage: 1.5, quantity: 14, avgPrice: 118.5, currentPrice: 124.8, change24hPct: 2.8, driftMultiplier: 1.2 },
+            { symbol: 'ENI', name: 'Eni S.p.A.', sector: 'EU_STOCKS', exchange: 'Piazza Affari / Euronext', side: 'LONG', leverage: 1.0, quantity: 140, avgPrice: 14.1, currentPrice: 14.62, change24hPct: 1.3, driftMultiplier: 0.85 },
+            { symbol: '7203', name: 'Toyota Motor', sector: 'JP_STOCKS', exchange: 'Borsa di Tokyo (TSE)', side: 'LONG', leverage: 1.0, quantity: 95, avgPrice: 15.9, currentPrice: 16.4, change24hPct: 1.2, driftMultiplier: 0.85 },
+            { symbol: 'GLD', name: 'SPDR Gold Trust', sector: 'ETF_COMMODITIES', exchange: 'ETF & Materie Prime', side: 'LONG', leverage: 1.0, quantity: 12, avgPrice: 209.5, currentPrice: 214.6, change24hPct: 1.0, driftMultiplier: 0.75 }
+          ],
+          profitHistory: [
+            { id: 'pr-1', time: '07:40:12', symbol: 'BTC', name: 'Bitcoin', sector: 'CRYPTO', side: 'LONG', leverage: 1.5, quantity: 0.08, entryPrice: 60900, exitPrice: 62750, mode: 'AUTO_HARVEST', profitEur: 222.0, profitPct: 4.56 },
+            { id: 'pr-2', time: '07:55:41', symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'US_STOCKS', side: 'LONG', leverage: 1.5, quantity: 10, entryPrice: 114.0, exitPrice: 119.5, mode: 'MANUAL', profitEur: 82.5, profitPct: 7.24 },
+            { id: 'pr-3', time: '08:10:08', symbol: 'ASML', name: 'ASML Holding', sector: 'EU_STOCKS', side: 'LONG', leverage: 1.0, quantity: 1, entryPrice: 742.0, exitPrice: 768.0, mode: 'AUTO_HARVEST', profitEur: 26.0, profitPct: 3.5 },
+            { id: 'pr-4', time: '08:22:33', symbol: 'SOL', name: 'Solana', sector: 'CRYPTO', side: 'LONG', leverage: 1.5, quantity: 18, entryPrice: 138.0, exitPrice: 146.5, mode: 'AUTO_HARVEST', profitEur: 229.5, profitPct: 9.24 }
+          ],
+          lessonsLog: [
+            { id: 'ls-1', time: '08:12:04', agent: 'Hodlie-ErrorGuard', text: 'Zero-Repeat attivo su LEVA_ECCESSIVA|TSLA|LONG|bull: quarantena e soglia confidenza aggiornata.' },
+            { id: 'ls-2', time: '08:22:33', agent: 'Hodlie-ProfitLog', text: 'Chiusura SOL LONG in profitto (+€ 229,50) consolidata su liquidità disponibile.' },
+            { id: 'ls-3', time: '08:28:15', agent: 'Hodlie-NeuralCore', text: 'Regole anti-errore condivise in automatico tra tutti i 12 robot umanoidi.' }
+          ]
+        };
+      }
+
+      let sessionApiKeys = [];
+      try {
+        const rawSess = sessionStorage.getItem(SESSION_API_KEY);
+        if (rawSess) {
+          const parsedSess = JSON.parse(rawSess);
+          if (Array.isArray(parsedSess)) sessionApiKeys = parsedSess;
+        }
+      } catch (_) {
+        sessionApiKeys = [];
+      }
+
+      function loadState() {
+        const fallback = createInitialState();
+        try {
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            for (const lk of LEGACY_KEYS) {
+              const oldRaw = localStorage.getItem(lk);
+              if (oldRaw) {
+                raw = oldRaw;
+                break;
+              }
+            }
+          }
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+
+          const mergedRobots = fallback.robots.map((defR, idx) => {
+            const saved = Array.isArray(parsed.robots)
+              ? (parsed.robots.find(r => r && (r.id === defR.id || r.name === defR.name)) || parsed.robots[idx])
+              : null;
+            const photo = saved && typeof saved.customPhoto === 'string' && saved.customPhoto.startsWith('data:image/')
+              ? saved.customPhoto
+              : null;
+            return {
+              ...defR,
+              ...(saved || {}),
+              id: defR.id,
+              step: idx + 1,
+              name: defR.name,
+              role: defR.role,
+              taskBtn: defR.taskBtn,
+              desc: defR.desc,
+              accent: defR.accent,
+              archetype: defR.archetype,
+              photoRef: defR.photoRef,
+              customPhoto: photo,
+              status: 'IDLE',
+              workPhase: 0,
+              workProgressPct: 0,
+              execProgressPct: 0,
+              learnPhase: 0,
+              learnTopic: '',
+              learnRemainingMs: 0
+            };
+          });
+
+          return {
+            ...fallback,
+            ...(parsed || {}),
+            currency: parsed.currency === 'USD' ? 'USD' : 'EUR',
+            executionMode: ['AUTO', 'MANUAL', 'MIXED'].includes(parsed.executionMode) ? parsed.executionMode : 'AUTO',
+            profitFilter: parsed.profitFilter || 'ALL',
+            harvestConfig: {
+              ...fallback.harvestConfig,
+              ...(parsed.harvestConfig || {}),
+              autoHarvest: true,
+              autoRebalanceCash: true
+            },
+            lossPrevention: {
+              ...fallback.lossPrevention,
+              ...(parsed.lossPrevention || {}),
+              minConfidencePct: Number(parsed?.lossPrevention?.minConfidencePct || fallback.lossPrevention.minConfidencePct || 72),
+              errorSignatures: {
+                ...fallback.lossPrevention.errorSignatures,
+                ...(parsed?.lossPrevention?.errorSignatures || {})
+              },
+              assetCooldowns: {
+                ...(parsed?.lossPrevention?.assetCooldowns || {})
+              },
+              antiMistakeRules: Array.isArray(parsed?.lossPrevention?.antiMistakeRules) && parsed.lossPrevention.antiMistakeRules.length > 0
+                ? parsed.lossPrevention.antiMistakeRules
+                : fallback.lossPrevention.antiMistakeRules,
+              mistakesLog: Array.isArray(parsed?.lossPrevention?.mistakesLog)
+                ? parsed.lossPrevention.mistakesLog
+                : fallback.lossPrevention.mistakesLog
+            },
+            neuralBrain: {
+              ...fallback.neuralBrain,
+              ...(parsed.neuralBrain || {}),
+              regimeMemory: {
+                ...fallback.neuralBrain.regimeMemory,
+                ...(parsed?.neuralBrain?.regimeMemory || {})
+              },
+              iqHistory: Array.isArray(parsed?.neuralBrain?.iqHistory) && parsed.neuralBrain.iqHistory.length >= 2
+                ? parsed.neuralBrain.iqHistory
+                : fallback.neuralBrain.iqHistory
+            },
+            localApiKeys: Array.isArray(parsed.localApiKeys) ? parsed.localApiKeys : fallback.localApiKeys,
+            robots: mergedRobots,
+            positions: Array.isArray(parsed.positions) ? parsed.positions : fallback.positions,
+            profitHistory: Array.isArray(parsed.profitHistory) ? parsed.profitHistory : fallback.profitHistory,
+            lessonsLog: Array.isArray(parsed.lessonsLog) ? parsed.lessonsLog : fallback.lessonsLog
+          };
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      let state = loadState();
+      let simulateAllMarketsOpen = false;
+
+      const loopEngine = {
+        state: 'IDLE',
+        runToken: 0,
+        isExecuting: false,
+        pausedByUser: false,
+        pausedByHidden: false,
+        fleetActive: true,
+        currentStep: 0,
+        totalSteps: 12,
+        currentPhaseLabel: 'Pronto',
+        lastHoldMs: 0,
+        errorCount: 0,
+        lastAction: 'Motore v9.0 avviato · flotta autonoma attiva',
+        activeTimers: new Set(),
+        activeIntervals: new Set(),
+        learningIntervals: new Map(),
+        badgeHoldUntil: new Map()
+      };
+
+      function registerTimer(id) {
+        loopEngine.activeTimers.add(id);
+        return id;
+      }
+      function registerInterval(id) {
+        loopEngine.activeIntervals.add(id);
+        return id;
+      }
+      function clearAllEngineTimers() {
+        loopEngine.activeTimers.forEach(t => clearTimeout(t));
+        loopEngine.activeTimers.clear();
+        loopEngine.activeIntervals.forEach(iv => clearInterval(iv));
+        loopEngine.activeIntervals.clear();
+        loopEngine.learningIntervals.forEach(iv => clearInterval(iv));
+        loopEngine.learningIntervals.clear();
+      }
+      function sleepToken(ms, token) {
+        return new Promise(resolve => {
+          const id = registerTimer(setTimeout(() => {
+            loopEngine.activeTimers.delete(id);
+            resolve(token === loopEngine.runToken && !loopEngine.pausedByUser && !loopEngine.pausedByHidden && loopEngine.fleetActive);
+          }, ms));
+        });
+      }
+      function transitionLoopState(nextState, phaseLabel = '') {
+        loopEngine.state = nextState;
+        if (phaseLabel) loopEngine.currentPhaseLabel = phaseLabel;
+        renderLoopDiagnostics();
+      }
+
+      function saveState() {
+        try {
+          const cleanRobots = state.robots.map(r => ({
+            id: r.id,
+            step: r.step,
+            name: r.name,
+            photoRef: r.photoRef,
+            customPhoto: r.customPhoto || null,
+            level: r.level,
+            xp: r.xp,
+            xpNext: r.xpNext,
+            iq: r.iq,
+            winRate: r.winRate,
+            jobsDone: r.jobsDone,
+            learnedRule: r.learnedRule,
+            lastLesson: r.lastLesson,
+            sharedWith: r.sharedWith
+          }));
+          const payload = {
+            currency: state.currency,
+            executionMode: state.executionMode,
+            sectorFilter: state.sectorFilter,
+            posFilter: state.posFilter,
+            profitFilter: state.profitFilter,
+            sessionMode: state.sessionMode,
+            marketRegime: state.marketRegime,
+            cyclesCompleted: state.cyclesCompleted,
+            learningSessionsCount: state.learningSessionsCount,
+            sharedInsightsCount: state.sharedInsightsCount,
+            cashBalance: state.cashBalance,
+            realizedProfitTotal: state.realizedProfitTotal,
+            closedProfitCount: state.closedProfitCount,
+            harvestConfig: state.harvestConfig,
+            lossPrevention: state.lossPrevention,
+            neuralBrain: state.neuralBrain,
+            localApiKeys: state.localApiKeys,
+            robots: cleanRobots,
+            positions: state.positions,
+            profitHistory: state.profitHistory,
+            lessonsLog: state.lessonsLog
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {
+          loopEngine.errorCount += 1;
+          notifyToast('Avviso salvataggio locale: spazio o quota browser raggiunta.', 'warning');
+        }
+      }
+
+      function saveSessionKeys() {
+        try {
+          sessionStorage.setItem(SESSION_API_KEY, JSON.stringify(sessionApiKeys));
+        } catch (_) {}
+      }
+
+      function notifyToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const palette = {
+          success: 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100',
+          warning: 'bg-amber-950/95 border-amber-400/60 text-amber-100',
+          error: 'bg-rose-950/95 border-rose-400/60 text-rose-100',
+          learning: 'bg-violet-950/95 border-violet-400/60 text-violet-100',
+          info: 'bg-slate-900/95 border-cyan-400/50 text-cyan-100'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl transition-all duration-300 ${palette[type] || palette.info}`;
+        el.textContent = message;
+        container.appendChild(el);
+        const remId = registerTimer(setTimeout(() => {
+          loopEngine.activeTimers.delete(remId);
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          const delId = registerTimer(setTimeout(() => {
+            loopEngine.activeTimers.delete(delId);
+            el.remove();
+          }, 300));
+        }, 3600));
+      }
+
+      function convertAmount(eurVal) {
+        const n = Number(eurVal) || 0;
+        return state.currency === 'USD' ? n * EUR_TO_USD : n;
+      }
+
+      function formatMoney(eurVal, showPlus = false) {
+        const n = Number(eurVal) || 0;
+        const converted = convertAmount(n);
+        const absVal = Math.abs(converted).toLocaleString('it-IT', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        const sym = state.currency === 'USD' ? '$' : '€';
+        if (n < 0) return `-${sym} ${absVal}`;
+        if (showPlus && n > 0) return `+${sym} ${absVal}`;
+        return `${sym} ${absVal}`;
+      }
+
+      function getExecutionModeLabel(mode) {
+        if (mode === 'MANUAL') return 'Manuale (Conferma/Ordine Manuale)';
+        if (mode === 'MIXED') return 'Mista (Auto + Ordine Manuale)';
+        return 'Automatica (100% Auto)';
+      }
+
+      function setExecutionMode(nextMode, silent = false) {
+        const valid = ['AUTO', 'MANUAL', 'MIXED'].includes(nextMode) ? nextMode : 'AUTO';
+        state.executionMode = valid;
+        saveState();
+        renderHeaderAndFleetButtons();
+        renderAutonomyStatusSection();
+        renderKpisAndPortfolio();
+        if (!silent) {
+          notifyToast(`Modalità esecuzione operazioni: ${getExecutionModeLabel(valid)}.`, 'info');
+        }
+      }
+
+      function getRegimeLabel(r) {
+        if (r === 'bull') return 'Rialzista';
+        if (r === 'sideways') return 'Laterale';
+        if (r === 'volatile') return 'Alta Volatilità';
+        return 'Correttivo';
+      }
+
+      function getMarketSession(sector) {
+        if (simulateAllMarketsOpen) {
+          return { code: 'OPEN', label: 'APERTO (SIM.)', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' };
+        }
+        if (sector === 'CRYPTO') {
+          return { code: 'OPEN', label: 'APERTO 24/7', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' };
+        }
+        const now = new Date();
+        const utcHour = now.getUTCHours() + now.getUTCMinutes() / 60;
+        const day = now.getUTCDay();
+        const isWeekday = day >= 1 && day <= 5;
+        if (sector === 'JP_STOCKS') {
+          return isWeekday && utcHour >= 0 && utcHour < 6
+            ? { code: 'OPEN', label: 'TOKYO APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
+            : { code: 'CLOSED', label: 'TOKYO CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
+        }
+        if (sector === 'EU_STOCKS') {
+          return isWeekday && utcHour >= 7 && utcHour < 15.5
+            ? { code: 'OPEN', label: 'EUROPA APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
+            : { code: 'CLOSED', label: 'EUROPA CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
+        }
+        if (sector === 'US_STOCKS') {
+          return isWeekday && utcHour >= 13.5 && utcHour < 20
+            ? { code: 'OPEN', label: 'WALL ST APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
+            : { code: 'CLOSED', label: 'WALL ST CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
+        }
+        return isWeekday && utcHour >= 8 && utcHour < 20
+          ? { code: 'OPEN', label: 'ETF/COMM APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
+          : { code: 'CLOSED', label: 'ETF/COMM CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
+      }
+
+      function renderHumanoidSvg(archetype) {
+        const colors = {
+          radar: { main: '#22d3ee', glow: '#06b6d4', visor: '#ecfeff', accent: '#38bdf8' },
+          strategist: { main: '#e879f9', glow: '#c026d3', visor: '#fdf4ff', accent: '#f0abfc' },
+          executor: { main: '#fbbf24', glow: '#d97706', visor: '#fffbeb', accent: '#f59e0b' },
+          harvest: { main: '#34d399', glow: '#059669', visor: '#ecfdf5', accent: '#6ee7b7' },
+          shield: { main: '#2dd4bf', glow: '#0d9488', visor: '#f0fdfa', accent: '#5eead4' },
+          rebal: { main: '#38bdf8', glow: '#0284c7', visor: '#f0f9ff', accent: '#7dd3fc' },
+          sentiment: { main: '#60a5fa', glow: '#2563eb', visor: '#eff6ff', accent: '#93c5fd' },
+          arbitrage: { main: '#fb923c', glow: '#ea580c', visor: '#fff7ed', accent: '#fdba74' },
+          auditor: { main: '#818cf8', glow: '#4f46e5', visor: '#eef2ff', accent: '#a5b4fc' },
+          profitlog: { main: '#10b981', glow: '#047857', visor: '#ecfdf5', accent: '#34d399' },
+          errorguard: { main: '#fb7185', glow: '#e11d48', visor: '#fff1f2', accent: '#fda4af' },
+          neural: { main: '#a78bfa', glow: '#7c3aed', visor: '#f5f3ff', accent: '#c4b5fd' }
+        };
+        const c = colors[archetype] || colors.radar;
+        const gradId = `grad-${archetype}`;
+        const glowId = `glow-${archetype}`;
+
+        let roleProp = '';
+        if (archetype === 'radar') {
+          roleProp = `<g class="anim-radar"><line x1="130" y1="30" x2="130" y2="14" stroke="${c.main}" stroke-width="2.5" stroke-linecap="round"/><circle cx="130" cy="12" r="4.5" fill="${c.visor}"/><path d="M 164 96 A 24 24 0 0 1 164 134" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/></g>`;
+        } else if (archetype === 'strategist') {
+          roleProp = `<g class="anim-strategist"><polygon points="130,12 135,23 147,23 137,30 141,41 130,34 119,41 123,30 113,23 125,23" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/></g>`;
+        } else if (archetype === 'executor') {
+          roleProp = `<g class="anim-executor"><polygon points="178,104 192,104 183,118 194,118 175,140 180,123 171,123" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/></g>`;
+        } else if (archetype === 'harvest') {
+          roleProp = `<g class="anim-harvest"><path d="M 182 138 L 182 104 M 172 114 L 182 103 L 192 114" fill="none" stroke="${c.visor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="182" cy="96" r="5" fill="${c.main}"/></g>`;
+        } else if (archetype === 'shield') {
+          roleProp = `<g class="anim-shield"><path d="M 130 116 L 146 123 L 145 140 C 144 150 130 156 130 156 C 130 156 116 150 115 140 L 114 123 Z" fill="#060a13" stroke="${c.visor}" stroke-width="2.2"/></g>`;
+        } else if (archetype === 'rebal') {
+          roleProp = `<g class="anim-rebal"><line x1="112" y1="136" x2="148" y2="136" stroke="${c.visor}" stroke-width="2.5" stroke-linecap="round"/><polygon points="130,124 137,135 123,135" fill="${c.main}"/></g>`;
+        } else if (archetype === 'sentiment') {
+          roleProp = `<g class="anim-sentiment"><path d="M 84 96 Q 94 84 104 96 T 124 96" fill="none" stroke="${c.accent}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+        } else if (archetype === 'arbitrage') {
+          roleProp = `<g class="anim-arbitrage"><path d="M 76 128 L 98 128 M 92 122 L 99 128 L 92 134" fill="none" stroke="${c.visor}" stroke-width="2.3" stroke-linecap="round"/></g>`;
+        } else if (archetype === 'auditor') {
+          roleProp = `<g class="anim-auditor"><circle cx="176" cy="116" r="11" fill="none" stroke="${c.visor}" stroke-width="2.5"/><line x1="184" y1="124" x2="193" y2="133" stroke="${c.main}" stroke-width="3" stroke-linecap="round"/></g>`;
+        } else if (archetype === 'profitlog') {
+          roleProp = `<g class="anim-profitlog"><rect x="118" y="122" width="24" height="28" rx="4" fill="#060a13" stroke="${c.visor}" stroke-width="2"/><line x1="123" y1="130" x2="137" y2="130" stroke="${c.main}" stroke-width="2" stroke-linecap="round"/></g>`;
+        } else if (archetype === 'errorguard') {
+          roleProp = `<g class="anim-errorguard"><circle cx="130" cy="135" r="14" fill="#060a13" stroke="${c.visor}" stroke-width="2.3"/><line x1="122" y1="127" x2="138" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/><line x1="138" y1="127" x2="122" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/></g>`;
+        } else {
+          roleProp = `<g class="anim-neural"><circle cx="130" cy="134" r="11" fill="none" stroke="${c.visor}" stroke-width="2.2"/><circle cx="130" cy="134" r="4.5" fill="${c.main}"/></g>`;
+        }
+
+        return `
+          <svg viewBox="0 0 260 245" class="w-full h-44 select-none overflow-visible" role="img" aria-label="Robot umanoide ${archetype}">
+            <defs>
+              <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${c.visor}" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="${c.main}" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="${c.glow}" stop-opacity="0.95" />
+              </linearGradient>
+              <filter id="${glowId}" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="130" cy="224" rx="56" ry="9" fill="${c.glow}" opacity="0.22" />
+            <g class="svg-orbit-cw" opacity="0.45"><circle cx="130" cy="132" r="84" fill="none" stroke="${c.main}" stroke-width="1" stroke-dasharray="5 9" /></g>
+            <g class="svg-orbit-ccw" opacity="0.35"><circle cx="130" cy="132" r="72" fill="none" stroke="${c.accent}" stroke-width="1" stroke-dasharray="2 7" /></g>
+            <g class="humanoid-base-anim" filter="url(#${glowId})">
+              <path d="M 108 176 L 103 214 L 116 214 L 122 178 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
+              <path d="M 152 176 L 157 214 L 144 214 L 138 178 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
+              <rect x="99" y="211" width="19" height="8" rx="4" fill="${c.visor}" />
+              <rect x="142" y="211" width="19" height="8" rx="4" fill="${c.visor}" />
+              <path d="M 96 106 L 76 144 L 87 150 L 103 122 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
+              <circle cx="80" cy="149" r="6.5" fill="${c.visor}" stroke="${c.glow}" stroke-width="2" />
+              <path d="M 164 106 L 184 144 L 173 150 L 157 122 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
+              <circle cx="180" cy="149" r="6.5" fill="${c.visor}" stroke="${c.glow}" stroke-width="2" />
+              <path d="M 98 102 Q 130 94 162 102 L 155 176 L 105 176 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2.2" />
+              <rect x="120" y="88" width="20" height="12" rx="4" fill="${c.glow}" stroke="#090f1d" stroke-width="1.8" />
+              <rect x="98" y="38" width="64" height="54" rx="22" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2.4" />
+              <rect x="107" y="52" width="46" height="22" rx="10" fill="#060a13" stroke="${c.visor}" stroke-width="1.6" />
+              <circle cx="120" cy="63" r="4.5" fill="${c.visor}" />
+              <circle cx="140" cy="63" r="4.5" fill="${c.visor}" />
+              ${roleProp}
+            </g>
+          </svg>`;
+      }
+
+      function buildErrorSignature(category, symbol, side = 'LONG', regime = state.marketRegime) {
+        return `${String(category || 'CONTRO_REGIME').toUpperCase()}|${String(symbol || 'BTC').toUpperCase()}|${String(side || 'LONG').toUpperCase()}|${String(regime || 'bull').toLowerCase()}`;
+      }
+
+      function pruneExpiredCooldowns() {
+        const now = Date.now();
+        const cd = state.lossPrevention.assetCooldowns || {};
+        Object.keys(cd).forEach(sym => {
+          if (Number(cd[sym] || 0) <= now) delete cd[sym];
+        });
+        const sigs = state.lossPrevention.errorSignatures || {};
+        Object.keys(sigs).forEach(sig => {
+          if (Number(sigs[sig]?.quarantinedUntil || 0) <= now) delete sigs[sig];
+        });
+      }
+
+      function setAssetCooldown(symbol, durationMs = 60000) {
+        if (!symbol) return;
+        state.lossPrevention.assetCooldowns = state.lossPrevention.assetCooldowns || {};
+        state.lossPrevention.assetCooldowns[symbol] = Date.now() + durationMs;
+      }
+
+      function isAssetInCooldown(symbol) {
+        pruneExpiredCooldowns();
+        const until = Number(state.lossPrevention.assetCooldowns?.[symbol] || 0);
+        if (until > Date.now()) {
+          return { active: true, remSec: Math.ceil((until - Date.now()) / 1000) };
+        }
+        return null;
+      }
+
+      function propagateAntiMistakeRuleToFleet(ruleText, lessonText, categoryLabel) {
+        state.robots.forEach(r => {
+          r.learnedRule = ruleText;
+          r.lastLesson = `[${categoryLabel}] ${lessonText}`;
+        });
+        state.sharedInsightsCount = Number(state.sharedInsightsCount || 0) + 1;
+      }
+
+      function registerErrorSignatureAndLearn(categoryKey, symbol, side, lossEur, sourceContext = '') {
+        const tpl = MISTAKE_TEMPLATES[categoryKey] || MISTAKE_TEMPLATES.CONTRO_REGIME;
+        const cleanSymbol = String(symbol || tpl.defaultAsset || 'BTC').toUpperCase();
+        const cleanSide = String(side || 'LONG').toUpperCase();
+        const regime = state.marketRegime || 'bull';
+        const signature = buildErrorSignature(categoryKey, cleanSymbol, cleanSide, regime);
+        const absLoss = Math.max(25, Math.abs(Number(lossEur || 65)));
+
+        const lp = state.lossPrevention;
+        lp.errorSignatures = lp.errorSignatures || {};
+        const existing = lp.errorSignatures[signature];
+        const repeatCount = existing ? Number(existing.repeatCount || 1) + 1 : 1;
+        const quarantineDurationMs = Math.min(300000, 80000 * repeatCount);
+        const nextLevCap = repeatCount >= 2 ? 1.0 : Math.min(Number(lp.maxSafeLeverage || 1.5), 1.2);
+        const nextMinConf = Math.min(94, Math.max(72, Number(lp.minConfidencePct || 72) + (repeatCount >= 2 ? 6 : 3)));
+        const ruleText = `Zero-Repeat [${signature}] (x${repeatCount}): quarantena ${Math.round(quarantineDurationMs / 1000)}s, leva <= ${nextLevCap.toFixed(1)}x e confidenza >= ${nextMinConf}%.`;
+
+        lp.errorSignatures[signature] = {
+          signature,
+          category: categoryKey,
+          categoryLabel: tpl.label,
+          symbol: cleanSymbol,
+          side: cleanSide,
+          regime,
+          repeatCount,
+          blockedCount: existing ? Number(existing.blockedCount || 0) : 0,
+          quarantinedUntil: Date.now() + quarantineDurationMs,
+          confidencePenaltyPct: Math.min(28, (existing ? Number(existing.confidencePenaltyPct || 0) : 0) + (repeatCount >= 2 ? 12 : 8)),
+          leverageCap: nextLevCap,
+          ruleText
+        };
+
+        lp.consecutiveLossStreak = Number(lp.consecutiveLossStreak || 0) + 1;
+        lp.maxSafeLeverage = Math.min(Number(lp.maxSafeLeverage || 1.5), nextLevCap);
+        lp.minConfidencePct = nextMinConf;
+        lp.protectionScore = Math.min(99.5, Number((Number(lp.protectionScore || 94.2) + (repeatCount >= 2 ? 1.4 : 0.8)).toFixed(1)));
+        lp.lossesPreventedEur = Number((Number(lp.lossesPreventedEur || 0) + absLoss * (0.85 + repeatCount * 0.2)).toFixed(2));
+        lp.errorsAvoidedCount = Number(lp.errorsAvoidedCount || 0) + 1;
+
+        setAssetCooldown(cleanSymbol, repeatCount >= 2 ? 90000 : 50000);
+        state.neuralBrain.suggestedLeverage = Math.min(Number(state.neuralBrain.suggestedLeverage || 1.5), lp.maxSafeLeverage);
+        state.neuralBrain.riskAllocationPct = Math.max(35, Number(state.neuralBrain.riskAllocationPct || 66) - (repeatCount >= 2 ? 10 : 6));
+
+        const lesson = repeatCount > 1
+          ? `Ripetizione rilevata (${repeatCount}x) su ${signature}: soglia confidenza alzata a ${lp.minConfidencePct}% e tetto leva a ${lp.maxSafeLeverage.toFixed(1)}x.`
+          : `Nuova firma ${signature} catalogata${sourceContext ? ` (${sourceContext})` : ''}: quarantena automatica attivata.`;
+
+        lp.mistakesLog.unshift({
+          id: `mst-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          time: nowStr(),
+          signature,
+          category: categoryKey,
+          categoryLabel: tpl.label,
+          symbol: cleanSymbol,
+          side: cleanSide,
+          regime,
+          repeatCount,
+          lossEur: -Number(absLoss.toFixed(2)),
+          lesson,
+          countermeasure: ruleText
+        });
+        if (lp.mistakesLog.length > 35) lp.mistakesLog.length = 35;
+
+        state.lessonsLog.unshift({
+          id: `ls-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          time: nowStr(),
+          agent: 'Hodlie-ErrorGuard',
+          text: lesson
+        });
+        if (state.lessonsLog.length > 30) state.lessonsLog.length = 30;
+
+        propagateAntiMistakeRuleToFleet(ruleText, lesson, tpl.label);
+        return { signature, repeatCount, lesson, tpl };
+      }
+
+      function evaluateZeroRepeatGate(symbol, side, leverage) {
+        const cleanSymbol = String(symbol || 'BTC').toUpperCase();
+        const cleanSide = String(side || 'LONG').toUpperCase();
+        const regime = state.marketRegime || 'bull';
+        const sigs = Object.values(state.lossPrevention.errorSignatures || {});
+        const now = Date.now();
+
+        const matched = sigs.find(rec => {
+          if (!rec.quarantinedUntil || now > Number(rec.quarantinedUntil)) return false;
+          const sameCombo = rec.symbol === cleanSymbol && rec.side === cleanSide && rec.regime === regime;
+          const sameAssetOverLev = rec.symbol === cleanSymbol && rec.category === 'LEVA_ECCESSIVA' && Number(leverage) > Number(rec.leverageCap || 1.0);
+          return sameCombo || sameAssetOverLev;
+        });
+
+        if (matched) {
+          matched.blockedCount = Number(matched.blockedCount || 0) + 1;
+          matched.repeatCount = Number(matched.repeatCount || 1) + 1;
+          matched.quarantinedUntil = now + 90000;
+          state.lossPrevention.errorsAvoidedCount = Number(state.lossPrevention.errorsAvoidedCount || 0) + 1;
+          state.lossPrevention.minConfidencePct = Math.min(95, Number(state.lossPrevention.minConfidencePct || 72) + 2);
+          state.lossPrevention.protectionScore = Math.min(99.5, Number((Number(state.lossPrevention.protectionScore || 94.2) + 0.5).toFixed(1)));
+          const preventedGain = Math.max(75, Number((300 * Math.max(1, Number(leverage || 1)) * 0.35).toFixed(2)));
+          state.lossPrevention.lossesPreventedEur = Number((Number(state.lossPrevention.lossesPreventedEur || 0) + preventedGain).toFixed(2));
+
+          state.lossPrevention.mistakesLog.unshift({
+            id: `blk-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+            time: nowStr(),
+            signature: matched.signature,
+            category: matched.category,
+            categoryLabel: `Bloccato Zero-Repeat (${matched.categoryLabel})`,
+            symbol: cleanSymbol,
+            side: cleanSide,
+            regime,
+            repeatCount: matched.repeatCount,
+            lossEur: 0,
+            lesson: `Tentativo ${cleanSymbol} ${cleanSide} bloccato automaticamente: firma ${matched.signature} già in memoria errori (ripetizione #${matched.repeatCount}).`,
+            countermeasure: `Errore evitato automaticamente · Risparmiati ${formatMoney(preventedGain, true)}`
+          });
+          if (state.lossPrevention.mistakesLog.length > 35) state.lossPrevention.mistakesLog.length = 35;
+
+          return {
+            blocked: true,
+            signature: matched.signature,
+            repeatCount: matched.repeatCount,
+            preventedGain,
+            reason: `Zero-Repeat Guard ha bloccato ${cleanSymbol} ${cleanSide} (${matched.signature}).`
+          };
+        }
+
+        return { blocked: false };
+      }
+
+      function recordAndLearnFromMistake(categoryKey) {
+        const tpl = MISTAKE_TEMPLATES[categoryKey] || MISTAKE_TEMPLATES.CONTRO_REGIME;
+        const pos = state.positions[Math.floor(Math.random() * state.positions.length)] || GLOBAL_ASSETS[0];
+        const sym = pos ? pos.symbol : tpl.defaultAsset;
+        const side = pos ? pos.side : (categoryKey === 'CONTRO_REGIME' ? 'SHORT' : 'LONG');
+        const res = registerErrorSignatureAndLearn(categoryKey, sym, side, 78, 'Analisi Errore');
+
+        saveState();
+        renderAll();
+        startLearningWithDwell(['hodlie-errorguard', 'hodlie-shield', 'hodlie-neuralcore'], `${res.signature} (x${res.repeatCount})`, 0, 0, 1.45);
+        notifyToast(`Errore registrato (${res.signature}): quarantena e regola anti-ripetizione attive.`, 'warning');
+      }
+
+      function testZeroRepeatPrevention() {
+        const sigs = Object.values(state.lossPrevention.errorSignatures || {});
+        const activeSig = sigs.find(s => Number(s.quarantinedUntil || 0) > Date.now());
+        const targetSig = activeSig ? activeSig.signature : registerErrorSignatureAndLearn('LEVA_ECCESSIVA', 'TSLA', 'LONG', 85, 'Test Guard').signature;
+        const parts = targetSig.split('|');
+        const gate = evaluateZeroRepeatGate(parts[1] || 'TSLA', parts[2] || 'LONG', 2.0);
+
+        saveState();
+        renderAll();
+        startLearningWithDwell(['hodlie-errorguard', 'hodlie-executor'], `Zero-Repeat Blocco ${targetSig}`, 0, 0, 1.25);
+        notifyToast(
+          gate.blocked
+            ? `Zero-Repeat Guard attivo: bloccata combinazione ${targetSig} (ripetizione #${gate.repeatCount}).`
+            : `Firma ${targetSig} pronta per il blocco automatico.`,
+          'info'
+        );
+      }
+
+      function runMistakeLearningSession() {
+        const lp = state.lossPrevention;
+        const sigCount = Object.keys(lp.errorSignatures || {}).length;
+        lp.protectionScore = Math.min(99.5, Number((Number(lp.protectionScore || 94.2) + 1.1).toFixed(1)));
+        lp.minConfidencePct = Math.min(94, Math.max(72, Number(lp.minConfidencePct || 72) + 1));
+        lp.errorsAvoidedCount = Number(lp.errorsAvoidedCount || 0) + 1;
+        lp.lossesPreventedEur = Number((Number(lp.lossesPreventedEur || 0) + 120).toFixed(2));
+        lp.consecutiveLossStreak = 0;
+
+        propagateAntiMistakeRuleToFleet(
+          `Zero-Repeat consolidato (${sigCount} firme monitorate · confidenza min ${lp.minConfidencePct}% · leva <= ${Number(lp.maxSafeLeverage || 1.5).toFixed(1)}x).`,
+          `Consolidate ${sigCount} firme di errore e rafforzato il blocco anti-ripetizione su tutta la flotta.`,
+          'Zero-Repeat'
+        );
+
+        saveState();
+        renderAll();
+        startLearningWithDwell(state.robots.map(r => r.id), `Consolidamento Zero-Repeat (${sigCount} firme)`, 0, 0, 1.4);
+        notifyToast('Sessione di apprendimento anti-errore avviata sui 12 robot.', 'learning');
+      }
+
+      function finishRobotLearning(robotId, xpGain, iqGain, topic) {
+        const existingIv = loopEngine.learningIntervals.get(robotId);
+        if (existingIv) {
+          clearInterval(existingIv);
+          loopEngine.learningIntervals.delete(robotId);
+        }
+        const r = state.robots.find(item => item.id === robotId);
+        if (!r) return;
+
+        r.status = 'IDLE';
+        r.learnPhase = 0;
+        r.learnRemainingMs = 0;
+        r.learnTopic = '';
+        r.xp += xpGain;
+        r.iq = Number((r.iq + iqGain).toFixed(1));
+        r.lastLesson = `Appreso: ${topic} (+${xpGain} XP, +${iqGain.toFixed(1)} QI).`;
+
+        while (r.xp >= r.xpNext) {
+          r.xp -= r.xpNext;
+          r.level += 1;
+          r.xpNext = Math.round(r.xpNext * 1.15);
+        }
+
+        state.learningSessionsCount += 1;
+        const avgIq = Number((state.robots.reduce((acc, item) => acc + item.iq, 0) / state.robots.length).toFixed(1));
+        const hist = state.neuralBrain.iqHistory;
+        if (Math.abs(hist[hist.length - 1] - avgIq) >= 0.1) {
+          hist.push(avgIq);
+          if (hist.length > 18) hist.shift();
+        }
+
+        state.lessonsLog.unshift({
+          id: `ls-${Date.now()}-${robotId}`,
+          time: nowStr(),
+          agent: r.name,
+          text: `${topic} → livello ${r.level}, QI ${r.iq.toFixed(1)}.`
+        });
+        if (state.lessonsLog.length > 30) state.lessonsLog.length = 30;
+
+        saveState();
+        renderFleetGrid();
+        renderLearningSection();
+        renderKpisAndPortfolio();
+      }
+
+      function startLearningWithDwell(robotIds, customTopic = '', xpGain = 24, iqGain = 0.4, dwellMultiplier = 1) {
+        const ids = Array.isArray(robotIds) ? robotIds : [robotIds];
+        const totalDwellMs = Math.max(MIN_LEARNING_DWELL_MS, Math.round(MIN_LEARNING_DWELL_MS * dwellMultiplier));
+
+        ids.forEach((id, idx) => {
+          const r = state.robots.find(item => item.id === id);
+          if (!r) return;
+
+          if (loopEngine.learningIntervals.has(id)) {
+            clearInterval(loopEngine.learningIntervals.get(id));
+            loopEngine.learningIntervals.delete(id);
+          }
+
+          const topic = customTopic || LEARNING_TOPICS[(state.learningSessionsCount + idx) % LEARNING_TOPICS.length];
+          r.status = 'LEARNING';
+          r.workPhase = 0;
+          r.workProgressPct = 0;
+          r.execProgressPct = 0;
+          r.learnPhase = 1;
+          r.learnTopic = topic;
+          r.learnRemainingMs = totalDwellMs;
+
+          const startedAt = Date.now();
+          const iv = registerInterval(setInterval(() => {
+            const elapsed = Date.now() - startedAt;
+            const remaining = Math.max(0, totalDwellMs - elapsed);
+            r.learnRemainingMs = remaining;
+            const ratio = Math.min(1, elapsed / totalDwellMs);
+            if (ratio < 0.34) r.learnPhase = 1;
+            else if (ratio < 0.67) r.learnPhase = 2;
+            else r.learnPhase = 3;
+
+            renderFleetGrid();
+            renderLearningSection();
+
+            if (remaining <= 0) {
+              finishRobotLearning(id, xpGain, iqGain, topic);
+            }
+          }, Math.min(LEARNING_PHASE_TICK_MS, 250)));
+
+          loopEngine.learningIntervals.set(id, iv);
+        });
+
+        renderFleetGrid();
+        renderLearningSection();
+        renderKpisAndPortfolio();
+      }
+
+      function setRobotBadgeHold(robotId, holdMs = MIN_BADGE_HOLD_MS) {
+        const curUntil = Number(loopEngine.badgeHoldUntil.get(robotId) || 0);
+        loopEngine.badgeHoldUntil.set(robotId, Math.max(curUntil, Date.now() + holdMs));
+      }
+
+      function getRemainingBadgeHold(robotId) {
+        const until = Number(loopEngine.badgeHoldUntil.get(robotId) || 0);
+        return Math.max(0, until - Date.now());
+      }
+
+      function computePositionMetrics(pos) {
+        const qty = Number(pos.quantity) || 0;
+        const avg = Number(pos.avgPrice) || 0;
+        const cur = Number(pos.currentPrice) || avg;
+        const lev = Number(pos.leverage) || 1;
+        const dir = pos.side === 'SHORT' ? -1 : 1;
+        const pnlEur = Number((((cur - avg) * qty * dir) * lev).toFixed(2));
+        const costBasis = Math.max(1, avg * qty);
+        const pnlPct = Number((((cur - avg) / Math.max(0.0001, avg)) * 100 * dir * lev).toFixed(2));
+        const marketValueEur = Number(Math.max(0, costBasis + pnlEur).toFixed(2));
+        const abovePct = pnlPct >= Number(state.harvestConfig.minProfitPct);
+        const aboveEur = pnlEur >= Number(state.harvestConfig.minProfitEur);
+        const aboveThreshold = pnlEur > 0 && (abovePct || aboveEur);
+        return { pnlEur, pnlPct, marketValueEur, aboveThreshold };
+      }
+
+      function tickPrices() {
+        const regimeFactor = state.marketRegime === 'bull'
+          ? 0.0045
+          : state.marketRegime === 'bear'
+            ? -0.004
+            : state.marketRegime === 'volatile'
+              ? 0.002
+              : 0.0008;
+        const volScale = state.marketRegime === 'volatile' ? 2.2 : 1.0;
+
+        state.positions.forEach(pos => {
+          const drift = Number(pos.driftMultiplier) || 1.0;
+          const randMove = (Math.random() - 0.48) * 0.016 * drift * volScale;
+          const stepPct = regimeFactor * drift + randMove;
+          const nextPrice = Math.max(0.05, Number(pos.currentPrice) * (1 + stepPct));
+          pos.currentPrice = Number(nextPrice.toFixed(2));
+          pos.change24hPct = Number((Number(pos.change24hPct || 0) + stepPct * 100).toFixed(2));
+        });
+
+        if (state.harvestConfig.autoHarvest) {
+          closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
+        }
+
+        saveState();
+        renderKpisAndPortfolio();
+        renderMarketsGrid();
+      }
+
+      function closeSinglePositionInProfit(symbol, mode = 'MANUAL') {
+        const idx = state.positions.findIndex(p => p.symbol === symbol);
+        if (idx === -1) return false;
+        const pos = state.positions[idx];
+        const m = computePositionMetrics(pos);
+        if (m.pnlEur <= 0) {
+          if (mode === 'MANUAL') {
+            notifyToast(`${pos.symbol} non è attualmente in profitto (${formatMoney(m.pnlEur, true)}).`, 'warning');
+          }
+          return false;
+        }
+
+        const marginReturned = Number((pos.avgPrice * pos.quantity).toFixed(2));
+        const creditEur = Number((marginReturned + m.pnlEur).toFixed(2));
+        state.cashBalance = Number((state.cashBalance + creditEur).toFixed(2));
+        state.realizedProfitTotal = Number((state.realizedProfitTotal + m.pnlEur).toFixed(2));
+        state.closedProfitCount += 1;
+
+        state.profitHistory.unshift({
+          id: `pr-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          time: nowStr(),
+          symbol: pos.symbol,
+          name: pos.name,
+          sector: pos.sector,
+          side: pos.side,
+          leverage: pos.leverage,
+          quantity: pos.quantity,
+          entryPrice: pos.avgPrice,
+          exitPrice: pos.currentPrice,
+          mode,
+          profitEur: m.pnlEur,
+          profitPct: m.pnlPct
+        });
+        if (state.profitHistory.length > 60) state.profitHistory.length = 60;
+
+        state.lessonsLog.unshift({
+          id: `ls-${Date.now()}-${pos.symbol}`,
+          time: nowStr(),
+          agent: 'Hodlie-ProfitLog',
+          text: `Chiusa ${pos.symbol} ${pos.side} in profitto (+${formatMoney(m.pnlEur)} · +${m.pnlPct}%) accreditata su Cash.`
+        });
+        if (state.lessonsLog.length > 30) state.lessonsLog.length = 30;
+
+        state.positions.splice(idx, 1);
+        saveState();
+        renderAll(true);
+        notifyToast(`Chiusa ${pos.symbol} in profitto: +${formatMoney(m.pnlEur)} accreditati su liquidità.`, 'success');
+        return true;
+      }
+
+      function closeProfitsBatch(filterMode = 'all', sourceLabel = 'MANUAL', silentIfNone = false) {
+        let closedCount = 0;
+        let totalAddedEur = 0;
+
+        if (filterMode === 'best') {
+          let bestIdx = -1;
+          let bestPnl = 0;
+          state.positions.forEach((pos, idx) => {
+            const m = computePositionMetrics(pos);
+            if (m.pnlEur > bestPnl) {
+              bestPnl = m.pnlEur;
+              bestIdx = idx;
+            }
+          });
+          if (bestIdx !== -1) {
+            const sym = state.positions[bestIdx].symbol;
+            if (closeSinglePositionInProfit(sym, sourceLabel)) {
+              closedCount = 1;
+              totalAddedEur = bestPnl;
+            }
+          }
+        } else {
+          for (let i = state.positions.length - 1; i >= 0; i -= 1) {
+            const pos = state.positions[i];
+            const m = computePositionMetrics(pos);
+            const match = filterMode === 'threshold' ? m.aboveThreshold : m.pnlEur > 0;
+            if (match) {
+              const pnl = m.pnlEur;
+              if (closeSinglePositionInProfit(pos.symbol, sourceLabel)) {
+                closedCount += 1;
+                totalAddedEur = Number((totalAddedEur + pnl).toFixed(2));
+              }
+            }
+          }
+        }
+
+        if (closedCount > 0) {
+          saveState();
+          renderAll(true);
+          notifyToast(`Consolidate ${closedCount} chiusure in profitto per +${formatMoney(totalAddedEur)}.`, 'success');
+        } else if (!silentIfNone) {
+          notifyToast('Nessuna posizione soddisfa il criterio di chiusura in profitto selezionato.', 'info');
+        }
+        return closedCount;
+      }
+
+      function rebalanceCashQuietly() {
+        const openVal = state.positions.reduce((acc, p) => acc + computePositionMetrics(p).marketValueEur, 0);
+        const tot = Math.max(1, state.cashBalance + openVal);
+        if (state.cashBalance / tot < 0.25 && state.positions.length > 0) {
+          const greenIdx = state.positions.findIndex(p => computePositionMetrics(p).pnlEur > 0);
+          if (greenIdx !== -1) {
+            closeSinglePositionInProfit(state.positions[greenIdx].symbol, 'AUTO_HARVEST');
+          }
+        }
+      }
+
+      function executeOrderInternal({ sym, side, margin, requestedLev, source = 'MANUAL' }) {
+        const maxLev = Number(state.lossPrevention.maxSafeLeverage || 1.5);
+        const lev = Math.min(requestedLev, maxLev);
+
+        const cd = isAssetInCooldown(sym);
+        if (cd) {
+          state.lossPrevention.errorsAvoidedCount = Number(state.lossPrevention.errorsAvoidedCount || 0) + 1;
+          saveState();
+          renderAll();
+          notifyToast(`Zero-Repeat Guard ha bloccato ${sym}: asset in cooldown (${cd.remSec}s).`, 'warning');
+          return false;
+        }
+
+        const zeroRepeat = evaluateZeroRepeatGate(sym, side, requestedLev);
+        if (zeroRepeat.blocked) {
+          saveState();
+          renderAll();
+          startLearningWithDwell(['hodlie-errorguard', 'hodlie-executor'], `Bloccato ${zeroRepeat.signature}`, 0, 0, 1.2);
+          notifyToast(`${zeroRepeat.reason} Evitata perdita stimata di ${formatMoney(zeroRepeat.preventedGain, true)}.`, 'warning');
+          return false;
+        }
+
+        if (margin > state.cashBalance) {
+          if (source === 'MANUAL') notifyToast('Liquidità insufficiente per il margine richiesto.', 'warning');
+          return false;
+        }
+
+        const cat = GLOBAL_ASSETS.find(a => a.symbol === sym);
+        if (!cat) return false;
+
+        const sess = getMarketSession(cat.sector);
+        if (sess.code === 'CLOSED') {
+          if (source === 'MANUAL') notifyToast(`${cat.symbol} (${cat.exchange}) è chiuso. Attiva "Sessioni Reali" o usa Cripto 24/7.`, 'warning');
+          return false;
+        }
+
+        const idx = state.positions.findIndex(p => p.symbol === sym);
+        const refPrice = idx !== -1 ? Number(state.positions[idx].currentPrice) : cat.priceEur;
+        const notional = margin * lev;
+        const addQty = notional / refPrice;
+        const dec = cat.sector === 'CRYPTO' ? 4 : 2;
+
+        if (idx !== -1) {
+          const cur = state.positions[idx];
+          const prevQty = Number(cur.quantity) || 0;
+          const prevAvg = Number(cur.avgPrice) || refPrice;
+          const nextQty = prevQty + addQty;
+          const nextAvg = prevQty > 0 && cur.side === side ? ((prevQty * prevAvg) + notional) / nextQty : refPrice;
+          state.positions[idx] = {
+            ...cur,
+            side,
+            leverage: lev,
+            quantity: Number(nextQty.toFixed(dec)),
+            avgPrice: Number(nextAvg.toFixed(2))
+          };
+        } else {
+          state.positions.push({
+            symbol: cat.symbol,
+            name: cat.name,
+            sector: cat.sector,
+            exchange: cat.exchange,
+            side,
+            leverage: lev,
+            quantity: Number(addQty.toFixed(dec)),
+            avgPrice: Number(refPrice.toFixed(2)),
+            currentPrice: Number(refPrice.toFixed(2)),
+            change24hPct: Number(((Math.random() - 0.3) * 3).toFixed(2)),
+            driftMultiplier: cat.drift
+          });
+        }
+
+        state.cashBalance = Number((state.cashBalance - margin).toFixed(2));
+        state.lessonsLog.unshift({
+          id: `ls-${Date.now()}-${sym}`,
+          time: nowStr(),
+          agent: 'Hodlie-Executor',
+          text: `Ordine ${source} ${sym} ${side} (${lev.toFixed(1)}x · ${formatMoney(margin)}) eseguito.`
+        });
+        if (state.lessonsLog.length > 30) state.lessonsLog.length = 30;
+
+        saveState();
+        renderAll();
+        notifyToast(`Ordine ${sym} ${side} (${lev.toFixed(1)}x) aperto con successo.`, 'success');
+        return true;
+      }
+
+      function runAutonomousOrderCandidate() {
+        const openCandidates = GLOBAL_ASSETS.filter(a => getMarketSession(a.sector).code === 'OPEN');
+        const pool = openCandidates.length > 0 ? openCandidates : GLOBAL_ASSETS;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const side = state.marketRegime === 'bear' ? 'SHORT' : 'LONG';
+        const marginEur = Math.min(400, Math.max(100, Math.round(state.cashBalance * 0.04)));
+        if (marginEur < 100 || state.cashBalance < marginEur) return false;
+        return executeOrderInternal({
+          sym: pick.symbol,
+          side,
+          margin: marginEur,
+          requestedLev: Number(state.lossPrevention.maxSafeLeverage || 1.5),
+          source: 'AUTO'
+        });
+      }
+
+      async function runSingleRobotWorkflow(robotId, token, options = {}) {
+        const r = state.robots.find(item => item.id === robotId);
+        if (!r || token !== loopEngine.runToken) return false;
+
+        const workDwell = options.workDwellMs || WORK_DWELL_MS;
+        const execDwell = options.execDwellMs || EXECUTION_DWELL_MS;
+
+        r.status = 'WORKING';
+        r.workPhase = 1;
+        r.workProgressPct = 20;
+        r.execProgressPct = 0;
+        setRobotBadgeHold(r.id, Math.max(MIN_BADGE_HOLD_MS, Math.round(workDwell * 0.75)));
+        loopEngine.currentPhaseLabel = `${r.name}: Al Lavoro (1/2)`;
+        loopEngine.lastAction = `${r.name} · Al Lavoro (analisi & filtro Zero-Repeat)`;
+        renderFleetGrid();
+        renderLoopDiagnostics();
+
+        const ok1 = await sleepToken(Math.round(workDwell * 0.5), token);
+        if (!ok1) return false;
+
+        r.workPhase = 2;
+        r.workProgressPct = 65;
+        renderFleetGrid();
+
+        const ok2 = await sleepToken(Math.round(workDwell * 0.5), token);
+        if (!ok2) return false;
+
+        r.status = 'EXECUTING';
+        r.workPhase = 2;
+        r.workProgressPct = 100;
+        r.execProgressPct = 35;
+        setRobotBadgeHold(r.id, Math.max(MIN_BADGE_HOLD_MS, Math.round(execDwell * 0.85)));
+        loopEngine.currentPhaseLabel = `${r.name}: In Esecuzione`;
+        loopEngine.lastAction = `${r.name} · In Esecuzione operazione`;
+        renderFleetGrid();
+        renderLoopDiagnostics();
+
+        const ok3 = await sleepToken(Math.round(execDwell * 0.45), token);
+        if (!ok3) return false;
+
+        if (r.id === 'hodlie-radar') {
+          tickPrices();
+        } else if (r.id === 'hodlie-executor' && (state.executionMode === 'AUTO' || state.executionMode === 'MIXED')) {
+          if (Math.random() < 0.45) runAutonomousOrderCandidate();
+        } else if (r.id === 'hodlie-harvest' && state.harvestConfig.autoHarvest) {
+          closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
+        } else if ((r.id === 'hodlie-rebal' || r.id === 'hodlie-shield') && state.harvestConfig.autoRebalanceCash) {
+          rebalanceCashQuietly();
+        } else if (r.id === 'hodlie-errorguard') {
+          pruneExpiredCooldowns();
+        }
+
+        r.execProgressPct = 85;
+        renderFleetGrid();
+
+        const ok4 = await sleepToken(Math.round(execDwell * 0.55), token);
+        if (!ok4) return false;
+
+        const remHold = getRemainingBadgeHold(r.id);
+        if (remHold > 0) {
+          loopEngine.lastHoldMs = remHold;
+          renderLoopDiagnostics();
+          const okHold = await sleepToken(remHold, token);
+          if (!okHold) return false;
+        }
+
+        r.execProgressPct = 100;
+        r.jobsDone += 1;
+        r.xp += 14;
+        r.iq = Number((r.iq + 0.1).toFixed(1));
+        while (r.xp >= r.xpNext) {
+          r.xp -= r.xpNext;
+          r.level += 1;
+          r.xpNext = Math.round(r.xpNext * 1.15);
+        }
+
+        r.status = 'IDLE';
+        r.workPhase = 0;
+        r.workProgressPct = 0;
+        r.execProgressPct = 0;
+        loopEngine.lastHoldMs = 0;
+
+        saveState();
+        renderAll();
+        return true;
+      }
+
+      async function runSingleRobotById(robotId) {
+        if (loopEngine.isExecuting) {
+          notifyToast('Un ciclo è già in corso: attendi il completamento o usa Reset Emergenza Loop.', 'warning');
+          return;
+        }
+        const r = state.robots.find(item => item.id === robotId);
+        if (!r) return;
+
+        loopEngine.isExecuting = true;
+        loopEngine.runToken += 1;
+        const myToken = loopEngine.runToken;
+        loopEngine.currentStep = r.step;
+        transitionLoopState('RUNNING_STEP', `${r.name} · Avvio`);
+
+        try {
+          await runSingleRobotWorkflow(robotId, myToken);
+        } catch (_) {
+          loopEngine.errorCount += 1;
+          transitionLoopState('RECOVERING', 'Recupero errore step');
+          await sleepToken(400, myToken);
+        } finally {
+          if (myToken === loopEngine.runToken) {
+            loopEngine.isExecuting = false;
+            loopEngine.currentStep = 0;
+            transitionLoopState(loopEngine.pausedByUser ? 'PAUSED' : 'IDLE', loopEngine.pausedByUser ? 'In Pausa' : 'Pronto');
+            scheduleNextAutonomousStep();
+          }
+        }
+      }
+
+      async function runFullFleetCycle(fromAutoLoop = false) {
+        if (!loopEngine.fleetActive || loopEngine.pausedByUser || loopEngine.pausedByHidden) return;
+        if (loopEngine.isExecuting) {
+          if (!fromAutoLoop) notifyToast('Ciclo già in esecuzione.', 'info');
+          return;
+        }
+
+        loopEngine.isExecuting = true;
+        loopEngine.runToken += 1;
+        const myToken = loopEngine.runToken;
+        transitionLoopState('RUNNING_CYCLE', 'Ciclo Completo 1 → 12');
+
+        try {
+          for (let i = 0; i < state.robots.length; i += 1) {
+            if (myToken !== loopEngine.runToken || loopEngine.pausedByUser || loopEngine.pausedByHidden || !loopEngine.fleetActive) break;
+            const rob = state.robots[i];
+            loopEngine.currentStep = rob.step;
+            const ok = await runSingleRobotWorkflow(rob.id, myToken, {
+              workDwellMs: 1350,
+              execDwellMs: 1150
+            });
+            if (!ok) break;
+          }
+
+          if (myToken === loopEngine.runToken && !loopEngine.pausedByUser && !loopEngine.pausedByHidden && loopEngine.fleetActive) {
+            state.cyclesCompleted += 1;
+            const avgIq = Number((state.robots.reduce((acc, item) => acc + item.iq, 0) / state.robots.length).toFixed(1));
+            state.neuralBrain.iqHistory.push(avgIq);
+            if (state.neuralBrain.iqHistory.length > 18) state.neuralBrain.iqHistory.shift();
+            if (state.cyclesCompleted % 2 === 0) {
+              const learner = state.robots[(state.cyclesCompleted / 2 - 1) % state.robots.length];
+              if (learner && learner.status === 'IDLE') {
+                startLearningWithDwell([learner.id], '', 18, 0.2, 1.0);
+              }
+            }
+            saveState();
+            renderAll();
+            loopEngine.lastAction = `Ciclo #${state.cyclesCompleted} completato · flotta in rotazione continua`;
+            if (!fromAutoLoop) {
+              notifyToast(`Ciclo completo #${state.cyclesCompleted} eseguito sui 12 robot umanoidi.`, 'success');
+            }
+          }
+        } catch (_) {
+          loopEngine.errorCount += 1;
+          transitionLoopState('RECOVERING', 'Recupero automatico ciclo');
+        } finally {
+          if (myToken === loopEngine.runToken) {
+            loopEngine.isExecuting = false;
+            loopEngine.currentStep = 0;
+            transitionLoopState(loopEngine.pausedByUser ? 'PAUSED' : 'IDLE', loopEngine.pausedByUser ? 'In Pausa' : 'Pronto');
+            scheduleNextAutonomousStep();
+          }
+        }
+      }
+
+      let autonomousLoopTimer = null;
+      function scheduleNextAutonomousStep() {
+        if (autonomousLoopTimer) {
+          clearTimeout(autonomousLoopTimer);
+          autonomousLoopTimer = null;
+        }
+        if (!loopEngine.fleetActive || loopEngine.pausedByUser || loopEngine.pausedByHidden) return;
+        autonomousLoopTimer = registerTimer(setTimeout(() => {
+          autonomousLoopTimer = null;
+          if (loopEngine.fleetActive && !loopEngine.pausedByUser && !loopEngine.pausedByHidden && !loopEngine.isExecuting) {
+            runFullFleetCycle(true);
+          } else if (loopEngine.fleetActive && !loopEngine.pausedByUser && !loopEngine.pausedByHidden) {
+            scheduleNextAutonomousStep();
+          }
+        }, 900));
+      }
+
+      function toggleActivateFleet() {
+        loopEngine.fleetActive = !loopEngine.fleetActive;
+        if (loopEngine.fleetActive) {
+          loopEngine.pausedByUser = false;
+          transitionLoopState('IDLE', 'Flotta Attiva');
+          notifyToast('Flotta Hodlie v9.0 attivata: i 12 robot lavorano in autonomia.', 'success');
+          scheduleNextAutonomousStep();
+          if (!loopEngine.isExecuting) {
+            runFullFleetCycle(true);
+          }
+        } else {
+          if (autonomousLoopTimer) {
+            clearTimeout(autonomousLoopTimer);
+            autonomousLoopTimer = null;
+          }
+          loopEngine.runToken += 1;
+          loopEngine.isExecuting = false;
+          state.robots.forEach(r => {
+            if (r.status === 'WORKING' || r.status === 'EXECUTING') {
+              r.status = 'IDLE';
+              r.workPhase = 0;
+              r.workProgressPct = 0;
+              r.execProgressPct = 0;
+            }
+          });
+          transitionLoopState('IDLE', 'Flotta in Attesa');
+          notifyToast('Flotta impostata in attesa.', 'info');
+        }
+        renderHeaderAndFleetButtons();
+        renderFleetGrid();
+        renderLoopDiagnostics();
+      }
+
+      function togglePauseEngine() {
+        if (!loopEngine.pausedByUser) {
+          loopEngine.pausedByUser = true;
+          if (autonomousLoopTimer) {
+            clearTimeout(autonomousLoopTimer);
+            autonomousLoopTimer = null;
+          }
+          loopEngine.runToken += 1;
+          loopEngine.isExecuting = false;
+          transitionLoopState('PAUSED', 'In Pausa');
+          notifyToast('Motore di loop messo in pausa.', 'warning');
+        } else {
+          loopEngine.pausedByUser = false;
+          transitionLoopState('IDLE', 'Ripreso');
+          notifyToast('Motore di loop riattivato in autonomia.', 'success');
+          scheduleNextAutonomousStep();
+          if (loopEngine.fleetActive && !loopEngine.pausedByHidden) {
+            runFullFleetCycle(true);
+          }
+        }
+        renderHeaderAndFleetButtons();
+        renderLoopDiagnostics();
+      }
+
+      function emergencyResetLoop() {
+        loopEngine.runToken += 1;
+        if (autonomousLoopTimer) {
+          clearTimeout(autonomousLoopTimer);
+          autonomousLoopTimer = null;
+        }
+        clearAllEngineTimers();
+        loopEngine.isExecuting = false;
+        loopEngine.pausedByUser = false;
+        loopEngine.fleetActive = true;
+        loopEngine.currentStep = 0;
+        loopEngine.lastHoldMs = 0;
+        loopEngine.badgeHoldUntil.clear();
+
+        state.robots.forEach(r => {
+          r.status = 'IDLE';
+          r.workPhase = 0;
+          r.workProgressPct = 0;
+          r.execProgressPct = 0;
+          r.learnPhase = 0;
+          r.learnTopic = '';
+          r.learnRemainingMs = 0;
+        });
+
+        transitionLoopState('RECOVERING', 'Reset Emergenza');
+        loopEngine.lastAction = 'Reset di emergenza completato · ripartenza autonoma';
+        saveState();
+        renderAll();
+
+        const tId = registerTimer(setTimeout(() => {
+          loopEngine.activeTimers.delete(tId);
+          transitionLoopState('IDLE', 'Pronto');
+          scheduleNextAutonomousStep();
+          runFullFleetCycle(true);
+        }, 450));
+
+        notifyToast('Reset di emergenza completato: la flotta riparte in autonomia.', 'success');
+      }
+
+      function renderLoopDiagnostics() {
+        const elState = document.getElementById('loop-diag-state');
+        const elToken = document.getElementById('loop-diag-token');
+        const elStep = document.getElementById('loop-diag-step');
+        const elPhase = document.getElementById('loop-diag-phase');
+        const elDwell = document.getElementById('loop-diag-dwell');
+        const elHold = document.getElementById('loop-diag-hold');
+        const elErrors = document.getElementById('loop-diag-errors');
+        const elLast = document.getElementById('loop-diag-last-action');
+        const headerLoop = document.getElementById('header-loop-pill');
+        const pauseBtn = document.getElementById('btn-loop-pause-resume');
+
+        if (elState) elState.textContent = loopEngine.state;
+        if (elToken) elToken.textContent = `#${loopEngine.runToken}`;
+        if (elStep) elStep.textContent = `${loopEngine.currentStep}/${loopEngine.totalSteps}`;
+        if (elPhase) elPhase.textContent = loopEngine.currentPhaseLabel;
+        if (elDwell) elDwell.textContent = `${WORK_DWELL_MS}/${EXECUTION_DWELL_MS}ms`;
+        if (elHold) elHold.textContent = `${loopEngine.lastHoldMs}ms`;
+        if (elErrors) elErrors.textContent = String(loopEngine.errorCount);
+        if (elLast) elLast.textContent = loopEngine.lastAction;
+        if (headerLoop) headerLoop.textContent = `Motore: ${loopEngine.state}`;
+        if (pauseBtn) pauseBtn.textContent = loopEngine.pausedByUser ? 'Riprendi Motore' : 'Pausa Motore';
+      }
+
+      function renderHeaderAndFleetButtons() {
+        const eurBtn = document.getElementById('btn-curr-eur');
+        const usdBtn = document.getElementById('btn-curr-usd');
+        const sym = state.currency === 'USD' ? '$' : '€';
+
+        if (eurBtn && usdBtn) {
+          if (state.currency === 'EUR') {
+            eurBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer';
+            usdBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold text-slate-400 hover:text-white cursor-pointer';
+          } else {
+            usdBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer';
+            eurBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold text-slate-400 hover:text-white cursor-pointer';
+          }
+        }
+
+        const execSelects = ['header-execution-mode-select', 'panel-execution-mode-select'];
+        execSelects.forEach(id => {
+          const sel = document.getElementById(id);
+          if (sel) sel.value = state.executionMode;
+        });
+
+        const execPill = document.getElementById('header-exec-mode-pill');
+        if (execPill) execPill.textContent = `Esecuzione: ${getExecutionModeLabel(state.executionMode).toUpperCase()}`;
+
+        const fleetPill = document.getElementById('header-fleet-pill');
+        if (fleetPill) {
+          fleetPill.textContent = loopEngine.fleetActive ? 'Flotta: ATTIVA (AUTO)' : 'Flotta: IN ATTESA';
+        }
+
+        const actBtns = ['btn-activate-fleet', 'btn-fleet-section-activate'];
+        actBtns.forEach(id => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.textContent = loopEngine.fleetActive ? 'Flotta Attiva (Auto)' : 'Attiva Flotta';
+        });
+
+        const shieldPill = document.getElementById('header-shield-pill');
+        if (shieldPill) {
+          shieldPill.textContent = `Zero-Repeat Guard: ${Number(state.lossPrevention.protectionScore || 94.2).toFixed(1)}%`;
+        }
+
+        const marginCurr = document.getElementById('order-margin-curr');
+        if (marginCurr) marginCurr.textContent = sym;
+        document.querySelectorAll('.harvest-curr-sym').forEach(el => { el.textContent = sym; });
+
+        const pctLbl = document.getElementById('harvest-min-pct-label');
+        const eurLbl = document.getElementById('harvest-min-eur-label');
+        const pctRng = document.getElementById('range-harvest-min-pct');
+        const eurRng = document.getElementById('range-harvest-min-eur');
+        if (pctLbl) pctLbl.textContent = `+${Number(state.harvestConfig.minProfitPct).toFixed(1)}%`;
+        if (eurLbl) eurLbl.textContent = `+${formatMoney(state.harvestConfig.minProfitEur)}`;
+        if (pctRng) pctRng.value = String(state.harvestConfig.minProfitPct);
+        if (eurRng) eurRng.value = String(state.harvestConfig.minProfitEur);
+
+        const aiLevPill = document.getElementById('ai-lev-pill');
+        if (aiLevPill) aiLevPill.textContent = `Leva AI: ${Number(state.lossPrevention.maxSafeLeverage || 1.5).toFixed(1)}x`;
+
+        const symSel = document.getElementById('order-asset-select');
+        const sideSel = document.getElementById('order-side-select');
+        const levSel = document.getElementById('order-leverage-select');
+        const gatePrev = document.getElementById('order-gate-preview');
+        if (symSel && sideSel && levSel && gatePrev) {
+          const sig = buildErrorSignature('CONTRO_REGIME', symSel.value || 'BTC', sideSel.value || 'LONG', state.marketRegime);
+          const activeSigs = Object.values(state.lossPrevention.errorSignatures || {});
+          const hit = activeSigs.find(s => Number(s.quarantinedUntil || 0) > Date.now() && (s.signature === sig || s.symbol === symSel.value));
+          if (hit) {
+            gatePrev.className = 'rounded-xl bg-rose-950/50 border border-rose-500/45 px-3 py-2 text-[11px] font-mono-num text-rose-200';
+            gatePrev.textContent = `Zero-Repeat Alert: firma attiva su ${hit.symbol} (ripetizioni: ${hit.repeatCount} · leva max ${Number(hit.leverageCap || 1).toFixed(1)}x)`;
+          } else {
+            gatePrev.className = 'rounded-xl bg-[#060a13] border border-emerald-500/30 px-3 py-2 text-[11px] font-mono-num text-emerald-300';
+            gatePrev.textContent = `Zero-Repeat Gate OK · Confidenza min ${state.lossPrevention.minConfidencePct}% · Tetto leva ${Number(state.lossPrevention.maxSafeLeverage || 1.5).toFixed(1)}x`;
+          }
+        }
+      }
+
+      function renderAutonomyStatusSection() {
+        const grid = document.getElementById('autonomy-subsystems-grid');
+        const badge = document.getElementById('autonomy-summary-badge');
+        if (!grid) return;
+
+        const subsystems = [
+          { name: '12 Robot Umanoidi', modeLabel: '100% AUTOMATICO', detail: 'Rotazione continua, dwell & coordinamento', cls: 'text-emerald-300 border-emerald-500/30' },
+          { name: 'Radar & Regime Mercati', modeLabel: '100% AUTOMATICO', detail: 'Scansione multi-mercato & sessioni', cls: 'text-cyan-300 border-cyan-500/30' },
+          { name: 'Esecuzione Operazioni', modeLabel: getExecutionModeLabel(state.executionMode).toUpperCase(), detail: 'Configurabile: Auto, Manuale o Mista', cls: 'text-amber-300 border-amber-500/40' },
+          { name: 'Auto-Harvest Profitti', modeLabel: '100% AUTOMATICO', detail: 'Chiusura posizioni in profitto & accredito Cash', cls: 'text-emerald-300 border-emerald-500/30' },
+          { name: 'Ribilanciamento Cash', modeLabel: '100% AUTOMATICO', detail: 'Equilibrio liquidità e margine operativo', cls: 'text-sky-300 border-sky-500/30' },
+          { name: 'Hodlie-ProfitLog', modeLabel: '100% AUTOMATICO', detail: 'Registrazione chiusure in verde & export', cls: 'text-emerald-300 border-emerald-500/30' },
+          { name: 'Apprendimento AI & QI', modeLabel: '100% AUTOMATICO', detail: 'Stato STA IMPARANDO & propagazione regole', cls: 'text-violet-300 border-violet-500/30' },
+          { name: 'Zero-Repeat Error Guard', modeLabel: '100% AUTOMATICO', detail: 'Firme errore, quarantena & blocco ripetizioni', cls: 'text-rose-300 border-rose-500/30' }
+        ];
+
+        if (badge) {
+          badge.textContent = `7 Sottosistemi 100% Auto · Operazioni: ${getExecutionModeLabel(state.executionMode)}`;
+        }
+
+        grid.innerHTML = subsystems.map(s => `
+          <div class="rounded-xl bg-[#060a13] border ${s.cls} p-3.5 space-y-1">
+            <div class="text-xs font-extrabold text-white">${s.name}</div>
+            <div class="text-[11px] font-mono-num font-bold ${s.cls.split(' ')[0]}">${s.modeLabel}</div>
+            <div class="text-[11px] text-slate-400">${s.detail}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderFleetGrid() {
+        const grid = document.getElementById('humanoids-fleet-grid');
+        if (!grid) return;
+
+        grid.innerHTML = state.robots.map(r => {
+          const isLearning = r.status === 'LEARNING';
+          const isExecuting = r.status === 'EXECUTING';
+          const isWorking = r.status === 'WORKING';
+
+          const stageClass = isLearning
+            ? 'stage-learning border-violet-400/70 shadow-lg shadow-violet-500/15'
+            : isExecuting
+              ? 'stage-executing border-amber-400/70 shadow-lg shadow-amber-500/15'
+              : isWorking
+                ? 'stage-working border-cyan-400/60 shadow-lg shadow-cyan-500/10'
+                : 'border-slate-800/90 hover:border-slate-700';
+
+          const statusText = isLearning
+            ? `STA IMPARANDO (${r.learnPhase || 1}/3)`
+            : isExecuting
+              ? 'IN ESECUZIONE'
+              : isWorking
+                ? `AL LAVORO (${r.workPhase || 1}/2)`
+                : 'ATTIVO · PRONTO';
+
+          const statusBadgeClass = isLearning
+            ? 'bg-violet-500/25 text-violet-200 border-violet-400/50 animate-pulse'
+            : isExecuting
+              ? 'bg-amber-500/25 text-amber-200 border-amber-400/50'
+              : isWorking
+                ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/45'
+                : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+
+          const xpPct = Math.min(100, Math.round((r.xp / Math.max(1, r.xpNext)) * 100));
+          const progPct = isLearning
+            ? Math.min(100, Math.round(((r.learnPhase || 1) / 3) * 100))
+            : isExecuting
+              ? Math.max(35, r.execProgressPct || 65)
+              : isWorking
+                ? Math.max(20, r.workProgressPct || 45)
+                : 0;
+
+          const visualBox = r.customPhoto
+            ? `<img src="${r.customPhoto}" alt="${r.name}" class="w-full h-44 object-cover rounded-xl border border-slate-700/80 ${isLearning ? 'stage-learning' : isExecuting ? 'stage-executing' : 'humanoid-base-anim'}" />`
+            : renderHumanoidSvg(r.archetype);
+
+          return `
+            <article class="robot-card-smooth rounded-2xl bg-[#060a13] border ${stageClass} p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-mono-num font-bold text-slate-400">#${String(r.step).padStart(2, '0')} · LV.${r.level} · QI ${r.iq.toFixed(1)}</span>
+                  <span class="status-badge-smooth px-2.5 py-0.5 rounded-full text-[10px] font-mono-num font-extrabold border ${statusBadgeClass}">${statusText}</span>
+                </div>
+
+                <div class="relative rounded-xl bg-[#090f1d] border border-slate-800/80 p-2">
+                  ${visualBox}
+                  <div class="mt-1.5 flex items-center justify-between text-[10px] font-mono-num text-slate-400 px-1">
+                    <span>Foto locale: ${r.customPhoto ? 'Caricata' : r.photoRef}</span>
+                    <span>Win ${r.winRate.toFixed(1)}% · ${r.jobsDone} job</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-sm font-extrabold text-white">${r.name}</h3>
+                  <div class="text-[11px] font-semibold text-cyan-300">${r.role}</div>
+                  <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">${r.desc}</p>
+                </div>
+
+                ${isLearning ? `
+                  <div class="rounded-xl bg-violet-950/45 border border-violet-400/40 p-2.5 space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-mono-num text-violet-200 font-bold">
+                      <span>Fase ${r.learnPhase || 1}/3 · ${r.learnTopic || 'Apprendimento'}</span>
+                      <span>${(Number(r.learnRemainingMs || 0) / 1000).toFixed(1)}s</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                      <div class="h-full bg-violet-400 transition-all duration-200" style="width:${progPct}%"></div>
+                    </div>
+                  </div>
+                ` : (isWorking || isExecuting) ? `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-mono-num text-cyan-300">
+                      <span>${isExecuting ? 'Esecuzione azione' : 'Elaborazione'}</span>
+                      <span>${progPct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                      <div class="h-full ${isExecuting ? 'bg-amber-400' : 'bg-cyan-400'} transition-all duration-200" style="width:${progPct}%"></div>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="rounded-xl bg-[#0c1322] border border-slate-800/80 p-2 text-[11px] text-slate-300 line-clamp-2">
+                    <span class="text-emerald-300 font-semibold">Regola:</span> ${r.learnedRule}
+                  </div>
+                `}
+
+                <div>
+                  <div class="flex items-center justify-between text-[10px] font-mono-num text-slate-400 mb-1">
+                    <span>XP ${r.xp}/${r.xpNext}</span>
+                    <span>${xpPct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-violet-400" style="width:${xpPct}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-1">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-run-robot="${r.id}"
+                    class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer truncate">
+                    ${r.taskBtn}
+                  </button>
+                  <button type="button" data-learn-robot="${r.id}"
+                    class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/45 transition cursor-pointer">
+                    Impara Ora
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-1.5">
+                  <label class="flex-1 text-center py-1.5 px-2 rounded-lg text-[10px] font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer truncate">
+                    Foto Locale
+                    <input type="file" accept="image/*" data-photo-input="${r.id}" class="hidden" />
+                  </label>
+                  ${r.customPhoto ? `
+                    <button type="button" data-clear-photo="${r.id}"
+                      class="py-1.5 px-2.5 rounded-lg text-[10px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 cursor-pointer">
+                      Reset Foto
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderMistakeShieldSection() {
+        pruneExpiredCooldowns();
+        const lp = state.lossPrevention;
+        const sigs = Object.values(lp.errorSignatures || {});
+        const now = Date.now();
+        const activeSigs = sigs.filter(s => Number(s.quarantinedUntil || 0) > now);
+
+        const elAvoided = document.getElementById('shield-errors-avoided');
+        const elPrevented = document.getElementById('shield-losses-prevented');
+        const elRulesCnt = document.getElementById('shield-active-rules-count');
+        const elLevCap = document.getElementById('shield-lev-cap');
+        const elCooldown = document.getElementById('shield-cooldown-assets');
+        const elGate = document.getElementById('shield-loss-gate-status');
+        const elScore = document.getElementById('shield-protection-score');
+        const elStreak = document.getElementById('shield-streak-detail');
+        const elStreakBadge = document.getElementById('mistake-streak-badge');
+        const elRulesBadge = document.getElementById('shield-rules-badge');
+        const rulesList = document.getElementById('anti-mistake-rules-list');
+        const logList = document.getElementById('mistakes-log-list');
+        const logCnt = document.getElementById('mistakes-log-count');
+
+        if (elAvoided) elAvoided.textContent = `${lp.errorsAvoidedCount || 0} interventi`;
+        if (elPrevented) elPrevented.textContent = `Perdite evitate: ${formatMoney(lp.lossesPreventedEur || 0, true)}`;
+        if (elRulesCnt) elRulesCnt.textContent = `Confidenza Min: ${lp.minConfidencePct || 72}%`;
+        if (elLevCap) elLevCap.textContent = `Tetto Leva AI: ${Number(lp.maxSafeLeverage || 1.5).toFixed(1)}x · ${activeSigs.length} firme bloccate`;
+
+        const cdEntries = Object.entries(lp.assetCooldowns || {});
+        if (elCooldown) {
+          elCooldown.textContent = cdEntries.length > 0
+            ? cdEntries.map(([sym, until]) => `${sym} (${Math.max(1, Math.ceil((Number(until) - now) / 1000))}s)`).join(', ')
+            : 'Nessun asset bloccato';
+        }
+        if (elGate) elGate.textContent = `Zero-Repeat Guard: ATTIVO (${activeSigs.length} firme in quarantena)`;
+        if (elScore) elScore.textContent = `${Number(lp.protectionScore || 94.2).toFixed(1)}%`;
+        if (elStreak) elStreak.textContent = `Serie perdite consecutive: ${lp.consecutiveLossStreak || 0}`;
+        if (elStreakBadge) elStreakBadge.textContent = `Soglia Confidenza: ${lp.minConfidencePct || 72}% · Tetto Leva: ${Number(lp.maxSafeLeverage || 1.5).toFixed(1)}x`;
+        if (elRulesBadge) elRulesBadge.textContent = `${activeSigs.length} firme attive`;
+
+        if (rulesList) {
+          const sigCards = activeSigs.map(s => {
+            const remS = Math.max(1, Math.ceil((Number(s.quarantinedUntil) - now) / 1000));
+            return `
+              <div class="rounded-xl bg-rose-950/30 border border-rose-500/40 p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono-num">
+                  <span class="font-extrabold text-rose-200">${s.signature}</span>
+                  <span class="px-2 py-0.5 rounded bg-rose-500/25 text-rose-100 font-bold">Ripetizioni: ${s.repeatCount} · ${remS}s</span>
+                </div>
+                <p class="text-[11px] text-slate-300">${s.ruleText}</p>
+              </div>
+            `;
+          }).join('');
+
+          const baseRules = (lp.antiMistakeRules || []).map(r => `
+            <div class="rounded-xl bg-[#0c1322] border border-slate-800 p-3 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-mono-num">
+                <span class="font-bold text-cyan-300">${r.code}</span>
+                <span class="text-emerald-300 font-bold">ATTIVO</span>
+              </div>
+              <div class="text-xs font-bold text-white">${r.title}</div>
+              <div class="text-[11px] text-slate-400">${r.detail}</div>
+            </div>
+          `).join('');
+
+          rulesList.innerHTML = (sigCards + baseRules) || '<div class="text-xs text-slate-400">Nessuna firma attiva.</div>';
+        }
+
+        if (logList) {
+          const items = lp.mistakesLog || [];
+          if (logCnt) logCnt.textContent = `${items.length} eventi`;
+          logList.innerHTML = items.length > 0
+            ? items.map(m => `
+              <div class="rounded-xl bg-[#0c1322] border border-slate-800 p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono-num">
+                  <span class="text-slate-400">${m.time} · <strong class="text-rose-300">${m.categoryLabel}</strong></span>
+                  <span class="${Number(m.lossEur) < 0 ? 'text-rose-400' : 'text-emerald-300'} font-bold">${Number(m.lossEur) < 0 ? formatMoney(m.lossEur) : 'BLOCCATO'}</span>
+                </div>
+                <div class="text-[11px] font-mono-num text-amber-200">${m.signature || ''} (x${m.repeatCount || 1})</div>
+                <div class="text-xs text-slate-200">${m.lesson}</div>
+                <div class="text-[11px] text-cyan-300">${m.countermeasure}</div>
+              </div>
+            `).join('')
+            : '<div class="text-xs text-slate-400">Nessun errore registrato.</div>';
+        }
+      }
+
+      function renderLearningSection() {
+        const learningRobots = state.robots.filter(r => r.status === 'LEARNING');
+        const counter = document.getElementById('learning-active-counter');
+        const strip = document.getElementById('learning-robots-strip');
+        if (counter) counter.textContent = `${learningRobots.length} robot in "STA IMPARANDO"`;
+
+        if (strip) {
+          if (learningRobots.length === 0) {
+            strip.innerHTML = state.robots.slice(0, 4).map(r => `
+              <div class="rounded-xl bg-[#060a13] border border-slate-800 p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-white">${r.name}</span>
+                  <span class="text-[10px] font-mono-num text-violet-300">QI ${r.iq.toFixed(1)}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 line-clamp-2">${r.lastLesson}</p>
+                <button type="button" data-learn-robot="${r.id}"
+                  class="mt-1 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 cursor-pointer">
+                  Avvia STA IMPARANDO
+                </button>
+              </div>
+            `).join('');
+          } else {
+            strip.innerHTML = learningRobots.map(r => `
+              <div class="rounded-xl bg-violet-950/35 border border-violet-400/50 p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-extrabold">
+                  <span class="text-white">${r.name}</span>
+                  <span class="text-[10px] font-mono-num text-violet-200 animate-pulse">STA IMPARANDO (${r.learnPhase || 1}/3)</span>
+                </div>
+                <div class="text-[11px] font-mono-num text-cyan-300 truncate">${r.learnTopic}</div>
+                <div class="text-[10px] font-mono-num text-slate-300">Tempo residuo: ${(Number(r.learnRemainingMs || 0) / 1000).toFixed(1)}s</div>
+              </div>
+            `).join('');
+          }
+        }
+
+        const avgIq = Number((state.robots.reduce((acc, r) => acc + r.iq, 0) / state.robots.length).toFixed(1));
+        const iqLatest = document.getElementById('brain-iq-latest');
+        if (iqLatest) iqLatest.textContent = `QI ${avgIq.toFixed(1)}`;
+
+        const svg = document.getElementById('brain-iq-chart');
+        if (svg) {
+          const hist = state.neuralBrain.iqHistory || [125, 130];
+          const minV = Math.min(...hist) - 1.5;
+          const maxV = Math.max(...hist) + 1.5;
+          const span = Math.max(1, maxV - minV);
+          const w = 640;
+          const h = 190;
+          const padX = 36;
+          const padY = 24;
+          const pts = hist.map((val, i) => {
+            const x = padX + (i / Math.max(1, hist.length - 1)) * (w - padX * 2);
+            const y = h - padY - ((val - minV) / span) * (h - padY * 2);
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+          });
+          const poly = pts.join(' ');
+          const area = `${padX},${h - padY} ${poly} ${w - padX},${h - padY}`;
+          svg.innerHTML = `
+            <defs>
+              <linearGradient id="iqAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <polygon points="${area}" fill="url(#iqAreaGrad)" />
+            <polyline points="${poly}" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            ${pts.map((pt, idx) => {
+              const [cx, cy] = pt.split(',');
+              return `<circle cx="${cx}" cy="${cy}" r="${idx === pts.length - 1 ? 5 : 3}" fill="${idx === pts.length - 1 ? '#22d3ee' : '#e9d5ff'}" />`;
+            }).join('')}
+          `;
+        }
+
+        const regCards = document.getElementById('brain-regime-cards');
+        if (regCards) {
+          const rm = state.neuralBrain.regimeMemory || {};
+          regCards.innerHTML = Object.entries(rm).map(([key, info]) => {
+            const active = state.marketRegime === key;
+            return `
+              <div class="rounded-lg bg-[#090f1d] border ${active ? 'border-cyan-400/60' : 'border-slate-800'} p-2.5 text-[11px]">
+                <div class="flex items-center justify-between font-bold">
+                  <span class="text-white">${getRegimeLabel(key)}</span>
+                  <span class="font-mono-num text-cyan-300">TP +${Number(info.suggestedTpPct || 2).toFixed(1)}%</span>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-0.5 line-clamp-2">${info.rule}</p>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const feed = document.getElementById('brain-lessons-feed');
+        const sharedCnt = document.getElementById('brain-shared-count');
+        if (sharedCnt) sharedCnt.textContent = `${state.sharedInsightsCount || 0} condivisioni`;
+        if (feed) {
+          feed.innerHTML = (state.lessonsLog || []).slice(0, 8).map(item => `
+            <div class="rounded-lg bg-[#090f1d] border border-slate-800/90 p-2.5 text-[11px]">
+              <div class="flex items-center justify-between font-mono-num text-[10px] text-slate-400">
+                <span class="text-violet-300 font-bold">${item.agent}</span>
+                <span>${item.time}</span>
+              </div>
+              <p class="text-slate-200 mt-0.5">${item.text}</p>
+            </div>
+          `).join('');
+        }
+
+        const adapParams = document.getElementById('brain-adaptive-params');
+        const riskAlloc = document.getElementById('brain-risk-alloc');
+        if (adapParams) adapParams.textContent = `TP: +${Number(state.neuralBrain.adaptiveTpPct || 2.35).toFixed(2)}% · Leva sicura: ${Number(state.lossPrevention.maxSafeLeverage || 1.5).toFixed(1)}x`;
+        if (riskAlloc) riskAlloc.textContent = `Esposizione: ${state.neuralBrain.riskAllocationPct || 66}%`;
+      }
+
+      function renderMarketsGrid() {
+        const sectors = [
+          { id: 'ALL', label: 'Tutti i Mercati' },
+          { id: 'CRYPTO', label: 'Cripto 24/7' },
+          { id: 'US_STOCKS', label: 'Wall Street' },
+          { id: 'EU_STOCKS', label: 'Europa / Milano' },
+          { id: 'JP_STOCKS', label: 'Tokyo (TSE)' },
+          { id: 'ETF_COMMODITIES', label: 'ETF & Materie Prime' }
+        ];
+
+        const pillsEl = document.getElementById('sector-filter-pills');
+        if (pillsEl) {
+          pillsEl.innerHTML = sectors.map(s => {
+            const active = state.sectorFilter === s.id;
+            return `<button type="button" data-sector="${s.id}" class="sector-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-cyan-400 text-slate-950' : 'bg-[#060a13] text-slate-300 hover:bg-slate-800 border border-slate-800'}">${s.label}</button>`;
+          }).join('');
+        }
+
+        const sessBar = document.getElementById('market-sessions-bar');
+        if (sessBar) {
+          const cards = [
+            { sec: 'CRYPTO', title: 'Cripto 24/7' },
+            { sec: 'US_STOCKS', title: 'Wall Street' },
+            { sec: 'EU_STOCKS', title: 'Europa / Milano' },
+            { sec: 'JP_STOCKS', title: 'Borsa Tokyo' },
+            { sec: 'ETF_COMMODITIES', title: 'ETF & Materie Prime' }
+          ];
+          sessBar.innerHTML = cards.map(c => {
+            const st = getMarketSession(c.sec);
+            return `
+              <div class="rounded-xl bg-[#060a13] border border-slate-800 p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-white">${c.title}</div>
+                  <div class="text-[10px] font-mono-num text-slate-400">Regime: ${getRegimeLabel(state.marketRegime)}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold border ${st.badgeClass}">${st.label}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const grid = document.getElementById('global-markets-grid');
+        if (!grid) return;
+
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        const filtered = GLOBAL_ASSETS.filter(a => {
+          const secOk = state.sectorFilter === 'ALL' || a.sector === state.sectorFilter;
+          const qOk = !q || a.symbol.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.exchange.toLowerCase().includes(q);
+          return secOk && qOk;
+        });
+
+        grid.innerHTML = filtered.map(a => {
+          const pos = state.positions.find(p => p.symbol === a.symbol);
+          const livePrice = pos ? Number(pos.currentPrice) : a.priceEur;
+          const chg = pos ? Number(pos.change24hPct) : a.chg;
+          const sess = getMarketSession(a.sector);
+          const cd = isAssetInCooldown(a.symbol);
+          const posCls = chg >= 0 ? 'text-emerald-400' : 'text-rose-400';
+
+          return `
+            <div class="rounded-xl bg-[#060a13] border border-slate-800/90 hover:border-cyan-500/40 p-3.5 flex flex-col justify-between space-y-2.5 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-black text-white">${a.symbol}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num border ${sess.badgeClass}">${sess.label}</span>
+                  </div>
+                  <div class="text-xs text-slate-400 truncate">${a.name}</div>
+                </div>
+                <div class="text-right font-mono-num">
+                  <div class="text-sm font-extrabold text-white">${formatMoney(livePrice)}</div>
+                  <div class="text-[11px] font-bold ${posCls}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</div>
+                </div>
+              </div>
+
+              ${cd ? `<div class="text-[10px] font-mono-num text-rose-300 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2 py-1">Quarantena / Cooldown: ${cd.remSec}s</div>` : ''}
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-[10px] text-slate-500 truncate">${a.exchange}</span>
+                <button type="button" data-quick-buy="${a.symbol}"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 cursor-pointer shrink-0">
+                  Seleziona
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderKpisAndPortfolio(flashHarvest = false) {
+        let unrealizedEur = 0;
+        let openMarketValEur = 0;
+        let profitPositionsCount = 0;
+        let profitPositionsSumEur = 0;
+        let thresholdCount = 0;
+
+        state.positions.forEach(pos => {
+          const m = computePositionMetrics(pos);
+          unrealizedEur += m.pnlEur;
+          openMarketValEur += m.marketValueEur;
+          if (m.pnlEur > 0) {
+            profitPositionsCount += 1;
+            profitPositionsSumEur += m.pnlEur;
+          }
+          if (m.aboveThreshold) {
+            thresholdCount += 1;
+          }
+        });
+
+        const totalEquityEur = Number((state.cashBalance + openMarketValEur).toFixed(2));
+        const initialRef = 25000;
+        const deltaPct = Number((((totalEquityEur - initialRef) / initialRef) * 100).toFixed(2));
+        const cashRatio = totalEquityEur > 0 ? ((state.cashBalance / totalEquityEur) * 100).toFixed(1) : '0.0';
+
+        const elEq = document.getElementById('kpi-total-equity');
+        const elEqDelta = document.getElementById('kpi-equity-delta');
+        const elCash = document.getElementById('kpi-cash-balance');
+        const elCashRatio = document.getElementById('kpi-cash-ratio');
+        const elRealized = document.getElementById('kpi-realized-profit');
+        const elClosedCnt = document.getElementById('kpi-closed-trades-count');
+        const elUnr = document.getElementById('kpi-unrealized-pnl');
+        const elOpenCnt = document.getElementById('kpi-open-positions-count');
+        const elAvgIq = document.getElementById('kpi-avg-iq');
+        const elLearnBadge = document.getElementById('kpi-learning-badge');
+        const elCycles = document.getElementById('kpi-cycles-done');
+        const elHarvestSum = document.getElementById('harvest-eligible-summary');
+        const elProfitStats = document.getElementById('profit-log-stats-pill');
+
+        if (elEq) elEq.textContent = formatMoney(totalEquityEur);
+        if (elEqDelta) {
+          elEqDelta.textContent = `${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(2)}% su riferimento`;
+          elEqDelta.className = `mt-1 text-xs font-mono-num ${deltaPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        }
+        if (elCash) elCash.textContent = formatMoney(state.cashBalance);
+        if (elCashRatio) elCashRatio.textContent = `${cashRatio}% liquidità libera`;
+        if (elRealized) elRealized.textContent = formatMoney(state.realizedProfitTotal, true);
+        if (elClosedCnt) elClosedCnt.textContent = `${state.closedProfitCount} operazioni chiuse in profitto`;
+        if (elUnr) {
+          elUnr.textContent = formatMoney(unrealizedEur, true);
+          elUnr.className = `mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num ${unrealizedEur >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
+        }
+        if (elOpenCnt) elOpenCnt.textContent = `${state.positions.length} posizioni attive (${profitPositionsCount} in verde · ${thresholdCount} sopra soglia)`;
+
+        const avgIq = Number((state.robots.reduce((acc, r) => acc + r.iq, 0) / state.robots.length).toFixed(1));
+        const learningCnt = state.robots.filter(r => r.status === 'LEARNING').length;
+        if (elAvgIq) elAvgIq.textContent = `${avgIq.toFixed(1)} QI`;
+        if (elLearnBadge) elLearnBadge.textContent = `${learningCnt} in Apprend.`;
+        if (elCycles) elCycles.textContent = `${state.cyclesCompleted} cicli · ${state.learningSessionsCount} sessioni`;
+        if (elHarvestSum) elHarvestSum.textContent = `${profitPositionsCount} posizioni in profitto · ${formatMoney(profitPositionsSumEur, true)}`;
+        if (elProfitStats) elProfitStats.textContent = `${state.profitHistory.length} chiusure · Totale ${formatMoney(state.realizedProfitTotal, true)}`;
+
+        const hCard = document.getElementById('harvest-control-card');
+        if (flashHarvest && hCard) {
+          hCard.classList.remove('harvest-flash-card');
+          void hCard.offsetWidth;
+          hCard.classList.add('harvest-flash-card');
+        }
+
+        document.querySelectorAll('.pos-filter-btn').forEach(btn => {
+          const f = btn.getAttribute('data-pos-filter');
+          btn.className = f === state.posFilter
+            ? 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 cursor-pointer'
+            : 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+        });
+
+        const posBody = document.getElementById('positions-table-body');
+        if (posBody) {
+          const rows = state.positions.filter(p => {
+            const m = computePositionMetrics(p);
+            if (state.posFilter === 'PROFIT') return m.pnlEur > 0;
+            if (state.posFilter === 'ABOVE_THRESHOLD') return m.aboveThreshold;
+            if (state.posFilter === 'LOSS') return m.pnlEur < 0;
+            return true;
+          });
+
+          posBody.innerHTML = rows.length > 0
+            ? rows.map(p => {
+              const m = computePositionMetrics(p);
+              const isGreen = m.pnlEur > 0;
+              return `
+                <tr class="hover:bg-slate-900/50">
+                  <td class="py-3 px-3">
+                    <div class="font-extrabold text-white">${p.symbol} <span class="text-slate-400 font-normal">· ${p.name}</span></div>
+                    <div class="text-[11px] text-slate-500">${p.exchange}</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono-num">
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${p.side === 'LONG' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${p.side}</span>
+                    <span class="text-cyan-300 font-bold ml-1">${Number(p.leverage || 1).toFixed(1)}x</span>
+                  </td>
+                  <td class="py-3 px-3 text-right font-mono-num text-slate-200">${p.quantity}</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-slate-300">${formatMoney(p.avgPrice)}</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-bold text-white">${formatMoney(p.currentPrice)}</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-extrabold ${isGreen ? 'text-emerald-400' : 'text-rose-400'}">
+                    ${formatMoney(m.pnlEur, true)} <span class="text-[11px]">(${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(2)}%)</span>
+                  </td>
+                  <td class="py-3 px-3 text-right">
+                    ${isGreen
+                      ? `<button type="button" data-close-profit="${p.symbol}" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 cursor-pointer">Chiudi in Profitto</button>`
+                      : `<span class="text-[11px] font-mono-num text-slate-500">In attesa verde</span>`
+                    }
+                  </td>
+                </tr>
+              `;
+            }).join('')
+            : `<tr><td colspan="7" class="py-6 text-center text-slate-400">Nessuna posizione per il filtro selezionato.</td></tr>`;
+        }
+
+        document.querySelectorAll('.profit-filter-btn').forEach(btn => {
+          const f = btn.getAttribute('data-profit-filter');
+          btn.className = f === state.profitFilter
+            ? 'profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 cursor-pointer'
+            : 'profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+        });
+
+        const logBody = document.getElementById('profit-log-table-body');
+        if (logBody) {
+          const pRows = (state.profitHistory || []).filter(item => {
+            if (state.profitFilter === 'AUTO_HARVEST') return item.mode === 'AUTO_HARVEST';
+            if (state.profitFilter === 'MANUAL') return item.mode === 'MANUAL';
+            if (state.profitFilter === 'ABOVE_THRESHOLD') return Number(item.profitPct || 0) >= Number(state.harvestConfig.minProfitPct || 2);
+            return true;
+          });
+
+          logBody.innerHTML = pRows.length > 0
+            ? pRows.map(item => `
+              <tr class="hover:bg-slate-900/50">
+                <td class="py-2.5 px-3 font-mono-num text-slate-400">${item.time}</td>
+                <td class="py-2.5 px-3">
+                  <div class="font-bold text-white">${item.symbol} <span class="text-slate-400 font-normal">· ${item.name}</span></div>
+                </td>
+                <td class="py-2.5 px-3 font-mono-num text-cyan-300">${item.side} · ${Number(item.leverage || 1).toFixed(1)}x</td>
+                <td class="py-2.5 px-3 text-right font-mono-num text-slate-300">${formatMoney(item.entryPrice)} → ${formatMoney(item.exitPrice)}</td>
+                <td class="py-2.5 px-3 font-mono-num">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.mode === 'AUTO_HARVEST' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-cyan-500/15 text-cyan-300'}">${item.mode}</span>
+                </td>
+                <td class="py-2.5 px-3 text-right font-mono-num font-extrabold text-emerald-400">${formatMoney(item.profitEur, true)} (+${Number(item.profitPct || 0).toFixed(2)}%)</td>
+              </tr>
+            `).join('')
+            : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Nessuna chiusura in profitto registrata.</td></tr>`;
+        }
+      }
+
+      function renderApiKeysSection() {
+        const listEl = document.getElementById('api-keys-list');
+        const badgeEl = document.getElementById('api-keys-count-badge');
+        const allKeys = [
+          ...(state.localApiKeys || []).map(k => ({ ...k, storage: 'local' })),
+          ...sessionApiKeys.map(k => ({ ...k, storage: 'session' }))
+        ];
+        if (badgeEl) badgeEl.textContent = `${allKeys.length} chiavi configurate`;
+        if (!listEl) return;
+
+        listEl.innerHTML = allKeys.length > 0
+          ? allKeys.map(k => `
+            <div class="rounded-xl bg-[#060a13] border border-slate-800 p-4 flex flex-col justify-between space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-extrabold text-white">${k.name}</div>
+                  <div class="text-[11px] text-cyan-300 font-semibold">${k.provider}</div>
+                  <div class="text-[11px] font-mono-num text-slate-400 mt-1">${k.maskedKey} · <span class="text-amber-300">${k.storage === 'session' ? 'Solo Sessione' : 'localStorage'}</span></div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold ${k.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${k.active ? 'ATTIVA' : 'DISATTIVA'}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                <span class="text-[11px] font-mono-num text-emerald-300">${k.lastTest || 'Pronta'}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-test-key="${k.id}" data-storage="${k.storage}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 cursor-pointer">Test</button>
+                  <button type="button" data-toggle-key="${k.id}" data-storage="${k.storage}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">${k.active ? 'Disattiva' : 'Attiva'}</button>
+                  <button type="button" data-del-key="${k.id}" data-storage="${k.storage}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer">Elimina</button>
+                </div>
+              </div>
+            </div>
+          `).join('')
+          : `<div class="text-xs text-slate-400">Nessuna chiave API salvata.</div>`;
+      }
+
+      function populateOrderAssetSelect() {
+        const sel = document.getElementById('order-asset-select');
+        if (!sel) return;
+        const cur = sel.value || 'BTC';
+        sel.innerHTML = GLOBAL_ASSETS.map(a => `<option value="${a.symbol}" class="bg-slate-900">${a.symbol} — ${a.name} (${a.exchange})</option>`).join('');
+        sel.value = GLOBAL_ASSETS.some(a => a.symbol === cur) ? cur : 'BTC';
+      }
+
+      function renderAll(flashHarvest = false) {
+        renderHeaderAndFleetButtons();
+        renderAutonomyStatusSection();
+        renderFleetGrid();
+        renderMistakeShieldSection();
+        renderLearningSection();
+        renderMarketsGrid();
+        renderKpisAndPortfolio(flashHarvest);
+        renderApiKeysSection();
+        renderLoopDiagnostics();
+      }
+
+      function exportProfitCsv() {
+        const headers = ['Ora', 'Simbolo', 'Nome', 'Settore', 'Lato', 'Leva', 'Quantita', 'Ingresso', 'Uscita', 'Modalita', 'ProfittoEUR', 'ProfittoPct'];
+        const lines = [headers.join(',')];
+        (state.profitHistory || []).forEach(r => {
+          lines.push([
+            r.time, r.symbol, `"${String(r.name || '').replace(/"/g, '""')}"`,
+            r.sector, r.side, r.leverage, r.quantity, r.entryPrice, r.exitPrice,
+            r.mode, r.profitEur, r.profitPct
+          ].join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hodlie-v9-profit-log-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        notifyToast('Esportato CSV registro profitti Hodlie v9.0.', 'success');
+      }
+
+      function bindEvents() {
+        document.getElementById('btn-curr-eur')?.addEventListener('click', () => {
+          state.currency = 'EUR';
+          saveState();
+          renderAll();
+        });
+        document.getElementById('btn-curr-usd')?.addEventListener('click', () => {
+          state.currency = 'USD';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('header-execution-mode-select')?.addEventListener('change', e => setExecutionMode(e.target.value));
+        document.getElementById('panel-execution-mode-select')?.addEventListener('change', e => setExecutionMode(e.target.value));
+        document.getElementById('btn-enforce-full-auto-core')?.addEventListener('click', () => {
+          state.harvestConfig.autoHarvest = true;
+          state.harvestConfig.autoRebalanceCash = true;
+          loopEngine.fleetActive = true;
+          loopEngine.pausedByUser = false;
+          saveState();
+          renderAll();
+          notifyToast('Tutti i sottosistemi del core sono impostati al 100% in automatico.', 'success');
+        });
+
+        ['btn-activate-fleet', 'btn-fleet-section-activate'].forEach(id => {
+          document.getElementById(id)?.addEventListener('click', toggleActivateFleet);
+        });
+        document.getElementById('btn-run-full-cycle')?.addEventListener('click', () => runFullFleetCycle(false));
+        ['btn-collective-learning', 'btn-fleet-section-learn-all', 'btn-teach-all-robots'].forEach(id => {
+          document.getElementById(id)?.addEventListener('click', () => {
+            startLearningWithDwell(state.robots.map(r => r.id), 'Sessione Collettiva 12 Robot', 26, 0.4, 1.25);
+            notifyToast('Avviata sessione STA IMPARANDO su tutti i 12 robot umanoidi.', 'learning');
+          });
+        });
+
+        document.getElementById('btn-share-all-knowledge')?.addEventListener('click', () => {
+          const leader = state.robots.reduce((best, r) => (r.iq > best.iq ? r : best), state.robots[0]);
+          propagateAntiMistakeRuleToFleet(leader.learnedRule, leader.lastLesson, 'Sincronizzazione');
+          saveState();
+          renderAll();
+          notifyToast(`Regole sincronizzate da ${leader.name} a tutti i 12 robot.`, 'success');
+        });
+
+        document.getElementById('btn-loop-pause-resume')?.addEventListener('click', togglePauseEngine);
+        document.getElementById('btn-loop-emergency-reset')?.addEventListener('click', emergencyResetLoop);
+
+        document.getElementById('btn-simulate-mistake')?.addEventListener('click', () => {
+          const cat = document.getElementById('select-mistake-category')?.value || 'CONTRO_REGIME';
+          recordAndLearnFromMistake(cat);
+        });
+        document.getElementById('btn-test-zero-repeat')?.addEventListener('click', testZeroRepeatPrevention);
+        document.getElementById('btn-learn-from-mistakes')?.addEventListener('click', runMistakeLearningSession);
+
+        document.getElementById('select-market-regime')?.addEventListener('change', e => {
+          state.marketRegime = e.target.value;
+          saveState();
+          renderAll();
+        });
+        document.getElementById('btn-sim-all-open')?.addEventListener('click', () => {
+          simulateAllMarketsOpen = !simulateAllMarketsOpen;
+          renderMarketsGrid();
+          notifyToast(simulateAllMarketsOpen ? 'Modalità simulazione mercati aperti attiva.' : 'Ripristinate sessioni reali di mercato.', 'info');
+        });
+        document.getElementById('btn-tick-prices-now')?.addEventListener('click', tickPrices);
+        document.getElementById('market-search-input')?.addEventListener('input', e => {
+          state.searchQuery = e.target.value;
+          renderMarketsGrid();
+        });
+
+        document.addEventListener('click', e => {
+          const secBtn = e.target.closest('.sector-pill-btn');
+          if (secBtn) {
+            state.sectorFilter = secBtn.getAttribute('data-sector') || 'ALL';
+            saveState();
+            renderMarketsGrid();
+            return;
+          }
+
+          const quickBuy = e.target.closest('[data-quick-buy]');
+          if (quickBuy) {
+            const sym = quickBuy.getAttribute('data-quick-buy');
+            const sel = document.getElementById('order-asset-select');
+            if (sel && sym) {
+              sel.value = sym;
+              renderHeaderAndFleetButtons();
+              notifyToast(`Selezionato ${sym} nel pannello ordini.`, 'info');
+            }
+            return;
+          }
+
+          const runRob = e.target.closest('[data-run-robot]');
+          if (runRob) {
+            runSingleRobotById(runRob.getAttribute('data-run-robot'));
+            return;
+          }
+
+          const learnRob = e.target.closest('[data-learn-robot]');
+          if (learnRob) {
+            const rid = learnRob.getAttribute('data-learn-robot');
+            startLearningWithDwell([rid], '', 24, 0.4, 1.15);
+            notifyToast(`Robot ${rid} in stato STA IMPARANDO.`, 'learning');
+            return;
+          }
+
+          const clearPhoto = e.target.closest('[data-clear-photo]');
+          if (clearPhoto) {
+            const rid = clearPhoto.getAttribute('data-clear-photo');
+            const rob = state.robots.find(r => r.id === rid);
+            if (rob) {
+              rob.customPhoto = null;
+              saveState();
+              renderFleetGrid();
+              notifyToast(`Foto locale rimossa per ${rob.name}.`, 'info');
+            }
+            return;
+          }
+
+          const posFilterBtn = e.target.closest('.pos-filter-btn');
+          if (posFilterBtn) {
+            state.posFilter = posFilterBtn.getAttribute('data-pos-filter') || 'ALL';
+            saveState();
+            renderKpisAndPortfolio();
+            return;
+          }
+
+          const closeProfitBtn = e.target.closest('[data-close-profit]');
+          if (closeProfitBtn) {
+            const sym = closeProfitBtn.getAttribute('data-close-profit');
+            if (sym) closeSinglePositionInProfit(sym, 'MANUAL');
+            return;
+          }
+
+          const profitFilterBtn = e.target.closest('.profit-filter-btn');
+          if (profitFilterBtn) {
+            state.profitFilter = profitFilterBtn.getAttribute('data-profit-filter') || 'ALL';
+            saveState();
+            renderKpisAndPortfolio();
+            return;
+          }
+
+          const testKey = e.target.closest('[data-test-key]');
+          if (testKey) {
+            const kid = testKey.getAttribute('data-test-key');
+            const stg = testKey.getAttribute('data-storage');
+            const arr = stg === 'session' ? sessionApiKeys : state.localApiKeys;
+            const item = arr.find(k => k.id === kid);
+            if (item) {
+              item.lastTest = `Connessione OK · ${28 + Math.floor(Math.random() * 35)}ms`;
+              if (stg === 'session') saveSessionKeys(); else saveState();
+              renderApiKeysSection();
+              notifyToast(`Test connessione superato per ${item.name}.`, 'success');
+            }
+            return;
+          }
+
+          const toggleKey = e.target.closest('[data-toggle-key]');
+          if (toggleKey) {
+            const kid = toggleKey.getAttribute('data-toggle-key');
+            const stg = toggleKey.getAttribute('data-storage');
+            const arr = stg === 'session' ? sessionApiKeys : state.localApiKeys;
+            const item = arr.find(k => k.id === kid);
+            if (item) {
+              item.active = !item.active;
+              if (stg === 'session') saveSessionKeys(); else saveState();
+              renderApiKeysSection();
+            }
+            return;
+          }
+
+          const delKey = e.target.closest('[data-del-key]');
+          if (delKey) {
+            const kid = delKey.getAttribute('data-del-key');
+            const stg = delKey.getAttribute('data-storage');
+            if (stg === 'session') {
+              sessionApiKeys = sessionApiKeys.filter(k => k.id !== kid);
+              saveSessionKeys();
+            } else {
+              state.localApiKeys = state.localApiKeys.filter(k => k.id !== kid);
+              saveState();
+            }
+            renderApiKeysSection();
+            notifyToast('Chiave API rimossa.', 'info');
+          }
+        });
+
+        document.addEventListener('change', e => {
+          const inp = e.target.closest('[data-photo-input]');
+          if (!inp || !inp.files || !inp.files[0]) return;
+          const rid = inp.getAttribute('data-photo-input');
+          const rob = state.robots.find(r => r.id === rid);
+          if (!rob) return;
+
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const dataUrl = String(ev.target?.result || '');
+            if (dataUrl.startsWith('data:image/')) {
+              rob.customPhoto = dataUrl;
+              saveState();
+              renderFleetGrid();
+              notifyToast(`Foto locale salvata in localStorage per ${rob.name}.`, 'success');
+            }
+          };
+          reader.readAsDataURL(inp.files[0]);
+        });
+
+        ['order-asset-select', 'order-side-select', 'order-leverage-select'].forEach(id => {
+          document.getElementById(id)?.addEventListener('change', () => renderHeaderAndFleetButtons());
+        });
+
+        document.getElementById('btn-submit-order')?.addEventListener('click', () => {
+          const sym = document.getElementById('order-asset-select')?.value || 'BTC';
+          const side = document.getElementById('order-side-select')?.value || 'LONG';
+          const rawMargin = Number(document.getElementById('order-margin-input')?.value || 500);
+          const marginEur = state.currency === 'USD' ? rawMargin / EUR_TO_USD : rawMargin;
+          const reqLev = Number(document.getElementById('order-leverage-select')?.value || 1.5);
+          if (marginEur < 20) {
+            notifyToast('Inserisci un margine valido (almeno 20).', 'warning');
+            return;
+          }
+          executeOrderInternal({ sym, side, margin: marginEur, requestedLev: reqLev, source: 'MANUAL' });
+        });
+
+        document.getElementById('btn-trigger-auto-order-now')?.addEventListener('click', () => {
+          if (!runAutonomousOrderCandidate()) {
+            notifyToast('Nessun ordine automatico eseguito (controlla liquidità o Zero-Repeat Guard).', 'info');
+          }
+        });
+
+        document.getElementById('range-harvest-min-pct')?.addEventListener('input', e => {
+          state.harvestConfig.minProfitPct = Number(e.target.value || 2);
+          saveState();
+          renderHeaderAndFleetButtons();
+          renderKpisAndPortfolio();
+        });
+        document.getElementById('range-harvest-min-eur')?.addEventListener('input', e => {
+          state.harvestConfig.minProfitEur = Number(e.target.value || 25);
+          saveState();
+          renderHeaderAndFleetButtons();
+          renderKpisAndPortfolio();
+        });
+        document.getElementById('btn-close-all-green')?.addEventListener('click', () => closeProfitsBatch('all', 'MANUAL', false));
+        document.getElementById('btn-close-above-threshold')?.addEventListener('click', () => closeProfitsBatch('threshold', 'MANUAL', false));
+        document.getElementById('btn-close-best-profit')?.addEventListener('click', () => closeProfitsBatch('best', 'MANUAL', false));
+        document.getElementById('btn-export-profit-csv')?.addEventListener('click', exportProfitCsv);
+
+        document.getElementById('api-key-form')?.addEventListener('submit', e => {
+          e.preventDefault();
+          const nameInput = document.getElementById('api-label-input');
+          const provInput = document.getElementById('api-provider-select');
+          const secInput = document.getElementById('api-secret-input');
+          const stgInput = document.getElementById('api-storage-select');
+
+          const label = (nameInput?.value || '').trim() || 'Connessione API';
+          const provider = provInput?.value || 'BingX Swap / Exchange';
+          const secret = (secInput?.value || '').trim();
+          const storage = stgInput?.value === 'session' ? 'session' : 'local';
+
+          if (!secret) {
+            notifyToast('Inserisci una chiave API o un token prima di salvare.', 'warning');
+            return;
+          }
+
+          const maskedKey = secret.length > 8
+            ? `${secret.slice(0, 4)}...${secret.slice(-4)}`
+            : '****';
+
+          const entry = {
+            id: `api-${Date.now()}`,
+            name: label,
+            provider,
+            maskedKey,
+            active: true,
+            storage,
+            lastTest: 'Salvata · Pronta al test'
+          };
+
+          if (storage === 'session') {
+            sessionApiKeys.unshift(entry);
+            saveSessionKeys();
+          } else {
+            state.localApiKeys.unshift(entry);
+            saveState();
+          }
+
+          if (nameInput) nameInput.value = '';
+          if (secInput) secInput.value = '';
+          renderApiKeysSection();
+          notifyToast(`Chiave API "${label}" salvata (${storage === 'session' ? 'Solo Sessione' : 'localStorage'}).`, 'success');
+        });
+
+        const expModal = document.getElementById('export-modal');
+        const expBox = document.getElementById('export-json-box');
+        document.getElementById('btn-open-export')?.addEventListener('click', () => {
+          if (expBox) expBox.value = JSON.stringify(state, null, 2);
+          expModal?.classList.remove('hidden');
+          expModal?.classList.add('flex');
+        });
+        document.getElementById('btn-close-export')?.addEventListener('click', () => {
+          expModal?.classList.add('hidden');
+          expModal?.classList.remove('flex');
+        });
+        document.getElementById('btn-copy-json')?.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(expBox?.value || '');
+            notifyToast('JSON copiato negli appunti.', 'success');
+          } catch (_) {
+            notifyToast('Seleziona e copia manualmente il JSON.', 'info');
+          }
+        });
+        document.getElementById('btn-download-json')?.addEventListener('click', () => {
+          const blob = new Blob([expBox?.value || '{}'], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `hodlie-v9-state-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+        document.getElementById('btn-import-json')?.addEventListener('click', () => {
+          try {
+            const parsed = JSON.parse(expBox?.value || '{}');
+            if (!parsed || typeof parsed !== 'object') throw new Error('JSON non valido');
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadState();
+            renderAll();
+            expModal?.classList.add('hidden');
+            expModal?.classList.remove('flex');
+            notifyToast('Stato JSON importato con successo.', 'success');
+          } catch (_) {
+            notifyToast('JSON non valido: controlla la sintassi prima di importare.', 'error');
+          }
+        });
+
+        const rstModal = document.getElementById('reset-modal');
+        document.getElementById('btn-open-reset')?.addEventListener('click', () => {
+          rstModal?.classList.remove('hidden');
+          rstModal?.classList.add('flex');
+        });
+        document.getElementById('btn-cancel-reset')?.addEventListener('click', () => {
+          rstModal?.classList.add('hidden');
+          rstModal?.classList.remove('flex');
+        });
+        document.getElementById('btn-confirm-reset')?.addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = createInitialState();
+          saveState();
+          populateOrderAssetSelect();
+          renderAll();
+          rstModal?.classList.add('hidden');
+          rstModal?.classList.remove('flex');
+          notifyToast('Dati iniziali Hodlie v9.0 ripristinati.', 'success');
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            loopEngine.pausedByHidden = true;
+            if (autonomousLoopTimer) {
+              clearTimeout(autonomousLoopTimer);
+              autonomousLoopTimer = null;
+            }
+            loopEngine.runToken += 1;
+            loopEngine.isExecuting = false;
+            transitionLoopState('PAUSED', 'Scheda in background');
+          } else {
+            loopEngine.pausedByHidden = false;
+            if (loopEngine.fleetActive && !loopEngine.pausedByUser) {
+              transitionLoopState('IDLE', 'Ripreso in primo piano');
+              scheduleNextAutonomousStep();
+              runFullFleetCycle(true);
+            }
+          }
+        });
+
+        registerInterval(setInterval(() => {
+          if (loopEngine.fleetActive && !loopEngine.pausedByUser && !loopEngine.pausedByHidden) {
+            tickPrices();
+          }
+        }, 7000));
+      }
+
+      populateOrderAssetSelect();
+      bindEvents();
+      renderAll();
+      scheduleNextAutonomousStep();
+      runFullFleetCycle(true);
+    })();
+  </script>
+</body>
+</html>
+EOF
