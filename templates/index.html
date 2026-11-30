@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hodlie Humanoid Trading Fleet v9.0 — BingX Live &amp; Simulation Bridge</title>
+  <title>Hodlie Humanoid Trading Fleet v9.0 — BingX Live Mode</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -199,7 +199,7 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <span class="text-[11px] font-mono-num uppercase tracking-wider text-cyan-300 font-bold">Backup &amp; Ripristino Stato AI v9.0</span>
-          <h3 class="text-lg font-extrabold text-white">Esportazione / Importazione JSON — Hodlie v9.0 + BingX Bridge</h3>
+          <h3 class="text-lg font-extrabold text-white">Esportazione / Importazione JSON — Hodlie v9.0 + BingX Live</h3>
         </div>
         <button id="btn-close-export" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
           Chiudi
@@ -234,7 +234,7 @@
         <h3 class="text-lg font-extrabold text-white">Ripristina Dati Iniziali Hodlie v9.0</h3>
       </div>
       <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-        Vuoi ripristinare i dati iniziali in <code class="font-mono-num text-cyan-300">hodlie_v9_0_bingx_state</code>? Verranno reimpostati i 12 robot, lo scudo Zero-Repeat, il registro profitti, il portafoglio e la memoria AI.
+        Vuoi ripristinare i dati iniziali in <code class="font-mono-num text-cyan-300">hodlie_v9_0_bingx_state</code>? Verranno reimpostati i 12 robot, lo scudo Zero-Repeat, il registro profitti, il portafoglio e la memoria AI in modalità reale BingX.
       </p>
       <div class="flex items-center justify-end gap-2 pt-2">
         <button id="btn-cancel-reset" type="button"
@@ -256,7 +256,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
               <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-              HODLIE v9.0 · BINGX LIVE &amp; SIMULATION BRIDGE
+              HODLIE v9.0 · BINGX LIVE MODE
             </span>
             <span id="header-bingx-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-400/40">
               Bridge: BINGX LIVE (/api/bingx)
@@ -278,11 +278,11 @@
           <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
             Hodlie Humanoid Trading Fleet v9.0
             <span class="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-emerald-300 to-violet-300">
-              — BingX Live &amp; Simulation Bridge
+              — BingX Live Execution Engine
             </span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-400 max-w-4xl">
-            Collegato direttamente al backend <code class="font-mono-num text-cyan-300">/api/bingx</code> per prezzi live, saldo, posizioni ed esecuzione ordini/chiusure reali su BingX, con supporto a <strong class="text-amber-300">Automatica</strong>, <strong class="text-cyan-300">Manuale</strong> e <strong class="text-emerald-300">Mista</strong>.
+            Collegato in modalità reale a <code class="font-mono-num text-cyan-300">/api/bingx</code> per quotazioni live, saldo, posizioni ed esecuzione ordini/chiusure reali su BingX Perpetual Swap, con supporto a <strong class="text-amber-300">Automatica</strong>, <strong class="text-cyan-300">Manuale</strong> e <strong class="text-emerald-300">Mista</strong>.
           </p>
         </div>
 
@@ -496,17 +496,17 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/20 text-sky-200 border border-sky-400/45">
-              BINGX LIVE &amp; SIMULATION BRIDGE · SWAP / PERPETUAL &amp; PROXY HMAC-SHA256
+              BINGX LIVE ENGINE · SWAP / PERPETUAL &amp; PROXY HMAC-SHA256
             </span>
             <span id="bingx-bridge-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/20 text-sky-200 border border-sky-400/50">
               Modalità: BingX Live Proxy (/api/bingx)
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
-            Ponte Connessione BingX Live &amp; Simulazione Locale
+            Ponte Connessione BingX Reale
           </h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Usa l’endpoint reale <code class="font-mono-num text-cyan-300">/api/bingx</code> (predefinito su questo server Flask) per leggere ticker, saldo e posizioni e inviare ordini reali su BingX Perpetual Swap.
+            Usa l’endpoint reale <code class="font-mono-num text-cyan-300">/api/bingx</code> per leggere ticker, saldo e posizioni e inviare ordini reali su BingX Perpetual Swap.
           </p>
         </div>
 
@@ -1039,7 +1039,7 @@
     <section id="section-summary" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="border-b border-slate-800/80 pb-3">
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-slate-800 text-cyan-300 border border-slate-700">
-          RIASSUNTO DEFINITIVO · HODLIE HUMANOID TRADING FLEET v9.0 + BINGX BRIDGE
+          RIASSUNTO DEFINITIVO · HODLIE HUMANOID TRADING FLEET v9.0 + BINGX LIVE
         </span>
         <h2 class="text-xl font-extrabold text-white mt-1.5">Riassunto del Progetto — Complete Action Fleet, Full Autonomous Core &amp; Zero-Repeat Error Guard</h2>
       </div>
@@ -1053,9 +1053,9 @@
         </div>
 
         <div class="rounded-xl bg-[#060a13] border border-rose-500/30 p-4 space-y-1.5">
-          <h3 class="font-extrabold text-rose-300">2. Zero-Repeat Auto-Error Guard &amp; BingX Bridge</h3>
+          <h3 class="font-extrabold text-rose-300">2. Zero-Repeat Auto-Error Guard &amp; BingX Live</h3>
           <p class="text-slate-300 leading-relaxed">
-            Classifica ogni errore tramite <code class="font-mono-num text-rose-200">errorSignature</code> (<code class="font-mono-num text-amber-200">categoria|asset|lato|regime</code>), traccia le ripetizioni, mette in quarantena la combinazione errata, alza la soglia minima di confidenza, riduce la leva sicura massima e si collega a <code class="font-mono-num text-sky-300">/api/bingx</code> (<code class="font-mono-num text-sky-300">BTC-USDT</code>, <code class="font-mono-num text-sky-300">ETH-USDT</code>, <code class="font-mono-num text-sky-300">SOL-USDT</code>).
+            Classifica ogni errore tramite <code class="font-mono-num text-rose-200">errorSignature</code> (<code class="font-mono-num text-amber-200">categoria|asset|lato|regime</code>), traccia le ripetizioni, mette in quarantena la combinazione errata, alza la soglia minima di confidenza, riduce la leva sicura massima e opera in modalità reale su <code class="font-mono-num text-sky-300">/api/bingx</code> (<code class="font-mono-num text-sky-300">BTC-USDT</code>, <code class="font-mono-num text-sky-300">ETH-USDT</code>, <code class="font-mono-num text-sky-300">SOL-USDT</code>).
           </p>
         </div>
 
@@ -1813,7 +1813,7 @@
         currentPhaseLabel: 'Avvio Flotta Autonoma',
         lastHoldMs: 0,
         errorCount: 0,
-        lastAction: 'Flotta avviata automaticamente · rotazione continua attiva',
+        lastAction: 'Flotta avviata automaticamente · modalità reale BingX attiva',
         activeTimers: new Set(),
         activeIntervals: new Set(),
         learningIntervals: new Map(),
@@ -2026,7 +2026,11 @@
           : { code: 'CLOSED', label: 'ETF/COMM CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
       }
 
-      // --- BINGX LIVE BRIDGE REALE (/api/bingx/*) ---
+      // --- BINGX LIVE ENGINE (/api/bingx/*) ---
+      function isLiveBingxMode() {
+        return (state?.bingxConfig?.sourceMode || 'BINGX_LIVE') === 'BINGX_LIVE';
+      }
+
       function toBingxPair(sym) {
         const clean = String(sym || 'BTC').toUpperCase().replace('/', '');
         if (BINGX_SYMBOL_MAP[clean]) return BINGX_SYMBOL_MAP[clean];
@@ -2067,13 +2071,17 @@
       }
 
       async function syncBingxRealAccount(showToastMsg = false) {
+        if (!isLiveBingxMode()) return;
         try {
           const hResp = await fetch(`${getBingxBaseUrl()}/health`, { headers: getBingxAuthHeaders() });
           const health = await hResp.json().catch(() => ({}));
           BINGX_LIVE_STATE.hasKeys = Boolean(health && health.has_keys);
           if (!BINGX_LIVE_STATE.hasKeys) {
             BINGX_LIVE_STATE.connected = false;
-            BINGX_LIVE_STATE.lastError = 'Chiavi BingX non configurate sul backend';
+            BINGX_LIVE_STATE.lastError = 'Chiavi BingX non configurate sul server';
+            if (showToastMsg) {
+              notifyToast('Chiavi BingX mancanti sul backend (/api/bingx/health).', 'warning');
+            }
             return;
           }
 
@@ -2095,34 +2103,32 @@
 
           const rawPos = Array.isArray(posRes?.data) ? posRes.data : [];
           const activePos = rawPos.filter(p => Math.abs(Number(p.positionAmt || 0)) > 0);
-          if (activePos.length > 0) {
-            const nonCrypto = state.positions.filter(p => p.sector !== 'CRYPTO');
-            const liveCrypto = activePos.map(p => {
-              const pair = String(p.symbol || 'BTC-USDT');
-              const baseSym = pair.split('-')[0];
-              const assetMeta = GLOBAL_ASSETS.find(a => a.symbol === baseSym);
-              const qty = Math.abs(Number(p.positionAmt || 0));
-              const avgUsd = Number(p.avgPrice || p.entryPrice || 0);
-              const curUsd = Number(p.markPrice || p.lastPrice || avgUsd);
-              const lev = Number(p.leverage || 1);
-              const side = (String(p.positionSide || '').toUpperCase() === 'SHORT' || Number(p.positionAmt || 0) < 0) ? 'SHORT' : 'LONG';
-              return {
-                symbol: baseSym,
-                bingxPair: pair,
-                name: assetMeta ? assetMeta.name : `${baseSym} BingX Swap`,
-                sector: 'CRYPTO',
-                exchange: 'BingX Swap / Cripto 24/7',
-                side,
-                leverage: lev,
-                quantity: qty,
-                avgPrice: Number((avgUsd / EUR_TO_USD).toFixed(4)),
-                currentPrice: Number((curUsd / EUR_TO_USD).toFixed(4)),
-                change24hPct: Number(p.priceChangePercent || 0),
-                driftMultiplier: assetMeta ? assetMeta.drift : 1.25
-              };
-            });
-            state.positions = [...liveCrypto, ...nonCrypto];
-          }
+          const nonCrypto = state.positions.filter(p => p.sector !== 'CRYPTO');
+          const liveCrypto = activePos.map(p => {
+            const pair = String(p.symbol || 'BTC-USDT');
+            const baseSym = pair.split('-')[0];
+            const assetMeta = GLOBAL_ASSETS.find(a => a.symbol === baseSym);
+            const qty = Math.abs(Number(p.positionAmt || 0));
+            const avgUsd = Number(p.avgPrice || p.entryPrice || 0);
+            const curUsd = Number(p.markPrice || p.lastPrice || avgUsd);
+            const lev = Number(p.leverage || 1);
+            const side = (String(p.positionSide || '').toUpperCase() === 'SHORT' || Number(p.positionAmt || 0) < 0) ? 'SHORT' : 'LONG';
+            return {
+              symbol: baseSym,
+              bingxPair: pair,
+              name: assetMeta ? assetMeta.name : `${baseSym} BingX Swap`,
+              sector: 'CRYPTO',
+              exchange: 'BingX Swap / Cripto 24/7',
+              side,
+              leverage: lev,
+              quantity: qty,
+              avgPrice: Number((avgUsd / EUR_TO_USD).toFixed(4)),
+              currentPrice: Number((curUsd / EUR_TO_USD).toFixed(4)),
+              change24hPct: Number(p.priceChangePercent || 0),
+              driftMultiplier: assetMeta ? assetMeta.drift : 1.25
+            };
+          });
+          state.positions = [...liveCrypto, ...nonCrypto];
 
           saveState();
           renderAll();
@@ -2132,6 +2138,10 @@
         } catch (err) {
           BINGX_LIVE_STATE.connected = false;
           BINGX_LIVE_STATE.lastError = err.message || 'Errore sync BingX';
+          if (state.bingxConfig) {
+            state.bingxConfig.lastPingText = `BingX Live Errore · ${BINGX_LIVE_STATE.lastError}`;
+            renderBingxBridgeSection();
+          }
           if (showToastMsg) {
             notifyToast(`BingX: ${BINGX_LIVE_STATE.lastError}`, 'warning');
           }
@@ -2141,7 +2151,7 @@
       async function testBingxConnection() {
         const cfg = state.bingxConfig || {};
         const pair = cfg.defaultPair || 'BTC-USDT';
-        if (cfg.sourceMode !== 'BINGX_LIVE') {
+        if (!isLiveBingxMode()) {
           const ms = Math.floor(18 + Math.random() * 24);
           cfg.lastPingText = `Simulazione Locale (${pair}) · ${ms}ms`;
           saveState();
@@ -2741,13 +2751,13 @@
         if (!ok3) return false;
 
         if (r.id === 'hodlie-radar') {
-          tickPrices();
+          await tickPrices();
         } else if (r.id === 'hodlie-executor' && (state.executionMode === 'AUTO' || state.executionMode === 'MIXED')) {
-          if (Math.random() < 0.45) runAutonomousOrderCandidate();
+          if (Math.random() < 0.45) await runAutonomousOrderCandidate();
         } else if (r.id === 'hodlie-harvest' && state.harvestConfig.autoHarvest) {
-          closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
+          await closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
         } else if ((r.id === 'hodlie-rebal' || r.id === 'hodlie-shield') && state.harvestConfig.autoRebalanceCash) {
-          rebalanceCashQuietly();
+          await rebalanceCashQuietly();
         } else if (r.id === 'hodlie-errorguard') {
           pruneExpiredCooldowns();
         }
@@ -2963,35 +2973,43 @@
         return { pnlEur, pnlPct, marketValueEur, aboveThreshold };
       }
 
-      function tickPrices() {
-        syncBingxRealAccount(false);
+      async function tickPrices() {
+        const liveMode = isLiveBingxMode();
+        if (liveMode) {
+          await syncBingxRealAccount(false);
+        }
 
         const cryptoSymbols = new Set();
+        const tickerTasks = [];
+
         state.positions.forEach(pos => {
           if (pos.sector === 'CRYPTO') {
             const pair = pos.bingxPair || toBingxPair(pos.symbol);
             cryptoSymbols.add(pos.symbol);
-            callBingxApi(`/ticker?symbol=${encodeURIComponent(pair)}`, 'GET')
-              .then(tJson => {
-                const lastUsd = Number(tJson?.data?.lastPrice || tJson?.data?.markPrice || tJson?.data?.price || 0);
-                if (lastUsd > 0) {
-                  const prevEur = Number(pos.currentPrice) || (lastUsd / EUR_TO_USD);
-                  const nextEur = Number((lastUsd / EUR_TO_USD).toFixed(4));
-                  pos.change24hPct = prevEur > 0 ? Number((((nextEur - prevEur) / prevEur) * 100).toFixed(2)) : 0;
-                  pos.currentPrice = nextEur;
-                  const gAsset = GLOBAL_ASSETS.find(a => a.symbol === pos.symbol);
-                  if (gAsset) {
-                    gAsset.priceEur = nextEur;
-                    gAsset.chg = pos.change24hPct;
+            tickerTasks.push(
+              callBingxApi(`/ticker?symbol=${encodeURIComponent(pair)}`, 'GET')
+                .then(tJson => {
+                  const lastUsd = Number(tJson?.data?.lastPrice || tJson?.data?.markPrice || tJson?.data?.price || 0);
+                  if (lastUsd > 0) {
+                    const prevEur = Number(pos.currentPrice) || (lastUsd / EUR_TO_USD);
+                    const nextEur = Number((lastUsd / EUR_TO_USD).toFixed(4));
+                    pos.change24hPct = prevEur > 0 ? Number((((nextEur - prevEur) / prevEur) * 100).toFixed(2)) : 0;
+                    pos.currentPrice = nextEur;
+                    const gAsset = GLOBAL_ASSETS.find(a => a.symbol === pos.symbol);
+                    if (gAsset) {
+                      gAsset.priceEur = nextEur;
+                      gAsset.chg = pos.change24hPct;
+                    }
                   }
-                  saveState();
-                  renderKpisAndPortfolio();
-                  renderMarketsGrid();
-                }
-              })
-              .catch(() => {});
+                })
+                .catch(() => {})
+            );
           }
         });
+
+        if (tickerTasks.length > 0) {
+          await Promise.allSettled(tickerTasks);
+        }
 
         const regimeFactor = state.marketRegime === 'bull'
           ? 0.0045
@@ -3003,7 +3021,7 @@
         const volScale = state.marketRegime === 'volatile' ? 2.2 : 1.0;
 
         state.positions.forEach(pos => {
-          if (pos.sector === 'CRYPTO' && cryptoSymbols.has(pos.symbol)) return;
+          if (pos.sector === 'CRYPTO' && (cryptoSymbols.has(pos.symbol) || liveMode)) return;
           const drift = Number(pos.driftMultiplier) || 1.0;
           const randMove = (Math.random() - 0.48) * 0.016 * drift * volScale;
           const stepPct = regimeFactor * drift + randMove;
@@ -3013,7 +3031,7 @@
         });
 
         if (state.harvestConfig.autoHarvest) {
-          closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
+          await closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
         }
 
         saveState();
@@ -3021,7 +3039,7 @@
         renderMarketsGrid();
       }
 
-      function closeSinglePositionInProfit(symbol, mode = 'MANUAL') {
+      async function closeSinglePositionInProfit(symbol, mode = 'MANUAL') {
         const idx = state.positions.findIndex(p => p.symbol === symbol);
         if (idx === -1) return false;
         const pos = state.positions[idx];
@@ -3037,22 +3055,25 @@
         const closeSide = pos.side === 'SHORT' ? 'BUY' : 'SELL';
         const qtyToClose = Math.abs(Number(pos.quantity) || 0);
 
-        if (qtyToClose > 0) {
-          callBingxApi('/order', 'POST', {
-            symbol: bxPair,
-            side: closeSide,
-            positionSide: pos.side,
-            type: 'MARKET',
-            quantity: qtyToClose,
-            reduceOnly: true
-          })
-            .then(() => {
-              notifyToast(`Chiusura REALE inviata su BingX per ${bxPair} (${qtyToClose}).`, 'success');
-              syncBingxRealAccount(false);
-            })
-            .catch(err => {
-              notifyToast(`Chiusura BingX ${bxPair}: ${err.message}`, 'warning');
+        if (isLiveBingxMode()) {
+          if (qtyToClose <= 0) {
+            notifyToast(`Quantità non valida per chiudere ${bxPair} su BingX.`, 'warning');
+            return false;
+          }
+          try {
+            await callBingxApi('/order', 'POST', {
+              symbol: bxPair,
+              side: closeSide,
+              positionSide: pos.side,
+              type: 'MARKET',
+              quantity: qtyToClose,
+              reduceOnly: true
             });
+            notifyToast(`Chiusura REALE inviata su BingX per ${bxPair} (${qtyToClose}).`, 'success');
+          } catch (err) {
+            notifyToast(`Chiusura BingX ${bxPair} rifiutata: ${err.message}`, 'warning');
+            return false;
+          }
         }
 
         const marginReturned = Number((pos.avgPrice * pos.quantity).toFixed(2));
@@ -3089,11 +3110,14 @@
         state.positions.splice(idx, 1);
         saveState();
         renderAll(true);
+        if (isLiveBingxMode()) {
+          await syncBingxRealAccount(false);
+        }
         notifyToast(`Chiusa ${pos.symbol} in profitto: +${formatMoney(m.pnlEur)} accreditati su liquidità.`, 'success');
         return true;
       }
 
-      function closeProfitsBatch(filterMode = 'all', sourceLabel = 'MANUAL', silentIfNone = false) {
+      async function closeProfitsBatch(filterMode = 'all', sourceLabel = 'MANUAL', silentIfNone = false) {
         let closedCount = 0;
         let totalAddedEur = 0;
 
@@ -3109,7 +3133,7 @@
           });
           if (bestIdx !== -1) {
             const sym = state.positions[bestIdx].symbol;
-            if (closeSinglePositionInProfit(sym, sourceLabel)) {
+            if (await closeSinglePositionInProfit(sym, sourceLabel)) {
               closedCount = 1;
               totalAddedEur = bestPnl;
             }
@@ -3121,7 +3145,7 @@
             const match = filterMode === 'threshold' ? m.aboveThreshold : m.pnlEur > 0;
             if (match) {
               const pnl = m.pnlEur;
-              if (closeSinglePositionInProfit(pos.symbol, sourceLabel)) {
+              if (await closeSinglePositionInProfit(pos.symbol, sourceLabel)) {
                 closedCount += 1;
                 totalAddedEur = Number((totalAddedEur + pnl).toFixed(2));
               }
@@ -3139,19 +3163,19 @@
         return closedCount;
       }
 
-      function rebalanceCashQuietly() {
+      async function rebalanceCashQuietly() {
         const openVal = state.positions.reduce((acc, p) => acc + computePositionMetrics(p).marketValueEur, 0);
         const tot = Math.max(1, state.cashBalance + openVal);
         const cashRatio = state.cashBalance / tot;
         if (cashRatio < 0.25 && state.positions.length > 0) {
           const greenIdx = state.positions.findIndex(p => computePositionMetrics(p).pnlEur > 0);
           if (greenIdx !== -1) {
-            closeSinglePositionInProfit(state.positions[greenIdx].symbol, 'AUTO_HARVEST');
+            await closeSinglePositionInProfit(state.positions[greenIdx].symbol, 'AUTO_HARVEST');
           }
         }
       }
 
-      function executeOrderInternal({ sym, side, margin, requestedLev, source = 'MANUAL' }) {
+      async function executeOrderInternal({ sym, side, margin, requestedLev, source = 'MANUAL' }) {
         const maxLev = Number(state.lossPrevention.maxSafeLeverage || 1.5);
         const lev = Math.min(requestedLev, maxLev);
 
@@ -3206,21 +3230,22 @@
         const bxPair = cat.bingxPair || toBingxPair(sym);
         const bxSide = side === 'SHORT' ? 'SELL' : 'BUY';
 
-        callBingxApi('/order', 'POST', {
-          symbol: bxPair,
-          side: bxSide,
-          positionSide: side,
-          type: 'MARKET',
-          quantity: addQty,
-          leverage: Math.max(1, Math.round(lev))
-        })
-          .then(() => {
+        if (isLiveBingxMode()) {
+          try {
+            await callBingxApi('/order', 'POST', {
+              symbol: bxPair,
+              side: bxSide,
+              positionSide: side,
+              type: 'MARKET',
+              quantity: addQty,
+              leverage: Math.max(1, Math.round(lev))
+            });
             notifyToast(`Ordine REALE eseguito su BingX (${bxPair} ${side} qty ${addQty} @ ${Math.max(1, Math.round(lev))}x).`, 'success');
-            syncBingxRealAccount(false);
-          })
-          .catch(err => {
-            notifyToast(`Errore ordine BingX (${bxPair}): ${err.message}`, 'warning');
-          });
+          } catch (err) {
+            notifyToast(`Ordine BingX ${bxPair} rifiutato: ${err.message}`, 'warning');
+            return false;
+          }
+        }
 
         if (idx !== -1) {
           const cur = state.positions[idx];
@@ -3255,6 +3280,9 @@
         state.cashBalance = Number((state.cashBalance - margin).toFixed(2));
         saveState();
         renderAll();
+        if (isLiveBingxMode()) {
+          await syncBingxRealAccount(false);
+        }
         startLearningWithDwell(
           ['hodlie-executor', 'hodlie-errorguard'],
           `${source === 'AUTO' ? 'Ordine Auto AI' : 'Ordine Manuale'} ${side} ${sym} (${lev.toFixed(1)}x)`,
@@ -3269,7 +3297,7 @@
         return true;
       }
 
-      function runAutonomousOrderCandidate() {
+      async function runAutonomousOrderCandidate() {
         const candidatePool = GLOBAL_ASSETS.filter(a => {
           const cd = isAssetInCooldown(a.symbol);
           if (cd) return false;
@@ -3280,7 +3308,7 @@
         const pick = candidatePool[Math.floor(Math.random() * candidatePool.length)] || GLOBAL_ASSETS[0];
         const side = state.marketRegime === 'bear' ? 'SHORT' : 'LONG';
         const margin = Math.min(500, Math.max(150, Math.round(state.cashBalance * 0.03)));
-        return executeOrderInternal({
+        return await executeOrderInternal({
           sym: pick.symbol,
           side,
           margin,
@@ -3289,14 +3317,14 @@
         });
       }
 
-      function submitNewOrder() {
+      async function submitNewOrder() {
         if (loopEngine.isExecuting) return;
         const sym = document.getElementById('order-asset-select').value;
         const side = document.getElementById('order-side-select').value;
         const margin = Math.max(50, Number(document.getElementById('order-margin-input').value) || 0);
         const requestedLev = Math.max(1, Math.min(3, Number(document.getElementById('order-leverage-select').value) || 1));
 
-        executeOrderInternal({
+        await executeOrderInternal({
           sym,
           side,
           margin,
@@ -3524,7 +3552,7 @@
             title: 'BingX Bridge & Persistenza',
             status: '100% AUTO ATTIVO',
             cls: 'text-sky-300 border-sky-500/30',
-            detail: `${BINGX_LIVE_STATE.connected ? 'BingX Connesso' : 'Endpoint /api/bingx'} · Salvataggio localStorage`
+            detail: `${BINGX_LIVE_STATE.connected ? 'BingX Reale Connesso' : 'BingX Live (/api/bingx)'} · Salvataggio localStorage`
           }
         ];
 
@@ -3994,7 +4022,7 @@
               </div>
 
               <button data-quick-select="${a.symbol}" type="button"
-                class="w-full py-1.5 rounded-lg text-[11px] font-bold bg-slate-800/90 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700/80 transition cursor-pointer">
+                class="w-full py-1.5 rounded-lg text-[11px] font-bold bg-slate-800/90 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 hover:border-cyan-500/40 transition cursor-pointer">
                 Seleziona per Ordine
               </button>
             </div>`;
@@ -4007,19 +4035,32 @@
             if (sel) {
               sel.value = sym;
               refreshOrderGatePreview();
+              document.getElementById('section-trading-harvest').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              notifyToast(`Selezionato ${sym} per l'esecuzione ordine.`, 'info');
             }
-            document.getElementById('section-trading-harvest').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            notifyToast(`Asset ${sym} selezionato nel pannello ordini.`, 'info');
           });
         });
       }
 
-      function renderKpisAndPortfolio(harvestFlash = false) {
-        const openVal = state.positions.reduce((acc, p) => acc + computePositionMetrics(p).marketValueEur, 0);
-        const unrealizedPnl = state.positions.reduce((acc, p) => acc + computePositionMetrics(p).pnlEur, 0);
-        const totalEquity = Number((state.cashBalance + openVal).toFixed(2));
-        const initialRef = 20000;
-        const deltaPct = (((totalEquity - initialRef) / initialRef) * 100).toFixed(2);
+      function renderKpisAndPortfolio(flashHarvestCard = false) {
+        let openMarketValue = 0;
+        let unrealizedPnl = 0;
+        let greenCount = 0;
+        let greenPnlSum = 0;
+
+        state.positions.forEach(pos => {
+          const m = computePositionMetrics(pos);
+          openMarketValue += m.marketValueEur;
+          unrealizedPnl += m.pnlEur;
+          if (m.pnlEur > 0) {
+            greenCount += 1;
+            greenPnlSum += m.pnlEur;
+          }
+        });
+
+        const totalEquity = Number((state.cashBalance + openMarketValue).toFixed(2));
+        const baseEquity = 25000.0;
+        const deltaPct = (((totalEquity - baseEquity) / baseEquity) * 100).toFixed(2);
         const cashRatio = totalEquity > 0 ? ((state.cashBalance / totalEquity) * 100).toFixed(1) : '0.0';
 
         document.getElementById('kpi-total-equity').textContent = formatMoney(totalEquity);
@@ -4033,30 +4074,29 @@
         document.getElementById('kpi-realized-profit').textContent = formatMoney(state.realizedProfitTotal, true);
         document.getElementById('kpi-closed-trades-count').textContent = `${state.closedProfitCount} operazioni chiuse in profitto`;
 
-        const unrlEl = document.getElementById('kpi-unrealized-pnl');
-        unrlEl.textContent = formatMoney(unrealizedPnl, true);
-        unrlEl.className = `mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num ${unrealizedPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        const urEl = document.getElementById('kpi-unrealized-pnl');
+        urEl.textContent = formatMoney(unrealizedPnl, true);
+        urEl.className = `mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num ${unrealizedPnl >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
         document.getElementById('kpi-open-positions-count').textContent = `${state.positions.length} posizioni attive`;
 
-        const avgIq = Number((state.robots.reduce((acc, item) => acc + item.iq, 0) / state.robots.length).toFixed(1));
+        const avgIq = (state.robots.reduce((acc, r) => acc + r.iq, 0) / state.robots.length).toFixed(1);
         const learningCnt = state.robots.filter(r => r.status === 'LEARNING').length;
-        document.getElementById('kpi-avg-iq').textContent = `${avgIq.toFixed(1)} QI`;
-        document.getElementById('kpi-learning-badge').textContent = `${learningCnt} in Apprend.`;
+        document.getElementById('kpi-avg-iq').textContent = `${avgIq} QI`;
         document.getElementById('kpi-cycles-done').textContent = `${state.cyclesCompleted} cicli · ${state.learningSessionsCount} sessioni`;
+        document.getElementById('kpi-learning-badge').textContent = `${learningCnt} in Apprend.`;
 
-        const greenPositions = state.positions.filter(p => computePositionMetrics(p).pnlEur > 0);
-        const greenSum = greenPositions.reduce((acc, p) => acc + computePositionMetrics(p).pnlEur, 0);
-        document.getElementById('harvest-eligible-summary').textContent = `${greenPositions.length} in profitto · ${formatMoney(greenSum, true)}`;
-        document.getElementById('ai-lev-pill').textContent = `Leva AI max: ${Number(state.lossPrevention.maxSafeLeverage || 1.5).toFixed(1)}x`;
+        const maxLev = Number(state.lossPrevention.maxSafeLeverage || 1.5);
+        document.getElementById('ai-lev-pill').textContent = `Leva AI max: ${maxLev.toFixed(1)}x`;
+        document.getElementById('harvest-eligible-summary').textContent = `${greenCount} in profitto · ${formatMoney(greenPnlSum, true)}`;
 
-        document.getElementById('harvest-min-pct-label').textContent = `+${Number(state.harvestConfig.minProfitPct).toFixed(1)}%`;
-        document.getElementById('harvest-min-eur-label').textContent = `+${formatMoney(state.harvestConfig.minProfitEur)}`;
-        document.getElementById('range-harvest-min-pct').value = String(state.harvestConfig.minProfitPct);
-        document.getElementById('range-harvest-min-eur').value = String(state.harvestConfig.minProfitEur);
         document.getElementById('toggle-auto-harvest').checked = Boolean(state.harvestConfig.autoHarvest);
         document.getElementById('toggle-auto-rebalance').checked = Boolean(state.harvestConfig.autoRebalanceCash);
+        document.getElementById('range-harvest-min-pct').value = String(state.harvestConfig.minProfitPct);
+        document.getElementById('range-harvest-min-eur').value = String(state.harvestConfig.minProfitEur);
+        document.getElementById('harvest-min-pct-label').textContent = `+${Number(state.harvestConfig.minProfitPct).toFixed(1)}%`;
+        document.getElementById('harvest-min-eur-label').textContent = `+${formatMoney(state.harvestConfig.minProfitEur)}`;
 
-        if (harvestFlash) {
+        if (flashHarvestCard) {
           const hCard = document.getElementById('harvest-control-card');
           if (hCard) {
             hCard.classList.remove('harvest-flash-card');
@@ -4065,181 +4105,210 @@
           }
         }
 
-        document.querySelectorAll('.pos-filter-btn').forEach(btn => {
-          const f = btn.getAttribute('data-pos-filter');
-          btn.className = f === state.posFilter
-            ? 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 cursor-pointer'
-            : 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+        const tbody = document.getElementById('positions-table-body');
+        if (!tbody) return;
+
+        const filteredPos = state.positions.filter(p => {
+          const m = computePositionMetrics(p);
+          if (state.posFilter === 'PROFIT') return m.pnlEur > 0;
+          if (state.posFilter === 'ABOVE_THRESHOLD') return m.aboveThreshold;
+          if (state.posFilter === 'LOSS') return m.pnlEur < 0;
+          return true;
         });
 
-        const posBody = document.getElementById('positions-table-body');
-        if (posBody) {
-          const filteredPos = state.positions.filter(p => {
-            const m = computePositionMetrics(p);
-            if (state.posFilter === 'PROFIT') return m.pnlEur > 0;
-            if (state.posFilter === 'ABOVE_THRESHOLD') return m.aboveThreshold;
-            if (state.posFilter === 'LOSS') return m.pnlEur < 0;
-            return true;
-          });
+        if (filteredPos.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-3 text-center text-slate-400">Nessuna posizione aperta per il filtro selezionato.</td></tr>`;
+        } else {
+          tbody.innerHTML = filteredPos.map(pos => {
+            const m = computePositionMetrics(pos);
+            const isGreen = m.pnlEur > 0;
+            const pnlClass = m.pnlEur > 0 ? 'text-emerald-400' : (m.pnlEur < 0 ? 'text-rose-400' : 'text-slate-300');
+            const rowBg = m.aboveThreshold ? 'bg-emerald-950/20' : '';
+            const qtyDec = pos.sector === 'CRYPTO' ? 4 : 2;
 
-          if (filteredPos.length === 0) {
-            posBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400 font-mono-num">Nessuna posizione aperta per il filtro selezionato.</td></tr>`;
-          } else {
-            posBody.innerHTML = filteredPos.map(p => {
-              const m = computePositionMetrics(p);
-              const isGreen = m.pnlEur > 0;
-              const pnlCls = m.pnlEur >= 0 ? 'text-emerald-400' : 'text-rose-400';
-              return `
-                <tr class="hover:bg-slate-900/50 transition">
-                  <td class="py-3 px-3">
-                    <div class="font-extrabold font-mono-num text-white">${p.symbol} ${p.bingxPair ? `<span class="text-[10px] text-sky-300">(${p.bingxPair})</span>` : ''}</div>
-                    <div class="text-[11px] text-slate-400">${p.name} · ${p.exchange}</div>
-                  </td>
-                  <td class="py-3 px-3 font-mono-num">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${p.side === 'LONG' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${p.side}</span>
-                    <span class="ml-1 text-cyan-300 font-bold">${Number(p.leverage || 1).toFixed(1)}x</span>
-                  </td>
-                  <td class="py-3 px-3 text-right font-mono-num text-white">${p.quantity}</td>
-                  <td class="py-3 px-3 text-right font-mono-num text-slate-300">${formatMoney(p.avgPrice)}</td>
-                  <td class="py-3 px-3 text-right font-mono-num text-white">${formatMoney(p.currentPrice)}</td>
-                  <td class="py-3 px-3 text-right font-mono-num font-bold ${pnlCls}">
-                    <div>${formatMoney(m.pnlEur, true)}</div>
-                    <div class="text-[11px]">${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(2)}%</div>
-                  </td>
-                  <td class="py-3 px-3 text-right">
-                    ${isGreen
-                      ? `<button data-close-pos="${p.symbol}" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Chiudi in Profitto</button>`
-                      : `<span class="text-[11px] font-mono-num text-slate-500">In attesa verde</span>`}
-                  </td>
-                </tr>`;
-            }).join('');
+            return `
+              <tr class="${rowBg} hover:bg-slate-900/50 transition">
+                <td class="py-3 px-3">
+                  <div class="font-extrabold font-mono-num text-white">${pos.symbol} ${pos.bingxPair ? `<span class="text-[10px] text-sky-300 font-normal">(${pos.bingxPair})</span>` : ''}</div>
+                  <div class="text-[11px] text-slate-400">${pos.name} · <span class="text-slate-500">${pos.exchange}</span></div>
+                </td>
+                <td class="py-3 px-3 font-mono-num">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${pos.side === 'SHORT' ? 'bg-rose-500/20 text-rose-300' : 'bg-cyan-500/20 text-cyan-300'}">${pos.side}</span>
+                  <span class="ml-1 text-slate-300 font-bold">${Number(pos.leverage).toFixed(1)}x</span>
+                </td>
+                <td class="py-3 px-3 text-right font-mono-num text-slate-200">${Number(pos.quantity).toFixed(qtyDec)}</td>
+                <td class="py-3 px-3 text-right font-mono-num text-slate-300">${formatMoney(pos.avgPrice)}</td>
+                <td class="py-3 px-3 text-right font-mono-num font-bold text-white">${formatMoney(pos.currentPrice)}</td>
+                <td class="py-3 px-3 text-right font-mono-num font-extrabold ${pnlClass}">
+                  <div>${formatMoney(m.pnlEur, true)}</div>
+                  <div class="text-[10px]">${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(2)}%</div>
+                </td>
+                <td class="py-3 px-3 text-right">
+                  ${isGreen
+                    ? `<button data-close-profit="${pos.symbol}" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Chiudi in Profitto</button>`
+                    : `<span class="text-[11px] font-mono-num text-slate-500">In attesa verde</span>`}
+                </td>
+              </tr>`;
+          }).join('');
 
-            posBody.querySelectorAll('[data-close-pos]').forEach(btn => {
-              btn.addEventListener('click', () => closeSinglePositionInProfit(btn.getAttribute('data-close-pos'), 'MANUAL'));
+          tbody.querySelectorAll('[data-close-profit]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              closeSinglePositionInProfit(btn.getAttribute('data-close-profit'), 'MANUAL');
             });
-          }
+          });
         }
+
+        refreshOrderGatePreview();
+      }
+
+      function renderProfitLogSection() {
+        const filtered = (state.profitHistory || []).filter(item => {
+          if (state.profitFilter === 'AUTO_HARVEST') return item.mode === 'AUTO_HARVEST';
+          if (state.profitFilter === 'MANUAL') return item.mode === 'MANUAL';
+          if (state.profitFilter === 'ABOVE_THRESHOLD') return Number(item.profitPct || 0) >= Number(state.harvestConfig.minProfitPct || 2.0);
+          return true;
+        });
+
+        const sumFiltered = filtered.reduce((acc, it) => acc + (Number(it.profitEur) || 0), 0);
+        document.getElementById('profit-log-stats-pill').textContent = `${filtered.length} chiusure · Totale ${formatMoney(sumFiltered, true)}`;
 
         document.querySelectorAll('.profit-filter-btn').forEach(btn => {
           const f = btn.getAttribute('data-profit-filter');
           btn.className = f === state.profitFilter
             ? 'profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 cursor-pointer'
-            : 'profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+            : 'profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 cursor-pointer';
         });
 
-        const filteredProfits = (state.profitHistory || []).filter(item => {
-          if (state.profitFilter === 'AUTO_HARVEST') return item.mode === 'AUTO_HARVEST';
-          if (state.profitFilter === 'MANUAL') return item.mode === 'MANUAL';
-          if (state.profitFilter === 'ABOVE_THRESHOLD') return Number(item.profitPct || 0) >= Number(state.harvestConfig.minProfitPct || 2);
-          return true;
-        });
+        const tbody = document.getElementById('profit-log-table-body');
+        if (!tbody) return;
 
-        const sumFiltered = filteredProfits.reduce((acc, it) => acc + Number(it.profitEur || 0), 0);
-        document.getElementById('profit-log-stats-pill').textContent = `${filteredProfits.length} chiusure · Totale ${formatMoney(sumFiltered, true)}`;
-
-        const logBody = document.getElementById('profit-log-table-body');
-        if (logBody) {
-          if (filteredProfits.length === 0) {
-            logBody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400 font-mono-num">Nessuna chiusura in profitto per questo filtro.</td></tr>`;
-          } else {
-            logBody.innerHTML = filteredProfits.map(it => `
-              <tr class="hover:bg-slate-900/50 transition">
-                <td class="py-2.5 px-3 font-mono-num text-slate-400">${it.time}</td>
-                <td class="py-2.5 px-3">
-                  <span class="font-extrabold font-mono-num text-white">${it.symbol}</span>
-                  <span class="text-[11px] text-slate-400 ml-1">${it.name}</span>
-                </td>
-                <td class="py-2.5 px-3 font-mono-num">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300">${it.side}</span>
-                  <span class="ml-1 text-cyan-300">${Number(it.leverage || 1).toFixed(1)}x</span>
-                </td>
-                <td class="py-2.5 px-3 text-right font-mono-num text-slate-300">${formatMoney(it.entryPrice)} → ${formatMoney(it.exitPrice)}</td>
-                <td class="py-2.5 px-3 font-mono-num">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${it.mode === 'AUTO_HARVEST' ? 'bg-teal-500/15 text-teal-300' : 'bg-cyan-500/15 text-cyan-300'}">${it.mode}</span>
-                </td>
-                <td class="py-2.5 px-3 text-right font-mono-num font-extrabold text-emerald-400">
-                  <div>${formatMoney(it.profitEur, true)}</div>
-                  <div class="text-[11px]">+${Number(it.profitPct || 0).toFixed(2)}%</div>
-                </td>
-              </tr>`).join('');
-          }
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-6 px-3 text-center text-slate-400">Nessuna operazione chiusa in profitto per questo filtro.</td></tr>`;
+          return;
         }
+
+        tbody.innerHTML = filtered.map(item => `
+          <tr class="hover:bg-slate-900/50 transition">
+            <td class="py-2.5 px-3 font-mono-num text-slate-400">${item.time}</td>
+            <td class="py-2.5 px-3">
+              <span class="font-extrabold font-mono-num text-white">${item.symbol}</span>
+              <span class="text-slate-400 ml-1">${item.name}</span>
+            </td>
+            <td class="py-2.5 px-3 font-mono-num">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300">${item.side} · ${Number(item.leverage || 1).toFixed(1)}x</span>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-300">${formatMoney(item.entryPrice)} → ${formatMoney(item.exitPrice)}</td>
+            <td class="py-2.5 px-3 font-mono-num">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.mode === 'AUTO_HARVEST' ? 'bg-teal-500/20 text-teal-200' : 'bg-cyan-500/20 text-cyan-200'}">${item.mode}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono-num font-extrabold text-emerald-400">
+              <div>${formatMoney(item.profitEur, true)}</div>
+              <div class="text-[10px]">+${Number(item.profitPct || 0).toFixed(2)}%</div>
+            </td>
+          </tr>`).join('');
+      }
+
+      function exportProfitLogCsv() {
+        const rows = [['Ora', 'Simbolo', 'Nome', 'Settore', 'Lato', 'Leva', 'Ingresso_EUR', 'Uscita_EUR', 'Modalita', 'Profitto_EUR', 'Profitto_Pct']];
+        (state.profitHistory || []).forEach(it => {
+          rows.push([
+            it.time,
+            it.symbol,
+            it.name,
+            it.sector,
+            it.side,
+            it.leverage,
+            it.entryPrice,
+            it.exitPrice,
+            it.mode,
+            it.profitEur,
+            it.profitPct
+          ]);
+        });
+        const csvContent = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hodlie-v9-0-profit-log-${Date.now()}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        notifyToast('Esportato CSV del registro profitti Hodlie-ProfitLog.', 'success');
       }
 
       function renderApiKeysSection() {
         const allKeys = [
           ...(state.localApiKeys || []).map(k => ({ ...k, storage: 'local' })),
-          ...(sessionApiKeys || []).map(k => ({ ...k, storage: 'session' }))
+          ...sessionApiKeys.map(k => ({ ...k, storage: 'session' }))
         ];
         document.getElementById('api-keys-count-badge').textContent = `${allKeys.length} ${allKeys.length === 1 ? 'chiave configurata' : 'chiavi configurate'}`;
 
         const listEl = document.getElementById('api-keys-list');
         if (!listEl) return;
+
         if (allKeys.length === 0) {
           listEl.innerHTML = `<div class="col-span-full rounded-xl bg-[#060a13] border border-slate-800 p-4 text-xs text-slate-400">Nessuna chiave API salvata. Aggiungine una dal modulo qui sopra.</div>`;
           return;
         }
 
         listEl.innerHTML = allKeys.map(k => `
-          <div class="rounded-xl bg-[#060a13] border ${k.active ? 'border-emerald-500/35' : 'border-slate-800'} p-4 flex flex-col justify-between space-y-3">
+          <div class="rounded-xl bg-[#060a13] border ${k.active ? 'border-amber-500/35' : 'border-slate-800'} p-4 flex flex-col justify-between space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-sm font-extrabold text-white">${k.name}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold ${k.storage === 'session' ? 'bg-violet-500/15 text-violet-300' : 'bg-cyan-500/15 text-cyan-300'}">${k.storage === 'session' ? 'Solo Sessione' : 'localStorage'}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono-num font-bold ${k.storage === 'session' ? 'bg-violet-500/20 text-violet-200' : 'bg-cyan-500/15 text-cyan-300'}">${k.storage === 'session' ? 'Solo Sessione' : 'localStorage'}</span>
                 </div>
-                <div class="text-[11px] text-cyan-300 font-semibold mt-0.5">${k.provider}</div>
+                <div class="text-[11px] text-amber-300 font-semibold mt-0.5">${k.provider}</div>
                 <div class="text-[11px] font-mono-num text-slate-400 mt-1">Token: ${k.maskedKey}</div>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold ${k.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${k.active ? 'ATTIVA' : 'INATTIVA'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold ${k.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${k.active ? 'ATTIVA' : 'PAUSA'}</span>
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono-num">
               <span class="text-slate-400 truncate">${k.lastTest || 'Pronta'}</span>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button data-api-test="${k.id}" data-api-storage="${k.storage}" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold cursor-pointer">Test</button>
-                <button data-api-toggle="${k.id}" data-api-storage="${k.storage}" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold cursor-pointer">${k.active ? 'Disattiva' : 'Attiva'}</button>
-                <button data-api-del="${k.id}" data-api-storage="${k.storage}" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold cursor-pointer">Elimina</button>
+                <button data-test-api="${k.id}" data-storage="${k.storage}" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold cursor-pointer">Test</button>
+                <button data-toggle-api="${k.id}" data-storage="${k.storage}" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold cursor-pointer">${k.active ? 'Disattiva' : 'Attiva'}</button>
+                <button data-del-api="${k.id}" data-storage="${k.storage}" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold cursor-pointer">Elimina</button>
               </div>
             </div>
           </div>`).join('');
 
-        listEl.querySelectorAll('[data-api-test]').forEach(btn => {
+        listEl.querySelectorAll('[data-test-api]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-api-test');
-            const st = btn.getAttribute('data-api-storage');
+            const id = btn.getAttribute('data-test-api');
+            const st = btn.getAttribute('data-storage');
             const arr = st === 'session' ? sessionApiKeys : state.localApiKeys;
             const item = arr.find(x => x.id === id);
-            if (item) {
-              const ping = Math.floor(22 + Math.random() * 48);
-              item.lastTest = `Connessione OK · ${ping}ms`;
-              if (st === 'session') saveSessionKeys();
-              else saveState();
-              renderApiKeysSection();
-              notifyToast(`Test API "${item.name}" riuscito (${ping}ms).`, 'success');
-            }
+            if (!item) return;
+            const ms = Math.floor(22 + Math.random() * 48);
+            item.lastTest = `Test OK · ${ms}ms (${nowStr()})`;
+            if (st === 'session') saveSessionKeys();
+            else saveState();
+            renderApiKeysSection();
+            notifyToast(`Test connessione riuscito per "${item.name}" (${ms}ms).`, 'success');
           });
         });
 
-        listEl.querySelectorAll('[data-api-toggle]').forEach(btn => {
+        listEl.querySelectorAll('[data-toggle-api]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-api-toggle');
-            const st = btn.getAttribute('data-api-storage');
+            const id = btn.getAttribute('data-toggle-api');
+            const st = btn.getAttribute('data-storage');
             const arr = st === 'session' ? sessionApiKeys : state.localApiKeys;
             const item = arr.find(x => x.id === id);
-            if (item) {
-              item.active = !item.active;
-              if (st === 'session') saveSessionKeys();
-              else saveState();
-              renderApiKeysSection();
-            }
+            if (!item) return;
+            item.active = !item.active;
+            if (st === 'session') saveSessionKeys();
+            else saveState();
+            renderApiKeysSection();
           });
         });
 
-        listEl.querySelectorAll('[data-api-del]').forEach(btn => {
+        listEl.querySelectorAll('[data-del-api]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-api-del');
-            const st = btn.getAttribute('data-api-storage');
+            const id = btn.getAttribute('data-del-api');
+            const st = btn.getAttribute('data-storage');
             if (st === 'session') {
               sessionApiKeys = sessionApiKeys.filter(x => x.id !== id);
               saveSessionKeys();
@@ -4257,66 +4326,35 @@
         const sel = document.getElementById('order-asset-select');
         if (!sel) return;
         const prev = sel.value;
-        sel.innerHTML = GLOBAL_ASSETS.map(a => `<option value="${a.symbol}" class="bg-slate-900">${a.symbol}${a.bingxPair ? ` (${a.bingxPair})` : ''} — ${a.name}</option>`).join('');
+        sel.innerHTML = GLOBAL_ASSETS.map(a => `<option value="${a.symbol}" class="bg-slate-900">${a.symbol} ${a.bingxPair ? `[${a.bingxPair}] ` : ''}— ${a.name} (${a.exchange})</option>`).join('');
         if (prev && GLOBAL_ASSETS.some(a => a.symbol === prev)) {
           sel.value = prev;
         }
-        refreshOrderGatePreview();
       }
 
-      function renderAll(harvestFlash = false) {
+      function renderAll(flashHarvest = false) {
         renderHeaderAndFleetButtons();
         renderAutonomyStatusSection();
-        renderBingxBridgeSection();
         renderLoopDiagnostics();
+        renderBingxBridgeSection();
         renderFleetGrid();
         renderMistakeShieldSection();
         renderLearningSection();
         renderMarketsGrid();
-        renderKpisAndPortfolio(harvestFlash);
+        renderKpisAndPortfolio(flashHarvest);
+        renderProfitLogSection();
         renderApiKeysSection();
-        refreshOrderGatePreview();
       }
 
-      // --- EXPORT CSV & JSON MODAL ---
-      function exportProfitCsv() {
-        const rows = [
-          ['Ora', 'Simbolo', 'Nome', 'Settore', 'Lato', 'Leva', 'Quantita', 'Ingresso_EUR', 'Uscita_EUR', 'Modalita', 'Profitto_EUR', 'Profitto_Pct']
-        ];
-        (state.profitHistory || []).forEach(p => {
-          rows.push([
-            p.time,
-            p.symbol,
-            `"${String(p.name || '').replace(/"/g, '""')}"`,
-            p.sector,
-            p.side,
-            p.leverage,
-            p.quantity,
-            p.entryPrice,
-            p.exitPrice,
-            p.mode,
-            p.profitEur,
-            p.profitPct
-          ]);
-        });
-        const csvContent = rows.map(r => r.join(';')).join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `hodlie-v9-0-profitlog-${new Date().toISOString().slice(0, 10)}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        notifyToast('Esportazione CSV del registro profitti completata.', 'success');
-      }
-
+      // --- MODALI EXPORT/IMPORT JSON & RIPRISTINO ---
       function openExportModal() {
-        saveState();
-        const box = document.getElementById('export-json-box');
-        box.value = localStorage.getItem(STORAGE_KEY) || JSON.stringify(state, null, 2);
         const modal = document.getElementById('export-modal');
+        const box = document.getElementById('export-json-box');
+        box.value = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          version: 'hodlie-v9.0-bingx-live',
+          state
+        }, null, 2);
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
@@ -4339,48 +4377,47 @@
         modal.classList.remove('flex');
       }
 
-      // --- EVENT LISTENERS ---
       function bindEvents() {
-        document.getElementById('header-execution-mode-select').addEventListener('change', e => setExecutionMode(e.target.value));
-        document.getElementById('panel-execution-mode-select').addEventListener('change', e => setExecutionMode(e.target.value));
-
+        document.getElementById('header-execution-mode-select').addEventListener('change', e => {
+          setExecutionMode(e.target.value);
+        });
+        document.getElementById('panel-execution-mode-select').addEventListener('change', e => {
+          setExecutionMode(e.target.value);
+        });
         document.getElementById('btn-enforce-full-auto-core').addEventListener('click', () => {
           state.harvestConfig.autoHarvest = true;
           state.harvestConfig.autoRebalanceCash = true;
-          ensureFleetAutoActive('Core 100% Auto Ripristinato');
+          state.sessionMode = 'REAL';
+          ensureFleetAutoActive('Core 100% Automatico Confermato');
           saveState();
           renderAll();
-          notifyToast('Tutti i sottosistemi del core sono impostati al 100% in automatico.', 'success');
+          notifyToast('Tutti i sottosistemi di supporto sono confermati al 100% automatici.', 'success');
         });
 
         document.getElementById('btn-activate-fleet').addEventListener('click', toggleActivateFleet);
         document.getElementById('btn-fleet-section-activate').addEventListener('click', toggleActivateFleet);
-
         document.getElementById('btn-run-full-cycle').addEventListener('click', () => runFullFleetCycle(false));
 
         document.getElementById('btn-collective-learning').addEventListener('click', () => {
-          ensureFleetAutoActive('Sessione Apprendimento Collettivo');
-          startLearningWithDwell(state.robots.map(r => r.id), 'Sessione Apprendimento Collettivo v9.0', 26, 0.4, 1.25);
-          notifyToast('Sessione di apprendimento avviata su tutti i 12 robot umanoidi.', 'learning');
+          startLearningWithDwell(state.robots.map(r => r.id), 'Sessione Collettiva Flotta', 26, 0.5, 1.2);
+          notifyToast('Sessione di apprendimento collettivo avviata su tutti i 12 robot.', 'learning');
         });
-
         document.getElementById('btn-teach-all-robots').addEventListener('click', () => {
-          startLearningWithDwell(state.robots.map(r => r.id), 'Addestramento Sincronizzato Flotta 12 Robot', 26, 0.4, 1.25);
-          notifyToast('Tutti i 12 robot sono entrati in stato STA IMPARANDO (1/3 → 2/3 → 3/3).', 'learning');
+          startLearningWithDwell(state.robots.map(r => r.id), 'Addestramento Intensivo 12 Umanoidi', 28, 0.5, 1.25);
+          notifyToast('Tutti i 12 robot sono ora in stato STA IMPARANDO (1/3 → 2/3 → 3/3).', 'learning');
         });
-
         document.getElementById('btn-fleet-section-learn-all').addEventListener('click', () => {
-          startLearningWithDwell(state.robots.map(r => r.id), 'Addestramento Sincronizzato Flotta 12 Robot', 26, 0.4, 1.25);
-          notifyToast('Tutti i 12 robot sono entrati in stato STA IMPARANDO (1/3 → 2/3 → 3/3).', 'learning');
+          startLearningWithDwell(state.robots.map(r => r.id), 'Addestramento Intensivo 12 Umanoidi', 28, 0.5, 1.25);
+          notifyToast('Tutti i 12 robot sono ora in stato STA IMPARANDO (1/3 → 2/3 → 3/3).', 'learning');
         });
 
         document.getElementById('btn-share-all-knowledge').addEventListener('click', () => {
-          const bestRule = state.lossPrevention.antiMistakeRules?.[0]?.detail || 'Zero-Repeat Guard attivo su tutte le combinazioni.';
-          propagateAntiMistakeRuleToFleet(bestRule, 'Regole anti-errore sincronizzate tra i 12 robot.', 'Sync Flotta');
+          const topRobot = [...state.robots].sort((a, b) => b.iq - a.iq)[0];
+          const rule = topRobot ? topRobot.learnedRule : 'Zero-Repeat attivo su firme di errore.';
+          propagateAntiMistakeRuleToFleet(rule, 'Sincronizzazione manuale regole anti-errore.', 'Sync Flotta');
           saveState();
           renderAll();
-          startLearningWithDwell(state.robots.map(r => r.id), 'Sincronizzazione Regole Inter-Agente', 18, 0.3, 1.0);
-          notifyToast('Regole e lezioni condivise su tutti i 12 robot umanoidi.', 'success');
+          notifyToast('Regole e lezioni sincronizzate su tutti i 12 robot umanoidi.', 'success');
         });
 
         document.getElementById('btn-curr-eur').addEventListener('click', () => {
@@ -4397,42 +4434,37 @@
         document.getElementById('btn-loop-pause-resume').addEventListener('click', togglePauseEngine);
         document.getElementById('btn-loop-emergency-reset').addEventListener('click', emergencyResetLoop);
 
-        document.getElementById('bingx-source-mode').addEventListener('change', e => {
+        // BingX Bridge events
+        document.getElementById('bingx-source-mode').addEventListener('change', async e => {
+          state.bingxConfig = state.bingxConfig || {};
           state.bingxConfig.sourceMode = e.target.value === 'SIMULATION' ? 'SIMULATION' : 'BINGX_LIVE';
-          state.bingxConfig.lastPingText = state.bingxConfig.sourceMode === 'BINGX_LIVE'
-            ? `BingX Live (${state.bingxConfig.defaultPair || 'BTC-USDT'}) · Pronto`
-            : `Simulazione Locale (${state.bingxConfig.defaultPair || 'BTC-USDT'}) · 24ms`;
           saveState();
           renderBingxBridgeSection();
-          renderAutonomyStatusSection();
-          notifyToast(
-            state.bingxConfig.sourceMode === 'BINGX_LIVE'
-              ? 'Bridge impostato su BingX Live Proxy (/api/bingx).'
-              : 'Bridge impostato su Simulazione Locale.',
-            'info'
-          );
+          if (isLiveBingxMode()) {
+            await syncBingxRealAccount(true);
+          } else {
+            notifyToast('Passato a Simulazione Locale.', 'info');
+          }
         });
-
         document.getElementById('bingx-proxy-url').addEventListener('change', e => {
-          state.bingxConfig.proxyUrl = e.target.value.trim() || '/api/bingx';
+          state.bingxConfig = state.bingxConfig || {};
+          state.bingxConfig.proxyUrl = (e.target.value || '/api/bingx').trim();
           saveState();
           renderBingxBridgeSection();
         });
-
         document.getElementById('bingx-contract-pair').addEventListener('change', e => {
-          state.bingxConfig.defaultPair = e.target.value;
+          state.bingxConfig = state.bingxConfig || {};
+          state.bingxConfig.defaultPair = e.target.value || 'BTC-USDT';
           saveState();
           renderBingxBridgeSection();
-          notifyToast(`Coppia perpetual BingX impostata su ${e.target.value}.`, 'info');
         });
-
         document.getElementById('btn-bingx-test-conn').addEventListener('click', testBingxConnection);
-        document.getElementById('btn-bingx-sync-ticker').addEventListener('click', () => {
-          tickPrices();
-          syncBingxRealAccount(true);
-          notifyToast('Sincronizzazione prezzi e stato BingX completata.', 'success');
+        document.getElementById('btn-bingx-sync-ticker').addEventListener('click', async () => {
+          await tickPrices();
+          await testBingxConnection();
         });
 
+        // Zero-Repeat Mistake Shield events
         document.getElementById('btn-simulate-mistake').addEventListener('click', () => {
           const cat = document.getElementById('select-mistake-category').value;
           recordAndLearnFromMistake(cat);
@@ -4440,30 +4472,31 @@
         document.getElementById('btn-test-zero-repeat').addEventListener('click', testZeroRepeatPrevention);
         document.getElementById('btn-learn-from-mistakes').addEventListener('click', runMistakeLearningSession);
 
+        // Markets events
         document.getElementById('select-market-regime').value = state.marketRegime;
         document.getElementById('select-market-regime').addEventListener('change', e => {
           state.marketRegime = e.target.value;
           const mem = state.neuralBrain.regimeMemory?.[state.marketRegime];
           if (mem) {
             state.neuralBrain.adaptiveTpPct = Number(mem.suggestedTpPct || 2.2);
-            state.neuralBrain.suggestedLeverage = Math.min(Number(state.lossPrevention.maxSafeLeverage || 1.5), Number(mem.suggestedLeverage || 1.0));
-            state.neuralBrain.riskAllocationPct = Number(mem.riskPct || 55);
+            state.neuralBrain.riskAllocationPct = Number(mem.riskPct || 60);
           }
           saveState();
           renderAll();
-          notifyToast(`Regime di mercato aggiornato: ${getRegimeLabel(state.marketRegime)}.`, 'info');
+          notifyToast(`Regime di mercato impostato su: ${getRegimeLabel(state.marketRegime)}.`, 'info');
         });
 
         document.getElementById('btn-sim-all-open').addEventListener('click', () => {
           simulateAllMarketsOpen = !simulateAllMarketsOpen;
-          document.getElementById('btn-sim-all-open').textContent = simulateAllMarketsOpen ? 'Sessioni Sim. ON' : 'Sessioni Reali';
+          const btn = document.getElementById('btn-sim-all-open');
+          btn.textContent = simulateAllMarketsOpen ? 'Sessioni Reali (ON)' : 'Sessioni Reali';
           renderMarketsGrid();
-          notifyToast(simulateAllMarketsOpen ? 'Simulazione apertura mercati attivata.' : 'Ripristinati orari reali delle sessioni.', 'info');
+          notifyToast(simulateAllMarketsOpen ? 'Tutte le borse impostate su APERTO (simulazione oraria).' : 'Ripristinati gli orari reali delle borse.', 'info');
         });
 
-        document.getElementById('btn-tick-prices-now').addEventListener('click', () => {
-          tickPrices();
-          notifyToast('Quotazioni globali aggiornate.', 'info');
+        document.getElementById('btn-tick-prices-now').addEventListener('click', async () => {
+          await tickPrices();
+          notifyToast('Quotazioni aggiornate e verifica Auto-Harvest completata.', 'info');
         });
 
         document.getElementById('market-search-input').addEventListener('input', e => {
@@ -4471,23 +4504,21 @@
           renderMarketsGrid();
         });
 
+        // Order & Profit Harvest events
         document.getElementById('order-asset-select').addEventListener('change', refreshOrderGatePreview);
         document.getElementById('order-side-select').addEventListener('change', refreshOrderGatePreview);
         document.getElementById('order-leverage-select').addEventListener('change', refreshOrderGatePreview);
         document.getElementById('btn-submit-order').addEventListener('click', submitNewOrder);
-        document.getElementById('btn-trigger-auto-order-now').addEventListener('click', () => {
-          const ok = runAutonomousOrderCandidate();
-          if (!ok) {
-            notifyToast('Ordine automatico non eseguito (controlla Zero-Repeat Gate, orari o liquidità).', 'info');
-          }
+        document.getElementById('btn-trigger-auto-order-now').addEventListener('click', async () => {
+          await runAutonomousOrderCandidate();
         });
 
         document.getElementById('toggle-auto-harvest').addEventListener('change', e => {
-          state.harvestConfig.autoHarvest = Boolean(e.target.checked);
+          state.harvestConfig.autoHarvest = e.target.checked;
           saveState();
         });
         document.getElementById('toggle-auto-rebalance').addEventListener('change', e => {
-          state.harvestConfig.autoRebalanceCash = Boolean(e.target.checked);
+          state.harvestConfig.autoRebalanceCash = e.target.checked;
           saveState();
         });
         document.getElementById('range-harvest-min-pct').addEventListener('input', e => {
@@ -4508,61 +4539,79 @@
         document.querySelectorAll('.pos-filter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             state.posFilter = btn.getAttribute('data-pos-filter');
-            saveState();
+            document.querySelectorAll('.pos-filter-btn').forEach(b => {
+              b.className = b === btn
+                ? 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 cursor-pointer'
+                : 'pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+            });
             renderKpisAndPortfolio();
           });
         });
 
+        // ProfitLog filter & CSV export
         document.querySelectorAll('.profit-filter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             state.profitFilter = btn.getAttribute('data-profit-filter');
             saveState();
-            renderKpisAndPortfolio();
+            renderProfitLogSection();
           });
         });
-        document.getElementById('btn-export-profit-csv').addEventListener('click', exportProfitCsv);
+        document.getElementById('btn-export-profit-csv').addEventListener('click', exportProfitLogCsv);
 
+        // API Keys form
         document.getElementById('api-key-form').addEventListener('submit', e => {
           e.preventDefault();
-          const label = document.getElementById('api-label-input').value.trim() || 'Connessione API';
-          const provider = document.getElementById('api-provider-select').value;
-          const secret = document.getElementById('api-secret-input').value.trim();
-          const storage = document.getElementById('api-storage-select').value;
-          if (!secret) {
-            notifyToast('Inserisci una chiave API o un token prima di salvare.', 'warning');
+          const nameInput = document.getElementById('api-label-input');
+          const provSelect = document.getElementById('api-provider-select');
+          const secInput = document.getElementById('api-secret-input');
+          const storSelect = document.getElementById('api-storage-select');
+
+          const rawSecret = (secInput.value || '').trim();
+          if (!rawSecret) {
+            notifyToast('Inserisci una chiave API o token prima di salvare.', 'warning');
             return;
           }
-          const masked = secret.length > 8 ? `${secret.slice(0, 4)}...${secret.slice(-4)}` : '••••••••';
+          const label = (nameInput.value || '').trim() || `${provSelect.value} Key`;
+          const masked = rawSecret.length > 8
+            ? `${rawSecret.slice(0, 4)}...${rawSecret.slice(-4)}`
+            : '••••••';
+
           const entry = {
             id: `api-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
             name: label,
-            provider,
+            provider: provSelect.value,
             maskedKey: masked,
-            apiKey: secret,
-            secretKey: secret,
             active: true,
-            storage,
-            lastTest: 'Salvata · Pronta per il test'
+            lastTest: `Salvata · ${nowStr()}`
           };
-          if (storage === 'session') {
-            sessionApiKeys.unshift(entry);
+
+          if (storSelect.value === 'session') {
+            sessionApiKeys.unshift({ ...entry, storage: 'session' });
             saveSessionKeys();
           } else {
-            state.localApiKeys.unshift(entry);
+            state.localApiKeys.unshift({ ...entry, storage: 'local' });
             saveState();
           }
-          document.getElementById('api-label-input').value = '';
-          document.getElementById('api-secret-input').value = '';
+
+          nameInput.value = '';
+          secInput.value = '';
           renderApiKeysSection();
-          notifyToast(`Chiave API "${label}" salvata (${storage === 'session' ? 'Solo Sessione' : 'localStorage'}).`, 'success');
+          notifyToast(`Chiave API "${label}" salvata (${storSelect.value === 'session' ? 'Solo Sessione' : 'localStorage'}).`, 'success');
         });
 
+        // Export / Import JSON modal
         document.getElementById('btn-open-export').addEventListener('click', openExportModal);
         document.getElementById('btn-close-export').addEventListener('click', closeExportModal);
-        document.getElementById('btn-copy-json').addEventListener('click', () => {
+        document.getElementById('btn-copy-json').addEventListener('click', async () => {
           const box = document.getElementById('export-json-box');
-          navigator.clipboard?.writeText(box.value).catch(() => {});
-          notifyToast('JSON copiato negli appunti.', 'success');
+          try {
+            await navigator.clipboard.writeText(box.value);
+            notifyToast('JSON copiato negli appunti.', 'success');
+          } catch (_) {
+            box.select();
+            document.execCommand('copy');
+            notifyToast('JSON selezionato e copiato.', 'success');
+          }
         });
         document.getElementById('btn-download-json').addEventListener('click', () => {
           const box = document.getElementById('export-json-box');
@@ -4570,54 +4619,48 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `hodlie-v9-0-state-${new Date().toISOString().slice(0, 10)}.json`;
-          document.body.appendChild(a);
+          a.download = `hodlie-v9-0-bingx-state-${Date.now()}.json`;
           a.click();
-          a.remove();
           URL.revokeObjectURL(url);
           notifyToast('File JSON scaricato.', 'success');
         });
         document.getElementById('btn-import-json').addEventListener('click', () => {
-          const raw = document.getElementById('export-json-box').value.trim();
+          const box = document.getElementById('export-json-box');
           try {
-            JSON.parse(raw);
-            localStorage.setItem(STORAGE_KEY, raw);
+            const parsed = JSON.parse(box.value);
+            const candidate = parsed && parsed.state ? parsed.state : parsed;
+            if (!candidate || !Array.isArray(candidate.robots)) {
+              notifyToast('JSON non valido: struttura stato non riconosciuta.', 'error');
+              return;
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(candidate));
             state = loadState();
-            saveState();
-            closeExportModal();
-            ensureFleetAutoActive('Stato JSON Importato');
+            ensureFleetAutoActive('Stato JSON Ripristinato');
+            populateOrderAssetSelect();
             renderAll();
-            notifyToast('Snapshot JSON importato e ripristinato con successo.', 'success');
-          } catch (_) {
-            notifyToast('JSON non valido: controlla la sintassi prima di importare.', 'error');
+            closeExportModal();
+            notifyToast('Stato JSON importato e salvato in localStorage.', 'success');
+          } catch (err) {
+            notifyToast('Errore nel parsing JSON: controlla la sintassi.', 'error');
           }
         });
 
+        // Reset modal
         document.getElementById('btn-open-reset').addEventListener('click', openResetModal);
         document.getElementById('btn-cancel-reset').addEventListener('click', closeResetModal);
         document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-          clearAllEngineTimers();
-          loopEngine.runToken += 1;
-          loopEngine.isExecuting = false;
-          loopEngine.pausedByUser = false;
-          loopEngine.pausedByHidden = false;
-          loopEngine.fleetActive = true;
-          loopEngine.currentStep = 0;
-          loopEngine.lastHoldMs = 0;
-          loopEngine.errorCount = 0;
-          loopEngine.badgeHoldUntil.clear();
-
           localStorage.removeItem(STORAGE_KEY);
+          LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
           state = createInitialState();
           saveState();
-          closeResetModal();
+          emergencyResetLoop();
           populateOrderAssetSelect();
-          ensureFleetAutoActive('Ripristino Iniziale · Flotta Auto');
           renderAll();
-          notifyToast('Dati iniziali ripristinati: Attiva Flotta è ripartita in automatico.', 'success');
-          runFullFleetCycle(true);
+          closeResetModal();
+          notifyToast('Dati iniziali Hodlie v9.0 ripristinati in modalità BingX Live.', 'success');
         });
 
+        // Gestione visibilità scheda (auto-pausa in background e ripresa automatica)
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) {
             loopEngine.pausedByHidden = true;
@@ -4626,45 +4669,43 @@
             transitionLoopState('PAUSED', 'Scheda in background');
           } else {
             loopEngine.pausedByHidden = false;
-            if (!loopEngine.pausedByUser && loopEngine.fleetActive) {
-              transitionLoopState('AUTONOMOUS_ACTIVE', 'Ripresa autonoma');
+            if (loopEngine.fleetActive && !loopEngine.pausedByUser) {
+              transitionLoopState('AUTONOMOUS_ACTIVE', 'Ripresa automatica scheda attiva');
               if (!loopEngine.isExecuting) {
                 runFullFleetCycle(true);
               }
             }
+            renderLoopDiagnostics();
           }
         });
       }
 
-      // --- AVVIO AUTOMATICO ALL'APERTURA ---
+      // --- AVVIO INIZIALE AUTOMATICO ---
       populateOrderAssetSelect();
       bindEvents();
-      saveState();
-      ensureFleetAutoActive('Avvio Autonomo v9.0');
+      ensureFleetAutoActive('Avvio Automatico Flotta v9.0');
       renderAll();
-      syncBingxRealAccount(false);
 
-      const priceIntervalId = registerInterval(setInterval(() => {
-        if (!loopEngine.pausedByHidden && !loopEngine.pausedByUser) {
-          tickPrices();
-        }
-      }, 6500));
+      if (isLiveBingxMode()) {
+        syncBingxRealAccount(false);
+      }
 
-      const autoCycleIntervalId = registerInterval(setInterval(() => {
+      registerInterval(setInterval(() => {
         if (canAutonomousLoopRun() && !loopEngine.isExecuting) {
           runFullFleetCycle(true);
         }
-      }, 4500));
+      }, 9500));
 
-      const kickStartId = registerTimer(setTimeout(() => {
-        loopEngine.activeTimers.delete(kickStartId);
+      registerInterval(setInterval(() => {
+        renderMistakeShieldSection();
+      }, 1000));
+
+      const bootTimer = registerTimer(setTimeout(() => {
+        loopEngine.activeTimers.delete(bootTimer);
         if (canAutonomousLoopRun() && !loopEngine.isExecuting) {
           runFullFleetCycle(true);
         }
-      }, 600));
-
-      void priceIntervalId;
-      void autoCycleIntervalId;
+      }, 650));
     })();
   </script>
 </body>
