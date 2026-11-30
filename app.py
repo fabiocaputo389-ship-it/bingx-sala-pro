@@ -1,6 +1,3 @@
-cd ~/hodlie-bingx
-
-cat << 'EOF' > app.py
 import os
 import time
 import hmac
@@ -48,7 +45,9 @@ def bingx_request(
     sec = (secret_key or BINGX_SECRET_KEY).strip()
 
     if signed and (not key or not sec):
-        raise ValueError("Credenziali BingX mancanti: imposta BINGX_API_KEY e BINGX_SECRET_KEY in .env oppure passa gli header API.")
+        raise ValueError(
+            "Credenziali BingX mancanti: imposta BINGX_API_KEY e BINGX_SECRET_KEY in .env oppure passa gli header API."
+        )
 
     p = {k: v for k, v in (params or {}).items() if v is not None and v != ""}
     headers = {}
@@ -118,7 +117,14 @@ def api_contracts():
 def api_balance():
     ov_key, ov_sec = get_override_creds()
     try:
-        data = bingx_request("GET", "/openApi/swap/v2/user/balance", {}, signed=True, api_key=ov_key, secret_key=ov_sec)
+        data = bingx_request(
+            "GET",
+            "/openApi/swap/v2/user/balance",
+            {},
+            signed=True,
+            api_key=ov_key,
+            secret_key=ov_sec,
+        )
         return jsonify(data)
     except Exception as e:
         return jsonify({"code": -1, "msg": str(e)}), 500
@@ -130,7 +136,14 @@ def api_positions():
     symbol_arg = request.args.get("symbol", "").strip()
     params = {"symbol": normalize_symbol(symbol_arg)} if symbol_arg else {}
     try:
-        data = bingx_request("GET", "/openApi/swap/v2/user/positions", params, signed=True, api_key=ov_key, secret_key=ov_sec)
+        data = bingx_request(
+            "GET",
+            "/openApi/swap/v2/user/positions",
+            params,
+            signed=True,
+            api_key=ov_key,
+            secret_key=ov_sec,
+        )
         return jsonify(data)
     except Exception as e:
         return jsonify({"code": -1, "msg": str(e)}), 500
@@ -231,4 +244,3 @@ def api_order():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=PORT, debug=False)
-EOF
