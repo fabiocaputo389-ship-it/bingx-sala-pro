@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hodlie Humanoid Trading Fleet v9.0 — BingX Live &amp; Simulation Bridge</title>
+  <title>Hodlie Humanoid Trading Fleet v9.0 — BingX Live &amp; Multi-Provider API</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,116 +33,30 @@
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-
     @keyframes idleFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-4px) scale(1.012); }
-    }
-    @keyframes scanSweep {
-      0% { transform: rotate(-16deg); }
-      50% { transform: rotate(16deg); }
-      100% { transform: rotate(-16deg); }
-    }
-    @keyframes strategyTilt {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      40% { transform: translateY(-6px) rotate(-1.8deg); }
-      75% { transform: translateY(-2px) rotate(1.8deg); }
     }
     @keyframes execPulse {
       0%, 100% { transform: translate(0px, 0px) scale(1.02); }
       35% { transform: translate(3px, -6px) scale(1.045); }
       70% { transform: translate(-2px, -2px) scale(1.03); }
     }
-    @keyframes harvestSurge {
-      0%, 100% { transform: translateY(0px) scale(1.02); }
-      30% { transform: translateY(-8px) scale(1.06); }
-      65% { transform: translateY(-3px) scale(1.035); }
-    }
-    @keyframes shieldBrace {
-      0%, 100% { transform: translateY(0px) scale(1.015); }
-      50% { transform: translateY(-5px) scale(1.035); }
-    }
-    @keyframes sentimentRipple {
-      0%, 100% { transform: rotate(-2deg) translateY(0px); }
-      50% { transform: rotate(2deg) translateY(-6px); }
-    }
-    @keyframes arbBalance {
-      0%, 100% { transform: translateX(0px) translateY(-2px); }
-      50% { transform: translateX(3px) translateY(-6px); }
-    }
-    @keyframes auditSweep {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(-1.2deg); }
-    }
-    @keyframes neuralCorePulse {
-      0%, 100% { transform: translateY(-2px) scale(1.025); }
-      50% { transform: translateY(-8px) scale(1.065); }
-    }
-    @keyframes profitLedgerGlow {
-      0%, 100% { transform: translateY(0px) scale(1.02); }
-      50% { transform: translateY(-7px) scale(1.055); }
-    }
     @keyframes learningAuraGlow {
       0%, 100% { filter: drop-shadow(0 0 9px rgba(168, 85, 247, 0.55)); }
       50% { filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.92)); }
     }
-    @keyframes executingAuraGlow {
-      0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45)); }
-      50% { filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.85)); }
-    }
-    @keyframes orbitClockwise {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes orbitCounter {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-    @keyframes flashProfitCard {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.85); }
-      70% { box-shadow: 0 0 0 16px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-    }
-
     .humanoid-base-anim {
       animation: idleFloat 3.2s ease-in-out infinite;
       transform-origin: 50% 65%;
     }
-    .stage-working .anim-radar { animation: scanSweep 1.1s ease-in-out infinite; transform-origin: 50% 55%; }
-    .stage-working .anim-strategist { animation: strategyTilt 1.15s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-executor { animation: execPulse 0.9s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-harvest { animation: harvestSurge 0.85s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-shield { animation: shieldBrace 1.15s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-sentiment { animation: sentimentRipple 1.1s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-arbitrage { animation: arbBalance 1.05s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-auditor { animation: auditSweep 1.15s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-neural { animation: neuralCorePulse 0.95s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-profitlog { animation: profitLedgerGlow 0.9s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-rebal { animation: arbBalance 1.05s ease-in-out infinite; transform-origin: 50% 60%; }
-    .stage-working .anim-errorguard { animation: shieldBrace 0.95s ease-in-out infinite; transform-origin: 50% 60%; }
+    .stage-working .humanoid-base-anim,
     .stage-executing .humanoid-base-anim {
-      animation: execPulse 0.85s ease-in-out infinite, executingAuraGlow 1.1s ease-in-out infinite;
+      animation: execPulse 0.95s ease-in-out infinite;
       transform-origin: 50% 60%;
     }
     .stage-learning .humanoid-base-anim {
       animation: learningAuraGlow 1.05s ease-in-out infinite;
-    }
-    .robot-card-smooth {
-      transition: border-color 360ms ease, box-shadow 360ms ease, transform 360ms ease;
-    }
-    .status-badge-smooth {
-      transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease;
-    }
-    .svg-orbit-cw {
-      transform-origin: 130px 132px;
-      animation: orbitClockwise 14s linear infinite;
-    }
-    .svg-orbit-ccw {
-      transform-origin: 130px 132px;
-      animation: orbitCounter 10s linear infinite;
-    }
-    .harvest-flash-card {
-      animation: flashProfitCard 1.15s ease-out;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #060a13; }
@@ -153,562 +67,243 @@
 <body class="min-h-screen bg-[#060a13] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
-  <!-- Modale JSON -->
-  <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-2xl rounded-2xl bg-[#0c1322] border border-slate-700/80 shadow-2xl p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <span class="text-[11px] font-mono-num uppercase tracking-wider text-cyan-300 font-bold">Backup &amp; Ripristino Stato AI v9.0</span>
-          <h3 class="text-lg font-extrabold text-white">Esportazione / Importazione JSON — Hodlie v9.0 + BingX Bridge</h3>
-        </div>
-        <button id="btn-close-export" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
-          Chiudi
-        </button>
-      </div>
-      <p class="text-xs text-slate-400">
-        Copia, scarica o incolla uno snapshot JSON per ripristinare i 12 robot umanoidi, le firme di errore Zero-Repeat, il registro chiusure in profitto, il portafoglio, la configurazione BingX, la modalità operazioni e il cervello AI.
-      </p>
-      <textarea id="export-json-box" rows="10"
-        class="w-full rounded-xl bg-[#060a13] border border-slate-800 p-3 text-xs font-mono-num text-emerald-300 focus:outline-none focus:border-cyan-500"></textarea>
-      <div class="flex flex-wrap items-center justify-end gap-2">
-        <button id="btn-import-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">Importa JSON</button>
-        <button id="btn-download-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 cursor-pointer">Scarica .JSON</button>
-        <button id="btn-copy-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 cursor-pointer">Copia negli Appunti</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modale Reset -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-2xl bg-[#0c1322] border border-rose-500/40 shadow-2xl p-5 sm:p-6 space-y-4">
-      <div class="flex items-center gap-2.5">
-        <span class="w-3 h-3 rounded-full bg-rose-500 animate-pulse"></span>
-        <h3 class="text-lg font-extrabold text-white">Ripristina Dati Iniziali Hodlie v9.0</h3>
-      </div>
-      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-        Vuoi ripristinare i dati iniziali in <code class="font-mono-num text-cyan-300">hodlie_v9_0_bingx_state</code>? Verranno reimpostati i 12 robot, lo scudo Zero-Repeat, il registro profitti, il portafoglio e la memoria AI.
-      </p>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Annulla</button>
-        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer">Ripristina Ora</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="max-w-[1520px] mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
     <!-- HEADER -->
-    <header class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-              HODLIE v9.0 · BINGX LIVE &amp; SIMULATION BRIDGE
-            </span>
-            <span id="header-bingx-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-400/40">
-              Bridge: SIMULAZIONE LOCALE
-            </span>
-            <span id="header-bx-creds-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
-              Credenziali BingX: Non Inserite
-            </span>
-            <span id="header-fleet-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50">
-              Flotta: ATTIVA (AUTO)
-            </span>
-            <span id="header-exec-mode-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-200 border border-amber-400/40">
-              Esecuzione: AUTOMATICA (100% AUTO)
-            </span>
-            <span id="header-loop-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/15 text-violet-300 border border-violet-500/35">
-              Motore: AUTONOMOUS_ACTIVE
-            </span>
-            <span id="header-shield-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">
-              Zero-Repeat Guard: 94,2%
-            </span>
-          </div>
-
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
-            Hodlie Humanoid Trading Fleet v9.0
-            <span class="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-emerald-300 to-violet-300">
-              — BingX Live &amp; Simulation Bridge
-            </span>
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-400 max-w-4xl">
-            Inserisci <strong>API Key</strong> e <strong>API Secret</strong> di BingX direttamente nella Dashboard per operare in Live sul backend (<code class="font-mono-num text-cyan-300">/api/bingx/*</code>), con <strong class="text-amber-300">12 robot umanoidi</strong>, <strong class="text-rose-300">Zero-Repeat Error Guard</strong> e <strong class="text-emerald-300">Hodlie-ProfitLog</strong>.
-          </p>
-        </div>
-
+    <header class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-2xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-1.5 bg-[#060a13] border border-amber-500/40 rounded-xl px-2.5 py-1.5">
-            <label for="header-execution-mode-select" class="text-[11px] text-amber-200 font-bold">Operazioni</label>
-            <select id="header-execution-mode-select" class="bg-transparent text-xs font-mono-num font-bold text-amber-300 focus:outline-none cursor-pointer">
-              <option value="AUTO" selected class="bg-slate-900">Automatica (100% Auto)</option>
-              <option value="MANUAL" class="bg-slate-900">Manuale (Conferma/Ordine Manuale)</option>
-              <option value="MIXED" class="bg-slate-900">Mista (Auto + Ordine Manuale)</option>
-            </select>
-          </div>
-
-          <button id="btn-activate-fleet" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">Flotta Attiva</button>
-          <button id="btn-run-full-cycle" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 hover:brightness-105 text-slate-950 transition cursor-pointer">Ciclo Completo (1 → 12)</button>
-          <button id="btn-collective-learning" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">Sessione Apprendimento</button>
-
-          <div class="flex items-center rounded-xl bg-[#060a13] border border-slate-800 p-1">
-            <button id="btn-curr-eur" type="button" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer">EUR (€)</button>
-            <button id="btn-curr-usd" type="button" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold text-slate-400 hover:text-white cursor-pointer">USD ($)</button>
-          </div>
-
-          <button id="btn-open-export" type="button" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">JSON</button>
-          <button id="btn-open-reset" type="button" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">Ripristina</button>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+            HODLIE v9.0 · BINGX LIVE &amp; SIMULATION BRIDGE
+          </span>
+          <span id="header-mode-pill" class="px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+            Modalità: Simulazione Locale
+          </span>
+          <span id="header-active-key-pill" class="px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+            API Key + Secret: Non Attive
+          </span>
         </div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+          Hodlie Humanoid Trading Fleet v9.0
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Inserisci e gestisci <strong>Chiave API / Token</strong> e <strong>Chiave Segreta (API Secret)</strong> per BingX Swap / Exchange e mercati globali.
+        </p>
       </div>
 
-      <div class="rounded-xl bg-[#060a13] border border-slate-800/90 p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono-num">
-          <span class="text-slate-400">Stato:</span>
-          <span id="loop-diag-state" class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">AUTONOMOUS_ACTIVE</span>
-          <span class="text-slate-400">Token:</span>
-          <span id="loop-diag-token" class="text-amber-300 font-bold">#0</span>
-          <span class="text-slate-400">Step:</span>
-          <span id="loop-diag-step" class="text-emerald-300 font-bold">0/12</span>
-          <span class="text-slate-400">Fase:</span>
-          <span id="loop-diag-phase" class="text-violet-300 font-bold">Avvio Flotta Autonoma</span>
-          <span class="text-slate-400">Dwell:</span>
-          <span id="loop-diag-dwell" class="text-sky-300 font-bold">1850/1650ms</span>
-          <span class="text-slate-400">Hold:</span>
-          <span id="loop-diag-hold" class="text-cyan-200 font-bold">0ms</span>
-          <span class="text-slate-400">Errori:</span>
-          <span id="loop-diag-errors" class="text-rose-300 font-bold">0</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="loop-diag-last-action" class="text-[11px] font-mono-num text-slate-400 truncate max-w-xs sm:max-w-md">Flotta avviata automaticamente · rotazione continua attiva</span>
-          <button id="btn-loop-pause-resume" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition cursor-pointer">Pausa Motore</button>
-          <button id="btn-loop-emergency-reset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/45 transition cursor-pointer">Reset Emergenza Loop</button>
-        </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-curr-eur" type="button" class="px-3 py-2 rounded-xl text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer">EUR (€)</button>
+        <button id="btn-curr-usd" type="button" class="px-3 py-2 rounded-xl text-xs font-mono-num font-bold bg-slate-800 text-slate-300 hover:text-white cursor-pointer">USD ($)</button>
+        <button id="btn-run-cycle" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Ciclo Robot (1→12)</button>
       </div>
-
-      <nav aria-label="Navigazione sezioni" class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs font-semibold">
-        <a href="#section-bingx-bridge" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition">BingX Live &amp; Chiavi API</a>
-        <a href="#section-fleet" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800 transition">1. 12 Robot Umanoidi</a>
-        <a href="#section-mistake-shield" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-rose-300 border border-slate-800 transition">2. Zero-Repeat Error Guard</a>
-        <a href="#section-learning-live" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-violet-300 border border-slate-800 transition">3. Cervello AI</a>
-        <a href="#section-markets" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-800 transition">4. Mercati Globali</a>
-        <a href="#section-trading-harvest" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-800 transition">5. Operazioni &amp; Profitto</a>
-        <a href="#section-profit-log" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition">6. Hodlie-ProfitLog</a>
-      </nav>
     </header>
 
     <!-- KPI -->
-    <section aria-label="Indicatori principali" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
-      <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-5 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
-          <span>Patrimonio Totale</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-cyan-500/15 text-cyan-300">Live</span>
-        </div>
-        <div id="kpi-total-equity" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-white">€ 0,00</div>
-        <div id="kpi-equity-delta" class="mt-1 text-xs font-mono-num text-emerald-400">+0,00% su portafoglio</div>
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-5">
+        <div class="text-xs font-semibold text-slate-400">Liquidità / Saldo Disponibile</div>
+        <div id="kpi-cash" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-emerald-300">€ 18.950,00</div>
       </div>
-
-      <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-5 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
-          <span>Liquidità Disponibile</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-emerald-500/15 text-emerald-300">Cash</span>
-        </div>
-        <div id="kpi-cash-balance" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-emerald-300">€ 0,00</div>
-        <div id="kpi-cash-ratio" class="mt-1 text-xs font-mono-num text-slate-400">0,0% liquidità libera</div>
+      <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-5">
+        <div class="text-xs font-semibold text-slate-400">Profitto Realizzato</div>
+        <div id="kpi-realized" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-emerald-400">+€ 784,50</div>
       </div>
-
-      <div class="rounded-2xl bg-[#0c1322] border border-emerald-500/30 p-4 sm:p-5 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-emerald-300">
-          <span>Profitto Realizzato (Chiusure)</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-emerald-500/20 text-emerald-200">ProfitLog</span>
-        </div>
-        <div id="kpi-realized-profit" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-emerald-400">+€ 0,00</div>
-        <div id="kpi-closed-trades-count" class="mt-1 text-xs font-mono-num text-slate-300">0 operazioni chiuse in profitto</div>
+      <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-5">
+        <div class="text-xs font-semibold text-slate-400">P&amp;L Aperto</div>
+        <div id="kpi-unrealized" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-white">€ 0,00</div>
       </div>
-
-      <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-5 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
-          <span>P&amp;L Aperto Non Realizzato</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-sky-500/15 text-sky-300">Posizioni</span>
-        </div>
-        <div id="kpi-unrealized-pnl" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-white">€ 0,00</div>
-        <div id="kpi-open-positions-count" class="mt-1 text-xs font-mono-num text-slate-400">0 posizioni attive</div>
-      </div>
-
-      <div class="rounded-2xl bg-[#0c1322] border border-violet-500/30 p-4 sm:p-5 shadow-lg sm:col-span-2 xl:col-span-1">
-        <div class="flex items-center justify-between text-xs font-semibold text-violet-300">
-          <span>QI Medio &amp; Zero-Repeat</span>
-          <span id="kpi-learning-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono-num bg-violet-500/20 text-violet-200">0 in Apprend.</span>
-        </div>
-        <div id="kpi-avg-iq" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-violet-300">0.0 QI</div>
-        <div id="kpi-cycles-done" class="mt-1 text-xs font-mono-num text-slate-400">0 cicli · 0 sessioni</div>
+      <div class="rounded-2xl bg-[#0c1322] border border-sky-500/35 p-4 sm:p-5">
+        <div class="text-xs font-semibold text-sky-300">Ultimo Prezzo BingX</div>
+        <div id="kpi-live-price" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono-num text-sky-300">—</div>
+        <div id="kpi-ping" class="mt-1 text-[11px] font-mono-num text-slate-400">In attesa sincronizzazione</div>
       </div>
     </section>
 
-    <!-- PONTE BINGX LIVE + INSERIMENTO CHIAVI API DALLA DASHBOARD -->
-    <section id="section-bingx-bridge" class="rounded-2xl bg-gradient-to-br from-sky-950/35 via-[#0c1322] to-[#0c1322] border border-sky-500/40 p-4 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/20 text-sky-200 border border-sky-400/45">
-              BINGX LIVE &amp; SIMULATION BRIDGE · CREDENZIALI DA DASHBOARD
+    <!-- COLONNE PRINCIPALI: MULTI-PROVIDER API + PONTE BINGX & OPERATIVITÀ -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- GESTIONE CHIAVI API MULTI-PROVIDER (CON API KEY + API SECRET) -->
+      <div id="multi-provider-panel" class="lg:col-span-5 rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+              CREDENZIALI API &amp; SECRET
             </span>
-            <span id="bingx-bridge-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-              Modalità: Simulazione Locale Attiva
-            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1">Gestione Chiavi API Multi-Provider</h2>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Ponte Connessione BingX Live &amp; Credenziali API</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Inserisci qui <strong>BingX API Key</strong> e <strong>BingX API Secret</strong>: verranno inviate nell’header delle richieste verso <code class="font-mono-num text-cyan-300">/api/bingx/*</code> quando selezioni <strong class="text-sky-300">BingX Live Proxy</strong>.
-          </p>
+          <span id="mp-keys-count" class="px-2.5 py-1 rounded-full text-xs font-mono-num font-bold bg-teal-500/15 text-teal-300 border border-teal-500/35 shrink-0">
+            0 chiavi configurate
+          </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="bingx-ping-readout" class="px-3 py-1.5 rounded-xl text-xs font-mono-num font-bold bg-[#060a13] border border-slate-800 text-cyan-300">Bridge Pronto · 24ms</span>
-          <button id="btn-bingx-test-conn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition cursor-pointer">Test Connessione BingX</button>
-          <button id="btn-bingx-sync-ticker" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition cursor-pointer">Sincronizza Prezzi &amp; Sync</button>
-        </div>
-      </div>
+        <form id="mp-key-form" class="space-y-3 rounded-xl bg-[#060a13] border border-slate-800 p-4">
+          <div>
+            <label for="mp-label-input" class="block text-xs font-semibold text-slate-300 mb-1">Etichetta Connessione</label>
+            <input id="mp-label-input" type="text" placeholder="Es. BingX Swap Principale"
+              class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 rounded-xl bg-[#060a13] border border-slate-800/90 p-4">
-        <div>
-          <label for="bingx-source-mode" class="block text-[11px] font-semibold text-sky-300 mb-1">Sorgente Dati &amp; Ordini</label>
-          <select id="bingx-source-mode" class="w-full rounded-xl bg-[#0c1322] border border-sky-500/40 px-3 py-2 text-xs font-mono-num font-bold text-white focus:outline-none">
-            <option value="SIMULATION" class="bg-slate-900">Simulazione Locale</option>
-            <option value="BINGX_LIVE" class="bg-slate-900">BingX Live Proxy</option>
-          </select>
-        </div>
-
-        <div class="md:col-span-2">
-          <label for="bingx-proxy-url" class="block text-[11px] font-semibold text-slate-400 mb-1">Base URL / Proxy Endpoint</label>
-          <input id="bingx-proxy-url" type="text" value="http://127.0.0.1:5000/api/bingx"
-            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-cyan-200 focus:outline-none focus:border-sky-400" />
-        </div>
-
-        <div>
-          <label for="bingx-contract-pair" class="block text-[11px] font-semibold text-slate-400 mb-1">Coppia Perpetual Attiva</label>
-          <select id="bingx-contract-pair" class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-emerald-300 focus:outline-none">
-            <option value="BTC-USDT" class="bg-slate-900">BTC-USDT (Perpetual)</option>
-            <option value="ETH-USDT" class="bg-slate-900">ETH-USDT (Perpetual)</option>
-            <option value="SOL-USDT" class="bg-slate-900">SOL-USDT (Perpetual)</option>
-          </select>
-        </div>
-      </div>
-
-      <form id="bingx-creds-form" class="grid grid-cols-1 md:grid-cols-12 gap-3 rounded-xl bg-[#060a13] border border-amber-500/30 p-4">
-        <div class="md:col-span-4">
-          <label for="bx-ui-api-key" class="block text-[11px] font-semibold text-amber-300 mb-1">BingX API Key</label>
-          <input id="bx-ui-api-key" type="password" autocomplete="off" placeholder="Inserisci BingX API Key..."
-            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-amber-400" />
-        </div>
-        <div class="md:col-span-4">
-          <label for="bx-ui-api-secret" class="block text-[11px] font-semibold text-amber-300 mb-1">BingX API Secret</label>
-          <input id="bx-ui-api-secret" type="password" autocomplete="off" placeholder="Inserisci BingX API Secret..."
-            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-amber-400" />
-        </div>
-        <div class="md:col-span-4 flex flex-col justify-between gap-1.5">
-          <label for="bx-ui-storage" class="block text-[11px] font-semibold text-slate-400">Archiviazione Credenziali nel Browser</label>
-          <div class="flex items-center gap-2">
-            <select id="bx-ui-storage" class="flex-1 rounded-xl bg-[#0c1322] border border-slate-700 px-2.5 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
-              <option value="session" class="bg-slate-900">Solo Sessione (consigliato)</option>
-              <option value="local" class="bg-slate-900">Locale (localStorage)</option>
+          <div>
+            <label for="mp-provider-select" class="block text-xs font-semibold text-slate-300 mb-1">Provider</label>
+            <select id="mp-provider-select"
+              class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-400">
+              <option value="BINGX_SWAP" class="bg-slate-900">BingX Swap / Exchange</option>
+              <option value="FEEDS_MARKETS" class="bg-slate-900">Feed Borse, ETF &amp; Materie Prime</option>
             </select>
-            <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shrink-0">
-              Salva Chiavi
-            </button>
-            <button id="btn-bx-clear-creds" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer shrink-0">
-              Pulisci
-            </button>
           </div>
-        </div>
-      </form>
-    </section>
 
-    <!-- 12 ROBOT UMANOIDI -->
-    <section id="section-fleet" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-            12 ROBOT UMANOIDI · UN UMANOIDE PER OGNI AZIONE DEL TRADING
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Flotta Umanoide Hodlie v9.0 — 12 Agenti Operativi Completi</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-fleet-section-activate" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Flotta Attiva</button>
-          <button id="btn-fleet-section-learn-all" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">Fai Imparare Tutti i 12 Robot</button>
-        </div>
-      </div>
-      <div id="humanoids-fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-    </section>
-
-    <!-- ZERO-REPEAT ERROR GUARD -->
-    <section id="section-mistake-shield" class="rounded-2xl bg-gradient-to-br from-rose-950/35 via-[#0c1322] to-[#0c1322] border border-rose-500/40 p-4 sm:p-6 shadow-xl space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/20 text-rose-200 border border-rose-400/45">
-            ZERO-REPEAT AUTO-ERROR GUARD · FIRME ERRORE &amp; QUARANTENA AUTOMATICA
-          </span>
-          <span id="mistake-streak-badge" class="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-            Soglia Confidenza: 72% · Tetto Leva: 1,5x
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Motore Automatico Anti-Ripetizione Errori &amp; Scudo Anti-Perdita</h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="select-mistake-category" class="rounded-xl bg-[#060a13] border border-rose-500/40 px-3 py-2 text-xs font-bold text-rose-200 focus:outline-none">
-            <option value="CONTRO_REGIME" class="bg-slate-900">Errore: Contro-Regime</option>
-            <option value="ENTRATA_SPIKE" class="bg-slate-900">Errore: Entrata Prematura / Spike</option>
-            <option value="LEVA_ECCESSIVA" class="bg-slate-900">Errore: Leva Eccessiva</option>
-            <option value="MANCATA_USCITA" class="bg-slate-900">Errore: Mancata Uscita / Drawdown</option>
-            <option value="VOLATILITA_ESTREMA" class="bg-slate-900">Errore: Volatilità Estrema</option>
-          </select>
-          <button id="btn-simulate-mistake" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-500/25 hover:bg-rose-500/35 text-rose-100 border border-rose-400/50 transition cursor-pointer">Registra &amp; Analizza Errore</button>
-          <button id="btn-test-zero-repeat" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer">Testa Blocco Anti-Ripetizione</button>
-          <button id="btn-learn-from-mistakes" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Apprendimento da Errori</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="rounded-xl bg-[#060a13] border border-rose-500/30 p-3.5">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-rose-300">Errori Evitati Automaticamente</div>
-          <div id="shield-errors-avoided" class="mt-1 text-xl font-extrabold font-mono-num text-white">0 interventi</div>
-          <div id="shield-losses-prevented" class="mt-0.5 text-[11px] font-mono-num text-emerald-300">Perdite evitate: € 0,00</div>
-        </div>
-        <div class="rounded-xl bg-[#060a13] border border-amber-500/30 p-3.5">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Soglia Confidenza &amp; Tetto Leva</div>
-          <div id="shield-active-rules-count" class="mt-1 text-xl font-extrabold font-mono-num text-amber-300">Confidenza Min: 72%</div>
-          <div id="shield-lev-cap" class="mt-0.5 text-[11px] font-mono-num text-slate-300">Tetto Leva AI: 1,5x · 0 firme bloccate</div>
-        </div>
-        <div class="rounded-xl bg-[#060a13] border border-cyan-500/30 p-3.5">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">Quarantena Firme &amp; Asset</div>
-          <div id="shield-cooldown-assets" class="mt-1 text-sm font-extrabold font-mono-num text-cyan-200 truncate">Nessun asset bloccato</div>
-          <div id="shield-loss-gate-status" class="mt-0.5 text-[11px] font-mono-num text-emerald-300">Zero-Repeat Guard: ATTIVO</div>
-        </div>
-        <div class="rounded-xl bg-[#060a13] border border-emerald-500/30 p-3.5">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Indice Protezione Perdite</div>
-          <div id="shield-protection-score" class="mt-1 text-xl font-extrabold font-mono-num text-emerald-400">94,2%</div>
-          <div id="shield-streak-detail" class="mt-0.5 text-[11px] font-mono-num text-slate-300">Serie perdite consecutive: 0</div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-6 rounded-xl bg-[#060a13] border border-rose-500/30 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-300">Firme di Errore &amp; Regole Anti-Ripetizione</h3>
-            <span id="shield-rules-badge" class="text-[11px] font-mono-num text-emerald-300">0 firme attive</span>
-          </div>
-          <div id="anti-mistake-rules-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
-        </div>
-        <div class="lg:col-span-6 rounded-xl bg-[#060a13] border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Registro Errori Analizzati &amp; Blocchi</h3>
-            <span id="mistakes-log-count" class="text-[11px] font-mono-num text-slate-400">0 eventi</span>
-          </div>
-          <div id="mistakes-log-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CERVELLO AI & GRAFICO QI -->
-    <section id="section-learning-live" class="rounded-2xl bg-[#0c1322] border border-violet-500/30 p-4 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/20 text-violet-200 border border-violet-400/40">APPRENDIMENTO CONTINUO · CERVELLO AI</span>
-          <span id="learning-active-counter" class="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 robot in "STA IMPARANDO"</span>
-          <h2 class="text-xl font-extrabold text-white mt-1.5">Evoluzione QI Collettivo &amp; Memoria Lezioni</h2>
-        </div>
-        <div id="brain-iq-latest" class="text-sm font-mono-num font-extrabold text-violet-300">QI Medio 131.6</div>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 rounded-xl bg-[#060a13] border border-slate-800/90 p-4">
-          <svg id="brain-iq-chart" viewBox="0 0 640 190" class="w-full h-44 rounded-xl bg-[#090f1d] border border-slate-800/80"></svg>
-        </div>
-        <div class="lg:col-span-5 rounded-xl bg-[#060a13] border border-slate-800/90 p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-white">Lezioni Condivise</h3>
-            <span id="brain-shared-count" class="text-[11px] font-mono-num text-cyan-300">0 condivisioni</span>
-          </div>
-          <div id="brain-lessons-feed" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MERCATI GLOBALI -->
-    <section id="section-markets" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35">MERCATI GLOBALI · BINGX SWAP &amp; MULTI-ASSET</span>
-          <h2 class="text-xl font-extrabold text-white mt-1.5">Radar Mercati</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="select-market-regime" class="rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
-            <option value="bull" class="bg-slate-900">Rialzista (Trend Long)</option>
-            <option value="sideways" class="bg-slate-900">Laterale (Range &amp; Rimbalzi)</option>
-            <option value="volatile" class="bg-slate-900">Alta Volatilità (Difesa Spike)</option>
-            <option value="bear" class="bg-slate-900">Correttivo (Short &amp; Cash)</option>
-          </select>
-          <button id="btn-sim-all-open" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">Sessioni Reali</button>
-          <button id="btn-tick-prices-now" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">Aggiorna Quotazioni</button>
-        </div>
-      </div>
-      <input id="market-search-input" type="search" placeholder="Cerca asset (es. BTC-USDT, NVDA, ENI, GLD)..."
-        class="w-full md:w-72 rounded-xl bg-[#060a13] border border-slate-800 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
-      <div id="global-markets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
-    </section>
-
-    <!-- ORDINI & CHIUSURE IN PROFITTO -->
-    <section id="section-trading-harvest" class="space-y-5">
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div class="xl:col-span-5 rounded-2xl bg-[#0c1322] border border-amber-500/30 p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">HODLIE-EXECUTOR · MODALITÀ OPERAZIONI</span>
-              <span id="ai-lev-pill" class="text-[11px] font-mono-num font-bold text-cyan-300">Leva AI max: 1,5x</span>
+          <div>
+            <label for="mp-apikey-input" class="block text-xs font-semibold text-cyan-300 mb-1">Chiave API / Token</label>
+            <div class="relative">
+              <input id="mp-apikey-input" type="password" autocomplete="off" placeholder="Inserisci chiave API..."
+                class="w-full rounded-xl bg-[#0c1322] border border-cyan-500/60 px-3 py-2 pr-16 text-xs font-mono-num text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+              <button id="btn-toggle-key-vis" type="button"
+                class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-[10px] font-mono-num font-bold bg-slate-800 text-cyan-300 hover:bg-slate-700 cursor-pointer">
+                Mostra
+              </button>
             </div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-white">Esecuzione Operazioni: Auto / Manuale / Mista</h2>
-            <div>
-              <label for="panel-execution-mode-select" class="block text-[11px] font-semibold text-amber-200 mb-1">Modalità Esecuzione Operazioni</label>
-              <select id="panel-execution-mode-select" class="w-full rounded-xl bg-[#060a13] border border-amber-500/45 px-3 py-2 text-xs font-mono-num font-bold text-amber-300 focus:outline-none focus:border-amber-400">
-                <option value="AUTO">Automatica (100% Auto)</option>
-                <option value="MANUAL">Manuale (Conferma/Ordine Manuale)</option>
-                <option value="MIXED">Mista (Auto + Ordine Manuale)</option>
+          </div>
+
+          <div>
+            <label for="mp-apisecret-input" class="block text-xs font-semibold text-amber-300 mb-1">Chiave Segreta (API Secret)</label>
+            <div class="relative">
+              <input id="mp-apisecret-input" type="password" autocomplete="off" placeholder="Inserisci chiave segreta (Secret)..."
+                class="w-full rounded-xl bg-[#0c1322] border border-amber-500/60 px-3 py-2 pr-16 text-xs font-mono-num text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+              <button id="btn-toggle-secret-vis" type="button"
+                class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-[10px] font-mono-num font-bold bg-slate-800 text-amber-300 hover:bg-slate-700 cursor-pointer">
+                Mostra
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-end gap-2 pt-1">
+            <div class="flex-1">
+              <label for="mp-storage-select" class="block text-xs font-semibold text-slate-300 mb-1">Archiviazione</label>
+              <select id="mp-storage-select"
+                class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-400">
+                <option value="local" class="bg-slate-900">Locale (localStorage)</option>
+                <option value="session" class="bg-slate-900">Solo Sessione (sessionStorage)</option>
               </select>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div>
-                <label for="order-asset-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Asset Globale</label>
-                <select id="order-asset-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500"></select>
-              </div>
-              <div>
-                <label for="order-side-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Direzione</label>
-                <select id="order-side-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500">
-                  <option value="LONG" class="bg-slate-900">LONG (Rialzo)</option>
-                  <option value="SHORT" class="bg-slate-900">SHORT (Ribasso)</option>
-                </select>
-              </div>
-              <div>
-                <label for="order-margin-input" class="block text-[11px] font-semibold text-slate-400 mb-1">Margine (<span id="order-margin-curr">€</span>)</label>
-                <input id="order-margin-input" type="number" min="50" step="50" value="500"
-                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-white focus:outline-none focus:border-cyan-500" />
-              </div>
-              <div>
-                <label for="order-leverage-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Leva</label>
-                <select id="order-leverage-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-cyan-300 focus:outline-none focus:border-cyan-500">
-                  <option value="1" class="bg-slate-900">1,0x (Spot / Protetta)</option>
-                  <option value="1.5" selected class="bg-slate-900">1,5x (Bilanciata)</option>
-                  <option value="2" class="bg-slate-900">2,0x (Dinamica)</option>
-                  <option value="3" class="bg-slate-900">3,0x (Soggetta a Zero-Repeat)</option>
-                </select>
-              </div>
-            </div>
-            <div id="order-gate-preview" class="rounded-xl bg-[#060a13] border border-slate-800 px-3 py-2 text-[11px] font-mono-num text-emerald-300">
-              Zero-Repeat Gate: verifica combinazione attiva
-            </div>
+            <button type="submit"
+              class="px-5 py-2 rounded-xl text-xs font-black bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shrink-0">
+              Salva
+            </button>
           </div>
-          <div class="space-y-2">
-            <button id="btn-submit-order" type="button" class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-slate-950 transition cursor-pointer">Esegui Ordine Manuale Ora</button>
-            <button id="btn-trigger-auto-order-now" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">Esegui Ordine Automatico AI Ora</button>
-          </div>
-        </div>
+        </form>
 
-        <div id="harvest-control-card" class="xl:col-span-7 rounded-2xl bg-gradient-to-br from-emerald-950/40 via-[#0c1322] to-[#0c1322] border border-emerald-500/40 p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-4">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">HODLIE-HARVEST · CHIUSURA POSIZIONI IN PROFITTO</span>
-              <div id="harvest-eligible-summary" class="text-xs font-mono-num font-bold text-emerald-300">0 in profitto · +€ 0,00</div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex items-center justify-between gap-3 rounded-xl bg-[#060a13]/90 border border-emerald-500/30 p-3 cursor-pointer">
-                <div>
-                  <div class="text-xs font-bold text-white">Auto-Harvest sui Cicli &amp; Tick</div>
-                  <div class="text-[11px] text-slate-400">Chiude automaticamente posizioni sopra soglia</div>
-                </div>
-                <input id="toggle-auto-harvest" type="checkbox" checked class="w-4 h-4 accent-emerald-400 cursor-pointer" />
-              </label>
-              <label class="flex items-center justify-between gap-3 rounded-xl bg-[#060a13]/90 border border-cyan-500/30 p-3 cursor-pointer">
-                <div>
-                  <div class="text-xs font-bold text-white">Ribilanciamento Automatico Cash</div>
-                  <div class="text-[11px] text-slate-400">Mantiene liquidità operativa bilanciata</div>
-                </div>
-                <input id="toggle-auto-rebalance" type="checkbox" checked class="w-4 h-4 accent-cyan-400 cursor-pointer" />
-              </label>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="rounded-xl bg-[#060a13]/90 border border-slate-800 p-3">
-                <div class="flex items-center justify-between text-xs mb-1.5">
-                  <span class="font-semibold text-slate-300">Soglia Profitto Minima (%)</span>
-                  <span id="harvest-min-pct-label" class="font-mono-num font-bold text-emerald-300">+2,0%</span>
-                </div>
-                <input id="range-harvest-min-pct" type="range" min="0.5" max="10" step="0.5" value="2.0" class="w-full accent-emerald-400 cursor-pointer" />
-              </div>
-              <div class="rounded-xl bg-[#060a13]/90 border border-slate-800 p-3">
-                <div class="flex items-center justify-between text-xs mb-1.5">
-                  <span class="font-semibold text-slate-300">Soglia Profitto Minima (<span class="harvest-curr-sym">€</span>)</span>
-                  <span id="harvest-min-eur-label" class="font-mono-num font-bold text-emerald-300">+€ 25,00</span>
-                </div>
-                <input id="range-harvest-min-eur" type="range" min="10" max="500" step="10" value="25" class="w-full accent-emerald-400 cursor-pointer" />
-              </div>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-            <button id="btn-close-all-green" type="button" class="py-3 px-3.5 rounded-xl text-xs font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">Chiudi Tutte in Verde</button>
-            <button id="btn-close-above-threshold" type="button" class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-teal-400 hover:bg-teal-300 text-slate-950 transition cursor-pointer">Chiudi Sopra Soglia</button>
-            <button id="btn-close-best-profit" type="button" class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">Chiudi Miglior Profitto</button>
-          </div>
-        </div>
+        <div id="mp-keys-list" class="space-y-3 max-h-[480px] overflow-y-auto pr-1"></div>
       </div>
 
-      <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h3 class="text-lg font-extrabold text-white">Posizioni Aperte Multi-Asset</h3>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button data-pos-filter="ALL" type="button" class="pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 cursor-pointer">Tutte</button>
-            <button data-pos-filter="PROFIT" type="button" class="pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 cursor-pointer">Solo in Profitto</button>
-            <button data-pos-filter="LOSS" type="button" class="pos-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-rose-300 hover:bg-slate-700 cursor-pointer">In Perdita</button>
+      <!-- PONTE BINGX LIVE + ORDINI & POSIZIONI -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="rounded-2xl bg-gradient-to-br from-sky-950/35 via-[#0c1322] to-[#0c1322] border border-sky-500/40 p-4 sm:p-6 shadow-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/20 text-sky-200 border border-sky-400/45">
+                BINGX LIVE &amp; SIMULATION BRIDGE
+              </span>
+              <h2 class="text-xl font-extrabold text-white mt-1">Controllo Modalità &amp; Ordini</h2>
+            </div>
+            <button id="btn-test-active-bingx" type="button"
+              class="px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 transition cursor-pointer">
+              Testa Saldo &amp; Ticker BingX
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="bingx-source-mode" class="block text-[11px] font-semibold text-sky-300 mb-1">Sorgente Dati &amp; Ordini</label>
+              <select id="bingx-source-mode"
+                class="w-full rounded-xl bg-[#060a13] border border-sky-500/40 px-3 py-2 text-xs font-mono-num font-bold text-white focus:outline-none">
+                <option value="SIMULATION" class="bg-slate-900">Simulazione Locale</option>
+                <option value="BINGX_LIVE" class="bg-slate-900">BingX Live Proxy</option>
+              </select>
+            </div>
+            <div>
+              <label for="bingx-proxy-url" class="block text-[11px] font-semibold text-slate-400 mb-1">Proxy Endpoint</label>
+              <input id="bingx-proxy-url" type="text" value="/api/bingx"
+                class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num text-cyan-200 focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label for="bingx-pair" class="block text-[11px] font-semibold text-slate-400 mb-1">Coppia Perpetual</label>
+              <select id="bingx-pair"
+                class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-emerald-300 focus:outline-none">
+                <option value="BTC-USDT" class="bg-slate-900">BTC-USDT</option>
+                <option value="ETH-USDT" class="bg-slate-900">ETH-USDT</option>
+                <option value="SOL-USDT" class="bg-slate-900">SOL-USDT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
+            <div>
+              <label for="ord-side" class="block text-[11px] font-semibold text-slate-400 mb-1">Lato</label>
+              <select id="ord-side"
+                class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+                <option value="LONG">LONG</option>
+                <option value="SHORT">SHORT</option>
+              </select>
+            </div>
+            <div>
+              <label for="ord-margin" class="block text-[11px] font-semibold text-slate-400 mb-1">Margine (€)</label>
+              <input id="ord-margin" type="number" min="10" step="10" value="100"
+                class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num text-white" />
+            </div>
+            <div>
+              <label for="ord-lev" class="block text-[11px] font-semibold text-slate-400 mb-1">Leva</label>
+              <select id="ord-lev"
+                class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num text-cyan-300">
+                <option value="1">1x</option>
+                <option value="2">2x</option>
+                <option value="5">5x</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button id="btn-send-order" type="button"
+                class="w-full py-2 px-3 rounded-xl text-xs font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
+                Invia Ordine
+              </button>
+            </div>
           </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[820px]">
-            <thead>
-              <tr class="border-b border-slate-800 text-[11px] font-mono-num uppercase text-slate-400">
-                <th class="py-2.5 px-3">Asset &amp; Mercato</th>
-                <th class="py-2.5 px-3">Lato / Leva</th>
-                <th class="py-2.5 px-3 text-right">Quantità</th>
-                <th class="py-2.5 px-3 text-right">Prezzo Medio</th>
-                <th class="py-2.5 px-3 text-right">Prezzo Attuale</th>
-                <th class="py-2.5 px-3 text-right">P&amp;L Aperto</th>
-                <th class="py-2.5 px-3 text-right">Azione Profitto</th>
-              </tr>
-            </thead>
-            <tbody id="positions-table-body" class="divide-y divide-slate-800/70 text-xs"></tbody>
-          </table>
+
+        <div class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">Posizioni Aperte</h3>
+            <button id="btn-close-all-green" type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
+              Chiudi Tutte in Verde
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[580px]">
+              <thead>
+                <tr class="border-b border-slate-800 text-[11px] font-mono-num uppercase text-slate-400">
+                  <th class="py-2 px-2">Asset</th>
+                  <th class="py-2 px-2">Lato / Leva</th>
+                  <th class="py-2 px-2 text-right">Qty</th>
+                  <th class="py-2 px-2 text-right">Ingresso</th>
+                  <th class="py-2 px-2 text-right">Attuale</th>
+                  <th class="py-2 px-2 text-right">P&amp;L</th>
+                  <th class="py-2 px-2 text-right">Azione</th>
+                </tr>
+              </thead>
+              <tbody id="pos-tbody" class="divide-y divide-slate-800/70 text-xs"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- HODLIE-PROFITLOG -->
-    <section id="section-profit-log" class="rounded-2xl bg-[#0c1322] border border-emerald-500/35 p-4 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">HODLIE-PROFITLOG · STORICO CHIUSURE IN PROFITTO</span>
-          <span id="profit-log-stats-pill" class="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 chiusure · Totale +€ 0,00</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Registro Operazioni Chiuse con Profitto</h2>
-        </div>
-        <button id="btn-export-profit-csv" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">Esporta CSV Profitti</button>
+    <!-- FLOTTA 12 ROBOT UMANOIDI -->
+    <section class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h2 class="text-xl font-extrabold text-white">Flotta 12 Robot Umanoidi Hodlie v9.0</h2>
+        <button id="btn-learn-all" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">
+          Fai Imparare Tutti
+        </button>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[780px]">
-          <thead>
-            <tr class="border-b border-slate-800 text-[11px] font-mono-num uppercase text-slate-400">
-              <th class="py-2.5 px-3">Ora</th>
-              <th class="py-2.5 px-3">Asset &amp; Mercato</th>
-              <th class="py-2.5 px-3">Lato / Leva</th>
-              <th class="py-2.5 px-3 text-right">Ingresso → Uscita</th>
-              <th class="py-2.5 px-3">Modalità</th>
-              <th class="py-2.5 px-3 text-right">Profitto Netto</th>
-            </tr>
-          </thead>
-          <tbody id="profit-log-table-body" class="divide-y divide-slate-800/70 text-xs"></tbody>
-        </table>
-      </div>
+      <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
     </section>
   </div>
 
@@ -716,1059 +311,594 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'hodlie_v9_0_bingx_state';
-      const BX_SESSION_CREDS = 'hodlie_v9_0_bx_session_creds';
-      const BX_LOCAL_CREDS = 'hodlie_v9_0_bx_local_creds';
       const EUR_TO_USD = 1.09;
+      const MP_LOCAL_KEY = 'hodlie_mp_keys_local_v9';
+      const MP_SESSION_KEY = 'hodlie_mp_keys_session_v9';
+      const BRIDGE_STATE_KEY = 'hodlie_bridge_state_v9';
 
-      const WORK_DWELL_MS = 1850;
-      const EXECUTION_DWELL_MS = 1650;
-      const MIN_BADGE_HOLD_MS = 1400;
-      const MIN_LEARNING_DWELL_MS = 2400;
-      const LEARNING_PHASE_TICK_MS = 800;
-
-      const BINGX_SYMBOL_MAP = { BTC: 'BTC-USDT', ETH: 'ETH-USDT', SOL: 'SOL-USDT' };
-
-      const GLOBAL_ASSETS = [
-        { symbol: 'BTC', bingxPair: 'BTC-USDT', name: 'Bitcoin', sector: 'CRYPTO', exchange: 'BingX Swap / Cripto 24/7', priceEur: 64200, chg: 2.4, drift: 1.35 },
-        { symbol: 'ETH', bingxPair: 'ETH-USDT', name: 'Ethereum', sector: 'CRYPTO', exchange: 'BingX Swap / Cripto 24/7', priceEur: 2480, chg: 1.9, drift: 1.25 },
-        { symbol: 'SOL', bingxPair: 'SOL-USDT', name: 'Solana', sector: 'CRYPTO', exchange: 'BingX Swap / Cripto 24/7', priceEur: 148.5, chg: 3.6, drift: 1.5 },
-        { symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'US_STOCKS', exchange: 'NASDAQ / NYSE', priceEur: 124.8, chg: 2.8, drift: 1.2 },
-        { symbol: 'ENI', name: 'Eni S.p.A.', sector: 'EU_STOCKS', exchange: 'Piazza Affari / Euronext', priceEur: 14.62, chg: 1.3, drift: 0.85 },
-        { symbol: 'GLD', name: 'SPDR Gold Trust', sector: 'ETF_COMMODITIES', exchange: 'ETF & Materie Prime', priceEur: 214.6, chg: 1.0, drift: 0.75 }
+      const ROBOTS_INIT = [
+        { id: 'hodlie-radar', step: 1, name: 'Hodlie-Radar', role: 'Scansione Mercati & Volatilità', taskBtn: 'Scansiona Mercati', color: '#22d3ee', status: 'IDLE', learnPhase: 0, iq: 130.1 },
+        { id: 'hodlie-strategist', step: 2, name: 'Hodlie-Strategist', role: 'Strategia & Segnali LONG/SHORT', taskBtn: 'Genera Segnali', color: '#e879f9', status: 'IDLE', learnPhase: 0, iq: 131.4 },
+        { id: 'hodlie-executor', step: 3, name: 'Hodlie-Executor', role: 'Esecuzione Ordini BingX / Auto', taskBtn: 'Esegui Ordine', color: '#fbbf24', status: 'IDLE', learnPhase: 0, iq: 129.8 },
+        { id: 'hodlie-harvest', step: 4, name: 'Hodlie-Harvest', role: 'Chiusura Posizioni in Profitto', taskBtn: 'Chiudi in Profitto', color: '#34d399', status: 'IDLE', learnPhase: 0, iq: 133.2 },
+        { id: 'hodlie-shield', step: 5, name: 'Hodlie-Shield', role: 'Protezione Capitale & Leva', taskBtn: 'Proteggi Capitale', color: '#2dd4bf', status: 'IDLE', learnPhase: 0, iq: 132.1 },
+        { id: 'hodlie-rebal', step: 6, name: 'Hodlie-Rebal', role: 'Ribilanciamento Cash', taskBtn: 'Ribilancia Cash', color: '#38bdf8', status: 'IDLE', learnPhase: 0, iq: 129.9 },
+        { id: 'hodlie-sentiment', step: 7, name: 'Hodlie-Sentiment', role: 'Sentiment & Flussi', taskBtn: 'Analizza Sentiment', color: '#60a5fa', status: 'IDLE', learnPhase: 0, iq: 128.4 },
+        { id: 'hodlie-arbitrage', step: 8, name: 'Hodlie-Arbitrage', role: 'Spread & Correlazioni', taskBtn: 'Controlla Spread', color: '#fb923c', status: 'IDLE', learnPhase: 0, iq: 127.8 },
+        { id: 'hodlie-auditor', step: 9, name: 'Hodlie-Auditor', role: 'Audit Rischi & Slippage', taskBtn: 'Audita Esecuzione', color: '#818cf8', status: 'IDLE', learnPhase: 0, iq: 130.9 },
+        { id: 'hodlie-profitlog', step: 10, name: 'Hodlie-ProfitLog', role: 'Registro Profitti & CSV', taskBtn: 'Registra Profitti', color: '#10b981', status: 'IDLE', learnPhase: 0, iq: 134.1 },
+        { id: 'hodlie-errorguard', step: 11, name: 'Hodlie-ErrorGuard', role: 'Zero-Repeat Error Guard', taskBtn: 'Blocca Ripetizioni', color: '#fb7185', status: 'IDLE', learnPhase: 0, iq: 135.2 },
+        { id: 'hodlie-neuralcore', step: 12, name: 'Hodlie-NeuralCore', role: 'Cervello AI Collettivo', taskBtn: 'Sintetizza Flotta', color: '#a78bfa', status: 'IDLE', learnPhase: 0, iq: 135.8 }
       ];
 
-      const MISTAKE_TEMPLATES = {
-        CONTRO_REGIME: { label: 'Contro-Regime', defaultAsset: 'SOL' },
-        ENTRATA_SPIKE: { label: 'Entrata Prematura / Spike', defaultAsset: 'SOL' },
-        LEVA_ECCESSIVA: { label: 'Leva Eccessiva', defaultAsset: 'BTC' },
-        MANCATA_USCITA: { label: 'Mancata Uscita / Drawdown', defaultAsset: 'ETH' },
-        VOLATILITA_ESTREMA: { label: 'Volatilità Estrema', defaultAsset: 'BTC' }
+      let bridgeState = {
+        currency: 'EUR',
+        sourceMode: 'SIMULATION',
+        proxyUrl: '/api/bingx',
+        pair: 'BTC-USDT',
+        cashEur: 18950,
+        realizedEur: 784.5,
+        positions: [
+          { symbol: 'BTC', bingxPair: 'BTC-USDT', side: 'LONG', leverage: 1.5, quantity: 0.14, avgPrice: 61800, currentPrice: 64200 }
+        ],
+        robots: ROBOTS_INIT.map(r => ({ ...r }))
       };
 
-      const LEARNING_TOPICS = [
-        'Filtro anti-ripetizione firme errorSignature',
-        'Taratura dinamica soglia confidenza minima',
-        'Riduzione automatica leva su errore ripetuto',
-        'Consolidamento profitti con Auto-Harvest',
-        'Difesa contro falsi breakout & spike',
-        'Sincronizzazione regole anti-errore tra i 12 robot'
-      ];
-
-      let bxCreds = { apiKey: '', apiSecret: '', storage: 'session' };
-      function loadBxCreds() {
+      function loadBridgeState() {
         try {
-          const s = JSON.parse(sessionStorage.getItem(BX_SESSION_CREDS) || '{}');
-          const l = JSON.parse(localStorage.getItem(BX_LOCAL_CREDS) || '{}');
-          if (s.apiKey && s.apiSecret) bxCreds = { apiKey: s.apiKey, apiSecret: s.apiSecret, storage: 'session' };
-          else if (l.apiKey && l.apiSecret) bxCreds = { apiKey: l.apiKey, apiSecret: l.apiSecret, storage: 'local' };
+          const raw = localStorage.getItem(BRIDGE_STATE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            bridgeState = {
+              ...bridgeState,
+              ...p,
+              positions: Array.isArray(p.positions) ? p.positions : bridgeState.positions,
+              robots: ROBOTS_INIT.map((dr, i) => ({ ...dr, ...((p.robots && p.robots[i]) || {}), status: 'IDLE', learnPhase: 0 }))
+            };
+          }
         } catch (_) {}
       }
-      function saveBxCreds(apiKey, apiSecret, storage) {
-        bxCreds = { apiKey: apiKey.trim(), apiSecret: apiSecret.trim(), storage };
-        if (storage === 'local') {
-          localStorage.setItem(BX_LOCAL_CREDS, JSON.stringify({ apiKey: bxCreds.apiKey, apiSecret: bxCreds.apiSecret }));
-          sessionStorage.removeItem(BX_SESSION_CREDS);
-        } else {
-          sessionStorage.setItem(BX_SESSION_CREDS, JSON.stringify({ apiKey: bxCreds.apiKey, apiSecret: bxCreds.apiSecret }));
-          localStorage.removeItem(BX_LOCAL_CREDS);
-        }
-      }
-      function clearBxCreds() {
-        bxCreds = { apiKey: '', apiSecret: '', storage: 'session' };
-        sessionStorage.removeItem(BX_SESSION_CREDS);
-        localStorage.removeItem(BX_LOCAL_CREDS);
-        document.getElementById('bx-ui-api-key').value = '';
-        document.getElementById('bx-ui-api-secret').value = '';
-      }
-      function getBxAuthHeaders() {
-        const h = { 'Content-Type': 'application/json' };
-        if (bxCreds.apiKey) h['X-BX-APIKEY'] = bxCreds.apiKey;
-        if (bxCreds.apiSecret) h['X-BX-APISECRET'] = bxCreds.apiSecret;
-        return h;
-      }
 
-      function nowStr() {
-        return new Date().toTimeString().slice(0, 8);
-      }
-
-      function createInitialState() {
-        return {
-          currency: 'EUR',
-          executionMode: 'AUTO',
-          posFilter: 'ALL',
-          marketRegime: 'bull',
-          searchQuery: '',
-          cyclesCompleted: 4,
-          learningSessionsCount: 9,
-          sharedInsightsCount: 8,
-          cashBalance: 18950.0,
-          realizedProfitTotal: 784.5,
-          closedProfitCount: 4,
-          bingxConfig: {
-            sourceMode: 'SIMULATION',
-            proxyUrl: 'http://127.0.0.1:5000/api/bingx',
-            defaultPair: 'BTC-USDT',
-            lastPingText: 'Simulazione Locale (BTC-USDT) · 24ms'
-          },
-          harvestConfig: {
-            autoHarvest: true,
-            autoRebalanceCash: true,
-            minProfitPct: 2.0,
-            minProfitEur: 25.0
-          },
-          lossPrevention: {
-            protectionScore: 94.2,
-            minConfidencePct: 72,
-            errorsAvoidedCount: 6,
-            lossesPreventedEur: 495.0,
-            consecutiveLossStreak: 0,
-            maxSafeLeverage: 1.5,
-            assetCooldowns: {},
-            errorSignatures: {},
-            mistakesLog: []
-          },
-          neuralBrain: {
-            iqHistory: [125.5, 127.0, 128.8, 130.6, 131.8]
-          },
-          robots: [
-            { id: 'hodlie-radar', step: 1, name: 'Hodlie-Radar', role: 'Scansione Mercati & Volatilità', taskBtn: 'Scansiona Mercati', archetype: 'radar', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 74, xpNext: 100, iq: 130.1, winRate: 91.2, jobsDone: 18 },
-            { id: 'hodlie-strategist', step: 2, name: 'Hodlie-Strategist', role: 'Strategia & Segnali LONG/SHORT', taskBtn: 'Genera Segnali', archetype: 'strategist', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 60, xpNext: 100, iq: 131.4, winRate: 91.8, jobsDone: 17 },
-            { id: 'hodlie-executor', step: 3, name: 'Hodlie-Executor', role: 'Esecuzione Ordini BingX / Auto', taskBtn: 'Esegui Ordine', archetype: 'executor', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 66, xpNext: 100, iq: 129.8, winRate: 92.2, jobsDone: 16 },
-            { id: 'hodlie-harvest', step: 4, name: 'Hodlie-Harvest', role: 'Chiusura Posizioni in Profitto', taskBtn: 'Chiudi in Profitto', archetype: 'harvest', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 52, xpNext: 100, iq: 133.2, winRate: 93.6, jobsDone: 19 },
-            { id: 'hodlie-shield', step: 5, name: 'Hodlie-Shield', role: 'Protezione Capitale & Leva', taskBtn: 'Proteggi Capitale', archetype: 'shield', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 78, xpNext: 100, iq: 132.1, winRate: 92.9, jobsDone: 16 },
-            { id: 'hodlie-rebal', step: 6, name: 'Hodlie-Rebal', role: 'Ribilanciamento Cash', taskBtn: 'Ribilancia Cash', archetype: 'rebal', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 56, xpNext: 100, iq: 129.9, winRate: 91.7, jobsDone: 15 },
-            { id: 'hodlie-sentiment', step: 7, name: 'Hodlie-Sentiment', role: 'Sentiment & Flussi', taskBtn: 'Analizza Sentiment', archetype: 'sentiment', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 45, xpNext: 100, iq: 128.4, winRate: 91.0, jobsDone: 14 },
-            { id: 'hodlie-arbitrage', step: 8, name: 'Hodlie-Arbitrage', role: 'Spread & Correlazioni', taskBtn: 'Controlla Spread', archetype: 'arbitrage', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 64, xpNext: 100, iq: 127.8, winRate: 90.8, jobsDone: 13 },
-            { id: 'hodlie-auditor', step: 9, name: 'Hodlie-Auditor', role: 'Audit Rischi & Slippage', taskBtn: 'Audita Esecuzione', archetype: 'auditor', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 58, xpNext: 100, iq: 130.9, winRate: 93.2, jobsDone: 15 },
-            { id: 'hodlie-profitlog', step: 10, name: 'Hodlie-ProfitLog', role: 'Registro Profitti & CSV', taskBtn: 'Registra Profitti', archetype: 'profitlog', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 68, xpNext: 100, iq: 134.1, winRate: 100.0, jobsDone: 16 },
-            { id: 'hodlie-errorguard', step: 11, name: 'Hodlie-ErrorGuard', role: 'Zero-Repeat Error Guard', taskBtn: 'Blocca Ripetizioni', archetype: 'errorguard', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 7, xp: 80, xpNext: 100, iq: 135.2, winRate: 95.6, jobsDone: 20 },
-            { id: 'hodlie-neuralcore', step: 12, name: 'Hodlie-NeuralCore', role: 'Cervello AI Collettivo', taskBtn: 'Sintetizza Flotta', archetype: 'neural', status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 7, xp: 72, xpNext: 100, iq: 135.8, winRate: 94.3, jobsDone: 17 }
-          ],
-          positions: [
-            { symbol: 'BTC', bingxPair: 'BTC-USDT', name: 'Bitcoin', sector: 'CRYPTO', exchange: 'BingX Swap / Cripto 24/7', side: 'LONG', leverage: 1.5, quantity: 0.14, avgPrice: 61800, currentPrice: 64200, change24hPct: 2.4, driftMultiplier: 1.35 },
-            { symbol: 'ETH', bingxPair: 'ETH-USDT', name: 'Ethereum', sector: 'CRYPTO', exchange: 'BingX Swap / Cripto 24/7', side: 'LONG', leverage: 1.5, quantity: 2.6, avgPrice: 2380, currentPrice: 2480, change24hPct: 1.9, driftMultiplier: 1.25 },
-            { symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'US_STOCKS', exchange: 'NASDAQ / NYSE', side: 'LONG', leverage: 1.5, quantity: 14, avgPrice: 118.5, currentPrice: 124.8, change24hPct: 2.8, driftMultiplier: 1.2 },
-            { symbol: 'GLD', name: 'SPDR Gold Trust', sector: 'ETF_COMMODITIES', exchange: 'ETF & Materie Prime', side: 'LONG', leverage: 1.0, quantity: 12, avgPrice: 209.5, currentPrice: 214.6, change24hPct: 1.0, driftMultiplier: 0.75 }
-          ],
-          profitHistory: [
-            { id: 'pr-1', time: '07:40:12', symbol: 'BTC', name: 'Bitcoin', sector: 'CRYPTO', side: 'LONG', leverage: 1.5, quantity: 0.08, entryPrice: 60900, exitPrice: 62750, mode: 'AUTO_HARVEST', profitEur: 222.0, profitPct: 4.56 }
-          ],
-          lessonsLog: [
-            { id: 'ls-1', time: '08:12:04', agent: 'Hodlie-ErrorGuard', text: 'Zero-Repeat Guard attivo su combinazioni ad alto rischio.' },
-            { id: 'ls-2', time: '08:28:15', agent: 'Hodlie-NeuralCore', text: 'Sincronizzazione regole anti-errore tra tutti i 12 robot.' }
-          ]
-        };
-      }
-
-      function loadState() {
-        const fb = createInitialState();
+      function saveBridgeState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return fb;
-          const p = JSON.parse(raw);
-          return {
-            ...fb,
-            ...p,
-            bingxConfig: { ...fb.bingxConfig, ...(p.bingxConfig || {}) },
-            harvestConfig: { ...fb.harvestConfig, ...(p.harvestConfig || {}) },
-            lossPrevention: { ...fb.lossPrevention, ...(p.lossPrevention || {}) },
-            neuralBrain: { ...fb.neuralBrain, ...(p.neuralBrain || {}) },
-            robots: fb.robots.map((dr, i) => ({ ...dr, ...((p.robots && p.robots[i]) || {}), status: 'IDLE', learnPhase: 0, learnRemainingMs: 0 })),
-            positions: Array.isArray(p.positions) ? p.positions : fb.positions,
-            profitHistory: Array.isArray(p.profitHistory) ? p.profitHistory : fb.profitHistory,
-            lessonsLog: Array.isArray(p.lessonsLog) ? p.lessonsLog : fb.lessonsLog
-          };
-        } catch (_) {
-          return fb;
-        }
-      }
-
-      let state = loadState();
-      let simulateAllMarketsOpen = true;
-
-      const loopEngine = {
-        state: 'AUTONOMOUS_ACTIVE',
-        runToken: 0,
-        isExecuting: false,
-        pausedByUser: false,
-        pausedByHidden: false,
-        fleetActive: true,
-        currentStep: 0,
-        totalSteps: 12,
-        currentPhaseLabel: 'Avvio Flotta Autonoma',
-        lastHoldMs: 0,
-        errorCount: 0,
-        lastAction: 'Flotta avviata automaticamente · rotazione continua attiva',
-        timers: new Set(),
-        intervals: new Set(),
-        learningIntervals: new Map(),
-        badgeHoldUntil: new Map()
-      };
-
-      function registerTimer(id) { loopEngine.timers.add(id); return id; }
-      function registerInterval(id) { loopEngine.intervals.add(id); return id; }
-      function clearAllEngineTimers() {
-        loopEngine.timers.forEach(t => clearTimeout(t));
-        loopEngine.timers.clear();
-        loopEngine.intervals.forEach(iv => clearInterval(iv));
-        loopEngine.intervals.clear();
-        loopEngine.learningIntervals.forEach(iv => clearInterval(iv));
-        loopEngine.learningIntervals.clear();
-      }
-      function sleepToken(ms, token) {
-        return new Promise(resolve => {
-          const id = registerTimer(setTimeout(() => {
-            loopEngine.timers.delete(id);
-            resolve(token === loopEngine.runToken && !loopEngine.pausedByUser && !loopEngine.pausedByHidden);
-          }, ms));
-        });
-      }
-      function canAutonomousLoopRun() {
-        return Boolean(loopEngine.fleetActive && !loopEngine.pausedByUser && !loopEngine.pausedByHidden);
-      }
-      function transitionLoopState(nextState, label = '') {
-        loopEngine.state = nextState;
-        if (label) loopEngine.currentPhaseLabel = label;
-        renderLoopDiagnostics();
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            currency: state.currency,
-            executionMode: state.executionMode,
-            posFilter: state.posFilter,
-            marketRegime: state.marketRegime,
-            cyclesCompleted: state.cyclesCompleted,
-            learningSessionsCount: state.learningSessionsCount,
-            sharedInsightsCount: state.sharedInsightsCount,
-            cashBalance: state.cashBalance,
-            realizedProfitTotal: state.realizedProfitTotal,
-            closedProfitCount: state.closedProfitCount,
-            bingxConfig: state.bingxConfig,
-            harvestConfig: state.harvestConfig,
-            lossPrevention: state.lossPrevention,
-            neuralBrain: state.neuralBrain,
-            robots: state.robots.map(r => ({ id: r.id, step: r.step, name: r.name, level: r.level, xp: r.xp, xpNext: r.xpNext, iq: r.iq, winRate: r.winRate, jobsDone: r.jobsDone })),
-            positions: state.positions,
-            profitHistory: state.profitHistory,
-            lessonsLog: state.lessonsLog
+          localStorage.setItem(BRIDGE_STATE_KEY, JSON.stringify({
+            currency: bridgeState.currency,
+            sourceMode: bridgeState.sourceMode,
+            proxyUrl: bridgeState.proxyUrl,
+            pair: bridgeState.pair,
+            cashEur: bridgeState.cashEur,
+            realizedEur: bridgeState.realizedEur,
+            positions: bridgeState.positions,
+            robots: bridgeState.robots.map(r => ({ id: r.id, iq: r.iq }))
           }));
         } catch (_) {}
       }
 
-      function notifyToast(message, type = 'info') {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-        const pal = {
-          success: 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100',
-          warning: 'bg-amber-950/95 border-amber-400/60 text-amber-100',
-          error: 'bg-rose-950/95 border-rose-400/60 text-rose-100',
-          learning: 'bg-violet-950/95 border-violet-400/60 text-violet-100',
-          info: 'bg-slate-900/95 border-cyan-400/50 text-cyan-100'
+      function readStore(storageType) {
+        try {
+          const raw = storageType === 'session'
+            ? sessionStorage.getItem(MP_SESSION_KEY)
+            : localStorage.getItem(MP_LOCAL_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function writeStore(storageType, list) {
+        const serialized = JSON.stringify(list);
+        if (storageType === 'session') {
+          sessionStorage.setItem(MP_SESSION_KEY, serialized);
+        } else {
+          localStorage.setItem(MP_LOCAL_KEY, serialized);
+        }
+      }
+
+      function getAllConnections() {
+        return [
+          ...readStore('local').map(item => ({ ...item, storage: 'local' })),
+          ...readStore('session').map(item => ({ ...item, storage: 'session' }))
+        ];
+      }
+
+      function getActiveBingxConnection() {
+        const all = getAllConnections();
+        return all.find(c => c.active && c.provider === 'BINGX_SWAP' && c.apiKey && c.apiSecret)
+          || all.find(c => c.active && c.apiKey && c.apiSecret)
+          || null;
+      }
+
+      function maskKey(val) {
+        if (!val) return '—';
+        if (val.length <= 8) return '••••••••';
+        return `${val.slice(0, 8)}...${val.slice(-4)}`;
+      }
+
+      function toast(msg, type = 'info') {
+        const box = document.getElementById('toast-container');
+        const map = {
+          success: 'bg-emerald-950 border-emerald-400/60 text-emerald-100',
+          warning: 'bg-amber-950 border-amber-400/60 text-amber-100',
+          error: 'bg-rose-950 border-rose-400/60 text-rose-100',
+          info: 'bg-slate-900 border-cyan-400/50 text-cyan-100'
         };
         const el = document.createElement('div');
-        el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl transition-all duration-300 ${pal[type] || pal.info}`;
-        el.textContent = message;
-        container.appendChild(el);
-        const rem = registerTimer(setTimeout(() => {
-          loopEngine.timers.delete(rem);
-          el.style.opacity = '0';
-          const del = registerTimer(setTimeout(() => { loopEngine.timers.delete(del); el.remove(); }, 250));
-        }, 3500));
+        el.className = `rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl ${map[type] || map.info}`;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
       }
 
-      function convertAmount(eurVal) {
-        const n = Number(eurVal) || 0;
-        return state.currency === 'USD' ? n * EUR_TO_USD : n;
+      function fmt(eur, showPlus = false) {
+        const v = bridgeState.currency === 'USD' ? eur * EUR_TO_USD : eur;
+        const sym = bridgeState.currency === 'USD' ? '$' : '€';
+        const s = Math.abs(v).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (v < 0) return `-${sym} ${s}`;
+        if (showPlus && v > 0) return `+${sym} ${s}`;
+        return `${sym} ${s}`;
       }
 
-      function formatMoney(eurVal, showPlus = false) {
-        const n = Number(eurVal) || 0;
-        const abs = Math.abs(convertAmount(n)).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const sym = state.currency === 'USD' ? '$' : '€';
-        if (n < 0) return `-${sym} ${abs}`;
-        if (showPlus && n > 0) return `+${sym} ${abs}`;
-        return `${sym} ${abs}`;
+      function pnlOf(p) {
+        const dir = p.side === 'SHORT' ? -1 : 1;
+        return Number((((p.currentPrice - p.avgPrice) * p.quantity * dir) * p.leverage).toFixed(2));
       }
 
       function getProxyBase() {
-        return String(state.bingxConfig?.proxyUrl || 'http://127.0.0.1:5000/api/bingx').replace(/\/+$/, '');
+        return String(bridgeState.proxyUrl || '/api/bingx').replace(/\/+$/, '');
       }
 
-      function isBingxLiveMode() {
-        return state.bingxConfig?.sourceMode === 'BINGX_LIVE';
-      }
-
-      async function syncBingxLive(showNotify = false) {
-        if (!isBingxLiveMode()) {
-          const ms = Math.floor(18 + Math.random() * 24);
-          state.bingxConfig.lastPingText = `Simulazione Locale (${state.bingxConfig.defaultPair}) · ${ms}ms`;
-          saveState();
-          renderBingxSection();
+      async function testConnection(conn, badgeEl) {
+        const t0 = performance.now();
+        if (!conn.apiKey || !conn.apiSecret) {
+          if (badgeEl) {
+            badgeEl.textContent = 'Manca API Key o API Secret';
+            badgeEl.className = 'text-xs font-mono-num text-rose-400 pt-1';
+          }
+          toast('Inserisci sia Chiave API che Chiave Segreta (API Secret).', 'warning');
           return;
         }
-        const base = getProxyBase();
-        const pair = state.bingxConfig.defaultPair || 'BTC-USDT';
-        const t0 = performance.now();
         try {
+          const base = getProxyBase();
           const [tkRes, accRes] = await Promise.all([
-            fetch(`${base}/ticker?symbol=${encodeURIComponent(pair)}`),
-            fetch(`${base}/account`, { headers: getBxAuthHeaders() })
+            fetch(`${base}/ticker?symbol=${encodeURIComponent(bridgeState.pair)}`),
+            fetch(`${base}/account`, {
+              headers: {
+                'X-BX-APIKEY': conn.apiKey,
+                'X-BX-APISECRET': conn.apiSecret
+              }
+            })
           ]);
-          const rtt = Math.max(1, Math.round(performance.now() - t0));
+          const ms = Math.max(1, Math.round(performance.now() - t0));
           const tk = await tkRes.json().catch(() => ({}));
           const acc = await accRes.json().catch(() => ({}));
 
           if (Number(tk.price) > 0) {
-            const sym = pair.split('-')[0];
-            const pos = state.positions.find(p => p.symbol === sym);
+            document.getElementById('kpi-live-price').textContent = `$ ${Number(tk.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            const sym = bridgeState.pair.split('-')[0];
+            const pos = bridgeState.positions.find(x => x.symbol === sym);
             if (pos) pos.currentPrice = Number((Number(tk.price) / EUR_TO_USD).toFixed(2));
           }
-          if (acc && acc.code === 0 && Array.isArray(acc.data)) {
-            const usdt = acc.data.find(b => b.asset === 'USDT');
-            if (usdt && Number(usdt.balance) >= 0) {
-              state.cashBalance = Number((Number(usdt.balance) / EUR_TO_USD).toFixed(2));
+
+          if (accRes.ok && acc && Number(acc.code) === 0) {
+            if (Array.isArray(acc.data)) {
+              const usdt = acc.data.find(b => b.asset === 'USDT');
+              if (usdt && Number(usdt.balance) >= 0) {
+                bridgeState.cashEur = Number((Number(usdt.balance) / EUR_TO_USD).toFixed(2));
+              }
             }
-            state.bingxConfig.lastPingText = `BingX LIVE OK (${pair}) · ${rtt}ms`;
-            if (showNotify) notifyToast(`Connesso a BingX Live (${pair}, ${rtt}ms).`, 'success');
-          } else {
-            state.bingxConfig.lastPingText = `BingX Auth/Risposta (${pair}) · ${rtt}ms`;
-            if (showNotify) notifyToast(`BingX: ${acc.msg || 'verifica API Key e API Secret'}`, 'warning');
-          }
-          saveState();
-          renderAll();
-        } catch (err) {
-          const rtt = Math.max(1, Math.round(performance.now() - t0));
-          state.bingxConfig.lastPingText = `Proxy Offline (${pair}) · ${rtt}ms`;
-          saveState();
-          renderBingxSection();
-          if (showNotify) notifyToast(`Errore proxy BingX (${base}): ${err.message}`, 'error');
-        }
-      }
-
-      async function sendBingxOrder({ symbol, side, leverage, marginEur }) {
-        const pair = BINGX_SYMBOL_MAP[symbol] || `${symbol}-USDT`;
-        if (!isBingxLiveMode()) return { ok: true };
-        if (!bxCreds.apiKey || !bxCreds.apiSecret) {
-          throw new Error('Inserisci API Key e API Secret sulla Dashboard');
-        }
-        const res = await fetch(`${getProxyBase()}/order`, {
-          method: 'POST',
-          headers: getBxAuthHeaders(),
-          body: JSON.stringify({
-            symbol: pair,
-            side: side === 'SHORT' ? 'SELL' : 'BUY',
-            positionSide: side,
-            leverage: Number(leverage || 1),
-            marginUsdt: Number((Number(marginEur || 0) * EUR_TO_USD).toFixed(2))
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || (data.order && Number(data.order.code) !== 0)) {
-          throw new Error(data.msg || data.order?.msg || `HTTP ${res.status}`);
-        }
-        return data;
-      }
-
-      async function sendBingxClose(pos) {
-        const pair = pos.bingxPair || BINGX_SYMBOL_MAP[pos.symbol] || `${pos.symbol}-USDT`;
-        if (!isBingxLiveMode()) return { ok: true };
-        if (!bxCreds.apiKey || !bxCreds.apiSecret) {
-          throw new Error('Inserisci API Key e API Secret sulla Dashboard');
-        }
-        const res = await fetch(`${getProxyBase()}/close`, {
-          method: 'POST',
-          headers: getBxAuthHeaders(),
-          body: JSON.stringify({ symbol: pair, positionSide: pos.side, quantity: Number(pos.quantity || 0) })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || (data.code && Number(data.code) !== 0)) {
-          throw new Error(data.msg || `HTTP ${res.status}`);
-        }
-        return data;
-      }
-
-      function buildErrorSignature(category, symbol, side = 'LONG', regime = state.marketRegime) {
-        return `${String(category).toUpperCase()}|${String(symbol).toUpperCase()}|${String(side).toUpperCase()}|${String(regime).toLowerCase()}`;
-      }
-
-      function evaluateZeroRepeatGate(symbol, side, leverage) {
-        const sig = buildErrorSignature('CONTRO_REGIME', symbol, side);
-        const levSig = buildErrorSignature('LEVA_ECCESSIVA', symbol, side);
-        const rec = state.lossPrevention.errorSignatures?.[sig] || state.lossPrevention.errorSignatures?.[levSig];
-        if (rec && Number(rec.quarantinedUntil || 0) > Date.now()) {
-          rec.blockedCount = Number(rec.blockedCount || 0) + 1;
-          rec.repeatCount = Number(rec.repeatCount || 1) + 1;
-          state.lossPrevention.errorsAvoidedCount = Number(state.lossPrevention.errorsAvoidedCount || 0) + 1;
-          return { blocked: true, signature: rec.signature, repeatCount: rec.repeatCount };
-        }
-        return { blocked: false };
-      }
-
-      function recordErrorSignature(categoryKey, symbol, side, lossEur) {
-        const tpl = MISTAKE_TEMPLATES[categoryKey] || MISTAKE_TEMPLATES.CONTRO_REGIME;
-        const sym = String(symbol || tpl.defaultAsset).toUpperCase();
-        const sd = String(side || 'LONG').toUpperCase();
-        const sig = buildErrorSignature(categoryKey, sym, sd);
-        const lp = state.lossPrevention;
-        lp.errorSignatures = lp.errorSignatures || {};
-        const prev = lp.errorSignatures[sig];
-        const repeatCount = prev ? Number(prev.repeatCount || 1) + 1 : 1;
-        const levCap = repeatCount >= 2 ? 1.0 : 1.2;
-        lp.errorSignatures[sig] = {
-          signature: sig,
-          category: categoryKey,
-          categoryLabel: tpl.label,
-          symbol: sym,
-          side: sd,
-          regime: state.marketRegime,
-          repeatCount,
-          blockedCount: prev ? Number(prev.blockedCount || 0) : 0,
-          quarantinedUntil: Date.now() + 90000 * repeatCount,
-          leverageCap: levCap,
-          ruleText: `Zero-Repeat [${sig}] (x${repeatCount}): quarantena attiva, leva <= ${levCap.toFixed(1)}x.`
-        };
-        lp.maxSafeLeverage = Math.min(Number(lp.maxSafeLeverage || 1.5), levCap);
-        lp.minConfidencePct = Math.min(94, Number(lp.minConfidencePct || 72) + 3);
-        lp.errorsAvoidedCount = Number(lp.errorsAvoidedCount || 0) + 1;
-        lp.lossesPreventedEur = Number((Number(lp.lossesPreventedEur || 0) + Math.abs(lossEur)).toFixed(2));
-        lp.mistakesLog.unshift({
-          id: `mst-${Date.now()}`,
-          time: nowStr(),
-          signature: sig,
-          categoryLabel: tpl.label,
-          symbol: sym,
-          lossEur: -Math.abs(lossEur),
-          lesson: `Registrata firma ${sig} (x${repeatCount}) e attivata quarantena.`,
-          countermeasure: lp.errorSignatures[sig].ruleText
-        });
-        saveState();
-        renderAll();
-        notifyToast(`Firma errore ${sig} registrata (x${repeatCount}).`, 'warning');
-      }
-
-      function finishRobotLearning(robotId, xpGain, iqGain, topic) {
-        const iv = loopEngine.learningIntervals.get(robotId);
-        if (iv) { clearInterval(iv); loopEngine.learningIntervals.delete(robotId); }
-        const r = state.robots.find(x => x.id === robotId);
-        if (!r) return;
-        r.status = 'IDLE';
-        r.learnPhase = 0;
-        r.learnRemainingMs = 0;
-        r.xp += xpGain;
-        r.iq = Number((r.iq + iqGain).toFixed(1));
-        while (r.xp >= r.xpNext) { r.xp -= r.xpNext; r.level += 1; r.xpNext = Math.round(r.xpNext * 1.15); }
-        state.learningSessionsCount += 1;
-        const avgIq = Number((state.robots.reduce((a, x) => a + x.iq, 0) / state.robots.length).toFixed(1));
-        state.neuralBrain.iqHistory.push(avgIq);
-        if (state.neuralBrain.iqHistory.length > 18) state.neuralBrain.iqHistory.shift();
-        state.lessonsLog.unshift({ id: `ls-${Date.now()}-${robotId}`, time: nowStr(), agent: r.name, text: `${topic} → QI ${r.iq.toFixed(1)}.` });
-        saveState();
-        renderAll();
-      }
-
-      function startLearningWithDwell(robotIds, customTopic = '', xpGain = 24, iqGain = 0.4, mult = 1) {
-        const ids = Array.isArray(robotIds) ? robotIds : [robotIds];
-        const totalDwell = Math.max(MIN_LEARNING_DWELL_MS, Math.round(MIN_LEARNING_DWELL_MS * mult));
-        ids.forEach((id, idx) => {
-          const r = state.robots.find(x => x.id === id);
-          if (!r) return;
-          if (loopEngine.learningIntervals.has(id)) {
-            clearInterval(loopEngine.learningIntervals.get(id));
-            loopEngine.learningIntervals.delete(id);
-          }
-          const topic = customTopic || LEARNING_TOPICS[(state.learningSessionsCount + idx) % LEARNING_TOPICS.length];
-          r.status = 'LEARNING';
-          r.learnPhase = 1;
-          r.learnTopic = topic;
-          r.learnRemainingMs = totalDwell;
-          const t0 = Date.now();
-          const iv = registerInterval(setInterval(() => {
-            const elapsed = Date.now() - t0;
-            const rem = Math.max(0, totalDwell - elapsed);
-            r.learnRemainingMs = rem;
-            const ratio = Math.min(1, elapsed / totalDwell);
-            r.learnPhase = ratio < 0.34 ? 1 : (ratio < 0.67 ? 2 : 3);
-            renderFleetGrid();
-            renderLearningSection();
-            if (rem <= 0) finishRobotLearning(id, xpGain, iqGain, topic);
-          }, 250));
-          loopEngine.learningIntervals.set(id, iv);
-        });
-        renderFleetGrid();
-        renderLearningSection();
-      }
-
-      function computePositionMetrics(pos) {
-        const qty = Number(pos.quantity) || 0;
-        const avg = Number(pos.avgPrice) || 0;
-        const cur = Number(pos.currentPrice) || avg;
-        const lev = Number(pos.leverage) || 1;
-        const dir = pos.side === 'SHORT' ? -1 : 1;
-        const pnlEur = Number((((cur - avg) * qty * dir) * lev).toFixed(2));
-        const costBasis = Math.max(1, avg * qty);
-        const pnlPct = Number((((cur - avg) / Math.max(0.0001, avg)) * 100 * dir * lev).toFixed(2));
-        const marketValueEur = Number(Math.max(0, costBasis + pnlEur).toFixed(2));
-        const aboveThreshold = pnlEur > 0 && (pnlPct >= Number(state.harvestConfig.minProfitPct) || pnlEur >= Number(state.harvestConfig.minProfitEur));
-        return { pnlEur, pnlPct, marketValueEur, aboveThreshold };
-      }
-
-      function tickPrices() {
-        const factor = state.marketRegime === 'bull' ? 0.004 : state.marketRegime === 'bear' ? -0.0035 : 0.001;
-        state.positions.forEach(pos => {
-          const drift = Number(pos.driftMultiplier) || 1.0;
-          const stepPct = factor * drift + (Math.random() - 0.48) * 0.014 * drift;
-          pos.currentPrice = Number(Math.max(0.05, Number(pos.currentPrice) * (1 + stepPct)).toFixed(2));
-        });
-        if (state.harvestConfig.autoHarvest) closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
-        saveState();
-        renderKpisAndPortfolio();
-      }
-
-      async function closeSinglePositionInProfit(symbol, mode = 'MANUAL') {
-        const idx = state.positions.findIndex(p => p.symbol === symbol);
-        if (idx === -1) return false;
-        const pos = state.positions[idx];
-        const m = computePositionMetrics(pos);
-        if (m.pnlEur <= 0) {
-          if (mode === 'MANUAL') notifyToast(`${pos.symbol} non è in profitto.`, 'warning');
-          return false;
-        }
-        try {
-          await sendBingxClose(pos);
-        } catch (err) {
-          notifyToast(`Chiusura BingX bloccata per ${pos.symbol}: ${err.message}`, 'error');
-          return false;
-        }
-        state.cashBalance = Number((state.cashBalance + pos.avgPrice * pos.quantity + m.pnlEur).toFixed(2));
-        state.realizedProfitTotal = Number((state.realizedProfitTotal + m.pnlEur).toFixed(2));
-        state.closedProfitCount += 1;
-        state.profitHistory.unshift({
-          id: `pr-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          time: nowStr(),
-          symbol: pos.symbol,
-          name: pos.name,
-          sector: pos.sector,
-          side: pos.side,
-          leverage: pos.leverage,
-          quantity: pos.quantity,
-          entryPrice: pos.avgPrice,
-          exitPrice: pos.currentPrice,
-          mode,
-          profitEur: m.pnlEur,
-          profitPct: m.pnlPct
-        });
-        state.positions.splice(idx, 1);
-        saveState();
-        renderAll(true);
-        notifyToast(`Chiusa ${pos.symbol} in profitto: +${formatMoney(m.pnlEur)}.`, 'success');
-        return true;
-      }
-
-      async function closeProfitsBatch(filterMode = 'all', sourceLabel = 'MANUAL', silentIfNone = false) {
-        let closed = 0;
-        if (filterMode === 'best') {
-          let bestIdx = -1;
-          let bestPnl = 0;
-          state.positions.forEach((p, i) => {
-            const pnl = computePositionMetrics(p).pnlEur;
-            if (pnl > bestPnl) { bestPnl = pnl; bestIdx = i; }
-          });
-          if (bestIdx !== -1 && await closeSinglePositionInProfit(state.positions[bestIdx].symbol, sourceLabel)) closed = 1;
-        } else {
-          for (let i = state.positions.length - 1; i >= 0; i -= 1) {
-            const pos = state.positions[i];
-            const m = computePositionMetrics(pos);
-            if (filterMode === 'threshold' ? m.aboveThreshold : m.pnlEur > 0) {
-              if (await closeSinglePositionInProfit(pos.symbol, sourceLabel)) closed += 1;
+            if (badgeEl) {
+              badgeEl.textContent = `Connessione OK · ${ms}ms`;
+              badgeEl.className = 'text-xs font-mono-num text-emerald-400 pt-1';
             }
-          }
-        }
-        if (closed === 0 && !silentIfNone) notifyToast('Nessuna posizione in profitto da chiudere.', 'info');
-        return closed;
-      }
-
-      async function executeOrderInternal({ sym, side, margin, requestedLev, source = 'MANUAL' }) {
-        const gate = evaluateZeroRepeatGate(sym, side, requestedLev);
-        if (gate.blocked) {
-          renderMistakeShieldSection();
-          notifyToast(`Zero-Repeat Guard ha bloccato ${sym} ${side} (${gate.signature} x${gate.repeatCount}).`, 'warning');
-          return false;
-        }
-        const lev = Math.min(requestedLev, Number(state.lossPrevention.maxSafeLeverage || 1.5));
-        if (margin > state.cashBalance) {
-          if (source === 'MANUAL') notifyToast('Liquidità insufficiente.', 'warning');
-          return false;
-        }
-        const cat = GLOBAL_ASSETS.find(a => a.symbol === sym) || GLOBAL_ASSETS[0];
-        try {
-          await sendBingxOrder({ symbol: sym, side, leverage: lev, marginEur: margin });
-        } catch (err) {
-          notifyToast(`Ordine BingX non eseguito: ${err.message}`, 'error');
-          return false;
-        }
-        const idx = state.positions.findIndex(p => p.symbol === sym);
-        const refPrice = idx !== -1 ? Number(state.positions[idx].currentPrice) : cat.priceEur;
-        const addQty = (margin * lev) / refPrice;
-        const dec = cat.sector === 'CRYPTO' ? 4 : 2;
-        if (idx !== -1) {
-          state.positions[idx].quantity = Number((Number(state.positions[idx].quantity) + addQty).toFixed(dec));
-        } else {
-          state.positions.push({
-            symbol: cat.symbol,
-            bingxPair: cat.bingxPair || null,
-            name: cat.name,
-            sector: cat.sector,
-            exchange: cat.exchange,
-            side,
-            leverage: lev,
-            quantity: Number(addQty.toFixed(dec)),
-            avgPrice: Number(refPrice.toFixed(2)),
-            currentPrice: Number(refPrice.toFixed(2)),
-            driftMultiplier: cat.drift
-          });
-        }
-        state.cashBalance = Number((state.cashBalance - margin).toFixed(2));
-        saveState();
-        renderAll();
-        notifyToast(`${source === 'AUTO' ? 'Ordine Auto AI' : 'Ordine Manuale'} eseguito: ${side} ${sym} (${lev.toFixed(1)}x).`, 'success');
-        return true;
-      }
-
-      async function runSingleRobotWorkflow(robotId, token) {
-        const r = state.robots.find(x => x.id === robotId);
-        if (!r || token !== loopEngine.runToken) return false;
-        r.status = 'WORKING';
-        loopEngine.currentStep = r.step;
-        loopEngine.currentPhaseLabel = `${r.name}: Al Lavoro`;
-        renderFleetGrid();
-        renderLoopDiagnostics();
-        if (!await sleepToken(700, token)) return false;
-
-        r.status = 'EXECUTING';
-        loopEngine.currentPhaseLabel = `${r.name}: In Esecuzione`;
-        renderFleetGrid();
-        renderLoopDiagnostics();
-
-        if (r.id === 'hodlie-radar') {
-          await syncBingxLive(false);
-          tickPrices();
-        } else if (r.id === 'hodlie-executor' && (state.executionMode === 'AUTO' || state.executionMode === 'MIXED') && Math.random() < 0.3) {
-          const sym = (state.bingxConfig.defaultPair || 'BTC-USDT').split('-')[0];
-          await executeOrderInternal({ sym, side: 'LONG', margin: 150, requestedLev: 1, source: 'AUTO' });
-        } else if (r.id === 'hodlie-harvest' && state.harvestConfig.autoHarvest) {
-          await closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
-        }
-
-        if (!await sleepToken(600, token)) return false;
-        r.status = 'IDLE';
-        r.jobsDone += 1;
-        saveState();
-        renderAll();
-        return true;
-      }
-
-      async function runSingleRobotById(robotId) {
-        if (loopEngine.isExecuting) return;
-        loopEngine.isExecuting = true;
-        loopEngine.runToken += 1;
-        const tok = loopEngine.runToken;
-        transitionLoopState('RUNNING_STEP', `Step ${robotId}`);
-        try { await runSingleRobotWorkflow(robotId, tok); } finally {
-          if (tok === loopEngine.runToken) {
-            loopEngine.isExecuting = false;
-            loopEngine.currentStep = 0;
-            transitionLoopState(canAutonomousLoopRun() ? 'AUTONOMOUS_ACTIVE' : 'PAUSED', 'Pronto');
-          }
-        }
-      }
-
-      async function runFullFleetCycle() {
-        if (loopEngine.isExecuting || !canAutonomousLoopRun()) return;
-        loopEngine.isExecuting = true;
-        loopEngine.runToken += 1;
-        const tok = loopEngine.runToken;
-        transitionLoopState('RUNNING_CYCLE', 'Rotazione 1 → 12');
-        try {
-          for (const r of state.robots) {
-            if (tok !== loopEngine.runToken || !canAutonomousLoopRun()) break;
-            if (!await runSingleRobotWorkflow(r.id, tok)) break;
-          }
-          if (tok === loopEngine.runToken && canAutonomousLoopRun()) {
-            state.cyclesCompleted += 1;
-            saveState();
+            document.getElementById('kpi-ping').textContent = `BingX LIVE OK · ${ms}ms`;
+            saveBridgeState();
             renderAll();
+            toast(`Connessione BingX verificata per "${conn.label}" (${ms}ms).`, 'success');
+          } else {
+            const msg = acc.msg || `HTTP ${accRes.status}`;
+            if (badgeEl) {
+              badgeEl.textContent = `Errore (${msg}) · ${ms}ms`;
+              badgeEl.className = 'text-xs font-mono-num text-rose-400 pt-1';
+            }
+            document.getElementById('kpi-ping').textContent = `Errore auth · ${ms}ms`;
+            toast(`Errore test BingX: ${msg}`, 'error');
           }
-        } finally {
-          if (tok === loopEngine.runToken) {
-            loopEngine.isExecuting = false;
-            loopEngine.currentStep = 0;
-            transitionLoopState(canAutonomousLoopRun() ? 'AUTONOMOUS_ACTIVE' : 'PAUSED', 'Rotazione Autonoma Attiva');
+        } catch (err) {
+          const ms = Math.max(1, Math.round(performance.now() - t0));
+          if (badgeEl) {
+            badgeEl.textContent = `Offline · ${ms}ms`;
+            badgeEl.className = 'text-xs font-mono-num text-amber-400 pt-1';
           }
+          document.getElementById('kpi-ping').textContent = `Backend non raggiungibile · ${ms}ms`;
+          toast(`Errore di rete verso ${getProxyBase()}: ${err.message}`, 'error');
         }
       }
 
-      function renderHumanoidSvg(archetype) {
-        const colors = {
-          radar: '#22d3ee', strategist: '#e879f9', executor: '#fbbf24', harvest: '#34d399',
-          shield: '#2dd4bf', rebal: '#38bdf8', sentiment: '#60a5fa', arbitrage: '#fb923c',
-          auditor: '#818cf8', profitlog: '#10b981', errorguard: '#fb7185', neural: '#a78bfa'
-        };
-        const c = colors[archetype] || '#22d3ee';
-        return `
-          <svg viewBox="0 0 260 245" class="w-full h-40 select-none overflow-visible">
-            <g class="svg-orbit-cw" opacity="0.4"><circle cx="130" cy="132" r="80" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="5 9" /></g>
-            <g class="humanoid-base-anim">
-              <path d="M 108 176 L 103 214 L 116 214 L 122 178 Z" fill="${c}" opacity="0.85" />
-              <path d="M 152 176 L 157 214 L 144 214 L 138 178 Z" fill="${c}" opacity="0.85" />
-              <path d="M 98 102 Q 130 94 162 102 L 155 176 L 105 176 Z" fill="${c}" opacity="0.9" />
-              <rect x="98" y="38" width="64" height="54" rx="22" fill="${c}" />
-              <rect x="107" y="52" width="46" height="22" rx="10" fill="#060a13" />
-              <circle cx="120" cy="63" r="4" fill="#fff" />
-              <circle cx="140" cy="63" r="4" fill="#fff" />
-            </g>
-          </svg>`;
+      async function placeOrder() {
+        const side = document.getElementById('ord-side').value;
+        const margin = Math.max(10, Number(document.getElementById('ord-margin').value) || 0);
+        const lev = Number(document.getElementById('ord-lev').value) || 1;
+        const pair = bridgeState.pair;
+        const sym = pair.split('-')[0];
+
+        if (bridgeState.sourceMode === 'BINGX_LIVE') {
+          const activeConn = getActiveBingxConnection();
+          if (!activeConn) {
+            toast('Salva e attiva prima una connessione con API Key + API Secret.', 'warning');
+            return;
+          }
+          try {
+            const res = await fetch(`${getProxyBase()}/order`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-BX-APIKEY': activeConn.apiKey,
+                'X-BX-APISECRET': activeConn.apiSecret
+              },
+              body: JSON.stringify({
+                symbol: pair,
+                side: side === 'SHORT' ? 'SELL' : 'BUY',
+                positionSide: side,
+                leverage: lev,
+                marginUsdt: Number((margin * EUR_TO_USD).toFixed(2))
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || (data.order && Number(data.order.code) !== 0)) {
+              toast(`Ordine BingX rifiutato: ${data.msg || data.order?.msg || res.status}`, 'error');
+              return;
+            }
+            toast(`Ordine BingX Live inviato su ${pair} (${side} ${lev}x)!`, 'success');
+            await testConnection(activeConn, document.getElementById(`mp-status-${activeConn.id}`));
+          } catch (err) {
+            toast(`Errore invio ordine: ${err.message}`, 'error');
+          }
+          return;
+        }
+
+        const existing = bridgeState.positions.find(p => p.symbol === sym);
+        const px = existing ? existing.currentPrice : (sym === 'BTC' ? 64200 : sym === 'ETH' ? 2480 : 148.5);
+        const qty = Number(((margin * lev) / px).toFixed(4));
+        if (existing) existing.quantity = Number((existing.quantity + qty).toFixed(4));
+        else bridgeState.positions.push({ symbol: sym, bingxPair: pair, side, leverage: lev, quantity: qty, avgPrice: px, currentPrice: px });
+        bridgeState.cashEur = Number((bridgeState.cashEur - margin).toFixed(2));
+        saveBridgeState();
+        renderAll();
+        toast(`Ordine simulato: ${side} ${sym} (${lev}x).`, 'success');
       }
 
-      function renderBingxSection() {
-        const cfg = state.bingxConfig || {};
-        document.getElementById('bingx-source-mode').value = cfg.sourceMode || 'SIMULATION';
-        document.getElementById('bingx-proxy-url').value = cfg.proxyUrl || 'http://127.0.0.1:5000/api/bingx';
-        document.getElementById('bingx-contract-pair').value = cfg.defaultPair || 'BTC-USDT';
-        document.getElementById('bingx-ping-readout').textContent = cfg.lastPingText || 'Bridge Pronto · 24ms';
-        const isLive = cfg.sourceMode === 'BINGX_LIVE';
-        document.getElementById('header-bingx-pill').textContent = isLive ? `Bridge: BINGX LIVE (${cfg.defaultPair})` : 'Bridge: SIMULAZIONE LOCALE';
-        const hasCreds = Boolean(bxCreds.apiKey && bxCreds.apiSecret);
-        document.getElementById('header-bx-creds-pill').textContent = hasCreds ? `Credenziali BingX: OK (${bxCreds.storage === 'local' ? 'Locale' : 'Sessione'})` : 'Credenziali BingX: Non Inserite';
-        const badge = document.getElementById('bingx-bridge-status-badge');
-        badge.textContent = isLive ? 'Modalità: BingX Live Proxy' : 'Modalità: Simulazione Locale Attiva';
-        badge.className = isLive
-          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/20 text-sky-200 border border-sky-400/50'
-          : 'px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+      async function closePosition(sym) {
+        const idx = bridgeState.positions.findIndex(p => p.symbol === sym);
+        if (idx === -1) return;
+        const pos = bridgeState.positions[idx];
+        const p = pnlOf(pos);
+        if (p <= 0) {
+          toast(`${sym} non è in profitto.`, 'warning');
+          return;
+        }
+
+        if (bridgeState.sourceMode === 'BINGX_LIVE') {
+          const activeConn = getActiveBingxConnection();
+          if (!activeConn) {
+            toast('Salva e attiva prima una connessione con API Key + API Secret.', 'warning');
+            return;
+          }
+          try {
+            const res = await fetch(`${getProxyBase()}/close`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-BX-APIKEY': activeConn.apiKey,
+                'X-BX-APISECRET': activeConn.apiSecret
+              },
+              body: JSON.stringify({
+                symbol: pos.bingxPair || `${sym}-USDT`,
+                positionSide: pos.side,
+                quantity: pos.quantity
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || (data.code && Number(data.code) !== 0)) {
+              toast(`Chiusura BingX rifiutata: ${data.msg || res.status}`, 'error');
+              return;
+            }
+            toast(`Chiusura BingX Live eseguita su ${sym}!`, 'success');
+          } catch (err) {
+            toast(`Errore chiusura: ${err.message}`, 'error');
+            return;
+          }
+        }
+
+        bridgeState.cashEur = Number((bridgeState.cashEur + pos.avgPrice * pos.quantity + p).toFixed(2));
+        bridgeState.realizedEur = Number((bridgeState.realizedEur + p).toFixed(2));
+        bridgeState.positions.splice(idx, 1);
+        saveBridgeState();
+        renderAll();
+        toast(`Chiusa ${sym} in profitto: ${fmt(p, true)}.`, 'success');
       }
 
-      function renderLoopDiagnostics() {
-        document.getElementById('header-loop-pill').textContent = `Motore: ${loopEngine.state}`;
-        document.getElementById('loop-diag-state').textContent = loopEngine.state;
-        document.getElementById('loop-diag-token').textContent = `#${loopEngine.runToken}`;
-        document.getElementById('loop-diag-step').textContent = `${loopEngine.currentStep}/${loopEngine.totalSteps}`;
-        document.getElementById('loop-diag-phase').textContent = loopEngine.currentPhaseLabel;
-        document.getElementById('loop-diag-dwell').textContent = `${WORK_DWELL_MS}/${EXECUTION_DWELL_MS}ms`;
-        document.getElementById('loop-diag-hold').textContent = `${loopEngine.lastHoldMs}ms`;
-        document.getElementById('loop-diag-errors').textContent = String(loopEngine.errorCount);
-        document.getElementById('btn-loop-pause-resume').textContent = loopEngine.pausedByUser ? 'Riprendi Motore' : 'Pausa Motore';
+      function renderConnections() {
+        const all = getAllConnections();
+        const countEl = document.getElementById('mp-keys-count');
+        const listEl = document.getElementById('mp-keys-list');
+        if (countEl) countEl.textContent = `${all.length} ${all.length === 1 ? 'chiave configurata' : 'chiavi configurate'}`;
+
+        const activeConn = getActiveBingxConnection();
+        const activePill = document.getElementById('header-active-key-pill');
+        if (activePill) {
+          activePill.textContent = activeConn
+            ? `API Key + Secret: ATTIVE (${activeConn.label})`
+            : 'API Key + Secret: Non Attive';
+        }
+
+        if (!listEl) return;
+        if (!all.length) {
+          listEl.innerHTML = '<div class="rounded-xl bg-[#060a13] border border-slate-800 p-4 text-xs text-slate-400">Nessuna connessione salvata. Inserisci Chiave API / Token e Chiave Segreta (API Secret) qui sopra.</div>';
+          return;
+        }
+
+        listEl.innerHTML = all.map(conn => `
+          <div class="rounded-xl bg-[#060a13] border border-slate-800 p-4 flex items-center justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <div class="font-extrabold text-sm text-white truncate">${conn.label}</div>
+              <div class="text-xs text-cyan-300">${conn.provider === 'BINGX_SWAP' ? 'BingX Swap / Exchange' : 'Feed Borse, ETF & Materie Prime'}</div>
+              <div class="text-xs font-mono-num text-slate-400 truncate">API: ${maskKey(conn.apiKey)} · Secret: ${conn.apiSecret ? '••••••••' : 'MANCANTE'}</div>
+              <div class="text-[11px] font-mono-num text-slate-500">${conn.storage === 'session' ? 'sessionStorage' : 'localStorage'}</div>
+              <div id="mp-status-${conn.id}" class="text-xs font-mono-num text-emerald-400 pt-1">Pronta · —</div>
+            </div>
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-num font-bold ${conn.active ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'}">
+                ${conn.active ? 'ATTIVA' : 'DISATTIVA'}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button data-mp-test="${conn.id}" data-mp-storage="${conn.storage}" type="button"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 cursor-pointer">Test</button>
+                <button data-mp-toggle="${conn.id}" data-mp-storage="${conn.storage}" type="button"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
+                  ${conn.active ? 'Disattiva' : 'Attiva'}
+                </button>
+                <button data-mp-del="${conn.id}" data-mp-storage="${conn.storage}" type="button"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 cursor-pointer">Elimina</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-mp-test]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const stg = btn.getAttribute('data-mp-storage');
+            const id = btn.getAttribute('data-mp-test');
+            const item = readStore(stg).find(x => x.id === id);
+            const statusEl = document.getElementById(`mp-status-${id}`);
+            if (item) testConnection(item, statusEl);
+          });
+        });
+
+        listEl.querySelectorAll('[data-mp-toggle]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const stg = btn.getAttribute('data-mp-storage');
+            const id = btn.getAttribute('data-mp-toggle');
+            const list = readStore(stg).map(x => x.id === id ? { ...x, active: !x.active } : x);
+            writeStore(stg, list);
+            renderConnections();
+          });
+        });
+
+        listEl.querySelectorAll('[data-mp-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const stg = btn.getAttribute('data-mp-storage');
+            const id = btn.getAttribute('data-mp-del');
+            const list = readStore(stg).filter(x => x.id !== id);
+            writeStore(stg, list);
+            renderConnections();
+          });
+        });
       }
 
-      function renderFleetGrid() {
-        const grid = document.getElementById('humanoids-fleet-grid');
-        grid.innerHTML = state.robots.map(r => {
-          const stageCls = r.status === 'LEARNING' ? 'stage-learning' : (r.status === 'EXECUTING' ? 'stage-executing' : (r.status === 'WORKING' ? 'stage-working' : ''));
+      function renderFleet() {
+        const grid = document.getElementById('fleet-grid');
+        grid.innerHTML = bridgeState.robots.map(r => {
+          const cls = r.status === 'LEARNING' ? 'stage-learning' : (r.status === 'WORKING' ? 'stage-working' : '');
           return `
-            <article class="robot-card-smooth rounded-2xl bg-[#070c18] border border-slate-800/90 p-4 flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-mono-num font-bold text-cyan-300">#${r.step} · LIV.${r.level} · ${r.iq.toFixed(1)} QI</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold bg-slate-800 text-slate-300">${r.status === 'LEARNING' ? `STA IMPARANDO (${r.learnPhase}/3)` : r.status}</span>
-                </div>
-                <h3 class="text-sm font-extrabold text-white mt-1">${r.name}</h3>
-                <div class="text-[11px] text-cyan-300/90">${r.role}</div>
-                <div class="mt-2 rounded-xl bg-[#091020] border border-slate-800/80 ${stageCls}">${renderHumanoidSvg(r.archetype)}</div>
+            <div class="rounded-xl bg-[#060a13] border border-slate-800 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-mono-num">
+                <span class="font-bold text-cyan-300">#${r.step} · ${r.iq.toFixed(1)} QI</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">
+                  ${r.status === 'LEARNING' ? `STA IMPARANDO (${r.learnPhase}/3)` : r.status}
+                </span>
+              </div>
+              <div class="font-extrabold text-sm text-white">${r.name}</div>
+              <div class="text-[11px] text-slate-400">${r.role}</div>
+              <div class="rounded-lg bg-[#091020] border border-slate-800/80 p-2 ${cls}">
+                <svg viewBox="0 0 120 90" class="w-full h-20">
+                  <g class="humanoid-base-anim">
+                    <rect x="44" y="10" width="32" height="26" rx="10" fill="${r.color}" />
+                    <rect x="48" y="18" width="24" height="9" rx="4" fill="#060a13" />
+                    <circle cx="55" cy="22.5" r="2" fill="#fff" />
+                    <circle cx="65" cy="22.5" r="2" fill="#fff" />
+                    <rect x="41" y="40" width="38" height="30" rx="8" fill="${r.color}" opacity="0.9" />
+                    <rect x="46" y="72" width="9" height="14" rx="3" fill="${r.color}" opacity="0.85" />
+                    <rect x="65" y="72" width="9" height="14" rx="3" fill="${r.color}" opacity="0.85" />
+                  </g>
+                </svg>
               </div>
               <div class="grid grid-cols-2 gap-1.5">
-                <button data-run-robot="${r.id}" type="button" class="py-2 px-2 rounded-xl text-[11px] font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer truncate">${r.taskBtn}</button>
-                <button data-learn-robot="${r.id}" type="button" class="py-2 px-2 rounded-xl text-[11px] font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/45 transition cursor-pointer">Fai Imparare</button>
+                <button data-run="${r.id}" type="button" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 cursor-pointer truncate">${r.taskBtn}</button>
+                <button data-learn="${r.id}" type="button" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 cursor-pointer">Impara</button>
               </div>
-            </article>`;
+            </div>
+          `;
         }).join('');
-        grid.querySelectorAll('[data-run-robot]').forEach(b => b.addEventListener('click', () => runSingleRobotById(b.getAttribute('data-run-robot'))));
-        grid.querySelectorAll('[data-learn-robot]').forEach(b => b.addEventListener('click', () => startLearningWithDwell([b.getAttribute('data-learn-robot')])));
-      }
 
-      function renderMistakeShieldSection() {
-        const lp = state.lossPrevention;
-        const sigs = Object.values(lp.errorSignatures || {}).filter(s => Number(s.quarantinedUntil || 0) > Date.now());
-        document.getElementById('mistake-streak-badge').textContent = `Soglia Confidenza: ${lp.minConfidencePct}% · Tetto Leva: ${Number(lp.maxSafeLeverage || 1.5).toFixed(1)}x`;
-        document.getElementById('shield-errors-avoided').textContent = `${lp.errorsAvoidedCount || 0} interventi`;
-        document.getElementById('shield-losses-prevented').textContent = `Perdite evitate: ${formatMoney(lp.lossesPreventedEur || 0, true)}`;
-        document.getElementById('shield-active-rules-count').textContent = `Confidenza Min: ${lp.minConfidencePct}%`;
-        document.getElementById('shield-lev-cap').textContent = `Tetto Leva AI: ${Number(lp.maxSafeLeverage || 1.5).toFixed(1)}x · ${sigs.length} firme bloccate`;
-        document.getElementById('shield-cooldown-assets').textContent = sigs.length ? sigs.map(s => `${s.signature} (x${s.repeatCount})`).join(', ') : 'Nessuna firma in quarantena';
-        document.getElementById('shield-protection-score').textContent = `${Number(lp.protectionScore || 94.2).toFixed(1)}%`;
-        document.getElementById('shield-streak-detail').textContent = `Serie perdite consecutive: ${lp.consecutiveLossStreak || 0}`;
-        document.getElementById('shield-rules-badge').textContent = `${sigs.length} firme attive`;
-        document.getElementById('anti-mistake-rules-list').innerHTML = sigs.length
-          ? sigs.map(s => `<div class="rounded-xl bg-rose-950/35 border border-rose-500/40 p-3 text-xs"><div class="font-mono-num font-bold text-rose-200">${s.signature} (x${s.repeatCount})</div><div class="text-slate-300 mt-0.5">${s.ruleText}</div></div>`).join('')
-          : `<div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs text-slate-400">Nessuna firma di errore in quarantena al momento.</div>`;
-        const log = lp.mistakesLog || [];
-        document.getElementById('mistakes-log-count').textContent = `${log.length} eventi`;
-        document.getElementById('mistakes-log-list').innerHTML = log.slice(0, 8).map(m => `<div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs"><div class="flex justify-between font-mono-num text-rose-300"><span>${m.categoryLabel} · ${m.symbol}</span><span>${m.time}</span></div><div class="text-slate-300 mt-0.5">${m.lesson}</div></div>`).join('');
-      }
-
-      function renderLearningSection() {
-        const lCount = state.robots.filter(r => r.status === 'LEARNING').length;
-        document.getElementById('learning-active-counter').textContent = `${lCount} robot in "STA IMPARANDO"`;
-        const avgIq = (state.robots.reduce((a, r) => a + r.iq, 0) / state.robots.length).toFixed(1);
-        document.getElementById('brain-iq-latest').textContent = `QI Medio ${avgIq}`;
-        document.getElementById('brain-shared-count').textContent = `${state.sharedInsightsCount} condivisioni`;
-        document.getElementById('brain-lessons-feed').innerHTML = (state.lessonsLog || []).slice(0, 6).map(ls => `<div class="rounded-lg bg-[#090f1d] border border-slate-800/80 p-2 text-xs"><span class="font-mono-num text-cyan-300 font-bold">${ls.agent}:</span> <span class="text-slate-300">${ls.text}</span></div>`).join('');
-
-        const svg = document.getElementById('brain-iq-chart');
-        const pts = state.neuralBrain.iqHistory || [128, 130];
-        const minV = Math.min(...pts) - 1;
-        const maxV = Math.max(...pts) + 1;
-        const span = Math.max(0.5, maxV - minV);
-        const coords = pts.map((v, i) => ({ x: 36 + (i / Math.max(1, pts.length - 1)) * 568, y: 24 + 142 - ((v - minV) / span) * 142 }));
-        const d = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-        svg.innerHTML = `<path d="${d}" fill="none" stroke="#c4b5fd" stroke-width="2.6" />${coords.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#34d399" />`).join('')}`;
-      }
-
-      function renderMarketsGrid() {
-        const q = (state.searchQuery || '').trim().toLowerCase();
-        const list = GLOBAL_ASSETS.filter(a => !q || a.symbol.toLowerCase().includes(q) || a.name.toLowerCase().includes(q));
-        document.getElementById('global-markets-grid').innerHTML = list.map(a => {
-          const pos = state.positions.find(p => p.symbol === a.symbol);
-          const px = pos ? pos.currentPrice : a.priceEur;
-          return `
-            <div class="rounded-xl bg-[#060a13] border border-slate-800/90 p-3.5 space-y-2">
-              <div class="flex items-center justify-between font-mono-num">
-                <span class="font-extrabold text-white">${a.symbol}</span>
-                <span class="font-bold text-cyan-300">${formatMoney(px)}</span>
-              </div>
-              <div class="text-[11px] text-slate-400">${a.name} · ${a.exchange}</div>
-              <button data-sel-sym="${a.symbol}" type="button" class="w-full py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 cursor-pointer">Seleziona per Ordine</button>
-            </div>`;
-        }).join('');
-        document.querySelectorAll('[data-sel-sym]').forEach(b => b.addEventListener('click', () => {
-          document.getElementById('order-asset-select').value = b.getAttribute('data-sel-sym');
-          notifyToast(`Selezionato ${b.getAttribute('data-sel-sym')}.`, 'info');
-        }));
-      }
-
-      function renderKpisAndPortfolio(flash = false) {
-        const openVal = state.positions.reduce((a, p) => a + computePositionMetrics(p).marketValueEur, 0);
-        const unr = state.positions.reduce((a, p) => a + computePositionMetrics(p).pnlEur, 0);
-        const tot = Number((state.cashBalance + openVal).toFixed(2));
-        document.getElementById('kpi-total-equity').textContent = formatMoney(tot);
-        document.getElementById('kpi-cash-balance').textContent = formatMoney(state.cashBalance);
-        document.getElementById('kpi-realized-profit').textContent = formatMoney(state.realizedProfitTotal, true);
-        document.getElementById('kpi-closed-trades-count').textContent = `${state.closedProfitCount} operazioni chiuse in profitto`;
-        document.getElementById('kpi-unrealized-pnl').textContent = formatMoney(unr, true);
-        document.getElementById('kpi-open-positions-count').textContent = `${state.positions.length} posizioni attive`;
-        const avgIq = (state.robots.reduce((a, r) => a + r.iq, 0) / state.robots.length).toFixed(1);
-        document.getElementById('kpi-avg-iq').textContent = `${avgIq} QI`;
-        document.getElementById('kpi-cycles-done').textContent = `${state.cyclesCompleted} cicli · ${state.learningSessionsCount} sessioni`;
-
-        const hCard = document.getElementById('harvest-control-card');
-        if (flash && hCard) { hCard.classList.remove('harvest-flash-card'); void hCard.offsetWidth; hCard.classList.add('harvest-flash-card'); }
-
-        const greenList = state.positions.filter(p => computePositionMetrics(p).pnlEur > 0);
-        const greenSum = greenList.reduce((a, p) => a + computePositionMetrics(p).pnlEur, 0);
-        document.getElementById('harvest-eligible-summary').textContent = `${greenList.length} in profitto · ${formatMoney(greenSum, true)}`;
-
-        const filtered = state.positions.filter(p => {
-          const pnl = computePositionMetrics(p).pnlEur;
-          if (state.posFilter === 'PROFIT') return pnl > 0;
-          if (state.posFilter === 'LOSS') return pnl < 0;
-          return true;
+        grid.querySelectorAll('[data-run]').forEach(b => {
+          b.addEventListener('click', () => {
+            const r = bridgeState.robots.find(x => x.id === b.getAttribute('data-run'));
+            if (!r) return;
+            r.status = 'WORKING';
+            renderFleet();
+            setTimeout(() => {
+              r.status = 'IDLE';
+              r.iq = Number((r.iq + 0.1).toFixed(1));
+              saveBridgeState();
+              renderFleet();
+            }, 900);
+          });
         });
 
-        const tbody = document.getElementById('positions-table-body');
-        tbody.innerHTML = filtered.map(p => {
-          const m = computePositionMetrics(p);
+        grid.querySelectorAll('[data-learn]').forEach(b => {
+          b.addEventListener('click', () => {
+            const r = bridgeState.robots.find(x => x.id === b.getAttribute('data-learn'));
+            if (!r) return;
+            r.status = 'LEARNING';
+            r.learnPhase = 1;
+            renderFleet();
+            const t0 = Date.now();
+            const iv = setInterval(() => {
+              const el = Date.now() - t0;
+              r.learnPhase = el < 800 ? 1 : (el < 1600 ? 2 : 3);
+              renderFleet();
+              if (el >= 2400) {
+                clearInterval(iv);
+                r.status = 'IDLE';
+                r.learnPhase = 0;
+                r.iq = Number((r.iq + 0.3).toFixed(1));
+                saveBridgeState();
+                renderFleet();
+              }
+            }, 250);
+          });
+        });
+      }
+
+      function renderAll() {
+        renderConnections();
+        renderFleet();
+        document.getElementById('bingx-source-mode').value = bridgeState.sourceMode;
+        document.getElementById('bingx-proxy-url').value = bridgeState.proxyUrl;
+        document.getElementById('bingx-pair').value = bridgeState.pair;
+        document.getElementById('header-mode-pill').textContent = bridgeState.sourceMode === 'BINGX_LIVE'
+          ? `Modalità: BingX Live (${bridgeState.pair})`
+          : 'Modalità: Simulazione Locale';
+
+        const unr = bridgeState.positions.reduce((a, p) => a + pnlOf(p), 0);
+        document.getElementById('kpi-cash').textContent = fmt(bridgeState.cashEur);
+        document.getElementById('kpi-realized').textContent = fmt(bridgeState.realizedEur, true);
+        document.getElementById('kpi-unrealized').textContent = fmt(unr, true);
+
+        document.getElementById('pos-tbody').innerHTML = bridgeState.positions.map(p => {
+          const val = pnlOf(p);
           return `
-            <tr class="hover:bg-slate-900/50">
-              <td class="py-3 px-3 font-extrabold font-mono-num text-white">${p.symbol} ${p.bingxPair ? `<span class="text-sky-300 text-[10px]">[${p.bingxPair}]</span>` : ''}</td>
-              <td class="py-3 px-3 font-mono-num">${p.side} ${Number(p.leverage).toFixed(1)}x</td>
-              <td class="py-3 px-3 text-right font-mono-num">${p.quantity}</td>
-              <td class="py-3 px-3 text-right font-mono-num">${formatMoney(p.avgPrice)}</td>
-              <td class="py-3 px-3 text-right font-mono-num font-bold text-white">${formatMoney(p.currentPrice)}</td>
-              <td class="py-3 px-3 text-right font-mono-num font-bold ${m.pnlEur >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatMoney(m.pnlEur, true)} (${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(2)}%)</td>
-              <td class="py-3 px-3 text-right">
-                ${m.pnlEur > 0
-                  ? `<button data-close-profit="${p.symbol}" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 cursor-pointer">Chiudi in Profitto</button>`
-                  : `<span class="text-slate-500 font-mono-num">In attesa</span>`}
+            <tr>
+              <td class="py-2.5 px-2 font-mono-num font-bold text-white">${p.symbol}</td>
+              <td class="py-2.5 px-2 font-mono-num">${p.side} ${p.leverage}x</td>
+              <td class="py-2.5 px-2 text-right font-mono-num">${p.quantity}</td>
+              <td class="py-2.5 px-2 text-right font-mono-num">${fmt(p.avgPrice)}</td>
+              <td class="py-2.5 px-2 text-right font-mono-num">${fmt(p.currentPrice)}</td>
+              <td class="py-2.5 px-2 text-right font-mono-num font-bold ${val >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmt(val, true)}</td>
+              <td class="py-2.5 px-2 text-right">
+                ${val > 0
+                  ? `<button data-close="${p.symbol}" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer">Chiudi</button>`
+                  : `<span class="text-slate-500">—</span>`}
               </td>
-            </tr>`;
+            </tr>
+          `;
         }).join('');
-        tbody.querySelectorAll('[data-close-profit]').forEach(b => b.addEventListener('click', () => closeSinglePositionInProfit(b.getAttribute('data-close-profit'), 'MANUAL')));
+
+        document.querySelectorAll('[data-close]').forEach(b => {
+          b.addEventListener('click', () => closePosition(b.getAttribute('data-close')));
+        });
       }
 
-      function renderProfitLogSection() {
-        const list = state.profitHistory || [];
-        const tot = list.reduce((a, x) => a + Number(x.profitEur || 0), 0);
-        document.getElementById('profit-log-stats-pill').textContent = `${list.length} chiusure · Totale ${formatMoney(tot, true)}`;
-        document.getElementById('profit-log-table-body').innerHTML = list.map(item => `
-          <tr>
-            <td class="py-2.5 px-3 font-mono-num text-slate-400">${item.time}</td>
-            <td class="py-2.5 px-3 font-extrabold font-mono-num text-white">${item.symbol}</td>
-            <td class="py-2.5 px-3 font-mono-num text-emerald-300">${item.side} ${Number(item.leverage || 1).toFixed(1)}x</td>
-            <td class="py-2.5 px-3 text-right font-mono-num">${formatMoney(item.entryPrice)} → ${formatMoney(item.exitPrice)}</td>
-            <td class="py-2.5 px-3 font-mono-num text-cyan-300">${item.mode}</td>
-            <td class="py-2.5 px-3 text-right font-mono-num font-extrabold text-emerald-400">${formatMoney(item.profitEur, true)}</td>
-          </tr>`).join('');
-      }
+      document.getElementById('btn-toggle-key-vis').addEventListener('click', () => {
+        const inp = document.getElementById('mp-apikey-input');
+        const btn = document.getElementById('btn-toggle-key-vis');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Nascondi' : 'Mostra';
+      });
 
-      function renderAll(flash = false) {
-        renderBingxSection();
-        renderLoopDiagnostics();
-        renderFleetGrid();
-        renderMistakeShieldSection();
-        renderLearningSection();
-        renderMarketsGrid();
-        renderKpisAndPortfolio(flash);
-        renderProfitLogSection();
-      }
+      document.getElementById('btn-toggle-secret-vis').addEventListener('click', () => {
+        const inp = document.getElementById('mp-apisecret-input');
+        const btn = document.getElementById('btn-toggle-secret-vis');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Nascondi' : 'Mostra';
+      });
 
-      loadBxCreds();
-      if (bxCreds.apiKey) document.getElementById('bx-ui-api-key').value = bxCreds.apiKey;
-      if (bxCreds.apiSecret) document.getElementById('bx-ui-api-secret').value = bxCreds.apiSecret;
-      document.getElementById('bx-ui-storage').value = bxCreds.storage;
-      document.getElementById('order-asset-select').innerHTML = GLOBAL_ASSETS.map(a => `<option value="${a.symbol}" class="bg-slate-900">${a.symbol}${a.bingxPair ? ` [${a.bingxPair}]` : ''} — ${a.name}</option>`).join('');
-
-      document.getElementById('bingx-creds-form').addEventListener('submit', e => {
+      document.getElementById('mp-key-form').addEventListener('submit', e => {
         e.preventDefault();
-        const k = document.getElementById('bx-ui-api-key').value;
-        const s = document.getElementById('bx-ui-api-secret').value;
-        const stg = document.getElementById('bx-ui-storage').value;
-        if (!k.trim() || !s.trim()) { notifyToast('Inserisci sia API Key che API Secret.', 'warning'); return; }
-        saveBxCreds(k, s, stg);
-        renderBingxSection();
-        notifyToast('Credenziali BingX salvate per le chiamate al backend.', 'success');
-      });
-      document.getElementById('btn-bx-clear-creds').addEventListener('click', () => { clearBxCreds(); renderBingxSection(); notifyToast('Credenziali BingX rimosse.', 'info'); });
+        const label = (document.getElementById('mp-label-input').value || '').trim() || 'BingX Swap Principale';
+        const provider = document.getElementById('mp-provider-select').value;
+        const apiKey = (document.getElementById('mp-apikey-input').value || '').trim();
+        const apiSecret = (document.getElementById('mp-apisecret-input').value || '').trim();
+        const storage = document.getElementById('mp-storage-select').value;
 
-      document.getElementById('bingx-source-mode').addEventListener('change', e => { state.bingxConfig.sourceMode = e.target.value; saveState(); renderBingxSection(); syncBingxLive(true); });
-      document.getElementById('bingx-proxy-url').addEventListener('change', e => { state.bingxConfig.proxyUrl = e.target.value.trim() || 'http://127.0.0.1:5000/api/bingx'; saveState(); });
-      document.getElementById('bingx-contract-pair').addEventListener('change', e => { state.bingxConfig.defaultPair = e.target.value; saveState(); renderBingxSection(); syncBingxLive(true); });
-      document.getElementById('btn-bingx-test-conn').addEventListener('click', () => syncBingxLive(true));
-      document.getElementById('btn-bingx-sync-ticker').addEventListener('click', () => { tickPrices(); syncBingxLive(true); });
-
-      document.getElementById('btn-submit-order').addEventListener('click', () => executeOrderInternal({
-        sym: document.getElementById('order-asset-select').value,
-        side: document.getElementById('order-side-select').value,
-        margin: Math.max(50, Number(document.getElementById('order-margin-input').value) || 0),
-        requestedLev: Number(document.getElementById('order-leverage-select').value) || 1,
-        source: 'MANUAL'
-      }));
-      document.getElementById('btn-trigger-auto-order-now').addEventListener('click', () => executeOrderInternal({
-        sym: (state.bingxConfig.defaultPair || 'BTC-USDT').split('-')[0],
-        side: state.marketRegime === 'bear' ? 'SHORT' : 'LONG',
-        margin: 150,
-        requestedLev: 1,
-        source: 'AUTO'
-      }));
-
-      document.getElementById('btn-close-all-green').addEventListener('click', () => closeProfitsBatch('all', 'MANUAL', false));
-      document.getElementById('btn-close-above-threshold').addEventListener('click', () => closeProfitsBatch('threshold', 'MANUAL', false));
-      document.getElementById('btn-close-best-profit').addEventListener('click', () => closeProfitsBatch('best', 'MANUAL', false));
-
-      document.getElementById('btn-simulate-mistake').addEventListener('click', () => recordErrorSignature(document.getElementById('select-mistake-category').value, document.getElementById('order-asset-select').value, document.getElementById('order-side-select').value, 75));
-      document.getElementById('btn-test-zero-repeat').addEventListener('click', () => {
-        const res = evaluateZeroRepeatGate(document.getElementById('order-asset-select').value, document.getElementById('order-side-select').value, 2);
-        renderMistakeShieldSection();
-        notifyToast(res.blocked ? `Blocco Zero-Repeat attivo su ${res.signature} (x${res.repeatCount}).` : 'Nessuna firma in quarantena su questa combinazione: usa prima "Registra & Analizza Errore".', 'info');
-      });
-      document.getElementById('btn-learn-from-mistakes').addEventListener('click', () => startLearningWithDwell(state.robots.map(r => r.id), 'Consolidamento Zero-Repeat', 24, 0.4, 1.2));
-
-      document.getElementById('btn-run-full-cycle').addEventListener('click', () => runFullFleetCycle());
-      document.getElementById('btn-activate-fleet').addEventListener('click', () => { loopEngine.fleetActive = true; loopEngine.pausedByUser = false; runFullFleetCycle(); });
-      document.getElementById('btn-fleet-section-activate').addEventListener('click', () => { loopEngine.fleetActive = true; loopEngine.pausedByUser = false; runFullFleetCycle(); });
-      document.getElementById('btn-collective-learning').addEventListener('click', () => startLearningWithDwell(state.robots.map(r => r.id)));
-      document.getElementById('btn-fleet-section-learn-all').addEventListener('click', () => startLearningWithDwell(state.robots.map(r => r.id)));
-
-      document.getElementById('btn-loop-pause-resume').addEventListener('click', () => {
-        loopEngine.pausedByUser = !loopEngine.pausedByUser;
-        if (!loopEngine.pausedByUser) { loopEngine.fleetActive = true; runFullFleetCycle(); }
-        renderLoopDiagnostics();
-      });
-      document.getElementById('btn-loop-emergency-reset').addEventListener('click', () => {
-        loopEngine.runToken += 1;
-        clearAllEngineTimers();
-        loopEngine.isExecuting = false;
-        loopEngine.pausedByUser = false;
-        loopEngine.fleetActive = true;
-        state.robots.forEach(r => { r.status = 'IDLE'; r.learnPhase = 0; });
-        renderAll();
-        runFullFleetCycle();
-      });
-
-      document.getElementById('btn-curr-eur').addEventListener('click', () => { state.currency = 'EUR'; saveState(); renderAll(); });
-      document.getElementById('btn-curr-usd').addEventListener('click', () => { state.currency = 'USD'; saveState(); renderAll(); });
-      document.getElementById('select-market-regime').addEventListener('change', e => { state.marketRegime = e.target.value; saveState(); renderAll(); });
-      document.getElementById('market-search-input').addEventListener('input', e => { state.searchQuery = e.target.value; renderMarketsGrid(); });
-      document.getElementById('btn-tick-prices-now').addEventListener('click', () => { tickPrices(); notifyToast('Quotazioni aggiornate.', 'info'); });
-      document.getElementById('btn-sim-all-open').addEventListener('click', () => { simulateAllMarketsOpen = !simulateAllMarketsOpen; notifyToast(simulateAllMarketsOpen ? 'Simulazione apertura mercati ON.' : 'Orari reali mercati.', 'info'); });
-
-      document.getElementById('toggle-auto-harvest').addEventListener('change', e => { state.harvestConfig.autoHarvest = Boolean(e.target.checked); saveState(); });
-      document.getElementById('toggle-auto-rebalance').addEventListener('change', e => { state.harvestConfig.autoRebalanceCash = Boolean(e.target.checked); saveState(); });
-      document.getElementById('range-harvest-min-pct').addEventListener('input', e => { state.harvestConfig.minProfitPct = Number(e.target.value); document.getElementById('harvest-min-pct-label').textContent = `+${Number(e.target.value).toFixed(1)}%`; saveState(); });
-      document.getElementById('range-harvest-min-eur').addEventListener('input', e => { state.harvestConfig.minProfitEur = Number(e.target.value); document.getElementById('harvest-min-eur-label').textContent = `+${formatMoney(Number(e.target.value))}`; saveState(); });
-
-      document.querySelectorAll('.pos-filter-btn').forEach(b => b.addEventListener('click', () => { state.posFilter = b.getAttribute('data-pos-filter'); saveState(); renderKpisAndPortfolio(); }));
-      document.getElementById('header-execution-mode-select').addEventListener('change', e => { state.executionMode = e.target.value; document.getElementById('panel-execution-mode-select').value = e.target.value; saveState(); });
-      document.getElementById('panel-execution-mode-select').addEventListener('change', e => { state.executionMode = e.target.value; document.getElementById('header-execution-mode-select').value = e.target.value; saveState(); });
-
-      document.getElementById('btn-export-profit-csv').addEventListener('click', () => {
-        const rows = state.profitHistory || [];
-        const csv = ['Ora,Simbolo,Lato,Leva,Qty,Ingresso,Uscita,Modalita,Profitto_EUR', ...rows.map(r => `${r.time},${r.symbol},${r.side},${r.leverage},${r.quantity},${r.entryPrice},${r.exitPrice},${r.mode},${r.profitEur}`)].join('\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'hodlie-profit-log.csv';
-        a.click();
-      });
-
-      const expModal = document.getElementById('export-modal');
-      document.getElementById('btn-open-export').addEventListener('click', () => { saveState(); document.getElementById('export-json-box').value = localStorage.getItem(STORAGE_KEY) || ''; expModal.classList.remove('hidden'); expModal.classList.add('flex'); });
-      document.getElementById('btn-close-export').addEventListener('click', () => { expModal.classList.add('hidden'); expModal.classList.remove('flex'); });
-      document.getElementById('btn-copy-json').addEventListener('click', () => { document.getElementById('export-json-box').select(); document.execCommand('copy'); notifyToast('JSON copiato.', 'success'); });
-      document.getElementById('btn-download-json').addEventListener('click', () => { const blob = new Blob([document.getElementById('export-json-box').value], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hodlie-v9-0-state.json'; a.click(); });
-      document.getElementById('btn-import-json').addEventListener('click', () => {
-        try {
-          JSON.parse(document.getElementById('export-json-box').value);
-          localStorage.setItem(STORAGE_KEY, document.getElementById('export-json-box').value);
-          state = loadState();
-          renderAll();
-          expModal.classList.add('hidden');
-          expModal.classList.remove('flex');
-          notifyToast('JSON importato.', 'success');
-        } catch (_) { notifyToast('JSON non valido.', 'error'); }
-      });
-
-      const rstModal = document.getElementById('reset-modal');
-      document.getElementById('btn-open-reset').addEventListener('click', () => { rstModal.classList.remove('hidden'); rstModal.classList.add('flex'); });
-      document.getElementById('btn-cancel-reset').addEventListener('click', () => { rstModal.classList.add('hidden'); rstModal.classList.remove('flex'); });
-      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        loopEngine.runToken += 1;
-        clearAllEngineTimers();
-        loopEngine.isExecuting = false;
-        loopEngine.pausedByUser = false;
-        loopEngine.fleetActive = true;
-        localStorage.removeItem(STORAGE_KEY);
-        state = createInitialState();
-        saveState();
-        renderAll();
-        rstModal.classList.add('hidden');
-        rstModal.classList.remove('flex');
-        notifyToast('Stato ripristinato.', 'success');
-        runFullFleetCycle();
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        loopEngine.pausedByHidden = document.hidden;
-        if (!document.hidden && canAutonomousLoopRun() && !loopEngine.isExecuting) runFullFleetCycle();
-      });
-
-      renderAll();
-      registerTimer(setTimeout(() => { if (canAutonomousLoopRun() && !loopEngine.isExecuting) runFullFleetCycle(); }, 400));
-      registerInterval(setInterval(() => {
-        if (canAutonomousLoopRun()) {
-          tickPrices();
-          if (isBingxLiveMode()) syncBingxLive(false);
+        if (!apiKey || !apiSecret) {
+          toast('Inserisci sia Chiave API / Token che Chiave Segreta (API Secret).', 'warning');
+          return;
         }
-      }, 4500));
+
+        const list = readStore(storage);
+        list.unshift({
+          id: `mp-${Date.now()}`,
+          label,
+          provider,
+          apiKey,
+          apiSecret,
+          active: true
+        });
+        writeStore(storage, list);
+        document.getElementById('mp-label-input').value = '';
+        document.getElementById('mp-apikey-input').value = '';
+        document.getElementById('mp-apisecret-input').value = '';
+        renderConnections();
+        toast(`Salvata "${label}" con API Key e API Secret.`, 'success');
+      });
+
+      document.getElementById('btn-test-active-bingx').addEventListener('click', () => {
+        const conn = getActiveBingxConnection();
+        if (!conn) {
+          toast('Salva e attiva prima una connessione con API Key e API Secret.', 'warning');
+          return;
+        }
+        testConnection(conn, document.getElementById(`mp-status-${conn.id}`));
+      });
+
+      document.getElementById('bingx-source-mode').addEventListener('change', e => {
+        bridgeState.sourceMode = e.target.value;
+        saveBridgeState();
+        renderAll();
+      });
+      document.getElementById('bingx-proxy-url').addEventListener('change', e => {
+        bridgeState.proxyUrl = e.target.value.trim() || '/api/bingx';
+        saveBridgeState();
+      });
+      document.getElementById('bingx-pair').addEventListener('change', e => {
+        bridgeState.pair = e.target.value;
+        saveBridgeState();
+        renderAll();
+      });
+      document.getElementById('btn-send-order').addEventListener('click', placeOrder);
+      document.getElementById('btn-close-all-green').addEventListener('click', async () => {
+        for (const p of [...bridgeState.positions]) {
+          if (pnlOf(p) > 0) await closePosition(p.symbol);
+        }
+      });
+      document.getElementById('btn-curr-eur').addEventListener('click', () => { bridgeState.currency = 'EUR'; saveBridgeState(); renderAll(); });
+      document.getElementById('btn-curr-usd').addEventListener('click', () => { bridgeState.currency = 'USD'; saveBridgeState(); renderAll(); });
+      document.getElementById('btn-learn-all').addEventListener('click', () => {
+        bridgeState.robots.forEach(r => { r.status = 'LEARNING'; r.learnPhase = 2; r.iq = Number((r.iq + 0.2).toFixed(1)); });
+        renderFleet();
+        setTimeout(() => { bridgeState.robots.forEach(r => { r.status = 'IDLE'; r.learnPhase = 0; }); saveBridgeState(); renderFleet(); }, 1800);
+      });
+      document.getElementById('btn-run-cycle').addEventListener('click', () => {
+        bridgeState.robots.forEach(r => { r.status = 'WORKING'; });
+        renderFleet();
+        setTimeout(() => { bridgeState.robots.forEach(r => { r.status = 'IDLE'; }); renderFleet(); }, 1000);
+      });
+
+      loadBridgeState();
+      renderAll();
     })();
   </script>
 </body>
