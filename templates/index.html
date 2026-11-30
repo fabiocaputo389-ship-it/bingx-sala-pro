@@ -1,3 +1,5 @@
+cd ~/bingx-sala-pro && source .venv/bin/activate
+
 python3 - <<'EOF'
 from pathlib import Path
 
@@ -5,305 +7,328 @@ p = Path.home() / "bingx-sala-pro" / "index.html"
 bak = Path.home() / "bingx-sala-pro" / "index.html.bak"
 txt = bak.read_text(encoding="utf-8") if bak.exists() else p.read_text(encoding="utf-8")
 
-for marker in ['<style>\n  #hodlie-real-dock', '<style>\n  #hodlie-live-dock', '<style>\n  #hodlie-real-bridge-bar']:
+for marker in [
+    "<!-- HODLIE_REAL_TOP_BAR -->",
+    '<style>\n  #hodlie-full-real-panel',
+    '<style>\n  #hodlie-real-dock',
+    '<style>\n  #hodlie-live-dock',
+    '<style>\n  #hodlie-real-bridge-bar',
+    "<!-- HODLIE_FULL_REAL_ENGINE -->"
+]:
     if marker in txt:
         txt = txt[:txt.rfind(marker)]
 
-full_real_ui = """
+real_engine_patch = """<!-- HODLIE_FULL_REAL_ENGINE -->
 <style>
-  #hodlie-full-real-panel {
-    margin: 14px auto;
-    max-width: 1280px;
-    background: #0b1220;
-    border: 1px solid #22c55e;
-    border-radius: 14px;
-    padding: 14px;
+  #hodlie-top-real-bar {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: #07111f;
+    border-bottom: 2px solid #22c55e;
+    padding: 9px 10px;
     color: #f8fafc;
     font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
   }
-  .hfr-top {
+  .htr-line {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
   }
-  .hfr-pill {
-    padding: 4px 10px;
-    border-radius: 999px;
+  .htr-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .htr-controls input, .htr-controls select {
+    background: #0d192d;
+    color: #fff;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    width: auto;
+    min-width: 78px;
+  }
+  .htr-btn {
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px 10px;
     font-size: 11px;
     font-weight: 800;
-    background: rgba(34, 197, 94, 0.16);
-    color: #4ade80;
-    border: 1px solid rgba(34, 197, 94, 0.45);
-  }
-  .hfr-pill.err {
-    background: rgba(239, 68, 68, 0.18);
-    color: #f87171;
-    border-color: rgba(239, 68, 68, 0.5);
-  }
-  .hfr-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .hfr-box {
-    background: #111b31;
-    border: 1px solid #1e293b;
-    border-radius: 10px;
-    padding: 10px;
-  }
-  .hfr-k { font-size: 11px; color: #94a3b8; }
-  .hfr-v { font-size: 16px; font-weight: 800; margin-top: 3px; }
-  .hfr-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .hfr-row input, .hfr-row select {
-    background: #070c17;
-    color: #f8fafc;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 12px;
-    flex: 1;
-    min-width: 100px;
-  }
-  .hfr-btn {
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 700;
     cursor: pointer;
     color: #fff;
     background: #1e293b;
   }
-  .hfr-buy { background: #16a34a; border-color: #22c55e; flex: 1; }
-  .hfr-sell { background: #dc2626; border-color: #f87171; flex: 1; }
-  .hfr-lev { background: #0284c7; border-color: #38bdf8; }
-  #hfr-output {
-    margin-top: 8px;
-    background: #060911;
-    border: 1px solid #1e293b;
-    border-radius: 8px;
-    padding: 8px;
+  .htr-buy { background: #16a34a; border-color: #4ade80; }
+  .htr-sell { background: #dc2626; border-color: #f87171; }
+  .htr-sync { background: #0284c7; border-color: #38bdf8; }
+  #htr-status-msg {
     font-family: monospace;
     font-size: 11px;
-    color: #cbd5e1;
-    max-height: 160px;
-    overflow: auto;
-    white-space: pre-wrap;
+    color: #86efac;
+    word-break: break-word;
   }
-  .hfr-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
-  .hfr-table th, .hfr-table td { padding: 6px; border-bottom: 1px solid #1e293b; text-align: left; }
 </style>
 
-<section id="hodlie-full-real-panel">
-  <div class="hfr-top">
-    <div>
-      <strong>Centro Operativo Reale BingX (100% Live — Nessuna Simulazione)</strong>
-      <div id="hfr-sync-meta" style="font-size:11px;color:#94a3b8;">In attesa di sincronizzazione...</div>
-    </div>
-    <div style="display:flex;gap:6px;align-items:center;">
-      <span id="hfr-badge" class="hfr-pill">REALE</span>
-      <button class="hfr-btn" type="button" onclick="hfrSync(true)">Aggiorna Ora</button>
+<div id="hodlie-top-real-bar">
+  <div class="htr-line">
+    <strong id="htr-main-title">BINGX REALE: IN SINCRONIZZAZIONE...</strong>
+    <div class="htr-controls">
+      <button class="htr-btn htr-sync" type="button" onclick="hodlieRealSync(true)">SYNC REALE</button>
+      <button class="htr-btn" type="button" onclick="hodlieRealLeverage()">LEVA</button>
+      <button class="htr-btn htr-sell" type="button" onclick="hodlieCloseAllRealPositions()">CHIUDI POS. REALI</button>
     </div>
   </div>
-
-  <div class="hfr-grid">
-    <div class="hfr-box"><div class="hfr-k">Saldo Reale Totale</div><div class="hfr-v" id="hfr-total">0.00 USDT</div></div>
-    <div class="hfr-box"><div class="hfr-k">Swap Equity / Disp.</div><div class="hfr-v" id="hfr-swap">0.00 USDT</div><div class="hfr-k" id="hfr-swap-av">Disp: 0.00</div></div>
-    <div class="hfr-box"><div class="hfr-k">Spot USDT</div><div class="hfr-v" id="hfr-spot">0.00 USDT</div><div class="hfr-k" id="hfr-spot-n">0 asset</div></div>
-    <div class="hfr-box"><div class="hfr-k">P&amp;L Aperto Reale</div><div class="hfr-v" id="hfr-pnl">0.00 USDT</div><div class="hfr-k" id="hfr-pos-n">0 posizioni</div></div>
-  </div>
-
-  <div class="hfr-row">
-    <select id="hfr-market">
-      <option value="SWAP">Perpetual Swap</option>
-      <option value="SPOT">Spot</option>
+  <div class="htr-controls">
+    <select id="htr-market">
+      <option value="SWAP">SWAP</option>
+      <option value="SPOT">SPOT</option>
     </select>
-    <input id="hfr-symbol" value="BTC-USDT" placeholder="Coppia (es. BTC-USDT)" />
-    <input id="hfr-qty" type="number" step="any" placeholder="Quantità reale (es. 0.001)" />
-    <input id="hfr-lev" type="number" min="1" max="125" value="2" placeholder="Leva" />
-    <button class="hfr-btn hfr-lev" type="button" onclick="hfrSetLeverage()">Imposta Leva</button>
+    <input id="htr-symbol" value="BTC-USDT" />
+    <input id="htr-qty" type="number" step="any" placeholder="Qtà reale" />
+    <input id="htr-lev" type="number" min="1" max="125" value="2" title="Leva" />
+    <button class="htr-btn htr-buy" type="button" onclick="hodlieRealOrder('BUY')">APRI LONG / BUY</button>
+    <button class="htr-btn htr-sell" type="button" onclick="hodlieRealOrder('SELL')">APRI SHORT / SELL</button>
   </div>
-
-  <div class="hfr-row">
-    <button class="hfr-btn hfr-buy" type="button" onclick="hfrOrder('BUY')">ESEGUI COMPRA / LONG REALE</button>
-    <button class="hfr-btn hfr-sell" type="button" onclick="hfrOrder('SELL')">ESEGUI VENDI / SHORT REALE</button>
-  </div>
-
-  <table class="hfr-table">
-    <thead>
-      <tr><th>Posizione Reale</th><th>Lato</th><th>Qtà</th><th>Ingresso</th><th>P&amp;L</th><th>Chiusura</th></tr>
-    </thead>
-    <tbody id="hfr-pos-tbody">
-      <tr><td colspan="6" style="color:#94a3b8;">Nessuna posizione aperta</td></tr>
-    </tbody>
-  </table>
-
-  <div id="hfr-output">Log Reale BingX pronto.</div>
-</section>
+  <div id="htr-status-msg">In attesa di /api/real/overview...</div>
+</div>
 
 <script>
 (function () {
   try {
     for (const k of Object.keys(localStorage)) {
-      if (/sim|demo|profitlog/i.test(k)) localStorage.removeItem(k);
+      if (k !== "hodlie_bridge_mode") localStorage.removeItem(k);
     }
     localStorage.setItem("hodlie_bridge_mode", "live");
   } catch (_) {}
 
-  let lastReal = { ok: false, total_usdt: 0, swap_available: 0, swap_unrealised_pnl: 0, errors: [] };
-  const fmt = (n, d = 4) => Number(n || 0).toLocaleString("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d });
+  window.HODLIE_REAL_STATE = {
+    ok: false,
+    total_usdt: 0,
+    swap_equity: 0,
+    swap_available: 0,
+    spot_usdt: 0,
+    unreal_pnl: 0,
+    positions: [],
+    trades_log: [],
+    errors: []
+  };
 
-  function syncDomCards() {
-    if (!lastReal.ok) return;
-    const nodes = Array.from(document.querySelectorAll("div, span, p, strong, b, td, h1, h2, h3, h4, small"));
-    for (const el of nodes) {
-      if (el.children.length > 0 || el.closest("#hodlie-full-real-panel")) continue;
+  let enginePaused = false;
+
+  const fmt = (n, d = 4) => Number(n || 0).toLocaleString("it-IT", {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  });
+
+  function setMsg(txt, isErr = false) {
+    const el = document.getElementById("htr-status-msg");
+    if (!el) return;
+    el.textContent = txt;
+    el.style.color = isErr ? "#fca5a5" : "#86efac";
+  }
+
+  function sanitizeDashboardDOM() {
+    const s = window.HODLIE_REAL_STATE;
+    const realCount = (s.trades_log || []).filter(x => x.ok).length;
+    const posCount = (s.positions || []).length;
+
+    const leaves = Array.from(document.querySelectorAll("div, span, p, strong, b, td, h1, h2, h3, h4, small, button"))
+      .filter(el => el.children.length === 0 && !el.closest("#hodlie-top-real-bar"));
+
+    for (const el of leaves) {
       const t = (el.textContent || "").trim();
       const pTxt = (el.parentElement?.innerText || "").toLowerCase();
 
-      if (/simulazione\s*locale|simulazione/i.test(t)) {
-        el.textContent = t.replace(/simulazione\s*locale|simulazione/gi, "BINGX LIVE REALE");
+      if (/simulazione\s*locale|simulazione\s*bridge|simulazione/i.test(t)) {
+        el.textContent = t.replace(/simulazione\s*locale|simulazione\s*bridge|simulazione/gi, "BINGX REALE");
       }
 
-      if (/^[+\-]?[€$]\s*[\d.,]+$/.test(t) || /^[+\-]?[\d.,]+\s*(USDT|EUR)$/i.test(t)) {
+      if (/running_cycle/i.test(t)) {
+        el.textContent = enginePaused ? "PAUSED_REAL" : "BINGX_LIVE_REAL";
+      }
+
+      if (/chiudi\s+\d+\/\d+\s+posizioni/i.test(t)) {
+        const nextBtnTxt = posCount > 0
+          ? `Chiudi ${posCount}/${posCount} posizioni reali (${s.unreal_pnl >= 0 ? "+" : ""}${fmt(s.unreal_pnl, 4)} USDT)`
+          : "0 posizioni reali aperte (0,0000 USDT)";
+        if (el.textContent !== nextBtnTxt) el.textContent = nextBtnTxt;
+      }
+
+      if (s.ok && (/^[+\-]?[€$]\s*[\d.,]+$/.test(t) || /^[+\-]?[\d.,]+\s*(USDT|EUR)$/i.test(t))) {
         if (pTxt.includes("patrimonio totale")) {
-          const val = fmt(lastReal.total_usdt, 4) + " USDT";
-          if (el.textContent !== val) el.textContent = val;
+          const v = fmt(s.total_usdt, 4) + " USDT";
+          if (el.textContent !== v) el.textContent = v;
         } else if (pTxt.includes("liquidità disponibile") || pTxt.includes("liquidita disponibile")) {
-          const val = fmt(lastReal.swap_available || lastReal.total_usdt, 4) + " USDT";
-          if (el.textContent !== val) el.textContent = val;
+          const v = fmt(s.swap_available || s.total_usdt, 4) + " USDT";
+          if (el.textContent !== v) el.textContent = v;
         } else if (pTxt.includes("p&l aperto") || pTxt.includes("non realizzato")) {
-          const sign = lastReal.swap_unrealised_pnl >= 0 ? "+" : "";
-          const val = sign + fmt(lastReal.swap_unrealised_pnl, 4) + " USDT";
-          if (el.textContent !== val) el.textContent = val;
+          const sign = s.unreal_pnl >= 0 ? "+" : "";
+          const v = sign + fmt(s.unreal_pnl, 4) + " USDT";
+          if (el.textContent !== v) el.textContent = v;
         } else if (pTxt.includes("profitto realizzato")) {
-          if (el.textContent !== "0,0000 USDT") el.textContent = "0,0000 USDT";
+          const v = "0,0000 USDT";
+          if (el.textContent !== v) el.textContent = v;
         }
       }
+
+      if (s.ok && pTxt.includes("profitto realizzato") && /operazioni chiuse/i.test(t)) {
+        const v = realCount + " operazioni reali registrate";
+        if (el.textContent !== v) el.textContent = v;
+      }
     }
   }
 
-  async function hfrSync(verbose = false) {
-    const badge = document.getElementById("hfr-badge");
-    const out = document.getElementById("hfr-output");
+  async function hodlieRealSync(showDetails = false) {
+    const titleEl = document.getElementById("htr-main-title");
     try {
-      const r = await fetch("/api/real/overview", { cache: "no-store" });
-      const d = await r.json();
-      lastReal = d;
+      const res = await fetch("/api/real/overview", { cache: "no-store" });
+      const data = await res.json();
+      window.HODLIE_REAL_STATE = {
+        ok: Boolean(data.ok),
+        total_usdt: Number(data.total_usdt || 0),
+        swap_equity: Number(data.swap_equity || 0),
+        swap_available: Number(data.swap_available || 0),
+        spot_usdt: Number(data.spot_usdt || 0),
+        unreal_pnl: Number(data.swap_unrealised_pnl || 0),
+        positions: Array.isArray(data.positions) ? data.positions : [],
+        trades_log: Array.isArray(data.trades_log) ? data.trades_log : [],
+        errors: Array.isArray(data.errors) ? data.errors : []
+      };
 
-      if (badge) {
-        badge.textContent = d.ok ? "BINGX LIVE ATTIVO" : "ERRORE API BINGX";
-        badge.className = d.ok ? "hfr-pill" : "hfr-pill err";
+      const s = window.HODLIE_REAL_STATE;
+      if (titleEl) {
+        titleEl.textContent = s.ok
+          ? `BINGX REALE: ${fmt(s.total_usdt, 4)} USDT (Swap ${fmt(s.swap_equity, 2)} | Spot ${fmt(s.spot_usdt, 2)})`
+          : "BINGX REALE: ERRORE API";
       }
 
-      document.getElementById("hfr-total").textContent = fmt(d.total_usdt, 4) + " USDT";
-      document.getElementById("hfr-swap").textContent = fmt(d.swap_equity, 4) + " USDT";
-      document.getElementById("hfr-swap-av").textContent = "Disp: " + fmt(d.swap_available, 4) + " USDT";
-      document.getElementById("hfr-spot").textContent = fmt(d.spot_usdt, 4) + " USDT";
-      document.getElementById("hfr-spot-n").textContent = (d.spot_assets || []).length + " asset";
-
-      const pnl = Number(d.swap_unrealised_pnl || 0);
-      const pnlEl = document.getElementById("hfr-pnl");
-      pnlEl.textContent = (pnl >= 0 ? "+" : "") + fmt(pnl, 4) + " USDT";
-      pnlEl.style.color = pnl >= 0 ? "#4ade80" : "#f87171";
-
-      const pos = d.positions || [];
-      document.getElementById("hfr-pos-n").textContent = pos.length + " posizioni";
-      document.getElementById("hfr-pos-tbody").innerHTML = pos.length ? pos.map(item => {
-        const up = Number(item.unrealizedProfit || 0);
-        return `<tr>
-          <td><b>${item.symbol}</b></td>
-          <td>${item.positionSide}</td>
-          <td>${item.positionAmt}</td>
-          <td>${fmt(item.avgPrice, 2)}</td>
-          <td style="color:${up >= 0 ? "#4ade80" : "#f87171"}">${up >= 0 ? "+" : ""}${fmt(up, 4)}</td>
-          <td><button class="hfr-btn hfr-sell" style="padding:4px 8px;" type="button" onclick="hfrClose('${item.symbol}','${item.positionSide}',${item.positionAmt})">Chiudi</button></td>
-        </tr>`;
-      }).join("") : `<tr><td colspan="6" style="color:#94a3b8;">Nessuna posizione aperta</td></tr>`;
-
-      if (d.errors && d.errors.length) {
-        out.textContent = "Errori restituiti da BingX:\n" + d.errors.join("\n");
-      } else if (verbose) {
-        out.textContent = JSON.stringify({
-          total_usdt: d.total_usdt,
-          swap_equity: d.swap_equity,
-          spot_usdt: d.spot_usdt,
-          positions_count: pos.length,
-          recent_trades: (d.trades_log || []).slice(0, 5)
-        }, null, 2);
+      if (s.errors.length) {
+        setMsg("BingX API: " + s.errors.join(" | "), true);
+      } else if (showDetails || !s.ok) {
+        setMsg(`Posizioni reali: ${s.positions.length} | Ordini reali loggati: ${s.trades_log.length}`);
+      } else {
+        setMsg(`Live OK (${new Date().toLocaleTimeString("it-IT")}) · Posizioni reali: ${s.positions.length}`);
       }
-      document.getElementById("hfr-sync-meta").textContent = "Sync reale: " + new Date().toLocaleTimeString("it-IT");
-      syncDomCards();
-    } catch (e) {
-      if (badge) {
-        badge.textContent = "SERVER NON RAGGIUNGIBILE";
-        badge.className = "hfr-pill err";
-      }
-      if (out) out.textContent = "Errore connessione al server locale: " + e.message;
+
+      sanitizeDashboardDOM();
+    } catch (err) {
+      if (titleEl) titleEl.textContent = "BINGX REALE: SERVER NON RAGGIUNGIBILE";
+      setMsg("Errore /api/real/overview: " + err.message, true);
     }
   }
 
-  window.hfrSetLeverage = async function () {
-    const symbol = document.getElementById("hfr-symbol").value.trim().toUpperCase();
-    const leverage = document.getElementById("hfr-lev").value.trim();
-    const out = document.getElementById("hfr-output");
-    out.textContent = `Impostazione leva ${leverage}x su ${symbol}...`;
+  window.hodlieRealLeverage = async function () {
+    const symbol = (document.getElementById("htr-symbol").value || "BTC-USDT").trim().toUpperCase();
+    const leverage = Number(document.getElementById("htr-lev").value || 1);
+    setMsg(`Imposto leva ${leverage}x su ${symbol}...`);
     const r = await fetch("/api/real/leverage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ symbol, side: "BOTH", leverage })
     });
-    out.textContent = JSON.stringify(await r.json(), null, 2);
+    const j = await r.json();
+    setMsg("Leva BingX: " + JSON.stringify(j), !j.ok);
   };
 
-  window.hfrOrder = async function (side) {
-    const market = document.getElementById("hfr-market").value;
-    const symbol = document.getElementById("hfr-symbol").value.trim().toUpperCase();
-    const quantity = document.getElementById("hfr-qty").value.trim();
-    const out = document.getElementById("hfr-output");
+  window.hodlieRealOrder = async function (side, customSymbol, customQty, customMarket, sourceName) {
+    const market = (customMarket || document.getElementById("htr-market").value || "SWAP").trim().toUpperCase();
+    const symbol = (customSymbol || document.getElementById("htr-symbol").value || "BTC-USDT").trim().toUpperCase();
+    const quantity = String(customQty || document.getElementById("htr-qty").value || "").trim();
+
     if (!quantity || Number(quantity) <= 0) {
-      out.textContent = "Inserisci una quantità reale maggiore di 0.";
+      setMsg("Inserisci una quantità reale > 0 nella barra in alto prima di eseguire.", true);
       return;
     }
     if (!confirm(`Confermi l'invio di un ordine REALE ${side} ${quantity} ${symbol} (${market}) su BingX?`)) {
       return;
     }
-    out.textContent = `Invio ordine reale ${side} ${quantity} ${symbol} (${market})...`;
+    setMsg(`Invio ordine REALE ${side} ${quantity} ${symbol} (${market})...`);
     const r = await fetch("/api/real/order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ market, symbol, side, quantity, source: "full_real_panel" })
+      body: JSON.stringify({
+        market,
+        symbol,
+        side,
+        quantity,
+        source: sourceName || "dashboard_real"
+      })
     });
-    out.textContent = JSON.stringify(await r.json(), null, 2);
-    await hfrSync(false);
+    const j = await r.json();
+    setMsg("Risposta BingX: " + JSON.stringify(j), !j.ok);
+    await hodlieRealSync(false);
   };
 
-  window.hfrClose = async function (symbol, positionSide, quantity) {
-    if (!confirm(`Chiudere a mercato la posizione reale ${symbol} (${positionSide}, qty ${quantity})?`)) {
+  window.hodlieCloseAllRealPositions = async function () {
+    const positions = window.HODLIE_REAL_STATE.positions || [];
+    if (!positions.length) {
+      setMsg("Nessuna posizione reale aperta da chiudere su BingX.");
       return;
     }
-    const out = document.getElementById("hfr-output");
-    const r = await fetch("/api/real/close-position", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ symbol, positionSide, quantity })
-    });
-    out.textContent = JSON.stringify(await r.json(), null, 2);
-    await hfrSync(false);
+    if (!confirm(`Chiudere a mercato tutte le ${positions.length} posizioni reali aperte su BingX?`)) {
+      return;
+    }
+    for (const pos of positions) {
+      const r = await fetch("/api/real/close-position", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          symbol: pos.symbol,
+          positionSide: pos.positionSide,
+          quantity: pos.positionAmt
+        })
+      });
+      const j = await r.json();
+      setMsg(`Chiusura ${pos.symbol}: ` + JSON.stringify(j), !j.ok);
+    }
+    await hodlieRealSync(false);
   };
 
-  window.hfrSync = hfrSync;
-  hfrSync(false);
-  setInterval(() => hfrSync(false), 5000);
-  setInterval(syncDomCards, 800);
+  // Intercetta i pulsanti di chiusura/pausa/esecuzione della dashboard per instradarli al backend reale
+  document.addEventListener("click", function (ev) {
+    const btn = ev.target.closest("button");
+    if (!btn || btn.closest("#hodlie-top-real-bar")) return;
+    const label = (btn.textContent || "").trim().toLowerCase();
+
+    if (label.includes("chiudi") && label.includes("posizion")) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      hodlieCloseAllRealPositions();
+      return;
+    }
+    if (label.includes("pausa motore")) {
+      enginePaused = !enginePaused;
+      setMsg(enginePaused ? "Motore reale messo in pausa." : "Motore reale riattivato.");
+      sanitizeDashboardDOM();
+      return;
+    }
+    if (label.includes("reset emergenza")) {
+      enginePaused = false;
+      hodlieRealSync(true);
+    }
+  }, true);
+
+  window.hodlieRealSync = hodlieRealSync;
+  hodlieRealSync(true);
+  setInterval(() => hodlieRealSync(false), 4000);
+  setInterval(sanitizeDashboardDOM, 250);
 })();
 </script>
 """
 
-p.write_text(txt + "\n" + full_real_ui, encoding="utf-8")
-print("Dashboard completa aggiornata in modalita 100% reale.")
+if "<body" in txt:
+    idx = txt.find(">", txt.find("<body"))
+    txt = txt[:idx + 1] + "\n" + real_engine_patch + "\n" + txt[idx + 1:]
+else:
+    txt = real_engine_patch + "\n" + txt
+
+p.write_text(txt, encoding="utf-8")
+print("Dashboard aggiornata con controllo reale di apertura/chiusura e sincronizzazione rapida.")
 EOF
