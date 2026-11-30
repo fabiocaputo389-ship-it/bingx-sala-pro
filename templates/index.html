@@ -1,3 +1,6 @@
+cd ~/hodlie-bingx
+
+cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="it" class="dark">
 <head>
@@ -38,81 +41,65 @@
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-4px) scale(1.012); }
     }
-
     @keyframes scanSweep {
-      0% { transform: rotate(-16deg); }
+      0%, 100% { transform: rotate(-16deg); }
       50% { transform: rotate(16deg); }
-      100% { transform: rotate(-16deg); }
     }
-
     @keyframes strategyTilt {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       40% { transform: translateY(-6px) rotate(-1.8deg); }
       75% { transform: translateY(-2px) rotate(1.8deg); }
     }
-
     @keyframes execPulse {
       0%, 100% { transform: translate(0px, 0px) scale(1.02); }
       35% { transform: translate(3px, -6px) scale(1.045); }
       70% { transform: translate(-2px, -2px) scale(1.03); }
     }
-
     @keyframes harvestSurge {
       0%, 100% { transform: translateY(0px) scale(1.02); }
       30% { transform: translateY(-8px) scale(1.06); }
       65% { transform: translateY(-3px) scale(1.035); }
     }
-
     @keyframes shieldBrace {
       0%, 100% { transform: translateY(0px) scale(1.015); }
       50% { transform: translateY(-5px) scale(1.035); }
     }
-
     @keyframes sentimentRipple {
       0%, 100% { transform: rotate(-2deg) translateY(0px); }
       50% { transform: rotate(2deg) translateY(-6px); }
     }
-
     @keyframes arbBalance {
       0%, 100% { transform: translateX(0px) translateY(-2px); }
       50% { transform: translateX(3px) translateY(-6px); }
     }
-
     @keyframes auditSweep {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-5px) rotate(-1.2deg); }
     }
-
     @keyframes neuralCorePulse {
       0%, 100% { transform: translateY(-2px) scale(1.025); }
       50% { transform: translateY(-8px) scale(1.065); }
     }
-
     @keyframes profitLedgerGlow {
       0%, 100% { transform: translateY(0px) scale(1.02); }
       50% { transform: translateY(-7px) scale(1.055); }
     }
-
     @keyframes learningAuraGlow {
       0%, 100% { filter: drop-shadow(0 0 9px rgba(168, 85, 247, 0.55)); }
       50% { filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.92)); }
     }
-
     @keyframes executingAuraGlow {
       0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45)); }
       50% { filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.85)); }
     }
-
     @keyframes orbitClockwise {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-
     @keyframes orbitCounter {
       from { transform: rotate(360deg); }
       to { transform: rotate(0deg); }
     }
-
     @keyframes flashProfitCard {
       0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.85); }
       70% { box-shadow: 0 0 0 16px rgba(52, 211, 153, 0); }
@@ -123,7 +110,6 @@
       animation: idleFloat 3.2s ease-in-out infinite;
       transform-origin: 50% 65%;
     }
-
     .stage-working .anim-radar { animation: scanSweep 1.1s ease-in-out infinite; transform-origin: 50% 55%; }
     .stage-working .anim-strategist { animation: strategyTilt 1.15s ease-in-out infinite; transform-origin: 50% 60%; }
     .stage-working .anim-executor { animation: execPulse 0.9s ease-in-out infinite; transform-origin: 50% 60%; }
@@ -141,31 +127,14 @@
       animation: execPulse 0.85s ease-in-out infinite, executingAuraGlow 1.1s ease-in-out infinite;
       transform-origin: 50% 60%;
     }
-
     .stage-learning .humanoid-base-anim {
       animation: learningAuraGlow 1.05s ease-in-out infinite;
     }
-
-    .robot-card-smooth {
-      transition: border-color 360ms ease, box-shadow 360ms ease, transform 360ms ease;
-    }
-
-    .status-badge-smooth {
-      transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease;
-    }
-
-    .svg-orbit-cw {
-      transform-origin: 130px 132px;
-      animation: orbitClockwise 14s linear infinite;
-    }
-    .svg-orbit-ccw {
-      transform-origin: 130px 132px;
-      animation: orbitCounter 10s linear infinite;
-    }
-
-    .harvest-flash-card {
-      animation: flashProfitCard 1.15s ease-out;
-    }
+    .robot-card-smooth { transition: border-color 360ms ease, box-shadow 360ms ease, transform 360ms ease; }
+    .status-badge-smooth { transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease; }
+    .svg-orbit-cw { transform-origin: 130px 132px; animation: orbitClockwise 14s linear infinite; }
+    .svg-orbit-ccw { transform-origin: 130px 132px; animation: orbitCounter 10s linear infinite; }
+    .harvest-flash-card { animation: flashProfitCard 1.15s ease-out; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #060a13; }
@@ -183,9 +152,7 @@
           <span class="text-[11px] font-mono-num uppercase tracking-wider text-cyan-300 font-bold">Backup &amp; Ripristino Stato AI v9.0</span>
           <h3 class="text-lg font-extrabold text-white">Esportazione / Importazione JSON — Hodlie v9.0</h3>
         </div>
-        <button id="btn-close-export" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
-          Chiudi
-        </button>
+        <button id="btn-close-export" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Chiudi</button>
       </div>
       <p class="text-xs text-slate-400">
         Copia, scarica o incolla uno snapshot JSON per ripristinare i 12 robot umanoidi, le firme di errore Zero-Repeat, il registro chiusure in profitto, il portafoglio, la modalità operazioni e il cervello AI.
@@ -193,18 +160,9 @@
       <textarea id="export-json-box" rows="10"
         class="w-full rounded-xl bg-[#060a13] border border-slate-800 p-3 text-xs font-mono-num text-emerald-300 focus:outline-none focus:border-cyan-500"></textarea>
       <div class="flex flex-wrap items-center justify-end gap-2">
-        <button id="btn-import-json" type="button"
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">
-          Importa JSON
-        </button>
-        <button id="btn-download-json" type="button"
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 cursor-pointer">
-          Scarica .JSON
-        </button>
-        <button id="btn-copy-json" type="button"
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 cursor-pointer">
-          Copia negli Appunti
-        </button>
+        <button id="btn-import-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">Importa JSON</button>
+        <button id="btn-download-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 cursor-pointer">Scarica .JSON</button>
+        <button id="btn-copy-json" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 cursor-pointer">Copia negli Appunti</button>
       </div>
     </div>
   </div>
@@ -219,14 +177,8 @@
         Vuoi ripristinare i dati iniziali in <code class="font-mono-num text-cyan-300">hodlie_v9_0_final_state</code>? Verranno reimpostati i 12 robot, lo scudo Zero-Repeat, il registro profitti, il portafoglio e la memoria AI.
       </p>
       <div class="flex items-center justify-end gap-2 pt-2">
-        <button id="btn-cancel-reset" type="button"
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
-          Annulla
-        </button>
-        <button id="btn-confirm-reset" type="button"
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer">
-          Ripristina Ora
-        </button>
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Annulla</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer">Ripristina Ora</button>
       </div>
     </div>
   </div>
@@ -240,18 +192,10 @@
               <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
               HODLIE v9.0 · COMPLETE ACTION FLEET &amp; ZERO-REPEAT ERROR GUARD
             </span>
-            <span id="header-fleet-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50">
-              Flotta: ATTIVA (AUTO)
-            </span>
-            <span id="header-exec-mode-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-200 border border-amber-400/40">
-              Esecuzione: AUTOMATICA (100% AUTO)
-            </span>
-            <span id="header-loop-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/15 text-violet-300 border border-violet-500/35">
-              Motore: IDLE
-            </span>
-            <span id="header-shield-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">
-              Zero-Repeat Guard: 94,2%
-            </span>
+            <span id="header-fleet-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50">Flotta: ATTIVA (AUTO)</span>
+            <span id="header-exec-mode-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-200 border border-amber-400/40">Esecuzione: AUTOMATICA (100% AUTO)</span>
+            <span id="header-loop-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/15 text-violet-300 border border-violet-500/35">Motore: IDLE</span>
+            <span id="header-shield-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">Zero-Repeat Guard: 94,2%</span>
           </div>
 
           <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
@@ -268,49 +212,24 @@
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center gap-1.5 bg-[#060a13] border border-amber-500/40 rounded-xl px-2.5 py-1.5">
             <label for="header-execution-mode-select" class="text-[11px] text-amber-200 font-bold">Operazioni</label>
-            <select id="header-execution-mode-select"
-              class="bg-transparent text-xs font-mono-num font-bold text-amber-300 focus:outline-none cursor-pointer">
+            <select id="header-execution-mode-select" class="bg-transparent text-xs font-mono-num font-bold text-amber-300 focus:outline-none cursor-pointer">
               <option value="AUTO" selected class="bg-slate-900">Automatica (100% Auto)</option>
               <option value="MANUAL" class="bg-slate-900">Manuale (Conferma/Ordine Manuale)</option>
               <option value="MIXED" class="bg-slate-900">Mista (Auto + Ordine Manuale)</option>
             </select>
           </div>
 
-          <button id="btn-activate-fleet" type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
-            Flotta Attiva
-          </button>
-
-          <button id="btn-run-full-cycle" type="button"
-            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 hover:brightness-105 text-slate-950 transition cursor-pointer">
-            Ciclo Completo (1 → 12)
-          </button>
-
-          <button id="btn-collective-learning" type="button"
-            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">
-            Sessione Apprendimento
-          </button>
+          <button id="btn-activate-fleet" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">Flotta Attiva</button>
+          <button id="btn-run-full-cycle" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 hover:brightness-105 text-slate-950 transition cursor-pointer">Ciclo Completo (1 → 12)</button>
+          <button id="btn-collective-learning" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">Sessione Apprendimento</button>
 
           <div class="flex items-center rounded-xl bg-[#060a13] border border-slate-800 p-1">
-            <button id="btn-curr-eur" type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer">
-              EUR (€)
-            </button>
-            <button id="btn-curr-usd" type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold text-slate-400 hover:text-white cursor-pointer">
-              USD ($)
-            </button>
+            <button id="btn-curr-eur" type="button" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold bg-cyan-400 text-slate-950 cursor-pointer">EUR (€)</button>
+            <button id="btn-curr-usd" type="button" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold text-slate-400 hover:text-white cursor-pointer">USD ($)</button>
           </div>
 
-          <button id="btn-open-export" type="button"
-            class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-            JSON
-          </button>
-
-          <button id="btn-open-reset" type="button"
-            class="px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">
-            Ripristina
-          </button>
+          <button id="btn-open-export" type="button" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">JSON</button>
+          <button id="btn-open-reset" type="button" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">Ripristina</button>
         </div>
       </div>
 
@@ -333,17 +252,9 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span id="loop-diag-last-action" class="text-[11px] font-mono-num text-slate-400 truncate max-w-xs sm:max-w-md">
-            Motore pronto · dwell fluido attivo
-          </span>
-          <button id="btn-loop-pause-resume" type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition cursor-pointer">
-            Pausa Motore
-          </button>
-          <button id="btn-loop-emergency-reset" type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/45 transition cursor-pointer">
-            Reset Emergenza Loop
-          </button>
+          <span id="loop-diag-last-action" class="text-[11px] font-mono-num text-slate-400 truncate max-w-xs sm:max-w-md">Motore pronto · dwell fluido attivo</span>
+          <button id="btn-loop-pause-resume" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition cursor-pointer">Pausa Motore</button>
+          <button id="btn-loop-emergency-reset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/45 transition cursor-pointer">Reset Emergenza Loop</button>
         </div>
       </div>
 
@@ -411,25 +322,16 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
-              STATO AUTONOMIA GLOBALE · CORE AUTOMATICO CONTINUO
-            </span>
-            <span id="autonomy-summary-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-              7 Sottosistemi 100% Auto · Operazioni: Automatica (100% Auto)
-            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">STATO AUTONOMIA GLOBALE · CORE AUTOMATICO CONTINUO</span>
+            <span id="autonomy-summary-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">7 Sottosistemi 100% Auto · Operazioni: Automatica (100% Auto)</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Stato Autonomia Globale</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
             Solo l’esecuzione delle operazioni è configurabile tra <strong class="text-amber-300">Automatica</strong>, <strong class="text-cyan-300">Manuale</strong> e <strong class="text-emerald-300">Mista</strong>; tutti gli altri sottosistemi restano 100% automatici di default.
           </p>
         </div>
-
-        <button id="btn-enforce-full-auto-core" type="button"
-          class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer shrink-0">
-          Ripristina Tutto il Resto 100% Auto
-        </button>
+        <button id="btn-enforce-full-auto-core" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer shrink-0">Ripristina Tutto il Resto 100% Auto</button>
       </div>
-
       <div id="autonomy-subsystems-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
     </section>
 
@@ -437,33 +339,16 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-              12 ROBOT UMANOIDI · UN UMANOIDE PER OGNI AZIONE DEL TRADING
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num bg-violet-500/15 text-violet-300 border border-violet-500/35">
-              Foto Locali ('28640_2.jpg', '28639_2.jpg', '28643.jpg', '28640.jpg', '28639.jpg') + SVG Umanoidi + STA IMPARANDO
-            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">12 ROBOT UMANOIDI · UN UMANOIDE PER OGNI AZIONE DEL TRADING</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num bg-violet-500/15 text-violet-300 border border-violet-500/35">Foto Locali + SVG Umanoidi + STA IMPARANDO</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
-            Flotta Umanoide Hodlie v9.0 — 12 Agenti Operativi Completi
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Ogni robot umanoide presidia una specifica azione del trading, mostra lo stato <strong class="text-violet-300">STA IMPARANDO</strong> (<code class="font-mono-num text-violet-200">1/3 → 2/3 → 3/3</code>) con dwell time anti-sfarfallio, transizione fluida <strong class="text-amber-300">Al Lavoro → In Esecuzione</strong>, avvio singolo, apprendimento mirato e caricamento foto locale salvata in <code class="font-mono-num text-cyan-300">localStorage</code>.
-          </p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Flotta Umanoide Hodlie v9.0 — 12 Agenti Operativi Completi</h2>
         </div>
-
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-fleet-section-activate" type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
-            Flotta Attiva
-          </button>
-          <button id="btn-fleet-section-learn-all" type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">
-            Fai Imparare Tutti i 12 Robot
-          </button>
+          <button id="btn-fleet-section-activate" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Flotta Attiva</button>
+          <button id="btn-fleet-section-learn-all" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/50 transition cursor-pointer">Fai Imparare Tutti i 12 Robot</button>
         </div>
       </div>
-
       <div id="humanoids-fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
     </section>
 
@@ -471,42 +356,23 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/20 text-rose-200 border border-rose-400/45">
-              ZERO-REPEAT AUTO-ERROR GUARD · FIRME ERRORE &amp; QUARANTENA AUTOMATICA
-            </span>
-            <span id="mistake-streak-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-              Soglia Confidenza: 72% · Tetto Leva: 1,5x
-            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-rose-500/20 text-rose-200 border border-rose-400/45">ZERO-REPEAT AUTO-ERROR GUARD · FIRME ERRORE &amp; QUARANTENA AUTOMATICA</span>
+            <span id="mistake-streak-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Soglia Confidenza: 72% · Tetto Leva: 1,5x</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
-            Motore Automatico Anti-Ripetizione Errori &amp; Scudo Anti-Perdita
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Ogni errore viene classificato con una firma univoca <code class="font-mono-num text-rose-200">errorSignature</code> (<strong class="text-white">categoria|asset|lato|regime</strong>), incrementa il contatore di ripetizione, mette in <strong class="text-rose-300">quarantena automatica</strong> la combinazione errata, alza la <strong class="text-amber-300">soglia minima di confidenza</strong>, riduce la <strong class="text-cyan-300">leva sicura massima</strong> e blocca automaticamente i tentativi futuri che ripetono lo stesso sbaglio.
-          </p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Motore Automatico Anti-Ripetizione Errori &amp; Scudo Anti-Perdita</h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="select-mistake-category"
-            class="rounded-xl bg-[#060a13] border border-rose-500/40 px-3 py-2 text-xs font-bold text-rose-200 focus:outline-none">
+          <select id="select-mistake-category" class="rounded-xl bg-[#060a13] border border-rose-500/40 px-3 py-2 text-xs font-bold text-rose-200 focus:outline-none">
             <option value="CONTRO_REGIME" class="bg-slate-900">Errore: Contro-Regime</option>
             <option value="ENTRATA_SPIKE" class="bg-slate-900">Errore: Entrata Prematura / Spike</option>
             <option value="LEVA_ECCESSIVA" class="bg-slate-900">Errore: Leva Eccessiva</option>
             <option value="MANCATA_USCITA" class="bg-slate-900">Errore: Mancata Uscita / Drawdown</option>
             <option value="VOLATILITA_ESTREMA" class="bg-slate-900">Errore: Volatilità Estrema</option>
           </select>
-          <button id="btn-simulate-mistake" type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-500/25 hover:bg-rose-500/35 text-rose-100 border border-rose-400/50 transition cursor-pointer">
-            Registra &amp; Analizza Errore
-          </button>
-          <button id="btn-test-zero-repeat" type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer">
-            Testa Blocco Anti-Ripetizione
-          </button>
-          <button id="btn-learn-from-mistakes" type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
-            Apprendimento da Errori
-          </button>
+          <button id="btn-simulate-mistake" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-500/25 hover:bg-rose-500/35 text-rose-100 border border-rose-400/50 transition cursor-pointer">Registra &amp; Analizza Errore</button>
+          <button id="btn-test-zero-repeat" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer">Testa Blocco Anti-Ripetizione</button>
+          <button id="btn-learn-from-mistakes" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">Apprendimento da Errori</button>
         </div>
       </div>
 
@@ -516,19 +382,16 @@
           <div id="shield-errors-avoided" class="mt-1 text-xl font-extrabold font-mono-num text-white">0 interventi</div>
           <div id="shield-losses-prevented" class="mt-0.5 text-[11px] font-mono-num text-emerald-300">Perdite evitate: € 0,00</div>
         </div>
-
         <div class="rounded-xl bg-[#060a13] border border-amber-500/30 p-3.5">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Soglia Confidenza &amp; Tetto Leva</div>
           <div id="shield-active-rules-count" class="mt-1 text-xl font-extrabold font-mono-num text-amber-300">Confidenza Min: 72%</div>
           <div id="shield-lev-cap" class="mt-0.5 text-[11px] font-mono-num text-slate-300">Tetto Leva AI: 1,5x · 0 firme bloccate</div>
         </div>
-
         <div class="rounded-xl bg-[#060a13] border border-cyan-500/30 p-3.5">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">Quarantena Firme &amp; Asset</div>
           <div id="shield-cooldown-assets" class="mt-1 text-sm font-extrabold font-mono-num text-cyan-200 truncate">Nessun asset bloccato</div>
           <div id="shield-loss-gate-status" class="mt-0.5 text-[11px] font-mono-num text-emerald-300">Zero-Repeat Guard: ATTIVO</div>
         </div>
-
         <div class="rounded-xl bg-[#060a13] border border-emerald-500/30 p-3.5">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Indice Protezione Perdite</div>
           <div id="shield-protection-score" class="mt-1 text-xl font-extrabold font-mono-num text-emerald-400">94,2%</div>
@@ -559,30 +422,15 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/20 text-violet-200 border border-violet-400/40">
-              APPRENDIMENTO CONTINUO · STA IMPARANDO + CERVELLO AI
-            </span>
-            <span id="learning-active-counter" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-              0 robot in "STA IMPARANDO"
-            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-violet-500/20 text-violet-200 border border-violet-400/40">APPRENDIMENTO CONTINUO · STA IMPARANDO + CERVELLO AI</span>
+            <span id="learning-active-counter" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 robot in "STA IMPARANDO"</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
-            Monitor Attivo — Robot "STA IMPARANDO" &amp; Cervello AI Neural Core
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Ogni robot in stato <strong class="text-violet-300">STA IMPARANDO</strong> resta nella fase cognitiva per il dwell time minimo (<code class="font-mono-num text-cyan-300">2,4s</code>) lungo le fasi <code class="font-mono-num text-violet-200">1/3 → 2/3 → 3/3</code> con condivisione automatica delle lezioni ai <strong class="text-cyan-300">12 robot</strong>.
-          </p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Monitor Attivo — Robot "STA IMPARANDO" &amp; Cervello AI Neural Core</h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-teach-all-robots" type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-violet-500 to-cyan-500 hover:brightness-110 text-slate-950 transition cursor-pointer">
-            Fai Imparare Tutti i 12 Robot
-          </button>
-          <button id="btn-share-all-knowledge" type="button"
-            class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition cursor-pointer">
-            Sincronizza Regole ai 12 Robot
-          </button>
+          <button id="btn-teach-all-robots" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-violet-500 to-cyan-500 hover:brightness-110 text-slate-950 transition cursor-pointer">Fai Imparare Tutti i 12 Robot</button>
+          <button id="btn-share-all-knowledge" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition cursor-pointer">Sincronizza Regole ai 12 Robot</button>
         </div>
       </div>
 
@@ -593,7 +441,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-white">Evoluzione Intelligenza Collettiva (QI Medio Flotta)</h3>
-              <p class="text-[11px] text-slate-400">Grafico SVG interattivo aggiornato a ogni ciclo, sessione di apprendimento ed errore appreso.</p>
+              <p class="text-[11px] text-slate-400">Grafico SVG aggiornato a ogni ciclo, sessione di apprendimento ed errore appreso.</p>
             </div>
             <div id="brain-iq-latest" class="text-sm font-mono-num font-extrabold text-violet-300">QI 131.6</div>
           </div>
@@ -622,31 +470,20 @@
     <section id="section-markets" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35">
-            MERCATI GLOBALI · CRIPTO 24/7, WALL STREET, EUROPA/MILANO, TOKYO, ETF &amp; MATERIE PRIME
-          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35">MERCATI GLOBALI · CRIPTO 24/7, WALL STREET, EUROPA/MILANO, TOKYO, ETF &amp; MATERIE PRIME</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Radar Mercati &amp; Sessioni Operative</h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <label for="select-market-regime" class="text-xs font-semibold text-slate-400">Regime:</label>
-          <select id="select-market-regime"
-            class="rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
+          <select id="select-market-regime" class="rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
             <option value="bull" class="bg-slate-900">Rialzista (Trend Long)</option>
             <option value="sideways" class="bg-slate-900">Laterale (Range &amp; Rimbalzi)</option>
             <option value="volatile" class="bg-slate-900">Alta Volatilità (Difesa Spike)</option>
             <option value="bear" class="bg-slate-900">Correttivo (Short &amp; Cash)</option>
           </select>
-
-          <button id="btn-sim-all-open" type="button"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">
-            Sessioni Reali
-          </button>
-
-          <button id="btn-tick-prices-now" type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">
-            Aggiorna Quotazioni
-          </button>
+          <button id="btn-sim-all-open" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">Sessioni Reali</button>
+          <button id="btn-tick-prices-now" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">Aggiorna Quotazioni</button>
         </div>
       </div>
 
@@ -666,20 +503,14 @@
         <div class="xl:col-span-5 rounded-2xl bg-[#0c1322] border border-amber-500/30 p-4 sm:p-6 shadow-xl flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
-                HODLIE-EXECUTOR · MODALITÀ OPERAZIONI
-              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">HODLIE-EXECUTOR · MODALITÀ OPERAZIONI</span>
               <span id="ai-lev-pill" class="text-[11px] font-mono-num font-bold text-cyan-300">Leva AI: 1,5x</span>
             </div>
             <h2 class="text-lg sm:text-xl font-extrabold text-white">Esecuzione Operazioni: Auto / Manuale / Mista</h2>
-            <p class="text-xs text-slate-400">
-              Scegli se aprire le operazioni in <strong class="text-amber-300">Automatica</strong>, <strong class="text-cyan-300">Manuale</strong> o <strong class="text-emerald-300">Mista</strong>. Ogni ordine viene verificato dallo <strong class="text-rose-300">Zero-Repeat Gate</strong>.
-            </p>
 
             <div>
               <label for="panel-execution-mode-select" class="block text-[11px] font-semibold text-amber-200 mb-1">Modalità Esecuzione Operazioni</label>
-              <select id="panel-execution-mode-select"
-                class="w-full rounded-xl bg-[#060a13] border border-amber-500/45 px-3 py-2 text-xs font-mono-num font-bold text-amber-300 focus:outline-none focus:border-amber-400">
+              <select id="panel-execution-mode-select" class="w-full rounded-xl bg-[#060a13] border border-amber-500/45 px-3 py-2 text-xs font-mono-num font-bold text-amber-300 focus:outline-none focus:border-amber-400">
                 <option value="AUTO">Automatica (100% Auto)</option>
                 <option value="MANUAL">Manuale (Conferma/Ordine Manuale)</option>
                 <option value="MIXED">Mista (Auto + Ordine Manuale)</option>
@@ -689,13 +520,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
                 <label for="order-asset-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Asset Globale</label>
-                <select id="order-asset-select"
-                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500"></select>
+                <select id="order-asset-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500"></select>
               </div>
               <div>
                 <label for="order-side-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Direzione</label>
-                <select id="order-side-select"
-                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500">
+                <select id="order-side-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-500">
                   <option value="LONG" class="bg-slate-900">LONG (Rialzo)</option>
                   <option value="SHORT" class="bg-slate-900">SHORT (Ribasso)</option>
                 </select>
@@ -707,8 +536,7 @@
               </div>
               <div>
                 <label for="order-leverage-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Leva</label>
-                <select id="order-leverage-select"
-                  class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-cyan-300 focus:outline-none focus:border-cyan-500">
+                <select id="order-leverage-select" class="w-full rounded-xl bg-[#060a13] border border-slate-700 px-3 py-2 text-xs font-mono-num font-bold text-cyan-300 focus:outline-none focus:border-cyan-500">
                   <option value="1" class="bg-slate-900">1,0x (Spot / Protetta)</option>
                   <option value="1.5" selected class="bg-slate-900">1,5x (Bilanciata)</option>
                   <option value="2" class="bg-slate-900">2,0x (Dinamica)</option>
@@ -717,20 +545,12 @@
               </div>
             </div>
 
-            <div id="order-gate-preview" class="rounded-xl bg-[#060a13] border border-slate-800 px-3 py-2 text-[11px] font-mono-num text-emerald-300">
-              Zero-Repeat Gate: verifica combinazione attiva
-            </div>
+            <div id="order-gate-preview" class="rounded-xl bg-[#060a13] border border-slate-800 px-3 py-2 text-[11px] font-mono-num text-emerald-300">Zero-Repeat Gate: verifica combinazione attiva</div>
           </div>
 
           <div class="space-y-2">
-            <button id="btn-submit-order" type="button"
-              class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-slate-950 transition cursor-pointer">
-              Esegui Ordine Manuale Ora
-            </button>
-            <button id="btn-trigger-auto-order-now" type="button"
-              class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">
-              Esegui Ordine Automatico AI Ora
-            </button>
+            <button id="btn-submit-order" type="button" class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-slate-950 transition cursor-pointer">Esegui Ordine Manuale Ora</button>
+            <button id="btn-trigger-auto-order-now" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">Esegui Ordine Automatico AI Ora</button>
           </div>
         </div>
 
@@ -738,23 +558,15 @@
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
-                  HODLIE-HARVEST · CHIUSURA POSIZIONI IN PROFITTO
-                </span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-                  Accredito Cash Immediato
-                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">HODLIE-HARVEST · CHIUSURA POSIZIONI IN PROFITTO</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">Accredito Cash Immediato</span>
               </div>
-              <div id="harvest-eligible-summary" class="text-xs font-mono-num font-bold text-emerald-300">
-                0 posizioni in profitto · +€ 0,00
-              </div>
+              <div id="harvest-eligible-summary" class="text-xs font-mono-num font-bold text-emerald-300">0 posizioni in profitto · +€ 0,00</div>
             </div>
 
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-white">Chiusura Posizioni in Profitto &amp; Auto-Harvest</h2>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Chiude le posizioni in verde e accredita subito il profitto sulla liquidità disponibile, aggiornando il registro <strong class="text-emerald-300">Hodlie-ProfitLog</strong>.
-              </p>
+              <p class="text-xs text-slate-300 mt-0.5">Chiude le posizioni in verde e accredita subito il profitto sulla liquidità disponibile, aggiornando il registro <strong class="text-emerald-300">Hodlie-ProfitLog</strong>.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -781,8 +593,7 @@
                   <span class="font-semibold text-slate-300">Soglia Profitto Minima (%)</span>
                   <span id="harvest-min-pct-label" class="font-mono-num font-bold text-emerald-300">+2,0%</span>
                 </div>
-                <input id="range-harvest-min-pct" type="range" min="0.5" max="10" step="0.5" value="2.0"
-                  class="w-full accent-emerald-400 cursor-pointer" />
+                <input id="range-harvest-min-pct" type="range" min="0.5" max="10" step="0.5" value="2.0" class="w-full accent-emerald-400 cursor-pointer" />
               </div>
 
               <div class="rounded-xl bg-[#060a13]/90 border border-slate-800 p-3">
@@ -790,25 +601,15 @@
                   <span class="font-semibold text-slate-300">Soglia Profitto Minima (<span class="harvest-curr-sym">€</span>)</span>
                   <span id="harvest-min-eur-label" class="font-mono-num font-bold text-emerald-300">+€ 25,00</span>
                 </div>
-                <input id="range-harvest-min-eur" type="range" min="10" max="500" step="10" value="25"
-                  class="w-full accent-emerald-400 cursor-pointer" />
+                <input id="range-harvest-min-eur" type="range" min="10" max="500" step="10" value="25" class="w-full accent-emerald-400 cursor-pointer" />
               </div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-            <button id="btn-close-all-green" type="button"
-              class="py-3 px-3.5 rounded-xl text-xs font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
-              Chiudi Tutte in Verde
-            </button>
-            <button id="btn-close-above-threshold" type="button"
-              class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-teal-400 hover:bg-teal-300 text-slate-950 transition cursor-pointer">
-              Chiudi Sopra Soglia
-            </button>
-            <button id="btn-close-best-profit" type="button"
-              class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">
-              Chiudi Miglior Profitto
-            </button>
+            <button id="btn-close-all-green" type="button" class="py-3 px-3.5 rounded-xl text-xs font-black bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">Chiudi Tutte in Verde</button>
+            <button id="btn-close-above-threshold" type="button" class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-teal-400 hover:bg-teal-300 text-slate-950 transition cursor-pointer">Chiudi Sopra Soglia</button>
+            <button id="btn-close-best-profit" type="button" class="py-3 px-3.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">Chiudi Miglior Profitto</button>
           </div>
         </div>
       </div>
@@ -850,12 +651,8 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
-              HODLIE-PROFITLOG · STORICO CHIUSURE IN PROFITTO
-            </span>
-            <span id="profit-log-stats-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-              0 chiusure · Totale +€ 0,00
-            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">HODLIE-PROFITLOG · STORICO CHIUSURE IN PROFITTO</span>
+            <span id="profit-log-stats-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 chiusure · Totale +€ 0,00</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Registro Operazioni Chiuse con Profitto</h2>
         </div>
@@ -867,10 +664,7 @@
             <button data-profit-filter="MANUAL" type="button" class="profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-cyan-300 hover:bg-slate-700 cursor-pointer">Manuali</button>
             <button data-profit-filter="ABOVE_THRESHOLD" type="button" class="profit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-teal-300 hover:bg-slate-700 cursor-pointer">Sopra Soglia</button>
           </div>
-          <button id="btn-export-profit-csv" type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">
-            Esporta CSV Profitti
-          </button>
+          <button id="btn-export-profit-csv" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition cursor-pointer">Esporta CSV Profitti</button>
         </div>
       </div>
 
@@ -895,17 +689,10 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
-              CONNETTIVITÀ API &amp; BINGX BRIDGE · LOCALE (localStorage) O SOLO SESSIONE
-            </span>
-            <span id="api-keys-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-              0 chiavi configurate
-            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">CONNETTIVITÀ API &amp; BINGX BRIDGE · LOCALE (localStorage) O SOLO SESSIONE</span>
+            <span id="api-keys-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">0 chiavi configurate</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Gestione Chiavi API Multi-Provider</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Salva chiavi API in <code class="font-mono-num text-cyan-300">localStorage</code> o solo per la sessione corrente, testa la connessione e gestisci l’attivazione.
-          </p>
         </div>
       </div>
 
@@ -917,8 +704,7 @@
         </div>
         <div class="md:col-span-3">
           <label for="api-provider-select" class="block text-[11px] font-semibold text-slate-400 mb-1">Provider</label>
-          <select id="api-provider-select"
-            class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
+          <select id="api-provider-select" class="w-full rounded-xl bg-[#0c1322] border border-slate-700 px-3 py-2 text-xs font-bold text-cyan-300 focus:outline-none">
             <option value="BingX Swap / Exchange" class="bg-slate-900">BingX Swap / Exchange</option>
             <option value="Cripto / Exchange" class="bg-slate-900">Cripto / Exchange</option>
             <option value="Azioni / Borse / ETF / Materie Prime" class="bg-slate-900">Azioni / Borse / ETF / Materie Prime</option>
@@ -934,15 +720,11 @@
         <div class="md:col-span-3 flex flex-col justify-between gap-2">
           <label for="api-storage-select" class="block text-[11px] font-semibold text-slate-400">Archiviazione</label>
           <div class="flex items-center gap-2">
-            <select id="api-storage-select"
-              class="flex-1 rounded-xl bg-[#0c1322] border border-slate-700 px-2.5 py-2 text-xs font-bold text-amber-300 focus:outline-none">
+            <select id="api-storage-select" class="flex-1 rounded-xl bg-[#0c1322] border border-slate-700 px-2.5 py-2 text-xs font-bold text-amber-300 focus:outline-none">
               <option value="local" class="bg-slate-900">Locale (localStorage)</option>
               <option value="session" class="bg-slate-900">Solo Sessione</option>
             </select>
-            <button type="submit"
-              class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shrink-0">
-              Salva
-            </button>
+            <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shrink-0">Salva</button>
           </div>
         </div>
       </form>
@@ -952,32 +734,22 @@
 
     <section id="section-summary" class="rounded-2xl bg-[#0c1322] border border-slate-800/90 p-4 sm:p-6 shadow-xl space-y-4">
       <div class="border-b border-slate-800/80 pb-3">
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-slate-800 text-cyan-300 border border-slate-700">
-          RIASSUNTO DEFINITIVO · HODLIE HUMANOID TRADING FLEET v9.0
-        </span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-slate-800 text-cyan-300 border border-slate-700">RIASSUNTO DEFINITIVO · HODLIE HUMANOID TRADING FLEET v9.0</span>
         <h2 class="text-xl font-extrabold text-white mt-1.5">Riassunto del Progetto — Complete Action Fleet, Full Autonomous Core &amp; Zero-Repeat Error Guard</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
         <div class="rounded-xl bg-[#060a13] border border-cyan-500/30 p-4 space-y-1.5">
           <h3 class="font-extrabold text-cyan-300">1. Flotta Completa di 12 Robot Umanoidi</h3>
-          <p class="text-slate-300 leading-relaxed">
-            Tutti i 12 robot umanoidi SVG animati operano in autonomia per ogni azione del trading con avvio automatico della flotta, transizione <em>Al Lavoro → In Esecuzione</em>, stato <strong>STA IMPARANDO</strong> (<code class="font-mono-num text-violet-200">1/3 → 2/3 → 3/3</code>) e foto locali in <code class="font-mono-num text-cyan-300">localStorage</code>.
-          </p>
+          <p class="text-slate-300 leading-relaxed">Tutti i 12 robot umanoidi SVG animati operano in autonomia con avvio automatico della flotta, transizione <em>Al Lavoro → In Esecuzione</em>, stato <strong>STA IMPARANDO</strong> e foto locali in <code class="font-mono-num text-cyan-300">localStorage</code>.</p>
         </div>
-
         <div class="rounded-xl bg-[#060a13] border border-rose-500/30 p-4 space-y-1.5">
           <h3 class="font-extrabold text-rose-300">2. Zero-Repeat Auto-Error Guard &amp; Autonomia</h3>
-          <p class="text-slate-300 leading-relaxed">
-            Classifica ogni errore tramite <code class="font-mono-num text-rose-200">errorSignature</code> (<code class="font-mono-num text-amber-200">categoria|asset|lato|regime</code>), traccia le ripetizioni, mette in quarantena la combinazione errata, alza la soglia minima di confidenza e riduce la leva sicura massima.
-          </p>
+          <p class="text-slate-300 leading-relaxed">Classifica ogni errore tramite <code class="font-mono-num text-rose-200">errorSignature</code>, mette in quarantena la combinazione errata, alza la soglia minima di confidenza e riduce la leva sicura massima.</p>
         </div>
-
         <div class="rounded-xl bg-[#060a13] border border-violet-500/30 p-4 space-y-1.5">
           <h3 class="font-extrabold text-violet-300">3. Motore Anti-Bug, ProfitLog, API &amp; Backup</h3>
-          <p class="text-slate-300 leading-relaxed">
-            Macchina a stati con <code class="font-mono-num text-amber-300">runToken</code>, pausa su <code class="font-mono-num text-cyan-300">visibilitychange</code>, reset di emergenza, portafoglio multi-asset globale, <strong>Hodlie-ProfitLog</strong> con export CSV, backend Flask BingX per UserLAnd e backup/ripristino JSON.
-          </p>
+          <p class="text-slate-300 leading-relaxed">Macchina a stati con <code class="font-mono-num text-amber-300">runToken</code>, pausa su <code class="font-mono-num text-cyan-300">visibilitychange</code>, reset di emergenza, portafoglio multi-asset globale, <strong>Hodlie-ProfitLog</strong> con export CSV e backup JSON.</p>
         </div>
       </div>
     </section>
@@ -1018,36 +790,11 @@
       ];
 
       const MISTAKE_TEMPLATES = {
-        CONTRO_REGIME: {
-          label: 'Contro-Regime',
-          defaultAsset: 'WTI',
-          rule: 'Blocca gli ingressi opposti al trend dominante confermato.',
-          lesson: 'Operare contro il regime principale aumenta la frequenza di stop ravvicinati.'
-        },
-        ENTRATA_SPIKE: {
-          label: 'Entrata Prematura / Spike',
-          defaultAsset: 'SOL',
-          rule: 'Richiede consolidamento del movimento prima di aprire la posizione.',
-          lesson: 'Inseguire candele impulsive o spike improvvisi espone a ritracciamenti immediati.'
-        },
-        LEVA_ECCESSIVA: {
-          label: 'Leva Eccessiva',
-          defaultAsset: 'TSLA',
-          rule: 'Limita la leva effettiva nelle fasi di maggiore oscillazione.',
-          lesson: 'Una leva elevata amplifica le normali fluttuazioni intragiornaliere.'
-        },
-        MANCATA_USCITA: {
-          label: 'Mancata Uscita / Drawdown',
-          defaultAsset: 'ETH',
-          rule: 'Applica chiusura parziale o totale sui target raggiunti con Auto-Harvest.',
-          lesson: 'Trattenere troppo a lungo un guadagno non consolidato può erodere il profitto.'
-        },
-        VOLATILITA_ESTREMA: {
-          label: 'Volatilità Estrema',
-          defaultAsset: 'BTC',
-          rule: 'Riduce l’esposizione e alza il filtro di confidenza durante picchi di volatilità.',
-          lesson: 'In regime altamente volatile la dimensione ridotta protegge il capitale.'
-        }
+        CONTRO_REGIME: { label: 'Contro-Regime', defaultAsset: 'WTI', rule: 'Blocca ingressi opposti al trend dominante.' },
+        ENTRATA_SPIKE: { label: 'Entrata Prematura / Spike', defaultAsset: 'SOL', rule: 'Richiede consolidamento prima dell’ingresso.' },
+        LEVA_ECCESSIVA: { label: 'Leva Eccessiva', defaultAsset: 'TSLA', rule: 'Limita la leva effettiva su oscillazioni ampie.' },
+        MANCATA_USCITA: { label: 'Mancata Uscita / Drawdown', defaultAsset: 'ETH', rule: 'Applica chiusura sui target con Auto-Harvest.' },
+        VOLATILITA_ESTREMA: { label: 'Volatilità Estrema', defaultAsset: 'BTC', rule: 'Riduce esposizione e alza confidenza su spike.' }
       };
 
       const LEARNING_TOPICS = [
@@ -1121,61 +868,17 @@
                 quarantinedUntil: nowTs + 120000,
                 confidencePenaltyPct: 9,
                 leverageCap: 1.0,
-                ruleText: 'Blocco anti-ripetizione su WTI SHORT in regime Rialzista: richiede conferma trend e confidenza >= 81%.'
+                ruleText: 'Blocco anti-ripetizione su WTI SHORT in regime Rialzista: confidenza >= 81%.'
               }
             },
             antiMistakeRules: [
-              {
-                id: 'amr-1',
-                code: 'ZERO-REP-01',
-                title: 'Quarantena Automatica per Firma Errore (errorSignature)',
-                detail: 'Mette in quarantena automatica la combinazione categoria|asset|lato|regime già fallita.',
-                active: true
-              },
-              {
-                id: 'amr-2',
-                code: 'CONF-GATE-02',
-                title: 'Innalzamento Dinamico Soglia Confidenza',
-                detail: 'Alza automaticamente la confidenza minima richiesta ogni volta che si ripete un errore.',
-                active: true
-              },
-              {
-                id: 'amr-3',
-                code: 'BRAKE-LEV-03',
-                title: 'Riduzione Automatica Leva & Protezione Capitale',
-                detail: 'Abbassa la leva sicura massima e riduce l’esposizione dopo errori o volatilità avversa.',
-                active: true
-              }
+              { id: 'amr-1', code: 'ZERO-REP-01', title: 'Quarantena Automatica per Firma Errore (errorSignature)', detail: 'Mette in quarantena la combinazione categoria|asset|lato|regime già fallita.', active: true },
+              { id: 'amr-2', code: 'CONF-GATE-02', title: 'Innalzamento Dinamico Soglia Confidenza', detail: 'Alza automaticamente la confidenza minima richiesta ogni volta che si ripete un errore.', active: true },
+              { id: 'amr-3', code: 'BRAKE-LEV-03', title: 'Riduzione Automatica Leva & Protezione Capitale', detail: 'Abbassa la leva sicura massima e riduce l’esposizione dopo errori.', active: true }
             ],
             mistakesLog: [
-              {
-                id: 'mst-1',
-                time: '08:12:04',
-                signature: 'LEVA_ECCESSIVA|TSLA|LONG|bull',
-                category: 'LEVA_ECCESSIVA',
-                categoryLabel: 'Leva Eccessiva',
-                symbol: 'TSLA',
-                side: 'LONG',
-                regime: 'bull',
-                repeatCount: 1,
-                lossEur: -84.0,
-                lesson: 'Firma LEVA_ECCESSIVA|TSLA|LONG|bull registrata: quarantena automatica e tetto leva ridotto.',
-                countermeasure: 'Quarantena attiva + soglia confidenza elevata'
-              },
-              {
-                id: 'mst-2',
-                time: '08:25:19',
-                signature: 'CONTRO_REGIME|WTI|SHORT|bull',
-                category: 'CONTRO_REGIME',
-                categoryLabel: 'Contro-Regime',
-                symbol: 'WTI',
-                side: 'SHORT',
-                regime: 'bull',
-                repeatCount: 1,
-                lossEur: -62.0,
-                lesson: 'Firma CONTRO_REGIME|WTI|SHORT|bull registrata: bloccato ingresso contro trend dominante.',
-                countermeasure: 'Filtro regime + blocco ripetizione attivo'
-              }
+              { id: 'mst-1', time: '08:12:04', signature: 'LEVA_ECCESSIVA|TSLA|LONG|bull', category: 'LEVA_ECCESSIVA', categoryLabel: 'Leva Eccessiva', symbol: 'TSLA', side: 'LONG', regime: 'bull', repeatCount: 1, lossEur: -84.0, lesson: 'Firma LEVA_ECCESSIVA|TSLA|LONG|bull registrata: quarantena automatica attiva.', countermeasure: 'Quarantena attiva + soglia confidenza elevata' },
+              { id: 'mst-2', time: '08:25:19', signature: 'CONTRO_REGIME|WTI|SHORT|bull', category: 'CONTRO_REGIME', categoryLabel: 'Contro-Regime', symbol: 'WTI', side: 'SHORT', regime: 'bull', repeatCount: 1, lossEur: -62.0, lesson: 'Firma CONTRO_REGIME|WTI|SHORT|bull registrata: bloccato ingresso contro trend.', countermeasure: 'Filtro regime + blocco ripetizione attivo' }
             ]
           },
           neuralBrain: {
@@ -1186,1306 +889,22 @@
             regimeMemory: {
               bull: { suggestedTpPct: 2.6, suggestedLeverage: 1.5, riskPct: 72, rule: 'Rialzista: privilegia LONG su trend forte e take-profit dinamico.' },
               sideways: { suggestedTpPct: 1.8, suggestedLeverage: 1.0, riskPct: 58, rule: 'Laterale: cattura oscillazioni brevi e protegge da falsi breakout.' },
-              volatile: { suggestedTpPct: 2.0, suggestedLeverage: 1.0, riskPct: 45, rule: 'Alta volatilità: riduce leva e taglia per evitare perdite da spike.' },
+              volatile: { suggestedTpPct: 2.0, suggestedLeverage: 1.0, riskPct: 45, rule: 'Alta volatilità: riduce leva per evitare perdite da spike.' },
               bear: { suggestedTpPct: 2.2, suggestedLeverage: 1.0, riskPct: 42, rule: 'Correttivo: rafforza SHORT protetti e riserva di liquidità.' }
             },
             iqHistory: [125.5, 127.0, 128.8, 130.6, 131.8]
           },
           localApiKeys: [
-            {
-              id: 'api-loc-1',
-              name: 'BingX Swap Principale',
-              provider: 'BingX Swap / Exchange',
-              maskedKey: 'bx_live_81d4...7a09',
-              active: true,
-              storage: 'local',
-              lastTest: 'Connessione OK · 38ms'
-            },
-            {
-              id: 'api-loc-2',
-              name: 'Feed Borse, ETF & Materie Prime',
-              provider: 'Azioni / Borse / ETF / Materie Prime',
-              maskedKey: 'feed_glb_44c2...19f0',
-              active: true,
-              storage: 'local',
-              lastTest: 'Connessione OK · 49ms'
-            }
+            { id: 'api-loc-1', name: 'BingX Swap Principale', provider: 'BingX Swap / Exchange', maskedKey: 'bx_live_81d4...7a09', active: true, storage: 'local', lastTest: 'Connessione OK · 38ms' },
+            { id: 'api-loc-2', name: 'Feed Borse, ETF & Materie Prime', provider: 'Azioni / Borse / ETF / Materie Prime', maskedKey: 'feed_glb_44c2...19f0', active: true, storage: 'local', lastTest: 'Connessione OK · 49ms' }
           ],
           robots: [
-            { id: 'hodlie-radar', step: 1, name: 'Hodlie-Radar', role: 'Scansione Mercati & Volatilità', taskBtn: 'Scansiona Mercati', desc: 'Scansiona mercati, sessioni e volatilità filtrando le zone già segnate come trappola o errore.', accent: 'cyan', archetype: 'radar', photoRef: LOCAL_ROBOT_PHOTO_REFS[0], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 74, xpNext: 100, iq: 130.1, winRate: 91.2, jobsDone: 18, learnedRule: 'Non ripete segnali su pattern o asset in quarantena per errore.', lastLesson: 'Scansione multi-mercato sincronizzata con le firme di errore attive.', sharedWith: ['Hodlie-Strategist', 'Hodlie-ErrorGuard'] },
-            { id: 'hodlie-strategist', step: 2, name: 'Hodlie-Strategist', role: 'Strategia & Segnali LONG/SHORT', taskBtn: 'Genera Segnali', desc: 'Elabora segnali LONG/SHORT scartando automaticamente le combinazioni con firma di errore.', accent: 'fuchsia', archetype: 'strategist', photoRef: LOCAL_ROBOT_PHOTO_REFS[1], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 60, xpNext: 100, iq: 131.4, winRate: 91.8, jobsDone: 17, learnedRule: 'Esige confidenza superiore se la combinazione asset+lato+regime ha già sbagliato.', lastLesson: 'Segnali direzionali filtrati contro lo storico errori ripetuti.', sharedWith: ['Hodlie-Executor', 'Hodlie-ErrorGuard'] },
-            { id: 'hodlie-executor', step: 3, name: 'Hodlie-Executor', role: 'Esecuzione Ordini Auto/Manuali', taskBtn: 'Esegui Ordine', desc: 'Esegue ordini in modalità Auto, Manuale o Mista rispettando Zero-Repeat Guard e tetto leva.', accent: 'amber', archetype: 'executor', photoRef: LOCAL_ROBOT_PHOTO_REFS[2], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 66, xpNext: 100, iq: 129.8, winRate: 92.2, jobsDone: 16, learnedRule: 'Blocca ordini su combinazioni in quarantena e riduce la leva dopo sbagli.', lastLesson: 'Esecuzione ordini protetta da Zero-Repeat Auto-Error Guard.', sharedWith: ['Hodlie-Auditor', 'Hodlie-ErrorGuard'] },
-            { id: 'hodlie-harvest', step: 4, name: 'Hodlie-Harvest', role: 'Chiusura Posizioni in Profitto & Auto-Harvest', taskBtn: 'Chiudi in Profitto', desc: 'Chiude le posizioni in profitto sopra soglia o in verde consolidando i guadagni sul saldo.', accent: 'emerald', archetype: 'harvest', photoRef: LOCAL_ROBOT_PHOTO_REFS[3], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 52, xpNext: 100, iq: 133.2, winRate: 93.6, jobsDone: 19, learnedRule: 'Incassa i profitti raggiunti per impedire che tornino in perdita.', lastLesson: 'Chiusure in profitto accreditate con sincronizzazione verso ProfitLog.', sharedWith: ['Hodlie-ProfitLog', 'Hodlie-Rebal'] },
-            { id: 'hodlie-shield', step: 5, name: 'Hodlie-Shield', role: 'Protezione Capitale, Stop & Loss Prevention Gate', taskBtn: 'Proteggi Capitale', desc: 'Sorveglia drawdown, leva e volatilità riducendo il rischio quando compaiono errori.', accent: 'teal', archetype: 'shield', photoRef: LOCAL_ROBOT_PHOTO_REFS[4], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 78, xpNext: 100, iq: 132.1, winRate: 92.9, jobsDone: 16, learnedRule: 'Abbassa il tetto di leva e alza la soglia di confidenza dopo ogni errore.', lastLesson: 'Scudo capitale attivo con freno dinamico sulla leva.', sharedWith: ['Hodlie-ErrorGuard', 'Hodlie-NeuralCore'] },
-            { id: 'hodlie-rebal', step: 6, name: 'Hodlie-Rebal', role: 'Ribilanciamento Portafoglio & Cash', taskBtn: 'Ribilancia Cash', desc: 'Ribilancia liquidità e peso delle posizioni per mantenere equilibrio e margine di sicurezza.', accent: 'cyan', archetype: 'rebal', photoRef: LOCAL_ROBOT_PHOTO_REFS[0], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 56, xpNext: 100, iq: 129.9, winRate: 91.7, jobsDone: 15, learnedRule: 'Preserva una riserva di liquidità adeguata per assorbire la volatilità.', lastLesson: 'Ribilanciamento liquidità eseguito senza alterare le posizioni aperte.', sharedWith: ['Hodlie-Shield', 'Hodlie-Harvest'] },
-            { id: 'hodlie-sentiment', step: 7, name: 'Hodlie-Sentiment', role: 'Sentiment, Flussi & Notizie di Mercato', taskBtn: 'Analizza Sentiment', desc: 'Valuta sentiment, flussi e reazioni alle notizie per evitare ingressi emotivi su spike.', accent: 'sky', archetype: 'sentiment', photoRef: LOCAL_ROBOT_PHOTO_REFS[1], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 45, xpNext: 100, iq: 128.4, winRate: 91.0, jobsDone: 14, learnedRule: 'Evita acquisti impulsivi su euforia o panico temporaneo.', lastLesson: 'Sentiment globale monitorato per prevenire trappole emotive.', sharedWith: ['Hodlie-Radar', 'Hodlie-Strategist'] },
-            { id: 'hodlie-arbitrage', step: 8, name: 'Hodlie-Arbitrage', role: 'Spread, Correlazioni & Efficienza Prezzi', taskBtn: 'Controlla Spread', desc: 'Verifica spread, correlazioni e differenze di prezzo tra mercati per evitare ingressi inefficaci.', accent: 'orange', archetype: 'arbitrage', photoRef: LOCAL_ROBOT_PHOTO_REFS[2], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 64, xpNext: 100, iq: 127.8, winRate: 90.8, jobsDone: 13, learnedRule: 'Filtra le esecuzioni in aree con divari sfavorevoli o scarsa efficienza.', lastLesson: 'Mappatura efficienza spread tra cripto, azioni, ETF e materie prime.', sharedWith: ['Hodlie-Auditor', 'Hodlie-Executor'] },
-            { id: 'hodlie-auditor', step: 9, name: 'Hodlie-Auditor', role: 'Audit Rischi, Slippage & Qualità Esecuzione', taskBtn: 'Audita Esecuzione', desc: 'Controlla rischi, slippage, coerenza contabile e stabilità della macchina a stati anti-bug.', accent: 'indigo', archetype: 'auditor', photoRef: LOCAL_ROBOT_PHOTO_REFS[3], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 58, xpNext: 100, iq: 130.9, winRate: 93.2, jobsDone: 15, learnedRule: 'Verifica integrità stati, dwell time e assenza di duplicazioni nei log.', lastLesson: 'Audit eseguito: zero anomalie di stato o slippage non tracciato.', sharedWith: ['Hodlie-ErrorGuard', 'Hodlie-NeuralCore'] },
-            { id: 'hodlie-profitlog', step: 10, name: 'Hodlie-ProfitLog', role: 'Registro Operazioni Chiuse con Profitto & Export CSV', taskBtn: 'Registra Profitti', desc: 'Cataloga e verifica ogni operazione chiusa in profitto con filtri ed esportazione CSV.', accent: 'emerald', archetype: 'profitlog', photoRef: LOCAL_ROBOT_PHOTO_REFS[4], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 68, xpNext: 100, iq: 134.1, winRate: 100.0, jobsDone: 16, learnedRule: 'Apprende dai setup chiusi in verde per rafforzare le regole vincenti.', lastLesson: 'Registro profitti aggiornato e pronto per analisi ed export CSV.', sharedWith: ['Hodlie-Harvest', 'Hodlie-NeuralCore'] },
-            { id: 'hodlie-errorguard', step: 11, name: 'Hodlie-ErrorGuard', role: 'Apprendimento Automatico dagli Errori & Zero-Repeat Guard', taskBtn: 'Blocca Ripetizioni', desc: 'Cataloga ogni errorSignature, mette in quarantena gli sbagli e impedisce che vengano ripetuti.', accent: 'rose', archetype: 'errorguard', photoRef: LOCAL_ROBOT_PHOTO_REFS[0], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 7, xp: 80, xpNext: 100, iq: 135.2, winRate: 95.6, jobsDone: 20, learnedRule: 'Zero-Repeat: ogni errore crea una firma bloccata e alza la soglia di confidenza.', lastLesson: 'Firme di errore verificate e quarantena automatica attiva.', sharedWith: ['Tutti i 12 Robot'] },
-            { id: 'hodlie-neuralcore', step: 12, name: 'Hodlie-NeuralCore', role: 'Cervello AI Collettivo, QI & Apprendimento Inter-Agente', taskBtn: 'Sintetizza Flotta', desc: 'Unisce lezioni da profitti ed errori e propaga immediatamente le difese a tutti i 12 robot.', accent: 'violet', archetype: 'neural', photoRef: LOCAL_ROBOT_PHOTO_REFS[1], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 7, xp: 72, xpNext: 100, iq: 135.8, winRate: 94.3, jobsDone: 17, learnedRule: 'Propaga subito ogni nuova regola anti-ripetizione a tutta la flotta umanoidi.', lastLesson: 'Sintesi collettiva completata su tutti i 12 robot umanoidi.', sharedWith: ['Tutti i 12 Robot'] }
-          ],
-          positions: [
-            { symbol: 'BTC', name: 'Bitcoin', sector: 'CRYPTO', exchange: 'Cripto 24/7', side: 'LONG', leverage: 1.5, quantity: 0.14, avgPrice: 61800, currentPrice: 64200, change24hPct: 2.4, driftMultiplier: 1.35 },
-            { symbol: 'ETH', name: 'Ethereum', sector: 'CRYPTO', exchange: 'Cripto 24/7', side: 'LONG', leverage: 1.5, quantity: 2.6, avgPrice: 2380, currentPrice: 2480, change24hPct: 1.9, driftMultiplier: 1.25 },
-            { symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'US_STOCKS', exchange: 'NASDAQ / NYSE', side: 'LONG', leverage: 1.5, quantity: 14, avgPrice: 118.5, currentPrice: 124.8, change24hPct: 2.8, driftMultiplier: 1.2 },
-            { symbol: 'ENI', name: 'Eni S.p.A.', sector: 'EU_STOCKS', exchange: 'Piazza Affari / Euronext', side: 'LONG', leverage: 1.0, quantity: 140, avgPrice: 14.1, currentPrice: 14.62, change24hPct: 1.3, driftMultiplier: 0.85 },
-            { symbol: '7203', name: 'Toyota Motor', sector: 'JP_STOCKS', exchange: 'Borsa di Tokyo (TSE)', side: 'LONG', leverage: 1.0, quantity: 95, avgPrice: 15.9, currentPrice: 16.4, change24hPct: 1.2, driftMultiplier: 0.85 },
-            { symbol: 'GLD', name: 'SPDR Gold Trust', sector: 'ETF_COMMODITIES', exchange: 'ETF & Materie Prime', side: 'LONG', leverage: 1.0, quantity: 12, avgPrice: 209.5, currentPrice: 214.6, change24hPct: 1.0, driftMultiplier: 0.75 }
-          ],
-          profitHistory: [
-            { id: 'pr-1', time: '07:40:12', symbol: 'BTC', name: 'Bitcoin', sector: 'CRYPTO', side: 'LONG', leverage: 1.5, quantity: 0.08, entryPrice: 60900, exitPrice: 62750, mode: 'AUTO_HARVEST', profitEur: 222.0, profitPct: 4.56 },
-            { id: 'pr-2', time: '07:55:41', symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'US_STOCKS', side: 'LONG', leverage: 1.5, quantity: 10, entryPrice: 114.0, exitPrice: 119.5, mode: 'MANUAL', profitEur: 82.5, profitPct: 7.24 },
-            { id: 'pr-3', time: '08:10:08', symbol: 'ASML', name: 'ASML Holding', sector: 'EU_STOCKS', side: 'LONG', leverage: 1.0, quantity: 1, entryPrice: 742.0, exitPrice: 768.0, mode: 'AUTO_HARVEST', profitEur: 26.0, profitPct: 3.5 },
-            { id: 'pr-4', time: '08:22:33', symbol: 'SOL', name: 'Solana', sector: 'CRYPTO', side: 'LONG', leverage: 1.5, quantity: 18, entryPrice: 138.0, exitPrice: 146.5, mode: 'AUTO_HARVEST', profitEur: 229.5, profitPct: 9.24 }
-          ],
-          lessonsLog: [
-            { id: 'ls-1', time: '08:12:04', agent: 'Hodlie-ErrorGuard', text: 'Zero-Repeat attivo su LEVA_ECCESSIVA|TSLA|LONG|bull: quarantena e soglia confidenza aggiornata.' },
-            { id: 'ls-2', time: '08:22:33', agent: 'Hodlie-ProfitLog', text: 'Chiusura SOL LONG in profitto (+€ 229,50) consolidata su liquidità disponibile.' },
-            { id: 'ls-3', time: '08:28:15', agent: 'Hodlie-NeuralCore', text: 'Regole anti-errore condivise in automatico tra tutti i 12 robot umanoidi.' }
-          ]
-        };
-      }
-
-      let sessionApiKeys = [];
-      try {
-        const rawSess = sessionStorage.getItem(SESSION_API_KEY);
-        if (rawSess) {
-          const parsedSess = JSON.parse(rawSess);
-          if (Array.isArray(parsedSess)) sessionApiKeys = parsedSess;
-        }
-      } catch (_) {
-        sessionApiKeys = [];
-      }
-
-      function loadState() {
-        const fallback = createInitialState();
-        try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            for (const lk of LEGACY_KEYS) {
-              const oldRaw = localStorage.getItem(lk);
-              if (oldRaw) {
-                raw = oldRaw;
-                break;
-              }
-            }
-          }
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-
-          const mergedRobots = fallback.robots.map((defR, idx) => {
-            const saved = Array.isArray(parsed.robots)
-              ? (parsed.robots.find(r => r && (r.id === defR.id || r.name === defR.name)) || parsed.robots[idx])
-              : null;
-            const photo = saved && typeof saved.customPhoto === 'string' && saved.customPhoto.startsWith('data:image/')
-              ? saved.customPhoto
-              : null;
-            return {
-              ...defR,
-              ...(saved || {}),
-              id: defR.id,
-              step: idx + 1,
-              name: defR.name,
-              role: defR.role,
-              taskBtn: defR.taskBtn,
-              desc: defR.desc,
-              accent: defR.accent,
-              archetype: defR.archetype,
-              photoRef: defR.photoRef,
-              customPhoto: photo,
-              status: 'IDLE',
-              workPhase: 0,
-              workProgressPct: 0,
-              execProgressPct: 0,
-              learnPhase: 0,
-              learnTopic: '',
-              learnRemainingMs: 0
-            };
-          });
-
-          return {
-            ...fallback,
-            ...(parsed || {}),
-            currency: parsed.currency === 'USD' ? 'USD' : 'EUR',
-            executionMode: ['AUTO', 'MANUAL', 'MIXED'].includes(parsed.executionMode) ? parsed.executionMode : 'AUTO',
-            profitFilter: parsed.profitFilter || 'ALL',
-            harvestConfig: {
-              ...fallback.harvestConfig,
-              ...(parsed.harvestConfig || {}),
-              autoHarvest: true,
-              autoRebalanceCash: true
-            },
-            lossPrevention: {
-              ...fallback.lossPrevention,
-              ...(parsed.lossPrevention || {}),
-              minConfidencePct: Number(parsed?.lossPrevention?.minConfidencePct || fallback.lossPrevention.minConfidencePct || 72),
-              errorSignatures: {
-                ...fallback.lossPrevention.errorSignatures,
-                ...(parsed?.lossPrevention?.errorSignatures || {})
-              },
-              assetCooldowns: {
-                ...(parsed?.lossPrevention?.assetCooldowns || {})
-              },
-              antiMistakeRules: Array.isArray(parsed?.lossPrevention?.antiMistakeRules) && parsed.lossPrevention.antiMistakeRules.length > 0
-                ? parsed.lossPrevention.antiMistakeRules
-                : fallback.lossPrevention.antiMistakeRules,
-              mistakesLog: Array.isArray(parsed?.lossPrevention?.mistakesLog)
-                ? parsed.lossPrevention.mistakesLog
-                : fallback.lossPrevention.mistakesLog
-            },
-            neuralBrain: {
-              ...fallback.neuralBrain,
-              ...(parsed.neuralBrain || {}),
-              regimeMemory: {
-                ...fallback.neuralBrain.regimeMemory,
-                ...(parsed?.neuralBrain?.regimeMemory || {})
-              },
-              iqHistory: Array.isArray(parsed?.neuralBrain?.iqHistory) && parsed.neuralBrain.iqHistory.length >= 2
-                ? parsed.neuralBrain.iqHistory
-                : fallback.neuralBrain.iqHistory
-            },
-            localApiKeys: Array.isArray(parsed.localApiKeys) ? parsed.localApiKeys : fallback.localApiKeys,
-            robots: mergedRobots,
-            positions: Array.isArray(parsed.positions) ? parsed.positions : fallback.positions,
-            profitHistory: Array.isArray(parsed.profitHistory) ? parsed.profitHistory : fallback.profitHistory,
-            lessonsLog: Array.isArray(parsed.lessonsLog) ? parsed.lessonsLog : fallback.lessonsLog
-          };
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      let state = loadState();
-      let simulateAllMarketsOpen = false;
-
-      const loopEngine = {
-        state: 'IDLE',
-        runToken: 0,
-        isExecuting: false,
-        pausedByUser: false,
-        pausedByHidden: false,
-        fleetActive: true,
-        currentStep: 0,
-        totalSteps: 12,
-        currentPhaseLabel: 'Pronto',
-        lastHoldMs: 0,
-        errorCount: 0,
-        lastAction: 'Motore v9.0 avviato · flotta autonoma attiva',
-        activeTimers: new Set(),
-        activeIntervals: new Set(),
-        learningIntervals: new Map(),
-        badgeHoldUntil: new Map()
-      };
-
-      function registerTimer(id) {
-        loopEngine.activeTimers.add(id);
-        return id;
-      }
-
-      function registerInterval(id) {
-        loopEngine.activeIntervals.add(id);
-        return id;
-      }
-
-      function clearAllEngineTimers() {
-        loopEngine.activeTimers.forEach(t => clearTimeout(t));
-        loopEngine.activeTimers.clear();
-        loopEngine.activeIntervals.forEach(iv => clearInterval(iv));
-        loopEngine.activeIntervals.clear();
-        loopEngine.learningIntervals.forEach(iv => clearInterval(iv));
-        loopEngine.learningIntervals.clear();
-      }
-
-      function sleepToken(ms, token) {
-        return new Promise(resolve => {
-          const id = registerTimer(setTimeout(() => {
-            loopEngine.activeTimers.delete(id);
-            resolve(token === loopEngine.runToken && !loopEngine.pausedByUser && !loopEngine.pausedByHidden && loopEngine.fleetActive);
-          }, ms));
-        });
-      }
-
-      function transitionLoopState(nextState, phaseLabel = '') {
-        loopEngine.state = nextState;
-        if (phaseLabel) loopEngine.currentPhaseLabel = phaseLabel;
-        renderLoopDiagnostics();
-      }
-
-      function saveState() {
-        try {
-          const cleanRobots = state.robots.map(r => ({
-            id: r.id,
-            step: r.step,
-            name: r.name,
-            photoRef: r.photoRef,
-            customPhoto: r.customPhoto || null,
-            level: r.level,
-            xp: r.xp,
-            xpNext: r.xpNext,
-            iq: r.iq,
-            winRate: r.winRate,
-            jobsDone: r.jobsDone,
-            learnedRule: r.learnedRule,
-            lastLesson: r.lastLesson,
-            sharedWith: r.sharedWith
-          }));
-          const payload = {
-            currency: state.currency,
-            executionMode: state.executionMode,
-            sectorFilter: state.sectorFilter,
-            posFilter: state.posFilter,
-            profitFilter: state.profitFilter,
-            sessionMode: state.sessionMode,
-            marketRegime: state.marketRegime,
-            cyclesCompleted: state.cyclesCompleted,
-            learningSessionsCount: state.learningSessionsCount,
-            sharedInsightsCount: state.sharedInsightsCount,
-            cashBalance: state.cashBalance,
-            realizedProfitTotal: state.realizedProfitTotal,
-            closedProfitCount: state.closedProfitCount,
-            harvestConfig: state.harvestConfig,
-            lossPrevention: state.lossPrevention,
-            neuralBrain: state.neuralBrain,
-            localApiKeys: state.localApiKeys,
-            robots: cleanRobots,
-            positions: state.positions,
-            profitHistory: state.profitHistory,
-            lessonsLog: state.lessonsLog
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (_) {
-          loopEngine.errorCount += 1;
-          notifyToast('Avviso salvataggio locale: spazio o quota browser raggiunta.', 'warning');
-        }
-      }
-
-      function saveSessionKeys() {
-        try {
-          sessionStorage.setItem(SESSION_API_KEY, JSON.stringify(sessionApiKeys));
-        } catch (_) {}
-      }
-
-      function notifyToast(message, type = 'info') {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-        const palette = {
-          success: 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100',
-          warning: 'bg-amber-950/95 border-amber-400/60 text-amber-100',
-          error: 'bg-rose-950/95 border-rose-400/60 text-rose-100',
-          learning: 'bg-violet-950/95 border-violet-400/60 text-violet-100',
-          info: 'bg-slate-900/95 border-cyan-400/50 text-cyan-100'
-        };
-        const el = document.createElement('div');
-        el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl transition-all duration-300 ${palette[type] || palette.info}`;
-        el.textContent = message;
-        container.appendChild(el);
-        const remId = registerTimer(setTimeout(() => {
-          loopEngine.activeTimers.delete(remId);
-          el.style.opacity = '0';
-          el.style.transform = 'translateY(8px)';
-          const delId = registerTimer(setTimeout(() => {
-            loopEngine.activeTimers.delete(delId);
-            el.remove();
-          }, 300));
-        }, 3600));
-      }
-
-      function convertAmount(eurVal) {
-        const n = Number(eurVal) || 0;
-        return state.currency === 'USD' ? n * EUR_TO_USD : n;
-      }
-
-      function formatMoney(eurVal, showPlus = false) {
-        const n = Number(eurVal) || 0;
-        const converted = convertAmount(n);
-        const absVal = Math.abs(converted).toLocaleString('it-IT', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
-        const sym = state.currency === 'USD' ? '$' : '€';
-        if (n < 0) return `-${sym} ${absVal}`;
-        if (showPlus && n > 0) return `+${sym} ${absVal}`;
-        return `${sym} ${absVal}`;
-      }
-
-      function getExecutionModeLabel(mode) {
-        if (mode === 'MANUAL') return 'Manuale (Conferma/Ordine Manuale)';
-        if (mode === 'MIXED') return 'Mista (Auto + Ordine Manuale)';
-        return 'Automatica (100% Auto)';
-      }
-
-      function setExecutionMode(nextMode, silent = false) {
-        const valid = ['AUTO', 'MANUAL', 'MIXED'].includes(nextMode) ? nextMode : 'AUTO';
-        state.executionMode = valid;
-        saveState();
-        renderHeaderAndFleetButtons();
-        renderAutonomyStatusSection();
-        renderKpisAndPortfolio();
-        if (!silent) {
-          notifyToast(`Modalità esecuzione operazioni: ${getExecutionModeLabel(valid)}.`, 'info');
-        }
-      }
-
-      function getRegimeLabel(r) {
-        if (r === 'bull') return 'Rialzista';
-        if (r === 'sideways') return 'Laterale';
-        if (r === 'volatile') return 'Alta Volatilità';
-        return 'Correttivo';
-      }
-
-      function getMarketSession(sector) {
-        if (simulateAllMarketsOpen) {
-          return { code: 'OPEN', label: 'APERTO (SIM.)', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' };
-        }
-        if (sector === 'CRYPTO') {
-          return { code: 'OPEN', label: 'APERTO 24/7', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' };
-        }
-        const now = new Date();
-        const utcHour = now.getUTCHours() + now.getUTCMinutes() / 60;
-        const day = now.getUTCDay();
-        const isWeekday = day >= 1 && day <= 5;
-        if (sector === 'JP_STOCKS') {
-          return isWeekday && utcHour >= 0 && utcHour < 6
-            ? { code: 'OPEN', label: 'TOKYO APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
-            : { code: 'CLOSED', label: 'TOKYO CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
-        }
-        if (sector === 'EU_STOCKS') {
-          return isWeekday && utcHour >= 7 && utcHour < 15.5
-            ? { code: 'OPEN', label: 'EUROPA APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
-            : { code: 'CLOSED', label: 'EUROPA CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
-        }
-        if (sector === 'US_STOCKS') {
-          return isWeekday && utcHour >= 13.5 && utcHour < 20
-            ? { code: 'OPEN', label: 'WALL ST APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
-            : { code: 'CLOSED', label: 'WALL ST CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
-        }
-        return isWeekday && utcHour >= 8 && utcHour < 20
-          ? { code: 'OPEN', label: 'ETF/COMM APERTO', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
-          : { code: 'CLOSED', label: 'ETF/COMM CHIUSO', badgeClass: 'bg-slate-800 text-slate-400 border-slate-700' };
-      }
-
-      function renderHumanoidSvg(archetype) {
-        const colors = {
-          radar: { main: '#22d3ee', glow: '#06b6d4', visor: '#ecfeff', accent: '#38bdf8' },
-          strategist: { main: '#e879f9', glow: '#c026d3', visor: '#fdf4ff', accent: '#f0abfc' },
-          executor: { main: '#fbbf24', glow: '#d97706', visor: '#fffbeb', accent: '#f59e0b' },
-          harvest: { main: '#34d399', glow: '#059669', visor: '#ecfdf5', accent: '#6ee7b7' },
-          shield: { main: '#2dd4bf', glow: '#0d9488', visor: '#f0fdfa', accent: '#5eead4' },
-          rebal: { main: '#38bdf8', glow: '#0284c7', visor: '#f0f9ff', accent: '#7dd3fc' },
-          sentiment: { main: '#60a5fa', glow: '#2563eb', visor: '#eff6ff', accent: '#93c5fd' },
-          arbitrage: { main: '#fb923c', glow: '#ea580c', visor: '#fff7ed', accent: '#fdba74' },
-          auditor: { main: '#818cf8', glow: '#4f46e5', visor: '#eef2ff', accent: '#a5b4fc' },
-          profitlog: { main: '#10b981', glow: '#047857', visor: '#ecfdf5', accent: '#34d399' },
-          errorguard: { main: '#fb7185', glow: '#e11d48', visor: '#fff1f2', accent: '#fda4af' },
-          neural: { main: '#a78bfa', glow: '#7c3aed', visor: '#f5f3ff', accent: '#c4b5fd' }
-        };
-        const c = colors[archetype] || colors.radar;
-        const gradId = `grad-${archetype}`;
-        const glowId = `glow-${archetype}`;
-
-        let roleProp = '';
-        if (archetype === 'radar') {
-          roleProp = `<g class="anim-radar"><line x1="130" y1="30" x2="130" y2="14" stroke="${c.main}" stroke-width="2.5" stroke-linecap="round"/><circle cx="130" cy="12" r="4.5" fill="${c.visor}"/><path d="M 164 96 A 24 24 0 0 1 164 134" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/><path d="M 171 89 A 34 34 0 0 1 171 141" fill="none" stroke="${c.main}" stroke-width="2" stroke-linecap="round" opacity="0.55"/></g>`;
-        } else if (archetype === 'strategist') {
-          roleProp = `<g class="anim-strategist"><polygon points="130,12 135,23 147,23 137,30 141,41 130,34 119,41 123,30 113,23 125,23" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/><path d="M 80 120 L 96 108 L 108 115" fill="none" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round"/></g>`;
-        } else if (archetype === 'executor') {
-          roleProp = `<g class="anim-executor"><polygon points="178,104 192,104 183,118 194,118 175,140 180,123 171,123" fill="${c.visor}" stroke="${c.main}" stroke-width="1.5"/></g>`;
-        } else if (archetype === 'harvest') {
-          roleProp = `<g class="anim-harvest"><path d="M 182 138 L 182 104 M 172 114 L 182 103 L 192 114" fill="none" stroke="${c.visor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="182" cy="96" r="5" fill="${c.main}"/></g>`;
-        } else if (archetype === 'shield') {
-          roleProp = `<g class="anim-shield"><path d="M 130 116 L 146 123 L 145 140 C 144 150 130 156 130 156 C 130 156 116 150 115 140 L 114 123 Z" fill="#060a13" stroke="${c.visor}" stroke-width="2.2"/><path d="M 124 136 L 128 140 L 136 131" fill="none" stroke="${c.main}" stroke-width="2.4" stroke-linecap="round"/></g>`;
-        } else if (archetype === 'rebal') {
-          roleProp = `<g class="anim-rebal"><line x1="112" y1="136" x2="148" y2="136" stroke="${c.visor}" stroke-width="2.5" stroke-linecap="round"/><polygon points="130,124 137,135 123,135" fill="${c.main}"/></g>`;
-        } else if (archetype === 'sentiment') {
-          roleProp = `<g class="anim-sentiment"><path d="M 84 96 Q 94 84 104 96 T 124 96" fill="none" stroke="${c.accent}" stroke-width="2.4" stroke-linecap="round"/><circle cx="174" cy="92" r="5" fill="${c.visor}"/></g>`;
-        } else if (archetype === 'arbitrage') {
-          roleProp = `<g class="anim-arbitrage"><path d="M 76 128 L 98 128 M 92 122 L 99 128 L 92 134" fill="none" stroke="${c.visor}" stroke-width="2.3" stroke-linecap="round"/><path d="M 184 142 L 162 142 M 168 136 L 161 142 L 168 148" fill="none" stroke="${c.main}" stroke-width="2.3" stroke-linecap="round"/></g>`;
-        } else if (archetype === 'auditor') {
-          roleProp = `<g class="anim-auditor"><circle cx="176" cy="116" r="11" fill="none" stroke="${c.visor}" stroke-width="2.5"/><line x1="184" y1="124" x2="193" y2="133" stroke="${c.main}" stroke-width="3" stroke-linecap="round"/></g>`;
-        } else if (archetype === 'profitlog') {
-          roleProp = `<g class="anim-profitlog"><rect x="118" y="122" width="24" height="28" rx="4" fill="#060a13" stroke="${c.visor}" stroke-width="2"/><line x1="123" y1="130" x2="137" y2="130" stroke="${c.main}" stroke-width="2" stroke-linecap="round"/><line x1="123" y1="137" x2="137" y2="137" stroke="${c.accent}" stroke-width="2" stroke-linecap="round"/><line x1="123" y1="144" x2="133" y2="144" stroke="${c.visor}" stroke-width="2" stroke-linecap="round"/></g>`;
-        } else if (archetype === 'errorguard') {
-          roleProp = `<g class="anim-errorguard"><circle cx="130" cy="135" r="14" fill="#060a13" stroke="${c.visor}" stroke-width="2.3"/><line x1="122" y1="127" x2="138" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/><line x1="138" y1="127" x2="122" y2="143" stroke="${c.main}" stroke-width="2.6" stroke-linecap="round"/></g>`;
-        } else {
-          roleProp = `<g class="anim-neural"><circle cx="130" cy="134" r="11" fill="none" stroke="${c.visor}" stroke-width="2.2"/><circle cx="130" cy="134" r="4.5" fill="${c.main}"/><line x1="130" y1="115" x2="130" y2="123" stroke="${c.accent}" stroke-width="2"/><line x1="130" y1="145" x2="130" y2="153" stroke="${c.accent}" stroke-width="2"/><line x1="111" y1="134" x2="119" y2="134" stroke="${c.accent}" stroke-width="2"/><line x1="141" y1="134" x2="149" y2="134" stroke="${c.accent}" stroke-width="2"/></g>`;
-        }
-
-        return `
-          <svg viewBox="0 0 260 245" class="w-full h-44 select-none overflow-visible" role="img" aria-label="Robot umanoide ${archetype}">
-            <defs>
-              <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="${c.visor}" stop-opacity="0.95" />
-                <stop offset="55%" stop-color="${c.main}" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="${c.glow}" stop-opacity="0.95" />
-              </linearGradient>
-              <filter id="${glowId}" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
-            <ellipse cx="130" cy="224" rx="56" ry="9" fill="${c.glow}" opacity="0.22" />
-            <g class="svg-orbit-cw" opacity="0.45"><circle cx="130" cy="132" r="84" fill="none" stroke="${c.main}" stroke-width="1" stroke-dasharray="5 9" /></g>
-            <g class="svg-orbit-ccw" opacity="0.35"><circle cx="130" cy="132" r="72" fill="none" stroke="${c.accent}" stroke-width="1" stroke-dasharray="2 7" /></g>
-            <g class="humanoid-base-anim" filter="url(#${glowId})">
-              <path d="M 108 176 L 103 214 L 116 214 L 122 178 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
-              <path d="M 152 176 L 157 214 L 144 214 L 138 178 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
-              <rect x="99" y="211" width="19" height="8" rx="4" fill="${c.visor}" />
-              <rect x="142" y="211" width="19" height="8" rx="4" fill="${c.visor}" />
-              <path d="M 96 106 L 76 144 L 87 150 L 103 122 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
-              <circle cx="80" cy="149" r="6.5" fill="${c.visor}" stroke="${c.glow}" stroke-width="2" />
-              <path d="M 164 106 L 184 144 L 173 150 L 157 122 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2" />
-              <circle cx="180" cy="149" r="6.5" fill="${c.visor}" stroke="${c.glow}" stroke-width="2" />
-              <path d="M 98 102 Q 130 94 162 102 L 155 176 L 105 176 Z" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2.2" />
-              <path d="M 112 114 L 130 124 L 148 114" fill="none" stroke="#060a13" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
-              <rect x="120" y="88" width="20" height="12" rx="4" fill="${c.glow}" stroke="#090f1d" stroke-width="1.8" />
-              <rect x="98" y="38" width="64" height="54" rx="22" fill="url(#${gradId})" stroke="#090f1d" stroke-width="2.4" />
-              <rect x="107" y="52" width="46" height="22" rx="10" fill="#060a13" stroke="${c.visor}" stroke-width="1.6" />
-              <circle cx="120" cy="63" r="4.5" fill="${c.visor}" />
-              <circle cx="140" cy="63" r="4.5" fill="${c.visor}" />
-              <line x1="126" y1="63" x2="134" y2="63" stroke="${c.main}" stroke-width="2" />
-              ${roleProp}
-            </g>
-          </svg>`;
-      }
-
-      function buildErrorSignature(category, symbol, side = 'LONG', regime = state.marketRegime) {
-        return `${String(category || 'CONTRO_REGIME').toUpperCase()}|${String(symbol || 'BTC').toUpperCase()}|${String(side || 'LONG').toUpperCase()}|${String(regime || 'bull').toLowerCase()}`;
-      }
-
-      function getSignatureRecord(signature) {
-        const sigs = state.lossPrevention.errorSignatures || {};
-        const rec = sigs[signature];
-        if (!rec) return null;
-        if (rec.quarantinedUntil && Date.now() > Number(rec.quarantinedUntil)) {
-          delete sigs[signature];
-          return null;
-        }
-        return rec;
-      }
-
-      function pruneExpiredCooldowns() {
-        const now = Date.now();
-        const cd = state.lossPrevention.assetCooldowns || {};
-        Object.keys(cd).forEach(sym => {
-          if (Number(cd[sym] || 0) <= now) delete cd[sym];
-        });
-        const sigs = state.lossPrevention.errorSignatures || {};
-        Object.keys(sigs).forEach(sig => {
-          if (Number(sigs[sig]?.quarantinedUntil || 0) <= now) delete sigs[sig];
-        });
-      }
-
-      function setAssetCooldown(symbol, durationMs = 60000) {
-        if (!symbol) return;
-        state.lossPrevention.assetCooldowns = state.lossPrevention.assetCooldowns || {};
-        state.lossPrevention.assetCooldowns[symbol] = Date.now() + durationMs;
-      }
-
-      function isAssetInCooldown(symbol) {
-        pruneExpiredCooldowns();
-        const until = Number(state.lossPrevention.assetCooldowns?.[symbol] || 0);
-        if (until > Date.now()) {
-          return { active: true, remSec: Math.ceil((until - Date.now()) / 1000) };
-        }
-        return null;
-      }
-
-      function propagateAntiMistakeRuleToFleet(ruleText, lessonText, categoryLabel) {
-        state.robots.forEach(r => {
-          r.learnedRule = ruleText;
-          r.lastLesson = `[${categoryLabel}] ${lessonText}`;
-        });
-        state.sharedInsightsCount = Number(state.sharedInsightsCount || 0) + 1;
-      }
-
-      function registerErrorSignatureAndLearn(categoryKey, symbol, side, lossEur, sourceContext = '') {
-        const tpl = MISTAKE_TEMPLATES[categoryKey] || MISTAKE_TEMPLATES.CONTRO_REGIME;
-        const cleanSymbol = String(symbol || tpl.defaultAsset || 'BTC').toUpperCase();
-        const cleanSide = String(side || 'LONG').toUpperCase();
-        const regime = state.marketRegime || 'bull';
-        const signature = buildErrorSignature(categoryKey, cleanSymbol, cleanSide, regime);
-        const absLoss = Math.max(25, Math.abs(Number(lossEur || 65)));
-
-        const lp = state.lossPrevention;
-        lp.errorSignatures = lp.errorSignatures || {};
-        const existing = lp.errorSignatures[signature];
-        const repeatCount = existing ? Number(existing.repeatCount || 1) + 1 : 1;
-        const quarantineDurationMs = Math.min(300000, 80000 * repeatCount);
-        const nextLevCap = repeatCount >= 2 ? 1.0 : Math.min(Number(lp.maxSafeLeverage || 1.5), 1.2);
-        const nextMinConf = Math.min(94, Math.max(72, Number(lp.minConfidencePct || 72) + (repeatCount >= 2 ? 6 : 3)));
-        const ruleText = `Zero-Repeat [${signature}] (x${repeatCount}): quarantena ${Math.round(quarantineDurationMs / 1000)}s, leva <= ${nextLevCap.toFixed(1)}x e confidenza >= ${nextMinConf}%.`;
-
-        lp.errorSignatures[signature] = {
-          signature,
-          category: categoryKey,
-          categoryLabel: tpl.label,
-          symbol: cleanSymbol,
-          side: cleanSide,
-          regime,
-          repeatCount,
-          blockedCount: existing ? Number(existing.blockedCount || 0) : 0,
-          quarantinedUntil: Date.now() + quarantineDurationMs,
-          confidencePenaltyPct: Math.min(28, (existing ? Number(existing.confidencePenaltyPct || 0) : 0) + (repeatCount >= 2 ? 12 : 8)),
-          leverageCap: nextLevCap,
-          ruleText
-        };
-
-        lp.consecutiveLossStreak = Number(lp.consecutiveLossStreak || 0) + 1;
-        lp.maxSafeLeverage = Math.min(Number(lp.maxSafeLeverage || 1.5), nextLevCap);
-        lp.minConfidencePct = nextMinConf;
-        lp.protectionScore = Math.min(99.5, Number((Number(lp.protectionScore || 94.2) + (repeatCount >= 2 ? 1.4 : 0.8)).toFixed(1)));
-        lp.lossesPreventedEur = Number((Number(lp.lossesPreventedEur || 0) + absLoss * (0.85 + repeatCount * 0.2)).toFixed(2));
-        lp.errorsAvoidedCount = Number(lp.errorsAvoidedCount || 0) + 1;
-
-        setAssetCooldown(cleanSymbol, repeatCount >= 2 ? 90000 : 50000);
-        state.neuralBrain.suggestedLeverage = Math.min(Number(state.neuralBrain.suggestedLeverage || 1.5), lp.maxSafeLeverage);
-        state.neuralBrain.riskAllocationPct = Math.max(35, Number(state.neuralBrain.riskAllocationPct || 66) - (repeatCount >= 2 ? 10 : 6));
-
-        const lesson = repeatCount > 1
-          ? `Ripetizione rilevata (${repeatCount}x) su ${signature}: soglia confidenza alzata a ${lp.minConfidencePct}% e tetto leva a ${lp.maxSafeLeverage.toFixed(1)}x.`
-          : `Nuova firma ${signature} catalogata${sourceContext ? ` (${sourceContext})` : ''}: quarantena automatica attivata per non ripetere l'errore.`;
-
-        lp.mistakesLog.unshift({
-          id: `mst-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          time: nowStr(),
-          signature,
-          category: categoryKey,
-          categoryLabel: tpl.label,
-          symbol: cleanSymbol,
-          side: cleanSide,
-          regime,
-          repeatCount,
-          lossEur: -Number(absLoss.toFixed(2)),
-          lesson,
-          countermeasure: ruleText
-        });
-        if (lp.mistakesLog.length > 35) lp.mistakesLog.length = 35;
-
-        state.lessonsLog.unshift({
-          id: `ls-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          time: nowStr(),
-          agent: 'Hodlie-ErrorGuard',
-          text: lesson
-        });
-        if (state.lessonsLog.length > 30) state.lessonsLog.length = 30;
-
-        propagateAntiMistakeRuleToFleet(ruleText, lesson, tpl.label);
-        return { signature, repeatCount, lesson, tpl };
-      }
-
-      function evaluateZeroRepeatGate(symbol, side, leverage) {
-        const cleanSymbol = String(symbol || 'BTC').toUpperCase();
-        const cleanSide = String(side || 'LONG').toUpperCase();
-        const regime = state.marketRegime || 'bull';
-        const sigs = Object.values(state.lossPrevention.errorSignatures || {});
-        const now = Date.now();
-
-        const matched = sigs.find(rec => {
-          if (!rec.quarantinedUntil || now > Number(rec.quarantinedUntil)) return false;
-          const sameCombo = rec.symbol === cleanSymbol && rec.side === cleanSide && rec.regime === regime;
-          const sameAssetOverLev = rec.symbol === cleanSymbol && rec.category === 'LEVA_ECCESSIVA' && Number(leverage) > Number(rec.leverageCap || 1.0);
-          return sameCombo || sameAssetOverLev;
-        });
-
-        if (matched) {
-          matched.blockedCount = Number(matched.blockedCount || 0) + 1;
-          matched.repeatCount = Number(matched.repeatCount || 1) + 1;
-          matched.quarantinedUntil = now + 90000;
-          state.lossPrevention.errorsAvoidedCount = Number(state.lossPrevention.errorsAvoidedCount || 0) + 1;
-          state.lossPrevention.minConfidencePct = Math.min(95, Number(state.lossPrevention.minConfidencePct || 72) + 2);
-          state.lossPrevention.protectionScore = Math.min(99.5, Number((Number(state.lossPrevention.protectionScore || 94.2) + 0.5).toFixed(1)));
-          const preventedGain = Math.max(75, Number((300 * Math.max(1, Number(leverage || 1)) * 0.35).toFixed(2)));
-          state.lossPrevention.lossesPreventedEur = Number((Number(state.lossPrevention.lossesPreventedEur || 0) + preventedGain).toFixed(2));
-
-          state.lossPrevention.mistakesLog.unshift({
-            id: `blk-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-            time: nowStr(),
-            signature: matched.signature,
-            category: matched.category,
-            categoryLabel: `Bloccato Zero-Repeat (${matched.categoryLabel})`,
-            symbol: cleanSymbol,
-            side: cleanSide,
-            regime,
-            repeatCount: matched.repeatCount,
-            lossEur: 0,
-            lesson: `Tentativo ${cleanSymbol} ${cleanSide} bloccato automaticamente: firma ${matched.signature} già in memoria errori (ripetizione #${matched.repeatCount}, soglia confidenza ${state.lossPrevention.minConfidencePct}%).`,
-            countermeasure: `Errore evitato automaticamente · Risparmiati ${formatMoney(preventedGain, true)}`
-          });
-          if (state.lossPrevention.mistakesLog.length > 35) state.lossPrevention.mistakesLog.length = 35;
-
-          return {
-            blocked: true,
-            signature: matched.signature,
-            repeatCount: matched.repeatCount,
-            preventedGain,
-            reason: `Zero-Repeat Guard ha bloccato ${cleanSymbol} ${cleanSide} (${matched.signature}) per non ripetere l'errore già registrato.`
-          };
-        }
-
-        return { blocked: false };
-      }
-
-      function recordAndLearnFromMistake(categoryKey) {
-        const tpl = MISTAKE_TEMPLATES[categoryKey] || MISTAKE_TEMPLATES.CONTRO_REGIME;
-        const pos = state.positions[Math.floor(Math.random() * state.positions.length)] || GLOBAL_ASSETS[0];
-        const sym = pos ? pos.symbol : tpl.defaultAsset;
-        const side = pos ? pos.side : (categoryKey === 'CONTRO_REGIME' ? 'SHORT' : 'LONG');
-        const res = registerErrorSignatureAndLearn(categoryKey, sym, side, 78, 'Analisi Errore');
-
-        saveState();
-        renderAll();
-        startLearningWithDwell(['hodlie-errorguard', 'hodlie-shield', 'hodlie-neuralcore'], `${res.signature} (x${res.repeatCount})`, 0, 0, 1.45);
-        notifyToast(`Errore registrato (${res.signature}): quarantena e regola anti-ripetizione attive.`, 'warning');
-      }
-
-      function testZeroRepeatPrevention() {
-        const sigs = Object.values(state.lossPrevention.errorSignatures || {});
-        const activeSig = sigs.find(s => Number(s.quarantinedUntil || 0) > Date.now());
-        const targetSig = activeSig ? activeSig.signature : registerErrorSignatureAndLearn('LEVA_ECCESSIVA', 'TSLA', 'LONG', 85, 'Test Guard').signature;
-        const parts = targetSig.split('|');
-        const gate = evaluateZeroRepeatGate(parts[1] || 'TSLA', parts[2] || 'LONG', 2.0);
-
-        saveState();
-        renderAll();
-        startLearningWithDwell(['hodlie-errorguard', 'hodlie-executor'], `Zero-Repeat Blocco ${targetSig}`, 0, 0, 1.25);
-        notifyToast(
-          gate.blocked
-            ? `Zero-Repeat Guard attivo: bloccata combinazione ${targetSig} (ripetizione #${gate.repeatCount}).`
-            : `Firma ${targetSig} pronta per il blocco automatico.`,
-          'info'
-        );
-      }
-
-      function runMistakeLearningSession() {
-        const lp = state.lossPrevention;
-        const sigCount = Object.keys(lp.errorSignatures || {}).length;
-        lp.protectionScore = Math.min(99.5, Number((Number(lp.protectionScore || 94.2) + 1.1).toFixed(1)));
-        lp.minConfidencePct = Math.min(94, Math.max(72, Number(lp.minConfidencePct || 72) + 1));
-        lp.errorsAvoidedCount = Number(lp.errorsAvoidedCount || 0) + 1;
-        lp.lossesPreventedEur = Number((Number(lp.lossesPreventedEur || 0) + 120).toFixed(2));
-        lp.consecutiveLossStreak = 0;
-
-        propagateAntiMistakeRuleToFleet(
-          `Zero-Repeat consolidato (${sigCount} firme monitorate · confidenza min ${lp.minConfidencePct}% · leva <= ${Number(lp.maxSafeLeverage || 1.5).toFixed(1)}x).`,
-          `Consolidate ${sigCount} firme di errore e rafforzato il blocco anti-ripetizione su tutta la flotta.`,
-          'Zero-Repeat'
-        );
-
-        saveState();
-        renderAll();
-        startLearningWithDwell(state.robots.map(r => r.id), `Consolidamento Zero-Repeat (${sigCount} firme)`, 0, 0, 1.4);
-        notifyToast('Sessione di apprendimento anti-errore avviata sui 12 robot.', 'learning');
-      }
-
-      function finishRobotLearning(robotId, xpGain, iqGain, topic) {
-        const existingIv = loopEngine.learningIntervals.get(robotId);
-        if (existingIv) {
-          clearInterval(existingIv);
-          loopEngine.learningIntervals.delete(robotId);
-        }
-        const r = state.robots.find(item => item.id === robotId);
-        if (!r) return;
-
-        r.status = 'IDLE';
-        r.learnPhase = 0;
-        r.learnRemainingMs = 0;
-        r.learnTopic = '';
-        r.xp += xpGain;
-        r.iq = Number((r.iq + iqGain).toFixed(1));
-        r.lastLesson = `Appreso: ${topic} (+${xpGain} XP, +${iqGain.toFixed(1)} QI).`;
-
-        while (r.xp >= r.xpNext) {
-          r.xp -= r.xpNext;
-          r.level += 1;
-          r.xpNext = Math.round(r.xpNext * 1.15);
-        }
-
-        state.learningSessionsCount += 1;
-        const avgIq = Number((state.robots.reduce((acc, item) => acc + item.iq, 0) / state.robots.length).toFixed(1));
-        const hist = state.neuralBrain.iqHistory;
-        if (Math.abs(hist[hist.length - 1] - avgIq) >= 0.1) {
-          hist.push(avgIq);
-          if (hist.length > 18) hist.shift();
-        }
-
-        state.lessonsLog.unshift({
-          id: `ls-${Date.now()}-${robotId}`,
-          time: nowStr(),
-          agent: r.name,
-          text: `${topic} → livello ${r.level}, QI ${r.iq.toFixed(1)}.`
-        });
-        if (state.lessonsLog.length > 30) state.lessonsLog.length = 30;
-
-        saveState();
-        renderFleetGrid();
-        renderLearningSection();
-        renderKpisAndPortfolio();
-      }
-
-      function startLearningWithDwell(robotIds, customTopic = '', xpGain = 24, iqGain = 0.4, dwellMultiplier = 1) {
-        const ids = Array.isArray(robotIds) ? robotIds : [robotIds];
-        const totalDwellMs = Math.max(MIN_LEARNING_DWELL_MS, Math.round(MIN_LEARNING_DWELL_MS * dwellMultiplier));
-
-        ids.forEach((id, idx) => {
-          const r = state.robots.find(item => item.id === id);
-          if (!r) return;
-
-          if (loopEngine.learningIntervals.has(id)) {
-            clearInterval(loopEngine.learningIntervals.get(id));
-            loopEngine.learningIntervals.delete(id);
-          }
-
-          const topic = customTopic || LEARNING_TOPICS[(state.learningSessionsCount + idx) % LEARNING_TOPICS.length];
-          r.status = 'LEARNING';
-          r.workPhase = 0;
-          r.workProgressPct = 0;
-          r.execProgressPct = 0;
-          r.learnPhase = 1;
-          r.learnTopic = topic;
-          r.learnRemainingMs = totalDwellMs;
-
-          const startedAt = Date.now();
-          const iv = registerInterval(setInterval(() => {
-            const elapsed = Date.now() - startedAt;
-            const remaining = Math.max(0, totalDwellMs - elapsed);
-            r.learnRemainingMs = remaining;
-            const ratio = Math.min(1, elapsed / totalDwellMs);
-            if (ratio < 0.34) r.learnPhase = 1;
-            else if (ratio < 0.67) r.learnPhase = 2;
-            else r.learnPhase = 3;
-
-            renderFleetGrid();
-            renderLearningSection();
-
-            if (remaining <= 0) {
-              finishRobotLearning(id, xpGain, iqGain, topic);
-            }
-          }, Math.min(LEARNING_PHASE_TICK_MS, 250)));
-
-          loopEngine.learningIntervals.set(id, iv);
-        });
-
-        renderFleetGrid();
-        renderLearningSection();
-        renderKpisAndPortfolio();
-      }
-
-      function setRobotBadgeHold(robotId, holdMs = MIN_BADGE_HOLD_MS) {
-        const curUntil = Number(loopEngine.badgeHoldUntil.get(robotId) || 0);
-        loopEngine.badgeHoldUntil.set(robotId, Math.max(curUntil, Date.now() + holdMs));
-      }
-
-      function getRemainingBadgeHold(robotId) {
-        const until = Number(loopEngine.badgeHoldUntil.get(robotId) || 0);
-        return Math.max(0, until - Date.now());
-      }
-
-      async function runSingleRobotWorkflow(robotId, token, options = {}) {
-        const r = state.robots.find(item => item.id === robotId);
-        if (!r || token !== loopEngine.runToken) return false;
-
-        const workDwell = options.workDwellMs || WORK_DWELL_MS;
-        const execDwell = options.execDwellMs || EXECUTION_DWELL_MS;
-
-        r.status = 'WORKING';
-        r.workPhase = 1;
-        r.workProgressPct = 20;
-        r.execProgressPct = 0;
-        setRobotBadgeHold(r.id, Math.max(MIN_BADGE_HOLD_MS, Math.round(workDwell * 0.75)));
-        loopEngine.currentPhaseLabel = `${r.name}: Al Lavoro (1/2)`;
-        loopEngine.lastAction = `${r.name} · Al Lavoro (analisi & filtro Zero-Repeat)`;
-        renderFleetGrid();
-        renderLoopDiagnostics();
-
-        const ok1 = await sleepToken(Math.round(workDwell * 0.5), token);
-        if (!ok1) return false;
-
-        r.workPhase = 2;
-        r.workProgressPct = 65;
-        renderFleetGrid();
-
-        const ok2 = await sleepToken(Math.round(workDwell * 0.5), token);
-        if (!ok2) return false;
-
-        r.status = 'EXECUTING';
-        r.workPhase = 2;
-        r.workProgressPct = 100;
-        r.execProgressPct = 35;
-        setRobotBadgeHold(r.id, Math.max(MIN_BADGE_HOLD_MS, Math.round(execDwell * 0.85)));
-        loopEngine.currentPhaseLabel = `${r.name}: In Esecuzione`;
-        loopEngine.lastAction = `${r.name} · In Esecuzione operazione`;
-        renderFleetGrid();
-        renderLoopDiagnostics();
-
-        const ok3 = await sleepToken(Math.round(execDwell * 0.45), token);
-        if (!ok3) return false;
-
-        if (r.id === 'hodlie-radar') {
-          tickPrices();
-        } else if (r.id === 'hodlie-executor' && (state.executionMode === 'AUTO' || state.executionMode === 'MIXED')) {
-          if (Math.random() < 0.45) runAutonomousOrderCandidate();
-        } else if (r.id === 'hodlie-harvest' && state.harvestConfig.autoHarvest) {
-          closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
-        } else if ((r.id === 'hodlie-rebal' || r.id === 'hodlie-shield') && state.harvestConfig.autoRebalanceCash) {
-          rebalanceCashQuietly();
-        } else if (r.id === 'hodlie-errorguard') {
-          pruneExpiredCooldowns();
-        }
-
-        r.execProgressPct = 85;
-        renderFleetGrid();
-
-        const ok4 = await sleepToken(Math.round(execDwell * 0.55), token);
-        if (!ok4) return false;
-
-        const remHold = getRemainingBadgeHold(r.id);
-        if (remHold > 0) {
-          loopEngine.lastHoldMs = remHold;
-          renderLoopDiagnostics();
-          const okHold = await sleepToken(remHold, token);
-          if (!okHold) return false;
-        }
-
-        r.execProgressPct = 100;
-        r.jobsDone += 1;
-        r.xp += 14;
-        r.iq = Number((r.iq + 0.1).toFixed(1));
-        while (r.xp >= r.xpNext) {
-          r.xp -= r.xpNext;
-          r.level += 1;
-          r.xpNext = Math.round(r.xpNext * 1.15);
-        }
-
-        r.status = 'IDLE';
-        r.workPhase = 0;
-        r.workProgressPct = 0;
-        r.execProgressPct = 0;
-        loopEngine.lastHoldMs = 0;
-
-        saveState();
-        renderAll();
-        return true;
-      }
-
-      async function runSingleRobotById(robotId) {
-        if (loopEngine.isExecuting) {
-          notifyToast('Un ciclo è già in corso: attendi il completamento o usa Reset Emergenza Loop.', 'warning');
-          return;
-        }
-        const r = state.robots.find(item => item.id === robotId);
-        if (!r) return;
-
-        loopEngine.isExecuting = true;
-        loopEngine.runToken += 1;
-        const myToken = loopEngine.runToken;
-        loopEngine.currentStep = r.step;
-        transitionLoopState('RUNNING_STEP', `${r.name} · Avvio`);
-
-        try {
-          await runSingleRobotWorkflow(robotId, myToken);
-        } catch (_) {
-          loopEngine.errorCount += 1;
-          transitionLoopState('RECOVERING', 'Recupero errore step');
-          await sleepToken(400, myToken);
-        } finally {
-          if (myToken === loopEngine.runToken) {
-            loopEngine.isExecuting = false;
-            loopEngine.currentStep = 0;
-            transitionLoopState(loopEngine.pausedByUser ? 'PAUSED' : 'IDLE', loopEngine.pausedByUser ? 'In Pausa' : 'Pronto');
-            scheduleNextAutonomousStep();
-          }
-        }
-      }
-
-      async function runFullFleetCycle(fromAutoLoop = false) {
-        if (!loopEngine.fleetActive || loopEngine.pausedByUser || loopEngine.pausedByHidden) return;
-        if (loopEngine.isExecuting) {
-          if (!fromAutoLoop) notifyToast('Ciclo già in esecuzione.', 'info');
-          return;
-        }
-
-        loopEngine.isExecuting = true;
-        loopEngine.runToken += 1;
-        const myToken = loopEngine.runToken;
-        transitionLoopState('RUNNING_CYCLE', 'Ciclo Completo 1 → 12');
-
-        try {
-          for (let i = 0; i < state.robots.length; i += 1) {
-            if (myToken !== loopEngine.runToken || loopEngine.pausedByUser || loopEngine.pausedByHidden || !loopEngine.fleetActive) break;
-            const rob = state.robots[i];
-            loopEngine.currentStep = rob.step;
-            const ok = await runSingleRobotWorkflow(rob.id, myToken, {
-              workDwellMs: 1350,
-              execDwellMs: 1150
-            });
-            if (!ok) break;
-          }
-
-          if (myToken === loopEngine.runToken && !loopEngine.pausedByUser && !loopEngine.pausedByHidden && loopEngine.fleetActive) {
-            state.cyclesCompleted += 1;
-            const avgIq = Number((state.robots.reduce((acc, item) => acc + item.iq, 0) / state.robots.length).toFixed(1));
-            state.neuralBrain.iqHistory.push(avgIq);
-            if (state.neuralBrain.iqHistory.length > 18) state.neuralBrain.iqHistory.shift();
-            if (state.cyclesCompleted % 2 === 0) {
-              const learner = state.robots[(state.cyclesCompleted / 2 - 1) % state.robots.length];
-              if (learner && learner.status === 'IDLE') {
-                startLearningWithDwell([learner.id], '', 18, 0.2, 1.0);
-              }
-            }
-            saveState();
-            renderAll();
-            loopEngine.lastAction = `Ciclo #${state.cyclesCompleted} completato · flotta in rotazione continua`;
-            if (!fromAutoLoop) {
-              notifyToast(`Ciclo completo #${state.cyclesCompleted} eseguito sui 12 robot umanoidi.`, 'success');
-            }
-          }
-        } catch (_) {
-          loopEngine.errorCount += 1;
-          transitionLoopState('RECOVERING', 'Recupero automatico ciclo');
-        } finally {
-          if (myToken === loopEngine.runToken) {
-            loopEngine.isExecuting = false;
-            loopEngine.currentStep = 0;
-            transitionLoopState(loopEngine.pausedByUser ? 'PAUSED' : 'IDLE', loopEngine.pausedByUser ? 'In Pausa' : 'Pronto');
-            scheduleNextAutonomousStep();
-          }
-        }
-      }
-
-      let autonomousLoopTimer = null;
-      function scheduleNextAutonomousStep() {
-        if (autonomousLoopTimer) {
-          clearTimeout(autonomousLoopTimer);
-          autonomousLoopTimer = null;
-        }
-        if (!loopEngine.fleetActive || loopEngine.pausedByUser || loopEngine.pausedByHidden) return;
-        autonomousLoopTimer = registerTimer(setTimeout(() => {
-          autonomousLoopTimer = null;
-          if (loopEngine.fleetActive && !loopEngine.pausedByUser && !loopEngine.pausedByHidden && !loopEngine.isExecuting) {
-            runFullFleetCycle(true);
-          } else if (loopEngine.fleetActive && !loopEngine.pausedByUser && !loopEngine.pausedByHidden) {
-            scheduleNextAutonomousStep();
-          }
-        }, 900));
-      }
-
-      function toggleActivateFleet() {
-        loopEngine.fleetActive = !loopEngine.fleetActive;
-        if (loopEngine.fleetActive) {
-          loopEngine.pausedByUser = false;
-          transitionLoopState('IDLE', 'Flotta Attiva');
-          notifyToast('Flotta Hodlie v9.0 attivata: i 12 robot lavorano in autonomia.', 'success');
-          scheduleNextAutonomousStep();
-          if (!loopEngine.isExecuting) {
-            runFullFleetCycle(true);
-          }
-        } else {
-          if (autonomousLoopTimer) {
-            clearTimeout(autonomousLoopTimer);
-            autonomousLoopTimer = null;
-          }
-          loopEngine.runToken += 1;
-          loopEngine.isExecuting = false;
-          state.robots.forEach(r => {
-            if (r.status === 'WORKING' || r.status === 'EXECUTING') {
-              r.status = 'IDLE';
-              r.workPhase = 0;
-              r.workProgressPct = 0;
-              r.execProgressPct = 0;
-            }
-          });
-          transitionLoopState('IDLE', 'Flotta in Attesa');
-          notifyToast('Flotta impostata in attesa.', 'info');
-        }
-        renderHeaderAndFleetButtons();
-        renderFleetGrid();
-        renderLoopDiagnostics();
-      }
-
-      function togglePauseEngine() {
-        if (!loopEngine.pausedByUser) {
-          loopEngine.pausedByUser = true;
-          if (autonomousLoopTimer) {
-            clearTimeout(autonomousLoopTimer);
-            autonomousLoopTimer = null;
-          }
-          loopEngine.runToken += 1;
-          loopEngine.isExecuting = false;
-          transitionLoopState('PAUSED', 'In Pausa');
-          notifyToast('Motore di loop messo in pausa.', 'warning');
-        } else {
-          loopEngine.pausedByUser = false;
-          transitionLoopState('IDLE', 'Ripreso');
-          notifyToast('Motore di loop riattivato in autonomia.', 'success');
-          scheduleNextAutonomousStep();
-          if (loopEngine.fleetActive && !loopEngine.pausedByHidden) {
-            runFullFleetCycle(true);
-          }
-        }
-        renderHeaderAndFleetButtons();
-        renderLoopDiagnostics();
-      }
-
-      function emergencyResetLoop() {
-        loopEngine.runToken += 1;
-        if (autonomousLoopTimer) {
-          clearTimeout(autonomousLoopTimer);
-          autonomousLoopTimer = null;
-        }
-        clearAllEngineTimers();
-        loopEngine.isExecuting = false;
-        loopEngine.pausedByUser = false;
-        loopEngine.fleetActive = true;
-        loopEngine.currentStep = 0;
-        loopEngine.lastHoldMs = 0;
-        loopEngine.badgeHoldUntil.clear();
-
-        state.robots.forEach(r => {
-          r.status = 'IDLE';
-          r.workPhase = 0;
-          r.workProgressPct = 0;
-          r.execProgressPct = 0;
-          r.learnPhase = 0;
-          r.learnTopic = '';
-          r.learnRemainingMs = 0;
-        });
-
-        transitionLoopState('RECOVERING', 'Reset Emergenza');
-        loopEngine.lastAction = 'Reset di emergenza completato · ripartenza autonoma';
-        saveState();
-        renderAll();
-
-        const tId = registerTimer(setTimeout(() => {
-          loopEngine.activeTimers.delete(tId);
-          transitionLoopState('IDLE', 'Pronto');
-          scheduleNextAutonomousStep();
-          runFullFleetCycle(true);
-        }, 450));
-
-        notifyToast('Reset di emergenza completato: la flotta riparte in autonomia.', 'success');
-      }
-
-      function computePositionMetrics(pos) {
-        const qty = Number(pos.quantity) || 0;
-        const avg = Number(pos.avgPrice) || 0;
-        const cur = Number(pos.currentPrice) || avg;
-        const lev = Number(pos.leverage) || 1;
-        const dir = pos.side === 'SHORT' ? -1 : 1;
-        const pnlEur = Number((((cur - avg) * qty * dir) * lev).toFixed(2));
-        const costBasis = Math.max(1, avg * qty);
-        const pnlPct = Number((((cur - avg) / Math.max(0.0001, avg)) * 100 * dir * lev).toFixed(2));
-        const marketValueEur = Number(Math.max(0, costBasis + pnlEur).toFixed(2));
-        const abovePct = pnlPct >= Number(state.harvestConfig.minProfitPct);
-        const aboveEur = pnlEur >= Number(state.harvestConfig.minProfitEur);
-        const aboveThreshold = pnlEur > 0 && (abovePct || aboveEur);
-        return { pnlEur, pnlPct, marketValueEur, aboveThreshold };
-      }
-
-      function tickPrices() {
-        const regimeFactor = state.marketRegime === 'bull'
-          ? 0.0045
-          : state.marketRegime === 'bear'
-            ? -0.004
-            : state.marketRegime === 'volatile'
-              ? 0.002
-              : 0.0008;
-        const volScale = state.marketRegime === 'volatile' ? 2.2 : 1.0;
-
-        state.positions.forEach(pos => {
-          const drift = Number(pos.driftMultiplier) || 1.0;
-          const randMove = (Math.random() - 0.48) * 0.016 * drift * volScale;
-          const stepPct = regimeFactor * drift + randMove;
-          const nextPrice = Math.max(0.05, Number(pos.currentPrice) * (1 + stepPct));
-          pos.currentPrice = Number(nextPrice.toFixed(2));
-          pos.change24hPct = Number((Number(pos.change24hPct || 0) + stepPct * 100).toFixed(2));
-        });
-
-        if (state.harvestConfig.autoHarvest) {
-          closeProfitsBatch('threshold', 'AUTO_HARVEST', true);
-        }
-
-        saveState();
-        renderKpisAndPortfolio();
-        renderMarketsGrid();
-      }
-
-      function closeSinglePositionInProfit(symbol, mode = 'MANUAL') {
-        const idx = state.positions.findIndex(p => p.symbol === symbol);
-        if (idx === -1) return false;
-        const pos = state.positions[idx];
-        const m = computePositionMetrics(pos);
-        if (m.pnlEur <= 0) {
-          if (mode === 'MANUAL') {
-            notifyToast(`${pos.symbol} non è attualmente in profitto (${formatMoney(m.pnlEur, true)}).`, 'warning');
-          }
-          return false;
-        }
-
-        const marginReturned = Number((pos.avgPrice * pos.quantity).toFixed(2));
-        const creditEur = Number((marginReturned + m.pnlEur).toFixed(2));
-        state.cashBalance = Number((state.cashBalance + creditEur).toFixed(2));
-        state.realizedProfitTotal = Number((state.realizedProfitTotal + m.pnlEur).toFixed(2));
-        state.closedProfitCount += 1;
-
-        state.profitHistory.unshift({
-          id: `pr-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          time: nowStr(),
-          symbol: pos.symbol,
-          name: pos.name,
-          sector: pos.sector,
-          side: pos.side,
-          leverage: pos.leverage,
-          quantity: pos.quantity,
-          entryPrice: pos.avgPrice,
-          exitPrice: pos.currentPrice,
-          mode,
-          profitEur: m.pnlEur,
-          profitPct: m.pnlPct
-        });
-        if (state.profitHistory.length > 60) state.profitHistory.length = 60;
-
-        state.lessonsLog.unshift({
-          id: `ls-${Date.now()}-${pos.symbol}`,
-          time: nowStr(),
-          agent: 'Hodlie-ProfitLog',
-          text: `Chiusa ${pos.symbol} ${pos.side} in profitto (+${formatMoney(m.pnlEur)} · +${m.pnlPct}%) accreditata su Cash.`
-        });
-        if (state.lessonsLog.length > 30) state.lessonsLog.length = 30;
-
-        state.positions.splice(idx, 1);
-        saveState();
-        renderAll(true);
-        notifyToast(`Chiusa ${pos.symbol} in profitto: +${formatMoney(m.pnlEur)} accreditati su liquidità.`, 'success');
-        return true;
-      }
-
-      function closeProfitsBatch(filterMode = 'all', sourceLabel = 'MANUAL', silentIfNone = false) {
-        let closedCount = 0;
-        let totalAddedEur = 0;
-
-        if (filterMode === 'best') {
-          let bestIdx = -1;
-          let bestPnl = 0;
-          state.positions.forEach((pos, idx) => {
-            const m = computePositionMetrics(pos);
-            if (m.pnlEur > bestPnl) {
-              bestPnl = m.pnlEur;
-              bestIdx = idx;
-            }
-          });
-          if (bestIdx !== -1) {
-            const sym = state.positions[bestIdx].symbol;
-            if (closeSinglePositionInProfit(sym, sourceLabel)) {
-              closedCount = 1;
-              totalAddedEur = bestPnl;
-            }
-          }
-        } else {
-          for (let i = state.positions.length - 1; i >= 0; i -= 1) {
-            const pos = state.positions[i];
-            const m = computePositionMetrics(pos);
-            const match = filterMode === 'threshold' ? m.aboveThreshold : m.pnlEur > 0;
-            if (match) {
-              const pnl = m.pnlEur;
-              if (closeSinglePositionInProfit(pos.symbol, sourceLabel)) {
-                closedCount += 1;
-                totalAddedEur = Number((totalAddedEur + pnl).toFixed(2));
-              }
-            }
-          }
-        }
-
-        if (closedCount > 0) {
-          saveState();
-          renderAll(true);
-          notifyToast(`Consolidate ${closedCount} chiusure in profitto per +${formatMoney(totalAddedEur)}.`, 'success');
-        } else if (!silentIfNone) {
-          notifyToast('Nessuna posizione soddisfa il criterio di chiusura in profitto selezionato.', 'info');
-        }
-        return closedCount;
-      }
-
-      function rebalanceCashQuietly() {
-        const openVal = state.positions.reduce((acc, p) => acc + computePositionMetrics(p).marketValueEur, 0);
-        const tot = Math.max(1, state.cashBalance + openVal);
-        if (state.cashBalance / tot < 0.25 && state.positions.length > 0) {
-          const greenIdx = state.positions.findIndex(p => computePositionMetrics(p).pnlEur > 0);
-          if (greenIdx !== -1) {
-            closeSinglePositionInProfit(state.positions[greenIdx].symbol, 'AUTO_HARVEST');
-          }
-        }
-      }
-
-      function executeOrderInternal({ sym, side, margin, requestedLev, source = 'MANUAL' }) {
-        const maxLev = Number(state.lossPrevention.maxSafeLeverage || 1.5);
-        const lev = Math.min(requestedLev, maxLev);
-
-        const cd = isAssetInCooldown(sym);
-        if (cd) {
-          state.lossPrevention.errorsAvoidedCount = Number(state.lossPrevention.errorsAvoidedCount || 0) + 1;
-          saveState();
-          renderAll();
-          notifyToast(`Zero-Repeat Guard ha bloccato ${sym}: asset in cooldown (${cd.remSec}s).`, 'warning');
-          return false;
-        }
-
-        const zeroRepeat = evaluateZeroRepeatGate(sym, side, requestedLev);
-        if (zeroRepeat.blocked) {
-          saveState();
-          renderAll();
-          startLearningWithDwell(['hodlie-errorguard', 'hodlie-executor'], `Bloccato ${zeroRepeat.signature}`, 0, 0, 1.2);
-          notifyToast(`${zeroRepeat.reason} Evitata perdita stimata di ${formatMoney(zeroRepeat.preventedGain, true)}.`, 'warning');
-          return false;
-        }
-
-        if (margin > state.cashBalance) {
-          if (source === 'MANUAL') notifyToast('Liquidità insufficiente per il margine richiesto.', 'warning');
-          return false;
-        }
-
-        const cat = GLOBAL_ASSETS.find(a => a.symbol === sym);
-        if (!cat) return false;
-
-        const sess = getMarketSession(cat.sector);
-        if (sess.code === 'CLOSED') {
-          if (source === 'MANUAL') notifyToast(`${cat.symbol} (${cat.exchange}) è chiuso. Attiva "Sessioni Reali" o usa Cripto 24/7.`, 'warning');
-          return false;
-        }
-
-        const idx = state.positions.findIndex(p => p.symbol === sym);
-        const refPrice = idx !== -1 ? Number(state.positions[idx].currentPrice) : cat.priceEur;
-        const notional = margin * lev;
-        const addQty = notional / refPrice;
-        const dec = cat.sector === 'CRYPTO' ? 4 : 2;
-
-        if (idx !== -1) {
-          const cur = state.positions[idx];
-          const prevQty = Number(cur.quantity) || 0;
-          const prevAvg = Number(cur.avgPrice) || refPrice;
-          const nextQty = prevQty + addQty;
-          const nextAvg = prevQty > 0 && cur.side === side ? ((prevQty * prevAvg) + notional) / nextQty : refPrice;
-          state.positions[idx] = {
-            ...cur,
-            side,
-            leverage: lev,
-            quantity: Number(nextQty.toFixed(dec)),
-            avgPrice: Number(nextAvg.toFixed(2))
-          };
-        } else {
-          state.positions.push({
-            symbol: cat.symbol,
-            name: cat.name,
-            sector: cat.sector,
-            exchange: cat.exchange,
-            side,
-            leverage: lev,
-            quantity: Number(addQty.toFixed(dec)),
-            avgPrice: Number(refPrice.toFixed(2)),
-            currentPrice: Number(refPrice.toFixed(2)),
-            change24hPct: Number(((Math.random() - 0.3) * 3).toFixed(2)),
-            driftMultiplier: cat.drift
-          });
-        }
-
-        state.cashBalance = Number((state.cashBalance - margin).to
+            { id: 'hodlie-radar', step: 1, name: 'Hodlie-Radar', role: 'Scansione Mercati & Volatilità', taskBtn: 'Scansiona Mercati', desc: 'Scansiona mercati, sessioni e volatilità filtrando le zone in quarantena.', accent: 'cyan', archetype: 'radar', photoRef: LOCAL_ROBOT_PHOTO_REFS[0], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 74, xpNext: 100, iq: 130.1, winRate: 91.2, jobsDone: 18, learnedRule: 'Non ripete segnali su pattern o asset in quarantena per errore.', lastLesson: 'Scansione multi-mercato sincronizzata.', sharedWith: ['Hodlie-Strategist', 'Hodlie-ErrorGuard'] },
+            { id: 'hodlie-strategist', step: 2, name: 'Hodlie-Strategist', role: 'Strategia & Segnali LONG/SHORT', taskBtn: 'Genera Segnali', desc: 'Elabora segnali LONG/SHORT scartando le combinazioni con firma di errore.', accent: 'fuchsia', archetype: 'strategist', photoRef: LOCAL_ROBOT_PHOTO_REFS[1], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 60, xpNext: 100, iq: 131.4, winRate: 91.8, jobsDone: 17, learnedRule: 'Esige confidenza superiore se la combinazione ha già sbagliato.', lastLesson: 'Segnali direzionali filtrati contro errori ripetuti.', sharedWith: ['Hodlie-Executor', 'Hodlie-ErrorGuard'] },
+            { id: 'hodlie-executor', step: 3, name: 'Hodlie-Executor', role: 'Esecuzione Ordini Auto/Manuali', taskBtn: 'Esegui Ordine', desc: 'Esegue ordini in modalità Auto, Manuale o Mista rispettando Zero-Repeat Guard.', accent: 'amber', archetype: 'executor', photoRef: LOCAL_ROBOT_PHOTO_REFS[2], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 66, xpNext: 100, iq: 129.8, winRate: 92.2, jobsDone: 16, learnedRule: 'Blocca ordini su combinazioni in quarantena e riduce la leva.', lastLesson: 'Esecuzione ordini protetta da Zero-Repeat Guard.', sharedWith: ['Hodlie-Auditor', 'Hodlie-ErrorGuard'] },
+            { id: 'hodlie-harvest', step: 4, name: 'Hodlie-Harvest', role: 'Chiusura Posizioni in Profitto & Auto-Harvest', taskBtn: 'Chiudi in Profitto', desc: 'Chiude le posizioni in profitto sopra soglia o in verde consolidando i guadagni.', accent: 'emerald', archetype: 'harvest', photoRef: LOCAL_ROBOT_PHOTO_REFS[3], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 52, xpNext: 100, iq: 133.2, winRate: 93.6, jobsDone: 19, learnedRule: 'Incassa i profitti raggiunti per impedire che tornino in perdita.', lastLesson: 'Chiusure in profitto accreditate verso ProfitLog.', sharedWith: ['Hodlie-ProfitLog', 'Hodlie-Rebal'] },
+            { id: 'hodlie-shield', step: 5, name: 'Hodlie-Shield', role: 'Protezione Capitale, Stop & Loss Prevention Gate', taskBtn: 'Proteggi Capitale', desc: 'Sorveglia drawdown, leva e volatilità riducendo il rischio su errori.', accent: 'teal', archetype: 'shield', photoRef: LOCAL_ROBOT_PHOTO_REFS[4], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 6, xp: 78, xpNext: 100, iq: 132.1, winRate: 92.9, jobsDone: 16, learnedRule: 'Abbassa il tetto di leva e alza la soglia di confidenza dopo errori.', lastLesson: 'Scudo capitale attivo con freno dinamico.', sharedWith: ['Hodlie-ErrorGuard', 'Hodlie-NeuralCore'] },
+            { id: 'hodlie-rebal', step: 6, name: 'Hodlie-Rebal', role: 'Ribilanciamento Portafoglio & Cash', taskBtn: 'Ribilancia Cash', desc: 'Ribilancia liquidità e peso delle posizioni per mantenere equilibrio.', accent: 'cyan', archetype: 'rebal', photoRef: LOCAL_ROBOT_PHOTO_REFS[0], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 56, xpNext: 100, iq: 129.9, winRate: 91.7, jobsDone: 15, learnedRule: 'Preserva una riserva di liquidità adeguata.', lastLesson: 'Ribilanciamento liquidità eseguito.', sharedWith: ['Hodlie-Shield', 'Hodlie-Harvest'] },
+            { id: 'hodlie-sentiment', step: 7, name: 'Hodlie-Sentiment', role: 'Sentiment, Flussi & Notizie di Mercato', taskBtn: 'Analizza Sentiment', desc: 'Valuta sentiment e flussi per evitare ingressi emotivi su spike.', accent: 'sky', archetype: 'sentiment', photoRef: LOCAL_ROBOT_PHOTO_REFS[1], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 45, xpNext: 100, iq: 128.4, winRate: 91.0, jobsDone: 14, learnedRule: 'Evita acquisti impulsivi su euforia o panico temporaneo.', lastLesson: 'Sentiment globale monitorato.', sharedWith: ['Hodlie-Radar', 'Hodlie-Strategist'] },
+            { id: 'hodlie-arbitrage', step: 8, name: 'Hodlie-Arbitrage', role: 'Spread, Correlazioni & Efficienza Prezzi', taskBtn: 'Controlla Spread', desc: 'Verifica spread e correlazioni tra mercati per evitare ingressi inefficaci.', accent: 'orange', archetype: 'arbitrage', photoRef: LOCAL_ROBOT_PHOTO_REFS[2], customPhoto: null, status: 'IDLE', workPhase: 0, workProgressPct: 0, execProgressPct: 0, learnPhase: 0, learnTopic: '', learnRemainingMs: 0, level: 5, xp: 64, xpNext: 100, iq: 127.8, winRate: 90.8, jobsDone: 13, learnedRule: 'Filtra esecuzioni con spread sfavorevoli.', lastLesson: 'Mappatura efficienza spread completata.', sharedWith: ['Hodlie-Auditor', 'Hodlie-Executor'] },
+            { id: 'hodlie-auditor', step: 9, name: 'Hodlie-Auditor', role: 'Audit Rischi, Slippage & Qualità Esecuzione', taskBtn: 'Audita Esecuzione', desc: 'Controlla rischi, slippage e stabilità della macchina a stati.', accent: 'indigo', archetype: 'auditor', photoRef: LOCAL_ROBOT_
